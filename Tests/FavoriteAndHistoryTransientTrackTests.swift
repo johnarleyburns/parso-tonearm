@@ -179,11 +179,13 @@ import GRDB
 
     @Test func testFavoritesCollectionDoesNotOptIntoClear() throws {
         let source = try myMusicSource()
-        let start = try #require(source.range(of: "case .favorites:"))
+        // Anchor on the Favorites content itself, not the scope-picker title
+        // switch (which also has a `case .favorites:` earlier in the file).
+        let contentStart = try #require(source.range(of: "identifier: \"mymusic.content.favorites\""))
         let end = try #require(source.range(of: "case .artists, .albums, .songs, .genres:",
-                                       range: start.lowerBound..<source.endIndex))
-        #expect(!source[start.lowerBound..<end.lowerBound].contains("clearAction:"))
-        #expect(source[start.lowerBound..<end.lowerBound].contains("showNeverRecommend: true"))
+                                            range: contentStart.lowerBound..<source.endIndex))
+        #expect(!source[contentStart.lowerBound..<end.lowerBound].contains("clearAction:"))
+        #expect(source[contentStart.lowerBound..<end.lowerBound].contains("showNeverRecommend: true"))
     }
 }
 
