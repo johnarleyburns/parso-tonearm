@@ -362,7 +362,7 @@ final class AppState: ObservableObject {
             favoriteRows = loadedFavoriteRows
             favoriteIds = loadedFavoriteIds
             let stats = await Task.detached(priority: .utility) {
-                ListeningStats.summarize(events: playEvents, tracks: loadedTracks, rankLimit: 10)
+                ListeningStats.summarize(events: playEvents, tracks: loadedTracks, rankLimit: 20)
             }.value
             listeningStats = stats
             WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)

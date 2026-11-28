@@ -45,15 +45,32 @@ import Testing
         #expect(!listen.contains("clearRecentHistory"))
     }
 
-    @Test func testCompactCellShowsArtworkAndTwoTextRows() throws {
+    @Test func testShelfCellsAreFullWidthAndScrollRight() throws {
         let shelf = try source("Sources/Features/Listen/ListenShelf.swift")
-        #expect(shelf.contains("struct CompactShelfCell"))
+        #expect(shelf.contains("struct ListenShelfCell"))
         #expect(shelf.contains("ArtworkView("))
         #expect(shelf.contains("trackRow: item.artworkRow"))
         #expect(shelf.contains("Text(item.title)"))
         #expect(shelf.contains("Text(item.subtitle)"))
         #expect(shelf.contains("LazyHGrid("))
         #expect(shelf.contains("rows: Array("))
-        #expect(shelf.contains(".frame(width: 170"))
+        #expect(shelf.contains(".containerRelativeFrame(.horizontal)"),
+                "each entry takes the full shelf width")
+        #expect(!shelf.contains(".frame(width: 170"),
+                "entries are no longer 170pt cards")
+        #expect(shelf.contains("ScrollView(.horizontal"))
+        #expect(shelf.contains(".scrollTargetLayout()"))
+        #expect(shelf.contains(".scrollTargetBehavior(.viewAligned)"))
+        #expect(shelf.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
+    }
+
+    @Test func testShelvesShowTopTwentyEach() throws {
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        #expect(listen.contains("stats.topTracks.prefix(20)"))
+        #expect(listen.contains("stats.topArtists.prefix(20)"))
+        #expect(listen.contains("stats.topAlbums.prefix(20)"))
+        let appState = try source("Sources/App/AppState.swift")
+        #expect(appState.contains("rankLimit: 20"),
+                "the summary must rank at least 20 so the shelves are not short")
     }
 }
