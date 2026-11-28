@@ -14,8 +14,7 @@ enum MyMusicSearchMode: String, CaseIterable, Identifiable {
         }
     }
 
-    /// The collapsed toolbar menu (`FindModeMenu` in `FindView.swift`) shows only this icon,
-    /// not the label — "Name"/"BPM/Key" text appears only inside the open menu's options.
+    /// Accessibility identifiers and labels for Find's always-visible mode buttons.
     var icon: String {
         switch self {
         case .all: "textformat"

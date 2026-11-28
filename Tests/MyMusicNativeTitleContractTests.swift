@@ -16,7 +16,7 @@ import Testing
         #expect(s.contains(".navigationTitle(\"My Music\")"))
         #expect(s.contains(".largeNavigationTitle()"))
         #expect(s.contains("NavigationStack(path: $navigationPath)"))
-        #expect(s.contains("consumePendingArtistFilter"))
+        #expect(s.contains("consumePendingNavigation"))
     }
 
     @Test func testEmbeddedPlaylistsViewDoesNotHideParentBar() throws {

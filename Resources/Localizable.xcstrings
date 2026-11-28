@@ -11006,6 +11006,18 @@
         }
       }
     },
+    "BPM, key and energy analysis for your music. It powers BPM/Key search, mixes and Keep Playing." : {
+      "comment" : "UI text shown in: Sound Index (Sources/Features/Discovery/IndexStatusView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "BPM-, Tonart- und Energieanalyse für deine Musik. Sie ermöglicht die BPM/Key-Suche, Mixes und Keep Playing." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "BPM, key and energy analysis for your music. It powers BPM/Key search, mixes and Keep Playing." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Análisis de BPM, tonalidad y energía de tu música. Permite la búsqueda por BPM/Key, las mezclas y Keep Playing." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Analyse du BPM, de la tonalité et de l’énergie de votre musique. Elle alimente la recherche BPM/Key, les mixes et Keep Playing." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音楽のBPM、キー、エネルギーの分析です。BPM/Key検索、ミックス、Keep Playingに使われます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Análise de BPM, tom e energia da sua música. Ela alimenta a busca BPM/Key, as mixes e o Keep Playing." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "分析音乐的 BPM、调性和能量，用于 BPM/Key 搜索、混音和 Keep Playing。" } }
+      }
+    },
     "Continue your album" : {
       "comment" : "UI text shown in: Continue Listening Card (Sources/Features/Listen/ContinueListeningCard.swift)",
       "localizations" : {

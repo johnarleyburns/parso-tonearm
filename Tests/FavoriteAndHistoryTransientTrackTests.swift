@@ -158,30 +158,34 @@ import GRDB
 }
 
 @Suite struct JumpBackInClearSourceTests {
-    private func listenSource() throws -> String {
+    private func myMusicSource() throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        return try String(contentsOf: root.appendingPathComponent("Sources/Features/Listen/ListenView.swift"),
+        return try String(contentsOf: root.appendingPathComponent("Sources/Features/MyMusic/MyMusicView.swift"),
                           encoding: .utf8)
     }
 
     @Test func testJumpBackInClearButtonExistsCallsClearPlayHistoryAndIsConfirmedBeforeDestroying() throws {
-        let source = try listenSource()
-        #expect(source.contains("\"listen.recent.clear\""))
-        #expect(source.contains("\"listen.recent.clearConfirm\""))
+        let source = try myMusicSource()
+        #expect(source.contains("mymusic.content.jumpBackIn"))
+        #expect(source.contains("clearAction: { showClearRecentConfirm = true }"))
+        #expect(source.contains("mymusic.jumpBackIn.clearConfirm"))
         #expect(source.contains("store.clearPlayHistory()"))
         #expect(source.contains("role: .destructive"))
         #expect(source.contains(".sensoryFeedback(.warning, trigger: showClearRecentConfirm)"))
-        let clearButton = try #require(source.range(of: "\"listen.recent.clear\""))
+        let clearButton = try #require(source.range(of: "clearAction: { showClearRecentConfirm = true }"))
         let destructiveCall = try #require(source.range(of: "store.clearPlayHistory()"))
         #expect(clearButton.lowerBound < destructiveCall.lowerBound)
     }
 
-    @Test func testFavoritesCardRowCallSiteDoesNotOptIntoClear() throws {
-        let source = try listenSource()
-        let start = try #require(source.range(of: "cardRow(title: \"Favorites\", rows: appState.favoriteRows,"))
-        let end = try #require(source.range(of: "showNeverRecommend: true)",
-                                range: start.lowerBound..<source.endIndex))
-        #expect(!source[start.lowerBound..<end.upperBound].contains("onClear:"))
+    @Test func testFavoritesCollectionDoesNotOptIntoClear() throws {
+        let source = try myMusicSource()
+        // Anchor on the Favorites content itself, not the scope-picker title
+        // switch (which also has a `case .favorites:` earlier in the file).
+        let contentStart = try #require(source.range(of: "identifier: \"mymusic.content.favorites\""))
+        let end = try #require(source.range(of: "case .artists, .albums, .songs, .genres:",
+                                            range: contentStart.lowerBound..<source.endIndex))
+        #expect(!source[contentStart.lowerBound..<end.lowerBound].contains("clearAction:"))
+        #expect(source[contentStart.lowerBound..<end.lowerBound].contains("showNeverRecommend: true"))
     }
 }
 
@@ -260,7 +264,7 @@ import GRDB
         #expect(comp.contains("showRemoveFromJumpBackIn"))
         #expect(comp.contains("appState.dismissFromJumpBackIn(row)"))
         #expect(comp.contains("listen.recent.removeRow"))
-        let listen = try src("Sources/Features/Listen/ListenView.swift")
-        #expect(listen.contains(#"showRemoveFromJumpBackIn: identifier == "listen.recent""#))
+        let myMusic = try src("Sources/Features/MyMusic/MyMusicView.swift")
+        #expect(myMusic.contains("showRemoveFromJumpBackIn: true"))
     }
 }

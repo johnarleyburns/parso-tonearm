@@ -59,7 +59,7 @@ import GRDB
         let comps = try String(contentsOf: root.appendingPathComponent("Sources/Features/Components.swift"))
         #expect(comps.contains("if showNeverRecommend"))
         #expect(comps.contains("excludeFromRecommendations(row)"))
-        let listen = try String(contentsOf: root.appendingPathComponent("Sources/Features/Listen/ListenView.swift"))
-        #expect(listen.contains("identifier: \"listen.favorites\",\n                showNeverRecommend: true)"))
+        let myMusic = try String(contentsOf: root.appendingPathComponent("Sources/Features/MyMusic/MyMusicView.swift"))
+        #expect(myMusic.contains("showNeverRecommend: true"))
     }
 }
