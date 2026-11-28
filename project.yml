@@ -43,10 +43,10 @@ packages:
   TonearmCore:
     path: .
   # Audio-engine unification (parso-audio-engine/docs/UNIFICATION_PLAN.md).
-  # 1.1.0 ships the Internet Archive streaming cache-key fix (see Package.swift).
+  # 1.6.2 ships the streaming-cache shutdown fix (crash on remote indexing).
   ParsoAudioEngine:
     url: https://github.com/johnarleyburns/parso-audio-engine.git
-    exactVersion: 1.6.0
+    exactVersion: 1.6.2
 
 settings:
   base:

@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/johnarleyburns/parso-audio-engine.git",
       "state" : {
-        "revision" : "8a65c531e386b3e9a2abd018fb9e8c71c56fd2ca",
-        "version" : "1.6.0"
+        "revision" : "1498edd377ce61b5a5e1cc99d5366df8eb43a934",
+        "version" : "1.6.2"
       }
     }
   ],
