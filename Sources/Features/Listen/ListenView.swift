@@ -6,9 +6,6 @@ struct ListenView: View {
     @EnvironmentObject var player: AudioPlayer
     @ObservedObject private var support = SupportDevelopmentStore.shared
 
-    /// Listening Stats' Top 10 Songs/Artists — collapsed by default (real
-    /// report), shown via an explicit "Show More…".
-    @State private var showTopLists = false
     /// Backs the shared `trackDetailSheet` (plan §3.6) — every track tap on
     /// this screen sets this instead of calling `player.play(...)` directly.
     @State private var selectedTrackForDetail: TrackRow?
@@ -122,7 +119,7 @@ struct ListenView: View {
             id: "song:\(rank.row.id)",
             artworkRow: rank.row,
             title: rank.row.track.title,
-            subtitle: artistName(for: rank.row),
+            subtitle: "\(artistName(for: rank.row)) · \(String(localized: "Plays")) \(rank.playCount)",
             action: { selectedTrackForDetail = rank.row })
     }
 
@@ -145,7 +142,7 @@ struct ListenView: View {
             id: "album:\(rank.name)",
             artworkRow: row,
             title: rank.name,
-            subtitle: artistName(for: row),
+            subtitle: "\(artistName(for: row)) · \(String(localized: "Plays")) \(rank.playCount)",
             action: {
                 appState.pendingMyMusicRoute = .albums
                 if let albumID = row.album?.id {
@@ -189,29 +186,6 @@ struct ListenView: View {
                 weeklyChart(stats.dailyRollups)
             }
 
-            // Real report: collapsed by default, showing only the summary
-            // tiles and the weekly chart — Top 10 Songs/Artists (the long
-            // part) sit behind an explicit "Show More…" rather than always
-            // taking their full height on a screen everyone opens often.
-            if !stats.topTracks.isEmpty || !stats.topArtists.isEmpty {
-                if showTopLists {
-                    if !stats.topTracks.isEmpty {
-                        topTracksList(stats.topTracks)
-                    }
-                    if !stats.topArtists.isEmpty {
-                        topArtistsList(stats.topArtists)
-                    }
-                    Button("Show Less") { Motion.perform(Motion.standard) { showTopLists = false } }
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.accent)
-                        .accessibilityIdentifier("listen.stats.showLess")
-                } else {
-                    Button("Show More…") { Motion.perform(Motion.standard) { showTopLists = true } }
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.accent)
-                        .accessibilityIdentifier("listen.stats.showMore")
-                }
-            }
         }
         .padding(.bottom, 22)
     }
@@ -271,87 +245,5 @@ struct ListenView: View {
         .frame(height: 58, alignment: .bottom)
         .padding(12)
         .glassSurface(cornerRadius: 8)
-    }
-
-    /// Tappable Top 10 Songs list (replaces the old single "Top Track" line —
-    /// owner feedback, plan §3.4). Each row opens `TrackDetailCard` like
-    /// every other track tap on this screen.
-    private func topTracksList(_ ranks: [ListeningStats.TrackRank]) -> some View {
-        let top = Array(ranks.prefix(10))
-        return VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "Top 10 Songs")
-            VStack(spacing: 0) {
-                ForEach(Array(top.enumerated()), id: \.element.id) { index, rank in
-                    Button {
-                        selectedTrackForDetail = rank.row
-                    } label: {
-                        HStack(spacing: 10) {
-                            Text("\(index + 1)")
-                                .font(Typography.caption)
-                                .foregroundStyle(Palette.inkTertiary)
-                                .frame(width: 18, alignment: .leading)
-                            Text(rank.row.track.title)
-                                .font(Typography.callout)
-                                .lineLimit(1)
-                            Spacer()
-                            Text("\(rank.playCount) plays")
-                                .font(Typography.caption)
-                                .foregroundStyle(Palette.inkTertiary)
-                        }
-                        .padding(.vertical, 8)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("listen.topSongs.row.\(index)")
-                    if index < top.count - 1 {
-                        Divider().opacity(0.15)
-                    }
-                }
-            }
-            .padding(.top, 4)
-        }
-        .padding(.top, 6)
-    }
-
-    /// Tappable Top 10 Artists list (replaces the old single "Top Artist"
-    /// line — owner feedback, plan §3.4). Tapping lands on that artist in
-    /// My Music via `appState.pendingArtistFilter` (one-shot launch intent,
-    /// consumed by `MyMusicView`).
-    private func topArtistsList(_ ranks: [ListeningStats.NameRank]) -> some View {
-        let top = Array(ranks.prefix(10))
-        return VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "Top 10 Artists")
-            VStack(spacing: 0) {
-                ForEach(Array(top.enumerated()), id: \.element.id) { index, rank in
-                    Button {
-                        appState.pendingArtistFilter = rank.name
-                        appState.tab = .myMusic
-                    } label: {
-                        HStack(spacing: 10) {
-                            Text("\(index + 1)")
-                                .font(Typography.caption)
-                                .foregroundStyle(Palette.inkTertiary)
-                                .frame(width: 18, alignment: .leading)
-                            Text(rank.name)
-                                .font(Typography.callout)
-                                .lineLimit(1)
-                            Spacer()
-                            Text("\(rank.playCount) plays")
-                                .font(Typography.caption)
-                                .foregroundStyle(Palette.inkTertiary)
-                        }
-                        .padding(.vertical, 8)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("listen.topArtists.row.\(index)")
-                    if index < top.count - 1 {
-                        Divider().opacity(0.15)
-                    }
-                }
-            }
-            .padding(.top, 4)
-        }
-        .padding(.top, 6)
     }
 }
