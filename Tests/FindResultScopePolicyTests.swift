@@ -62,14 +62,15 @@ import Testing
                 "findScopePicker must iterate the filtered options, not allCases directly")
     }
 
-    /// The old inline Name/Mood/BPM-Key row is gone, replaced by a menu in the nav bar.
-    /// Native iOS 26 toolbar chrome supplies the glass; the manual `.adaptiveGlass`
-    /// nested a second GlassEffectContainer and flashed on every press.
-    @Test func testModeSelectionMovedToAToolbarMenu() throws {
+    /// The old inline Name/Mood/BPM-Key row is gone; Name and BPM/Key are
+    /// always-visible toolbar buttons now, not a mode menu.
+    @Test func testModeSelectionUsesAlwaysVisibleToolbarButtons() throws {
         let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let find = try String(contentsOf: repo.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                               encoding: .utf8)
-        #expect(find.contains(".toolbar { ToolbarItem(placement: .topBarTrailing) { FindModeMenu(mode: $mode) } }"))
+        #expect(find.contains("modeButton(.all"))
+        #expect(find.contains("modeButton(.mix"))
+        #expect(!find.contains("FindModeMenu"))
         #expect(!find.contains(".adaptiveGlass(cornerRadius: Metrics.glassCornerRadius)"),
                 "native toolbar glass replaces the manually nested GlassEffectContainer")
         let controls = try String(

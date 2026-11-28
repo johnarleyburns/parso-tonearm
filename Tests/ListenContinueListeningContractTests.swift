@@ -10,13 +10,13 @@ import Testing
         return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
     }
 
-    @Test func testListenShowsTheContinueCardAboveJumpBackIn() throws {
+    @Test func testListenShowsTheContinueCardAboveTheShelves() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
         #expect(listen.contains("ContinueListeningCard("))
         #expect(listen.contains("player.continueListeningPresentation"))
         let card = try #require(listen.range(of: "ContinueListeningCard("))
-        let jumpBackIn = try #require(listen.range(of: "cardRow(title: \"Jump Back In\""))
-        #expect(card.lowerBound < jumpBackIn.lowerBound, "the continue card is the first item")
+        let songs = try #require(listen.range(of: "title: \"Songs\", rowCount: 4"))
+        #expect(card.lowerBound < songs.lowerBound, "the continue card is the first item")
     }
 
     @Test func testCardNamesAlbumPlaylistOrQueue() throws {

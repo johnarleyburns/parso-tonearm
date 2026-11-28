@@ -9,11 +9,9 @@ import Testing
         let s = try String(contentsOf: repo.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                            encoding: .utf8)
         #expect(!s.contains("ScreenHeader("), "custom Find header must be gone")
-        #expect(!s.contains(".hiddenNavigationBar()"), "Find root must only hide its bar conditionally")
-        #expect(s.contains(".navigationTitle(\"Find\")"), "unfocused Find keeps the native title")
+        #expect(!s.contains(".hiddenNavigationBar"), "Find's toolbar mode buttons must stay visible while typing")
+        #expect(s.contains(".navigationTitle(\"Find\")"), "Find keeps the native title")
         #expect(s.contains(".largeNavigationTitle()"))
-        // Focused query: conditional bar hiding driven by the same signal the root shell reads.
-        #expect(s.contains("hiddenNavigationBar(when: queryFocused"))
         #expect(s.contains("appState.findQueryFocused = "))
         #expect(s.contains("\"find.results\""))
         #expect(s.contains("\"find.awaitingQuery\""))

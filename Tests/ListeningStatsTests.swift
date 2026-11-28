@@ -28,6 +28,8 @@ import Testing
         #expect(summary.topTracks.map { $0.row.track.title } == ["Song"])
         #expect(summary.topArtists.map(\.name) == ["Artist"])
         #expect(summary.topAlbums.map(\.name) == ["Album"])
+        #expect(summary.topArtists.first?.artworkRow?.id == 1)
+        #expect(summary.topAlbums.first?.artworkRow?.id == 1)
     }
 
     @Test func testDeterministicTieBreaking() {
