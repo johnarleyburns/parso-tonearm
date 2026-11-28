@@ -112,7 +112,7 @@ struct FindView: View {
             mode = target
         } label: {
             Image(systemName: systemImage)
-                .font(.system(size: 13, weight: .semibold))
+                .font(Typography.captionStrong)
                 .foregroundStyle(selected ? Palette.accentOnFill : Palette.ink)
                 .frame(width: 28, height: 28)
                 .background(selected ? Palette.accent : Color.clear, in: Circle())
