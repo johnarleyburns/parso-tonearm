@@ -64,6 +64,21 @@ import Testing
         #expect(shelf.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
     }
 
+    @Test func testSongAndAlbumEntriesShowPlayCounts() throws {
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        let plays = listen.components(separatedBy: "String(localized: \"Plays\")").count - 1
+        #expect(plays == 3, "songs, artists and albums each show a play count")
+    }
+
+    @Test func testListeningStatsDropsTheTopListDisclosure() throws {
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        #expect(!listen.contains("showTopLists"))
+        #expect(!listen.contains("listen.stats.showMore"))
+        #expect(!listen.contains("listen.stats.showLess"))
+        #expect(!listen.contains("topTracksList("))
+        #expect(!listen.contains("topArtistsList("))
+    }
+
     @Test func testShelvesShowTopTwentyEach() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
         #expect(listen.contains("stats.topTracks.prefix(20)"))
