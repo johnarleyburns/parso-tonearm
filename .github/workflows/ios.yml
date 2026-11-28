@@ -289,25 +289,16 @@ jobs:
           set -eo pipefail
           BUILD=$(git rev-list --count HEAD)
           echo "BUILD_NUMBER=$BUILD" >> "$GITHUB_ENV"
-          # App Store Connect requires the uploaded build's marketing version
-          # to match the version being submitted. project.yml is the source of
-          # truth; the repository variable may override it, but a mismatch
-          # fails instead of silently uploading under the wrong version.
-          project_version="$(ruby -ryaml -e 'puts YAML.load_file("project.yml").dig("settings", "base", "MARKETING_VERSION").to_s')"
-          MKT_VERSION="${{ vars.TONEARM_MARKETING_VERSION }}"
-          if [ -z "$MKT_VERSION" ]; then
-            MKT_VERSION="$project_version"
-          fi
-          if [ -z "$MKT_VERSION" ]; then
-            echo "::error title=Missing marketing version::Set project.yml MARKETING_VERSION or the TONEARM_MARKETING_VERSION repository variable."
+          # Build numbers are the commit count, and every upload gets its own
+          # TestFlight marketing version in the established 1.1.<build> format.
+          base_version="$(ruby -ryaml -e 'puts YAML.load_file("project.yml").dig("settings", "base", "MARKETING_VERSION").to_s')"
+          if [ -z "$base_version" ]; then
+            echo "::error title=Missing marketing version::Set project.yml MARKETING_VERSION."
             exit 1
           fi
-          if [ -n "$project_version" ] && [ "$MKT_VERSION" != "$project_version" ]; then
-            echo "::error title=Marketing version mismatch::Workflow would upload '$MKT_VERSION' but project.yml says '$project_version'. Align them before uploading."
-            exit 1
-          fi
+          MKT_VERSION="${base_version}.${BUILD}"
           echo "MKT_VERSION=$MKT_VERSION" >> "$GITHUB_ENV"
-          echo "Marketing version: $MKT_VERSION (build $BUILD, project.yml $project_version)"
+          echo "Marketing version: $MKT_VERSION (build $BUILD)"
 
       - name: Import Provisioning Profile
         if: env.HAS_TESTFLIGHT_SECRETS == 'true'
