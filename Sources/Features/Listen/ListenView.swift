@@ -90,9 +90,9 @@ struct ListenView: View {
     @ViewBuilder
     private var shelves: some View {
         let stats = appState.listeningStats
-        let songs = Array(stats.topTracks.prefix(8))
-        let artists = Array(stats.topArtists.prefix(6))
-        let albums = Array(stats.topAlbums.prefix(4))
+        let songs = Array(stats.topTracks.prefix(20))
+        let artists = Array(stats.topArtists.prefix(20))
+        let albums = Array(stats.topAlbums.prefix(20))
 
         if !songs.isEmpty {
             ListenShelfSection(
