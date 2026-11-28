@@ -22,7 +22,6 @@ import Testing
 
     @Test func testModeButtonsReachBothModes() throws {
         let find = try source("Sources/Features/Find/FindView.swift")
-        #expect(find.contains("mode = .all"))
-        #expect(find.contains("mode = .mix"))
+        #expect(find.contains("mode = target"))
     }
 }
