@@ -78,7 +78,7 @@ struct FindView: View {
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     modeButton(.all, systemImage: "character.cursor.ibeam", label: "Find by name")
-                    modeButton(.mix, systemImage: "key.fill", label: "Find by key")
+                    modeButton(.mix, systemImage: "metronome", label: "Find by key")
                 }
             }
         }
@@ -112,11 +112,11 @@ struct FindView: View {
             mode = target
         } label: {
             Image(systemName: systemImage)
-                .font(Typography.callout)
+                .font(Typography.captionStrong)
                 .foregroundStyle(selected ? Palette.accentOnFill : Palette.ink)
-                .padding(7)
+                .frame(width: 28, height: 28)
                 .background(selected ? Palette.accent : Color.clear, in: Circle())
-                .contentShape(Rectangle())
+                .contentShape(Circle())
         }
         .accessibilityIdentifier(target.identifier)
         .accessibilityLabel(label)
