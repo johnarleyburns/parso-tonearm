@@ -27,6 +27,12 @@ enum PendingImport: Equatable {
     case folder, files, smbFolder
 }
 
+/// Cross-tab intent from Listen's "More…" shelves: land on one of My Music's
+/// browsing scopes after switching tabs.
+enum MyMusicRoute: Equatable, Sendable {
+    case songs, artists, albums
+}
+
 @MainActor
 final class AppState: ObservableObject {
     let store: LibraryStore
@@ -106,6 +112,10 @@ final class AppState: ObservableObject {
     /// bound navigation path), then cleared — same one-shot launch-intent
     /// pattern used elsewhere in this file.
     @Published var pendingArtistFilter: String?
+    /// Album id to land on after a Listen shelf tap; consumed by MyMusicView.
+    @Published var pendingAlbumFilter: Int64?
+    /// Scope to land on after a Listen shelf's "More…"; consumed by MyMusicView.
+    @Published var pendingMyMusicRoute: MyMusicRoute?
     @Published var downloadRevision = 0
     /// Bumped (coalesced) when off-actor phone-download lookups land, so rows re-read the cache.
     @Published var phoneDownloadResolvedTick = 0
@@ -309,6 +319,12 @@ final class AppState: ObservableObject {
                 try? await store.updateSourceTitle(id: id, title: newTitle)
             }
         }
+    }
+
+    /// Switch to My Music and land on a scope from a Listen shelf's More action.
+    func openMyMusic(_ route: MyMusicRoute) {
+        pendingMyMusicRoute = route
+        tab = .myMusic
     }
 
     func applySettingsToPlayer() {

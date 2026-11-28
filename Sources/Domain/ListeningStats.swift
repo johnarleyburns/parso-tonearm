@@ -40,6 +40,8 @@ public enum ListeningStats {
         public var name: String
         public var playCount: Int
         public var listeningTime: TimeInterval
+        /// A representative track, used only for artwork in the home shelves.
+        public var artworkRow: TrackRow? = nil
         public var id: String { name }
     }
 
@@ -79,9 +81,9 @@ public enum ListeningStats {
 
             trackBuckets[event.trackId, default: TrackBucket(row: row)]
                 .addPlay(duration: duration)
-            artistBuckets[artistName(for: row), default: NameBucket(name: artistName(for: row))]
+            artistBuckets[artistName(for: row), default: NameBucket(name: artistName(for: row), artworkRow: row)]
                 .addPlay(duration: duration)
-            albumBuckets[albumName(for: row), default: NameBucket(name: albumName(for: row))]
+            albumBuckets[albumName(for: row), default: NameBucket(name: albumName(for: row), artworkRow: row)]
                 .addPlay(duration: duration)
         }
 
@@ -132,6 +134,7 @@ public enum ListeningStats {
 
     private struct NameBucket {
         var name: String
+        var artworkRow: TrackRow? = nil
         var playCount = 0
         var listeningTime: TimeInterval = 0
 
@@ -161,7 +164,11 @@ public enum ListeningStats {
             return left.name.localizedCaseInsensitiveCompare(right.name) == .orderedAscending
         }
         .prefix(max(0, limit))
-        .map { NameRank(name: $0.name, playCount: $0.playCount, listeningTime: $0.listeningTime) }
+        .map {
+            NameRank(
+                name: $0.name, playCount: $0.playCount, listeningTime: $0.listeningTime,
+                artworkRow: $0.artworkRow)
+        }
     }
 
     private static func rollups(

@@ -15,6 +15,7 @@ import TonearmDiscovery
 struct MyMusicView: View {
     @EnvironmentObject var appState: AppState
     @AppStorage("myMusic.selectedScope.v1") private var scope: Scope = .playlists
+    @State private var showClearRecentConfirm = false
     /// Real gap found auditing the listening-intent flow: landing on a
     /// specific artist from another tab is a genuinely PUSHED navigation
     /// destination, and there was no way to push into this stack
@@ -42,6 +43,8 @@ struct MyMusicView: View {
         #if os(iOS)
         case onMyWatch = "On My Watch"
         #endif
+        case jumpBackIn = "Jump Back In"
+        case favorites = "Favorites"
         case artists = "Artists"
         case albums = "Albums"
         case songs = "Songs"
@@ -58,6 +61,8 @@ struct MyMusicView: View {
             #if os(iOS)
             case .onMyWatch: "On My Watch"
             #endif
+            case .jumpBackIn: "Jump Back In"
+            case .favorites: "Favorites"
             }
         }
 
@@ -71,6 +76,8 @@ struct MyMusicView: View {
             #if os(iOS)
             case .onMyWatch: return nil
             #endif
+            case .jumpBackIn: return nil
+            case .favorites: return nil
             }
         }
 
@@ -110,6 +117,19 @@ struct MyMusicView: View {
                     case .playlists:
                         PlaylistsView(ownsNavigationStack: false)
                             .accessibilityIdentifier("mymusic.content.playlists")
+                    case .jumpBackIn:
+                        MyMusicTrackCollection(
+                            rows: appState.recentlyPlayed,
+                            emptyMessage: "Your recently played music will appear here.",
+                            identifier: "mymusic.content.jumpBackIn",
+                            clearAction: { showClearRecentConfirm = true },
+                            showRemoveFromJumpBackIn: true)
+                    case .favorites:
+                        MyMusicTrackCollection(
+                            rows: appState.favoriteRows,
+                            emptyMessage: "Your favorite music will appear here.",
+                            identifier: "mymusic.content.favorites",
+                            showNeverRecommend: true)
                     case .artists, .albums, .songs, .genres:
                         LibraryView(ownsNavigationStack: false, externalMode: libraryModeBinding,
                                     filter: .init(), searchRows: nil, searchRowsRevision: 0,
@@ -170,7 +190,16 @@ struct MyMusicView: View {
             #if os(iOS)
             appState.searchText = ""
             #endif
-            consumePendingArtistFilter()
+            consumePendingNavigation()
+        }
+        .onChange(of: appState.pendingMyMusicRoute) { _, _ in
+            consumePendingNavigation()
+        }
+        .onChange(of: appState.pendingAlbumFilter) { _, _ in
+            consumePendingNavigation()
+        }
+        .onChange(of: appState.tab) { _, tab in
+            if tab == .myMusic { consumePendingNavigation() }
         }
         .task {
             await indexStatusModel.refresh()
@@ -186,6 +215,22 @@ struct MyMusicView: View {
                 .environmentObject(appState)
         }
         #endif
+        .confirmationDialog("Clear Jump Back In?", isPresented: $showClearRecentConfirm,
+                            titleVisibility: .visible) {
+            Button("Clear", role: .destructive) {
+                Task { await clearRecentHistory() }
+            }
+            .accessibilityIdentifier("mymusic.jumpBackIn.clearConfirm")
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This also resets Listening Stats — play counts, streaks, Top 10s, and Year in Review. This cannot be undone.")
+        }
+        .sensoryFeedback(.warning, trigger: showClearRecentConfirm)
+    }
+
+    private func clearRecentHistory() async {
+        try? await appState.store.clearPlayHistory()
+        await appState.reload()
     }
 
     /// A glyph + tint that visually distinguishes "actively indexing," "paused," "needs
@@ -222,26 +267,42 @@ struct MyMusicView: View {
         }
     }
 
-    /// One-shot launch-intent consumption for a Top Artist row's tap on the
-    /// Listen tab. Resolves
-    /// the artist NAME into a real `LibraryBrowse.Entry` — the only existing
-    /// way to produce one is rebuilding sections from the current library —
-    /// and pushes it. A name with no exact match degrades safely: the
-    /// Artists scope still opens, just without drilling further, rather
-    /// than crashing on a lookup failure.
-    private func consumePendingArtistFilter() {
-        guard let artistName = appState.pendingArtistFilter else { return }
-        appState.pendingArtistFilter = nil
-        scope = .artists
-        let entries = LibraryBrowse.sections(for: .artists, rows: appState.allTracks).flatMap(\.entries)
-        guard let match = entries.first(where: { $0.title == artistName }) else { return }
-        navigationPath.append(match)
+    /// One-shot cross-tab intents: Listen's shelf "More…", artist tile and
+    /// album tile all switch to My Music and optionally push the matching
+    /// artist/album entry. A missing match degrades to the right scope rather
+    /// than doing nothing.
+    private func consumePendingNavigation() {
+        if let route = appState.pendingMyMusicRoute {
+            appState.pendingMyMusicRoute = nil
+            switch route {
+            case .songs: scope = .songs
+            case .artists: scope = .artists
+            case .albums: scope = .albums
+            }
+        }
+
+        if let artistName = appState.pendingArtistFilter {
+            appState.pendingArtistFilter = nil
+            scope = .artists
+            let entries = LibraryBrowse.sections(for: .artists, rows: appState.allTracks).flatMap(\.entries)
+            if let match = entries.first(where: { $0.title == artistName }) {
+                navigationPath.append(match)
+            }
+        }
+
+        if let albumID = appState.pendingAlbumFilter {
+            appState.pendingAlbumFilter = nil
+            scope = .albums
+            let entries = LibraryBrowse.sections(for: .albums, rows: appState.allTracks).flatMap(\.entries)
+            if let match = entries.first(where: { $0.rows.first?.album?.id == albumID }) {
+                navigationPath.append(match)
+            }
+        }
     }
 
-    /// A scrollable chip row rather than a native 5-item `.segmented`
-    /// picker — five real labels (Playlists/Artists/Albums/Songs/Genres) is
-    /// past where `UISegmentedControl` still fits comfortably at phone
-    /// width without shrinking or truncating text.
+    /// A scrollable chip row rather than a native `.segmented` picker — the
+    /// scope list is past where `UISegmentedControl` fits comfortably at
+    /// phone width without shrinking or truncating text.
     private var scopePicker: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {

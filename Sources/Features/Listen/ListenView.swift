@@ -12,9 +12,7 @@ struct ListenView: View {
     /// Backs the shared `trackDetailSheet` (plan §3.6) — every track tap on
     /// this screen sets this instead of calling `player.play(...)` directly.
     @State private var selectedTrackForDetail: TrackRow?
-    @ScaledMetric(relativeTo: .body) private var collectionContentHeight: CGFloat = 206
     @State private var showSettings = false
-    @State private var showClearRecentConfirm = false
 
     var body: some View {
         ScrollView {
@@ -26,10 +24,7 @@ struct ListenView: View {
                     }
                     .padding(.bottom, 20)
                 }
-                cardRow(title: "Jump Back In", rows: appState.recentlyPlayed,
-                        emptyMessage: "Your recently played music will appear here.", identifier: "listen.recent",
-                        onClear: { showClearRecentConfirm = true })
-                favorites
+                shelves
                 statsCard(appState.listeningStats)
                     .redacted(reason: appState.didLoadLibraryOnce ? [] : .placeholder)
             }
@@ -56,17 +51,6 @@ struct ListenView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
-        .confirmationDialog("Clear Jump Back In?", isPresented: $showClearRecentConfirm,
-                            titleVisibility: .visible) {
-            Button("Clear", role: .destructive) {
-                Task { await clearRecentHistory() }
-            }
-            .accessibilityIdentifier("listen.recent.clearConfirm")
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("This also resets Listening Stats — play counts, streaks, Top 10s, and Year in Review. This cannot be undone.")
-        }
-        .sensoryFeedback(.warning, trigger: showClearRecentConfirm)
     }
 
     /// Shown only when `SupportDevelopmentStore.isSupporter` is true — the
@@ -101,65 +85,81 @@ struct ListenView: View {
     }
 
 
-    // MARK: - Jump Back In / Favorites
+    // MARK: - Most-played shelves
 
-    private func cardRow(title: LocalizedStringKey, rows: [TrackRow],
-                         emptyMessage: LocalizedStringKey, identifier: String,
-                         showNeverRecommend: Bool = false,
-                         onClear: (() -> Void)? = nil) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
-                SectionHeader(title: title)
-                Spacer()
-                if let onClear {
-                    Button("Clear", action: onClear)
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .padding(.bottom, 10)
-                        .accessibilityIdentifier("listen.recent.clear")
-                }
-            }
-            Group {
-                if !appState.didLoadLibraryOnce {
-                    HStack { ProgressView(); Text("Loading…") }
-                        .accessibilityIdentifier(identifier == "listen.recent" ? "listen.loading" : "listen.favorites.loading")
-                } else if rows.isEmpty {
-                    Text(emptyMessage).font(Typography.callout).foregroundStyle(Palette.inkTertiary)
-                } else {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        LazyHStack(spacing: 12) {
-                            ForEach(rows) { row in
-                                Button {
-                                    selectedTrackForDetail = row
-                                } label: {
-                                    RecentCard(row: row)
-                                }
-                                .buttonStyle(.plain)
-                                .trackContextMenu(row, showRemoveFromJumpBackIn: identifier == "listen.recent",
-                                                  showNeverRecommend: showNeverRecommend)
-                            }
-                        }
-                        .padding(.horizontal, 2)
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: collectionContentHeight, alignment: .topLeading)
+    @ViewBuilder
+    private var shelves: some View {
+        let stats = appState.listeningStats
+        let songs = Array(stats.topTracks.prefix(8))
+        let artists = Array(stats.topArtists.prefix(6))
+        let albums = Array(stats.topAlbums.prefix(4))
+
+        if !songs.isEmpty {
+            ListenShelfSection(
+                title: "Songs", rowCount: 4,
+                items: songs.map(songShelfItem),
+                identifier: "listen.shelf.songs",
+                onMore: { appState.openMyMusic(.songs) })
         }
-        .padding(.bottom, 20)
-        .accessibilityIdentifier(identifier)
+        if !artists.isEmpty {
+            ListenShelfSection(
+                title: "Artists", rowCount: 3,
+                items: artists.compactMap(artistShelfItem),
+                identifier: "listen.shelf.artists",
+                onMore: { appState.openMyMusic(.artists) })
+        }
+        if !albums.isEmpty {
+            ListenShelfSection(
+                title: "Albums", rowCount: 2,
+                items: albums.compactMap(albumShelfItem),
+                identifier: "listen.shelf.albums",
+                onMore: { appState.openMyMusic(.albums) })
+        }
     }
 
-    /// Runs only from the confirmed destructive dialog action.
-    private func clearRecentHistory() async {
-        try? await appState.store.clearPlayHistory()
-        await appState.reload()
+    private func songShelfItem(_ rank: ListeningStats.TrackRank) -> ListenShelfItem {
+        ListenShelfItem(
+            id: "song:\(rank.row.id)",
+            artworkRow: rank.row,
+            title: rank.row.track.title,
+            subtitle: artistName(for: rank.row),
+            action: { selectedTrackForDetail = rank.row })
     }
 
-    private var favorites: some View {
-        cardRow(title: "Favorites", rows: appState.favoriteRows,
-                emptyMessage: "Your favorite music will appear here.", identifier: "listen.favorites",
-                showNeverRecommend: true)
+    private func artistShelfItem(_ rank: ListeningStats.NameRank) -> ListenShelfItem? {
+        guard let row = rank.artworkRow else { return nil }
+        return ListenShelfItem(
+            id: "artist:\(rank.name)",
+            artworkRow: row,
+            title: rank.name,
+            subtitle: "\(String(localized: "Plays")) \(rank.playCount)",
+            action: {
+                appState.pendingArtistFilter = rank.name
+                appState.tab = .myMusic
+            })
+    }
+
+    private func albumShelfItem(_ rank: ListeningStats.NameRank) -> ListenShelfItem? {
+        guard let row = rank.artworkRow else { return nil }
+        return ListenShelfItem(
+            id: "album:\(rank.name)",
+            artworkRow: row,
+            title: rank.name,
+            subtitle: artistName(for: row),
+            action: {
+                appState.pendingMyMusicRoute = .albums
+                if let albumID = row.album?.id {
+                    appState.pendingAlbumFilter = albumID
+                }
+                appState.tab = .myMusic
+            })
+    }
+
+    private func artistName(for row: TrackRow) -> String {
+        row.artist?.name ?? row.album?.artist
+            ?? (row.asset?.kind == .remote
+                ? PlaybackDisplayPolicy.providerName(for: row.source)
+                : String(localized: "On device"))
     }
 
     // MARK: - Listening Stats
@@ -353,28 +353,5 @@ struct ListenView: View {
             .padding(.top, 4)
         }
         .padding(.top, 6)
-    }
-}
-
-struct RecentCard: View {
-    let row: TrackRow
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ArtworkView(trackRow: row,
-                        seed: row.album?.title ?? row.track.title,
-                        cornerRadius: 14)
-                .frame(width: 132, height: 132)
-            Text(row.track.title)
-                .font(Typography.callout)
-                .lineLimit(2)
-                .padding(.top, 7)
-            Text(row.artist?.name ?? row.album?.artist ?? (row.asset?.kind == .remote ? PlaybackDisplayPolicy.providerName(for: row.source) : String(localized: "On device")))
-                .font(Typography.caption)
-                .foregroundStyle(Palette.inkTertiary)
-                .lineLimit(1)
-                .padding(.top, 1)
-        }
-        .frame(width: 132)
     }
 }

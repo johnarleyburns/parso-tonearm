@@ -74,9 +74,13 @@ struct FindView: View {
             .background(Palette.libraryBackground.ignoresSafeArea())
             .navigationTitle("Find")
             .largeNavigationTitle()
-            .hiddenNavigationBar(when: queryFocused && mode != .mix)
             .rootTabChrome(.find)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { FindModeMenu(mode: $mode) } }
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    modeButton(.all, systemImage: "character.cursor.ibeam", label: "Find by name")
+                    modeButton(.mix, systemImage: "key.fill", label: "Find by key")
+                }
+            }
         }
         .onChange(of: queryFocused) { _, focused in
             appState.findQueryFocused = focused
@@ -98,6 +102,26 @@ struct FindView: View {
             guard appState.didLoadLibraryOnce else { return }
             await appState.reload()
         }
+    }
+
+    private func modeButton(
+        _ target: MyMusicSearchMode, systemImage: String, label: LocalizedStringKey
+    ) -> some View {
+        let selected = mode == target
+        return Button {
+            mode = target
+        } label: {
+            Image(systemName: systemImage)
+                .font(Typography.callout)
+                .foregroundStyle(selected ? Palette.accentOnFill : Palette.ink)
+                .padding(7)
+                .background(selected ? Palette.accent : Color.clear, in: Circle())
+                .contentShape(Rectangle())
+        }
+        .accessibilityIdentifier(target.identifier)
+        .accessibilityLabel(label)
+        .accessibilityValue(selected ? "selected" : "not selected")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     /// Genres excluded — not useful as a Find result type (My Music's own Genres browsing,
@@ -131,48 +155,5 @@ struct FindView: View {
         .padding(.top, 4)
         .padding(.bottom, 8)
         .accessibilityIdentifier("find.scope")
-    }
-}
-
-/// Real report: the toolbar menu flashed often while sitting on Find. Root cause: this was a
-/// computed property on `FindView` itself, so it got rebuilt — including its `.adaptiveGlass`
-/// `GlassEffectContainer` — every time `FindView.body` re-evaluated, which happens whenever
-/// *any* `@Published` property changes on the `appState` object `FindView` observes via
-/// `@EnvironmentObject`, not just the ones Find actually reads. `AppState.startWatchTransferTick()`
-/// alone mutates several of those every 5 seconds, for the app's entire lifetime, regardless of
-/// which tab is visible. A standalone `View` fed only the one binding it needs isolates it from
-/// that unrelated churn — replaces the old inline Name/BPM-Key row with a compact glass menu
-/// in the nav bar instead of a row competing with the search field/pills/BPM-Key chips for space.
-private struct FindModeMenu: View {
-    @Binding var mode: MyMusicSearchMode
-
-    var body: some View {
-        Menu {
-            ForEach(MyMusicSearchMode.allCases) { option in
-                Button {
-                    mode = option
-                } label: {
-                    if mode == option {
-                        Label(option.rawValue, systemImage: "checkmark")
-                    } else {
-                        Text(option.rawValue)
-                    }
-                }
-                .accessibilityIdentifier(option.identifier)
-            }
-        } label: {
-            Image(systemName: mode.icon)
-                .font(Typography.callout)
-                .foregroundStyle(Palette.ink)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 6)
-                .contentShape(Rectangle())
-        }
-        // Native iOS 26 toolbar chrome already supplies the glass capsule.
-        // A manual `.adaptiveGlass` here nested a second `GlassEffectContainer`
-        // inside the toolbar and flashed every time the menu was pressed.
-        .accessibilityIdentifier("find.mode.menu")
-        .accessibilityLabel("Search mode")
-        .accessibilityValue(mode.rawValue)
     }
 }

@@ -22,6 +22,11 @@ struct IndexStatusView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    Text("BPM, key and energy analysis for your music. It powers BPM/Key search, mixes and Keep Playing.")
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .padding(.horizontal, 4)
+                        .accessibilityIdentifier("soundIndex.explainer")
                     if model.presentation != nil { loadStatusStrip }
                     if let p = model.presentation {
                         summaryCard(p)
