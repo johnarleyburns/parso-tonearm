@@ -86,7 +86,7 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
         let cap = max(1, min(CPListTemplate.maximumItemCount, 24))
         let rows = Array(((try? await LibraryStore.shared.search(query)) ?? []).prefix(cap))
         let items = rows.enumerated().map { index, row -> CPListItem in
-            let item = CPListItem(text: row.track.title, detailText: row.artist?.name ?? row.album?.artist)
+            let item = CPListItem(text: row.track.title, detailText: TrackArtistDisplayPolicy.artistName(for: row))
             item.handler = { _, completion in
                 AudioPlayer.shared.play(tracks: rows, startAt: index, source: .library)
                 interfaceController.pushTemplate(CPNowPlayingTemplate.shared, animated: true, completion: nil)
@@ -121,7 +121,7 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
             guard !Task.isCancelled else { completionHandler([]); return }
             hitsByItem.removeAll()
             let items = rows.enumerated().map { index, row -> CPListItem in
-                let item = CPListItem(text: row.track.title, detailText: row.artist?.name ?? row.album?.artist)
+                let item = CPListItem(text: row.track.title, detailText: TrackArtistDisplayPolicy.artistName(for: row))
                 hitsByItem[ObjectIdentifier(item)] = (rows, index)
                 return item
             }

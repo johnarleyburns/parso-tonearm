@@ -65,7 +65,8 @@ public struct ContinueListeningPresentation: Equatable, Sendable {
         guard unplayed > 1 || progressIsMeaningful else { return nil }
 
         self.currentTrack = currentTrack
-        self.context = Self.context(queue: queue, queueSource: queueSource)
+        self.context = Self.context(
+            queue: queue, currentTrack: currentTrack, queueSource: queueSource)
         self.position = clampedIndex + 1
         self.total = total
         self.elapsed = safeElapsed
@@ -94,7 +95,9 @@ public struct ContinueListeningPresentation: Equatable, Sendable {
         return String(format: "%d:%02d", minutes, secondsPart)
     }
 
-    private static func context(queue: [TrackRow], queueSource: QueueSource) -> Context {
+    private static func context(
+        queue: [TrackRow], currentTrack: TrackRow, queueSource: QueueSource
+    ) -> Context {
         switch queueSource {
         case .playlist(let playlist):
             let title = playlist.title.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -106,18 +109,24 @@ public struct ContinueListeningPresentation: Equatable, Sendable {
         case .library, .source, .none:
             break
         }
-        if let album = singleAlbumTitle(in: queue) { return .album(album) }
+        if let album = singleAlbumTitle(in: queue, currentTrack: currentTrack) {
+            return .album(album)
+        }
         return .queue
     }
 
     /// Only claim "album" when every queued row really shares one album with a
-    /// usable title. A playlist/queue mixing albums stays a queue.
-    private static func singleAlbumTitle(in queue: [TrackRow]) -> String? {
+    /// usable title. A playlist/queue mixing albums stays a queue. The title
+    /// comes from the row actually being continued, never merely the first
+    /// queue slot — that avoids pairing this track with another row's stale
+    /// album name.
+    private static func singleAlbumTitle(in queue: [TrackRow], currentTrack: TrackRow) -> String? {
         let albumIDs = queue.map { $0.track.albumId ?? $0.album?.id }
         guard let first = albumIDs.first, first != nil,
               albumIDs.allSatisfy({ $0 == first })
         else { return nil }
-        let title = queue.compactMap { $0.album?.title }.first?
+        let title = (currentTrack.album?.title
+            ?? queue.compactMap { $0.album?.title }.first)?
             .trimmingCharacters(in: .whitespacesAndNewlines)
         guard let title, !title.isEmpty else { return nil }
         return title

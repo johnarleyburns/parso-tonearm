@@ -99,6 +99,22 @@ import Testing
         #expect(p.context == .album("Abbey Road"))
     }
 
+    /// Real report: Continue Listening could show the current track's title
+    /// with a different queue row's (stale) album name. When every row still
+    /// points at the same album ID, the album title must come from the track
+    /// actually being continued, not merely the first row in the queue.
+    @Test func testAlbumNameComesFromTheCurrentTrackNotTheFirstQueueRow() throws {
+        let p = try #require(
+            make(
+                queue: [
+                    row(1, albumID: 7, albumTitle: "Stale Album Name"),
+                    row(2, albumID: 7, albumTitle: "Current Album Name"),
+                ],
+                index: 1,
+                elapsed: 60))
+        #expect(p.context == .album("Current Album Name"))
+    }
+
     @Test func testMixedAlbumQueueIsJustAQueue() throws {
         let p = try #require(
             make(queue: [row(1, albumID: 1), row(2, albumID: 2)], queueSource: .library))

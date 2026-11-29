@@ -91,6 +91,14 @@ import Testing
         #expect(entries.map(\.title) == ["Unknown Artist"])
     }
 
+    @Test func testTrackArtistWinsOverAnotherTracksAlbumArtist() {
+        let row = row(
+            id: 1, title: "Track B", artist: "Track A Filename",
+            trackArtist: "Real Artist B")
+        let entries = LibraryBrowse.sections(for: .artists, rows: [row]).flatMap(\.entries)
+        #expect(entries.map(\.title) == ["Real Artist B"])
+    }
+
     @Test func testGenresPreferTrackThenAlbumAndGroupUnknowns() {
         let rows = [
             row(id: 1, title: "Track Folk", artist: "A", albumGenre: "Album Rock", trackGenre: "Folk"),
@@ -109,6 +117,7 @@ import Testing
     private func row(id: Int64,
                      title: String,
                      artist: String,
+                     trackArtist: String? = nil,
                      albumTitle: String = "Album",
                      albumArtist: String? = nil,
                      albumGenre: String? = nil,
@@ -125,6 +134,8 @@ import Testing
                           codec: nil, sampleRate: nil, bitDepthOrBitrate: nil,
                           sortKey: sortKey ?? title.lowercased(),
                           genre: trackGenre)
-        return TrackRow(track: track, album: album, source: nil, asset: nil)
+        let artistRow = trackArtist.map { Artist(id: 1, name: $0, sortName: $0) }
+        return TrackRow(track: track, album: album, source: nil, asset: nil,
+                        artist: artistRow)
     }
 }

@@ -235,7 +235,7 @@ struct NowPlayingView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(player.currentTrack?.track.title ?? String(localized: "Nothing playing"))
                     .font(Typography.headline).lineLimit(1)
-                Text(player.currentTrack.flatMap { $0.artist?.name ?? $0.album?.artist } ?? "")
+                Text(player.currentTrack.flatMap { TrackArtistDisplayPolicy.artistName(for: $0) } ?? "")
                     .font(Typography.callout).foregroundStyle(Palette.inkSecondary)
             }
             Spacer()

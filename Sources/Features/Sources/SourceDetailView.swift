@@ -53,6 +53,12 @@ struct SourceDetailView: View {
             guard isRemoteLibrary else { return }
             await loadStats()
         }
+        .onChange(of: appState.libraryRevision) { _, _ in
+            // Keep a pushed local library's own [TrackRow] snapshot in sync
+            // with an edit made elsewhere; remote browsing is unrelated.
+            guard !isBrowseableServer else { return }
+            Task { tracks = await appState.tracks(for: source) }
+        }
         .sheet(isPresented: $showAddToPlaylist) {
             AddRemoteTracksSheet(source: source, nodes: audioNodesInScope, scopeTitle: scopeTitle)
         }

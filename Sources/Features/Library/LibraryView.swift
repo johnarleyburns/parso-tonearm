@@ -349,12 +349,25 @@ private struct LibraryBrowseEntryRow: View {
 }
 
 private struct LibraryGroupDetailView: View {
-    let entry: LibraryBrowse.Entry
+    @State private var entry: LibraryBrowse.Entry
     @EnvironmentObject var player: AudioPlayer
     @EnvironmentObject var appState: AppState
     @Environment(\.dismiss) private var dismiss
     @State private var showArtworkPicker = false
     @State private var showRemoveArtworkAlert = false
+
+    init(entry: LibraryBrowse.Entry) {
+        _entry = State(initialValue: entry)
+    }
+
+    private var mode: LibraryBrowseMode {
+        switch entry.kind {
+        case .artist: .artists
+        case .album: .albums
+        case .song: .songs
+        case .genre: .genres
+        }
+    }
 
     private var albumId: Int64? {
         guard entry.kind == .album else { return nil }
@@ -402,6 +415,27 @@ private struct LibraryGroupDetailView: View {
         .background(Palette.libraryBackground.ignoresSafeArea())
         .foregroundStyle(Palette.ink)
         .navigationBarBackButtonHidden()
+        .task(id: appState.libraryRevision) {
+            // This screen owns a value snapshot from navigation. After a
+            // metadata edit, resolve the same group id against the fresh
+            // library so the pushed detail cannot keep showing old rows (or
+            // keep a track that moved to another album/artist/genre).
+            let rows = appState.allTracks
+            let mode = mode
+            let entryID = entry.id
+            let fresh = await Task.detached(priority: .userInitiated) {
+                LibraryBrowse.sections(for: mode, rows: rows)
+                    .lazy.flatMap(\.entries)
+                    .first { $0.id == entryID }
+            }.value
+            guard !Task.isCancelled else { return }
+            if let fresh {
+                entry = fresh
+            } else {
+                // The edited track was the last member of this group.
+                dismiss()
+            }
+        }
     }
 
     private var navRow: some View {
