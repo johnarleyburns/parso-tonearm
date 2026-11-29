@@ -128,6 +128,7 @@ final class DiscoveryRuntimeController {
 
         sampler.beginObserving()
         observePlayback()
+        observeBatteryState()
         await refreshPauseFromStore()
         sampler.setAppState(Self.currentApplicationStateIsBackground() ? .background : .foreground)
         // Keep Playing is an endless mix under Build a Mix's BPM/key/energy
@@ -188,6 +189,18 @@ final class DiscoveryRuntimeController {
         }
     }
 
+    /// Plugging in (or unplugging) changes whether a charging-only gate
+    /// allows work; drain right away instead of waiting for the loop's sleep.
+    private func observeBatteryState() {
+        NotificationCenter.default.publisher(for: UIDevice.batteryStateDidChangeNotification)
+            .sink { _ in
+                Task { @MainActor [weak self] in
+                    await self?.applySchedulingSettingsChange()
+                }
+            }
+            .store(in: &cancellables)
+    }
+
     /// Playback gating (plan §6: "Playback active: Pause automatic audio
     /// analysis ... Resume when playback stops").
     private func observePlayback() {
@@ -226,13 +239,14 @@ final class DiscoveryRuntimeController {
         let assembly = await makeAssembly()
         try? await assembly.settings.setPaused(paused)
         sampler.setUserPaused(paused)
-        if !paused { startForegroundTickLoop() }
+        await applySchedulingSettingsChange()
     }
 
     func setChargingOnly(_ on: Bool) async {
         let assembly = await makeAssembly()
         try? await assembly.settings.setChargingOnly(on)
         sampler.setChargingOnlySetting(on)
+        await applySchedulingSettingsChange()
     }
 
     /// Real report: "I tried the toggle and nothing happened, nothing is
@@ -249,12 +263,38 @@ final class DiscoveryRuntimeController {
         let assembly = await makeAssembly()
         try? await assembly.settings.setRemoteIndexingEnabled(on)
         if on { _ = await enqueueUnindexedTracks() }
+        await applySchedulingSettingsChange()
     }
 
     func setRemoteIndexingWiFiOnly(_ on: Bool) async {
         let assembly = await makeAssembly()
         try? await assembly.settings.setRemoteIndexingWiFiOnly(on)
         sampler.setRemoteIndexingWiFiOnlySetting(on)
+        await applySchedulingSettingsChange()
+    }
+
+    /// Real report: "when I change the index setting while charging it does
+    /// not honor it until I restart the app." The foreground loop sleeps 20
+    /// seconds between drains, and a stale background flag could mask the new
+    /// gate entirely, so an explicit change now re-syncs the live app state
+    /// and drains once immediately: turning a gate on blocks before the next
+    /// unit starts, and turning one off starts work without waiting for the
+    /// next loop wake-up.
+    private func applySchedulingSettingsChange() async {
+        sampler.setAppState(Self.currentApplicationStateIsBackground() ? .background : .foreground)
+        startForegroundTickLoop()
+        let assembly = await makeAssembly()
+        do {
+            let completed = try await assembly.drainQueue()
+            if completed > 0 {
+                try? await assembly.settings.updateRuntime(
+                    lastRunAt: Date(), lastSuccessfulWorkAt: Date())
+                NotificationCenter.default.post(
+                    name: .tonearmMusicalMetadataDidChange, object: nil)
+            }
+        } catch {
+            NSLog("[Discovery] setting-change drain error: \(error)")
+        }
     }
 
     /// A rough, honest estimate of the one-time data cost to sparsely sample
