@@ -253,7 +253,7 @@ enum CarPlayRootBuilder {
         rows: [TrackRow], source: QueueSource, interfaceController: CPInterfaceController
     ) -> CPListSection {
         let items = rows.enumerated().map { index, row -> CPListItem in
-            let subtitle = row.artist?.name ?? row.album?.artist
+            let subtitle = TrackArtistDisplayPolicy.artistName(for: row)
             let item = CPListItem(text: row.track.title, detailText: subtitle)
             item.handler = { _, completion in
                 AudioPlayer.shared.play(tracks: rows, startAt: index, source: source)

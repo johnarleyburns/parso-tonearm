@@ -335,7 +335,7 @@ private struct QueueRow: View {
                     .font(Typography.callout)
                     .foregroundStyle(Palette.ink)
                     .lineLimit(1)
-                Text(row.artist?.name ?? row.album?.artist ?? "")
+                Text(TrackArtistDisplayPolicy.artistName(for: row) ?? "")
                     .font(Typography.caption)
                     .foregroundStyle(Palette.inkSecondary)
                     .lineLimit(1)
@@ -368,7 +368,7 @@ private struct QueueRow: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(QueueAccessibility.rowLabel(
             position: position, title: row.track.title,
-            artist: row.artist?.name ?? row.album?.artist ?? "",
+            artist: TrackArtistDisplayPolicy.artistName(for: row) ?? "",
             provenance: provenance))
         .accessibilityValue(QueueAccessibility.rowValue(isCurrent: isCurrent, isUpNext: isUpNext,
                                                         duration: row.track.durationSec))

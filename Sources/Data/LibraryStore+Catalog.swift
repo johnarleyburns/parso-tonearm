@@ -183,6 +183,10 @@ extension LibraryStore {
             }
             try track.update(db)
             try TrackIdentityStore.rebuild(trackId: trackId, db: db)
+            // FTS is a separate materialized copy of title/artist/album.
+            // Without this, Find keeps returning the track for its old names
+            // even though the list rows have already changed.
+            try Self.refreshSearchIndex(trackID: trackId, db: db)
         }
     }
 

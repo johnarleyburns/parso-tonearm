@@ -347,6 +347,12 @@ struct PlaylistDetailView: View {
         .task(id: currentPlaylist.id) {
             await loadTracks()
         }
+        .onChange(of: appState.libraryRevision) { _, _ in
+            // The open playlist owns its own PlaylistTrackRow snapshot; an
+            // edit made from its long-press menu must not leave old
+            // title/artist/album text in this list.
+            Task { await loadTracks() }
+        }
         .sheet(isPresented: $showAddTracks) {
             AddTracksToPlaylistSheet(playlist: currentPlaylist) { await loadTracks() }
         }

@@ -12,15 +12,35 @@ public enum TrackArtistDisplayPolicy {
         let title = normalized(row.track.title)
         let albumArtist = row.album?.albumArtist?.nilIfBlank
             ?? row.album?.artist?.nilIfBlank
-        if let albumArtist, isMeaningful(albumArtist, title: title) {
+        let trackArtist = row.artist?.name.nilIfBlank
+        let genericAlbum = isGenericImportAlbum(row.album?.title)
+
+        // Keep intentional compilation grouping, but otherwise a track's own
+        // artist wins. A shared folder/Local Files album can carry an album
+        // artist derived from a DIFFERENT track's filename; showing that here
+        // is exactly the "mixing artists from different tracks" bug.
+        if let albumArtist, !genericAlbum, isCompilationCredit(albumArtist) {
             return albumArtist
         }
-        if let trackArtist = row.artist?.name.nilIfBlank,
-           isMeaningful(trackArtist, title: title)
-        {
+        if let trackArtist, isMeaningful(trackArtist, title: title) {
             return trackArtist
         }
+        if let albumArtist, !genericAlbum, isMeaningful(albumArtist, title: title) {
+            return albumArtist
+        }
         return nil
+    }
+
+    static func isGenericImportAlbum(_ title: String?) -> Bool {
+        guard let title else { return false }
+        let key = normalized(title)
+        return key == "local files" || key == "unknown album" || key == "unknown"
+    }
+
+    private static func isCompilationCredit(_ value: String) -> Bool {
+        let key = normalized(value)
+        return key == "various artists" || key == "various artist"
+            || key == "va" || key == "v/a" || key == "compilation"
     }
 
     static func normalized(_ raw: String) -> String {

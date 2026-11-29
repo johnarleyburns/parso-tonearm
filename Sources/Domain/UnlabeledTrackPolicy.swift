@@ -4,13 +4,13 @@ import Foundation
 /// is genuinely missing, still a placeholder, or a legacy import artifact that
 /// copied the filename into the artist. Properly tagged tracks stay out.
 public enum UnlabeledTrackPolicy {
-    /// Album titles that identify an import bucket rather than a real album.
-    private static let genericAlbumTitles: Set<String> = ["local files"]
-
     public static func isUnlabeled(_ row: TrackRow) -> Bool {
         let title = TrackArtistDisplayPolicy.normalized(row.track.title)
-        let artistNames = [row.artist?.name, row.album?.albumArtist, row.album?.artist]
-            .compactMap { $0?.nilIfBlank }
+        let genericAlbum = TrackArtistDisplayPolicy.isGenericImportAlbum(row.album?.title)
+        let albumArtistNames = genericAlbum
+            ? []
+            : [row.album?.albumArtist, row.album?.artist].compactMap { $0?.nilIfBlank }
+        let artistNames = ([row.artist?.name].compactMap { $0?.nilIfBlank }) + albumArtistNames
         let hasMeaningfulArtist = artistNames.contains { value in
             let key = TrackArtistDisplayPolicy.normalized(value)
             return !key.isEmpty && key != title && key != "unknown artist" && key != "unknown"
@@ -20,7 +20,7 @@ public enum UnlabeledTrackPolicy {
         let missingAlbum = albumKey == nil
             || albumKey == "unknown album"
             || albumKey == "unknown"
-            || genericAlbumTitles.contains(albumKey ?? "")
+            || genericAlbum
 
         return !hasMeaningfulArtist || missingAlbum
     }

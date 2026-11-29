@@ -20,7 +20,20 @@ extension AppState {
             try await store.updateTrackMetadata(
                 trackId: target.id, title: title, artistName: artistName,
                 albumTitle: albumTitle)
+            // Refresh the live player from the saved row first: the full reload
+            // below also rebuilds every library array, but the queue/Now
+            // Playing/Continue Listening must not keep an old snapshot (or mix
+            // it with another row's album) while that happens.
+            if let fresh = try? await store.trackRow(id: target.id) {
+                AudioPlayer.shared.applyMetadataUpdates([fresh])
+            }
             await reload()
+            // Metadata edits can change album/artwork lookup inputs too.
+            ArtworkInvalidation.shared.invalidate()
+            // Find's visible results are a separate snapshot from allTracks.
+            if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                await runSearch()
+            }
             return true
         } catch {
             return false

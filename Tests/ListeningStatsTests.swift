@@ -47,6 +47,20 @@ import Testing
         #expect(summary.topArtists.map(\.name) == ["Real Artist"])
     }
 
+    /// A shared import album's album artist can name a different track. The
+    /// home shelves must show this track's own (possibly edited) artist.
+    @Test func testTopArtistsDoNotBorrowAnotherTracksAlbumArtist() {
+        let row = track(id: 1, title: "Track B", artist: "Track A Filename",
+                        trackArtist: "Real Artist B", album: "Album", duration: 180)
+        let date = Date(timeIntervalSince1970: 10_000)
+        let summary = ListeningStats.summarize(
+            events: [event(trackId: 1, at: date)],
+            tracks: [row],
+            now: date)
+
+        #expect(summary.topArtists.map(\.name) == ["Real Artist B"])
+    }
+
     @Test func testDeterministicTieBreaking() {
         let beta = track(id: 2, title: "Beta", artist: "Same", album: "Album", duration: 100)
         let alpha = track(id: 1, title: "Alpha", artist: "Same", album: "Album", duration: 100)

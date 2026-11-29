@@ -59,6 +59,27 @@ import Testing
         #expect(UnlabeledTrackPolicy.isUnlabeled(row))
     }
 
+    /// FTS is a separate materialized copy of title/artist/album: updating
+    /// only the `track`/`album` rows left Find matching the old names.
+    @Test func testEditingRefreshesTheSearchableMetadata() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let seeded = try await seedTrack(store, albumTitle: "Old Album")
+
+        try await store.updateTrackMetadata(
+            trackId: seeded.trackID, title: "Proper Title",
+            artistName: "Proper Artist", albumTitle: "Proper Album")
+
+        let oldTitleMatches = try await store.search("Calming")
+        #expect(oldTitleMatches.isEmpty,
+                "the old title must no longer match after an edit")
+        let titleMatches = try await store.search("Proper Title")
+        #expect(titleMatches.map(\.id) == [seeded.trackID])
+        let artistMatches = try await store.search("Proper Artist")
+        #expect(artistMatches.map(\.id) == [seeded.trackID])
+        let albumMatches = try await store.search("Proper Album")
+        #expect(albumMatches.map(\.id) == [seeded.trackID])
+    }
+
     @Test func testNilAlbumArgumentLeavesTheAlbumUntouched() async throws {
         let store = try LibraryStore(inMemory: true)
         let seeded = try await seedTrack(store, albumTitle: "Local Files")
