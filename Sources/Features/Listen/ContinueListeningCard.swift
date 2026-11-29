@@ -17,11 +17,12 @@ struct ContinueListeningCard: View {
     }
 
     private var artistText: String {
-        presentation.currentTrack.artist?.name
-            ?? presentation.currentTrack.album?.artist
-            ?? (presentation.currentTrack.asset?.kind == .remote
-                ? PlaybackDisplayPolicy.providerName(for: presentation.currentTrack.source)
-                : String(localized: "On device"))
+        if let artist = TrackArtistDisplayPolicy.artistName(for: presentation.currentTrack) {
+            return artist
+        }
+        return presentation.currentTrack.asset?.kind == .remote
+            ? PlaybackDisplayPolicy.providerName(for: presentation.currentTrack.source)
+            : String(localized: "Unknown Artist")
     }
 
     private var progressFraction: Double? {

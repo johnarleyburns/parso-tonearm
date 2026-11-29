@@ -4,6 +4,42 @@ import TonearmCore
 import UIKit
 
 extension SettingsView {
+    /// Renamed from "Account & About" — there are no accounts. The root keeps
+    /// one compact row and the appearance/privacy/terms details live on their
+    /// own pushed screen.
+    var aboutSection: some View {
+        NavigationLink {
+            aboutForm
+        } label: {
+            SettingsRow(icon: "info.circle", title: "About",
+                        detail: Text("Appearance, privacy, terms and version"))
+                .padding(15)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings.about")
+        .glassSurface(cornerRadius: 18)
+    }
+
+    var aboutForm: some View {
+        Form {
+            Section("Appearance") {
+                appearanceCard
+            }
+            Section("Privacy") {
+                privacyCard
+            }
+            Section("About") {
+                aboutCard
+            }
+        }
+        .foregroundStyle(Palette.ink)
+        .scrollContentBackground(.hidden)
+        .background(Palette.libraryBackground.ignoresSafeArea())
+        .navigationTitle("About")
+        .compactNavigationTitle()
+    }
+
     var keepPlayingCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             settingToggle("Keep Playing",

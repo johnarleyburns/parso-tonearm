@@ -81,6 +81,31 @@ import Testing
         #expect(metadata.title == "Singularity")
     }
 
+    /// Real report: a ripped MP3 with no artist/album tags showed its own
+    /// filename as the artist too. `FilenameQueryParser` treats a bare name as
+    /// an artist-search term for artwork lookup, but that is not metadata:
+    /// without an explicit "Artist - Title" split, the artist must stay
+    /// unknown so the user can fill it in from My Music.
+    @Test func testBareFilenameDoesNotBecomeTheArtist() {
+        let metadata = MetadataNormalizer.normalize(
+            items: [],
+            fallbackFilename: "Calming Nature 4k.mp3")
+
+        #expect(metadata.title == "Calming Nature 4k")
+        #expect(metadata.artist == nil)
+        #expect(metadata.albumArtist == nil)
+        #expect(metadata.albumTitle == nil)
+    }
+
+    @Test func testFallbackArtistThatCollapsesToTheTitleIsDropped() {
+        let metadata = MetadataNormalizer.normalize(
+            items: [],
+            fallbackFilename: "Solomun - Solomun.flac")
+
+        #expect(metadata.title == "Solomun")
+        #expect(metadata.artist == nil)
+    }
+
     @Test func testGarbageBytesDoNotCreateNumbers() {
         let metadata = MetadataNormalizer.normalize(
             items: [

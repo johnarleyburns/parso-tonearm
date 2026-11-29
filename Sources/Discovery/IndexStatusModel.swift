@@ -225,7 +225,7 @@ public struct IndexStatusPresentation: Equatable, Sendable {
                     localized: "\(count) tracks hit a temporary error and will retry automatically.",
                     bundle: .module)
             }
-            let message = failureError.message ?? failureError.code
+            let message = failureSummary(failureError)
             return String(
                 localized: "\(count) tracks hit a temporary error and will retry automatically. Last error: \(message).",
                 bundle: .module)
@@ -243,8 +243,21 @@ public struct IndexStatusPresentation: Equatable, Sendable {
     /// of retry attempts.
     private static func errorSuffix(_ error: IndexJobRepository.JobErrorSample?) -> String {
         guard let error else { return "" }
-        let message = error.message ?? error.code
-        return " " + String(localized: "Most recent error: \(message).", bundle: .module)
+        return " " + String(
+            localized: "Most recent error: \(failureSummary(error)).", bundle: .module)
+    }
+
+    /// Pair the real error with the track it belongs to — the owner's report
+    /// was that "The operation could not be completed." named neither the
+    /// track nor anything actionable. Quote the title, append the artist when
+    /// known, then the error detail.
+    private static func failureSummary(_ error: IndexJobRepository.JobErrorSample) -> String {
+        let detail = error.message ?? error.code
+        let title = error.trackTitle?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !title.isEmpty else { return detail }
+        let artist = error.artistName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let subject = artist.isEmpty ? "“\(title)”" : "“\(title)” — \(artist)"
+        return "\(subject): \(detail)"
     }
 
     /// The user-facing reason text for each real `IndexPolicy` gate (plan

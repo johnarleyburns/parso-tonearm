@@ -302,9 +302,8 @@ public enum ListeningStats {
     }
 
     private static func artistName(for row: TrackRow) -> String {
-        let value = row.album?.albumArtist ?? row.album?.artist
-        let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return trimmed.isEmpty ? String(localized: "Unknown Artist", bundle: .module) : trimmed
+        TrackArtistDisplayPolicy.artistName(for: row)
+            ?? String(localized: "Unknown Artist", bundle: .module)
     }
 
     private static func albumName(for row: TrackRow) -> String {

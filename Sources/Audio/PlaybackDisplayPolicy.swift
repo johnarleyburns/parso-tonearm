@@ -45,7 +45,8 @@ public enum PlaybackDisplayPolicy {
         if row.asset?.kind == .remote {
             parts.append(remoteProvenance(row: row, cacheState: cacheState))
         } else {
-            parts.append(row.album?.artist ?? row.artist?.name ?? providerName(for: row.source))
+            parts.append(TrackArtistDisplayPolicy.artistName(for: row)
+                ?? providerName(for: row.source))
         }
         return parts.joined(separator: " · ")
     }

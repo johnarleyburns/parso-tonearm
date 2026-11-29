@@ -4,6 +4,38 @@ import TonearmCore
 import UIKit
 
 extension SettingsView {
+    /// The root Settings section is one compact row; the long playback
+    /// controls live on their own pushed screen (owner request: Playback was
+    /// too long to scroll past every time).
+    var playbackSection: some View {
+        NavigationLink {
+            playbackForm
+        } label: {
+            SettingsRow(icon: "play.circle", title: "Playback",
+                        detail: Text("Listening, crossfade and Siri"))
+                .padding(15)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings.playback")
+        .glassSurface(cornerRadius: 18)
+    }
+
+    var playbackForm: some View {
+        Form {
+            Section("Playback") {
+                behaviorCard
+                keepPlayingCard
+                SiriSettingsCard()
+            }
+        }
+        .foregroundStyle(Palette.ink)
+        .scrollContentBackground(.hidden)
+        .background(Palette.libraryBackground.ignoresSafeArea())
+        .navigationTitle("Playback")
+        .compactNavigationTitle()
+    }
+
     var behaviorCard: some View {
         VStack(spacing: 0) {
             settingToggle(appState.streamOnCellular ? "Stream on cellular" : "Wi-Fi only",

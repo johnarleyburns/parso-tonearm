@@ -314,6 +314,34 @@ final class MutableTestClock: @unchecked Sendable {
         #expect(
             coverage.mostRecentFailureError?.message ==
             "Could not read audio window from the source file.")
+        #expect(coverage.mostRecentFailureError?.trackTitle == "Song",
+                "the status surface must name the track that failed, not just its error")
+    }
+
+    @Test func testCoverageFailureIncludesTheTrackArtistWhenKnown() async throws {
+        let queue = try makeQueue()
+        let repo = IndexJobRepository(writer: queue)
+        let trackID = try await seedTrack(queue)
+        let artistID = try await queue.write { db -> Int64 in
+            try db.execute(
+                sql: "INSERT INTO artist (name, sortName) VALUES ('Real Artist', 'Real Artist')")
+            let id = db.lastInsertedRowID
+            try db.execute(
+                sql: "UPDATE track SET artistId = ? WHERE id = ?", arguments: [id, trackID])
+            return id
+        }
+        #expect(artistID > 0)
+
+        _ = try await repo.enqueueOrRestart(
+            trackId: trackID, selectedAssetId: nil, assetRevision: nil, pipelineVersion: 1)
+        let claim = try await repo.claimNextJob()!
+        try await repo.recordTransientFailure(
+            jobId: claim.job.id, leaseToken: claim.leaseToken, errorCode: "windowReadFailed",
+            errorMessage: "Could not read audio window from the source file.")
+
+        let coverage = try await repo.coverage(pipelineVersion: 1)
+        #expect(coverage.mostRecentFailureError?.trackTitle == "Song")
+        #expect(coverage.mostRecentFailureError?.artistName == "Real Artist")
     }
 
     /// C07 "Retry failed" action (plan §10): every `.failed` job for the

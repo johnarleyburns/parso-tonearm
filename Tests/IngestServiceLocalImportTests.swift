@@ -78,6 +78,26 @@ import Testing
         #expect(sources.count == 1, "repeated imports must reuse the single 'Local Files' source, not duplicate it")
     }
 
+    /// Real report: a bare ripped MP3 ("Calming Nature 4k.mp3") ended up with
+    /// its filename copied into both the artist and album-artist columns.
+    /// The filename may become the title when there are no tags, but it must
+    /// never become an artist/album identity.
+    @Test func testBareFilenameImportLeavesArtistAndAlbumArtistEmpty() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let folder = try makeFolder(files: ["Calming Nature 4k.mp3"])
+        defer { try? FileManager.default.removeItem(at: folder) }
+
+        let summary = await IngestService().addFiles(
+            [folder.appendingPathComponent("Calming Nature 4k.mp3")], into: store)
+        #expect(summary.imported == 1)
+
+        let row = try #require(try await store.allTrackRows().first)
+        #expect(row.track.title == "Calming Nature 4k")
+        #expect(row.artist == nil, "a bare filename must not be stored as the track artist")
+        #expect(row.album?.albumArtist == nil,
+                "a bare filename must not be stored as the album artist")
+    }
+
     /// The size+duration key cannot match when the already-imported copy has no
     /// duration metadata. The stored 128 KB sample fingerprint must still catch
     /// the same bytes at a second path.

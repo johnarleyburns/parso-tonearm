@@ -24,12 +24,35 @@ import Testing
             "SupportDevelopmentCard() must still be called somewhere in SettingsView.body")
 
         for marker in ["watchCard", "settingsSection(\"Playback\"",
-                       "settingsSection(\"Account & About\"", "advancedSection"] {
+                       "settingsSection(\"About\"", "advancedSection"] {
             let markerRange = try #require(afterBody.range(of: marker),
                 "expected marker \"\(marker)\" not found in SettingsView.body")
             #expect(supportCardRange.lowerBound < markerRange.lowerBound,
                 "SupportDevelopmentCard() must appear before \(marker) — it must be Settings' first row")
         }
+    }
+
+    /// Real report: Settings lagged while scrolling, especially during
+    /// playback. Root cause: SettingsView observed `AudioPlayer` even though
+    /// it never used it, so every `currentTime` tick re-evaluated the whole
+    /// scroll view. Child screens (EQ/Tools) still observe the player where
+    /// they actually read it.
+    @Test func testSettingsRootDoesNotObserveTheHighFrequencyAudioPlayer() throws {
+        let source = try settingsViewSource()
+        #expect(!source.contains("@EnvironmentObject var player: AudioPlayer"),
+            "SettingsView must not observe AudioPlayer; its tick-by-tick currentTime updates make scrolling stutter")
+    }
+
+    @Test func testPlaybackAndAboutLiveOnTheirOwnPushedScreens() throws {
+        let source = try settingsViewSource()
+        #expect(source.contains("playbackSection"))
+        #expect(source.contains("aboutSection"))
+        #expect(!source.contains("settingsSection(\"Account & About\""),
+            "the section is named About; there are no accounts")
+        #expect(!source.contains("behaviorCard\n"),
+            "the long Playback cards must not be built inline in the Settings root scroll view")
+        #expect(!source.contains("appearanceCard\n"),
+            "the long About cards must not be built inline in the Settings root scroll view")
     }
 
     @Test func testSupportDevelopmentCardAppearsExactlyOnce() throws {
@@ -58,7 +81,7 @@ import Testing
         var last = after.startIndex
         for m in ["settingsSection(\"Support\"", "settingsSection(\"Storage & Cache\"",
                   "settingsSection(\"Playback\"",
-                  "settingsSection(\"Apple Watch\"", "settingsSection(\"Account & About\"",
+                  "settingsSection(\"Apple Watch\"", "settingsSection(\"About\"",
                   "settingsSection(\"Advanced\""] {
             let r = try #require(after.range(of: m), "\(m)")
             #expect(last < r.lowerBound, "\(m)")

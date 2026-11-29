@@ -47143,6 +47143,18 @@
         }
       }
     },
+    "Tracks missing an artist or album will appear here. Long-press one to edit it." : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Titel ohne Künstler oder Album erscheinen hier. Halte einen gedrückt, um ihn zu bearbeiten." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tracks missing an artist or album will appear here. Long-press one to edit it." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Las pistas sin artista o álbum aparecerán aquí. Mantén pulsada una para editarla." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Les morceaux sans artiste ou album apparaîtront ici. Appuyez longuement sur l’un d’eux pour le modifier." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "アーティストまたはアルバムが未設定の曲がここに表示されます。長押しして編集できます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Faixas sem artista ou álbum aparecerão aqui. Mantenha uma pressionada para editá-la." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "缺少艺人或专辑的曲目会显示在这里。长按即可编辑。" } }
+      }
+    },
     "Trade-offs" : {
       "comment" : "UI text shown in: Mix Explanations (Sources/Features/Mix/MixExplanationViews.swift)",
       "localizations" : {
@@ -48504,6 +48516,18 @@
             "value" : "未知曲目"
           }
         }
+      }
+    },
+    "Unlabeled" : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ohne Angaben" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlabeled" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sin etiquetar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sans libellé" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "未設定" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sem rótulo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "未标注" } }
       }
     },
     "Unpin" : {

@@ -47,6 +47,31 @@ public struct WindowedAudioReader: Sendable {
         self.targetSampleRate = targetSampleRate
     }
 
+    /// AVFoundation often gives only "The operation could not be completed."
+    /// for a real read failure. Keep its domain/code and any underlying
+    /// NSError so Sound Index can record something actionable.
+    static func diagnosticDescription(for error: Error) -> String {
+        let nsError = error as NSError
+        var parts = [nsError.localizedDescription]
+        if let reason = nsError.localizedFailureReason,
+           !reason.isEmpty,
+           !parts.contains(reason)
+        {
+            parts.append(reason)
+        }
+        if let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError {
+            let underlyingText = "\(underlying.localizedDescription) (\(underlying.domain) \(underlying.code))"
+            if !parts.contains(underlyingText) {
+                parts.append(underlyingText)
+            }
+        }
+        let codeText = "(\(nsError.domain) \(nsError.code))"
+        if !parts.contains(where: { $0.contains(codeText) }) {
+            parts.append(codeText)
+        }
+        return parts.joined(separator: " — ")
+    }
+
     /// The real duration of the file, read from its header/track metadata —
     /// not a whole-file decode (plan §6: "Determine duration from actual
     /// readable media when metadata is absent").
@@ -55,7 +80,9 @@ public struct WindowedAudioReader: Sendable {
         do {
             file = try AVAudioFile(forReading: url)
         } catch {
-            throw WindowedAudioReaderError(kind: .cannotOpenFile, detail: error.localizedDescription)
+            throw WindowedAudioReaderError(
+                kind: .cannotOpenFile,
+                detail: "\(url.lastPathComponent): \(Self.diagnosticDescription(for: error))")
         }
         let sampleRate = file.processingFormat.sampleRate
         guard sampleRate > 0 else {
@@ -81,7 +108,9 @@ public struct WindowedAudioReader: Sendable {
         do {
             file = try AVAudioFile(forReading: url)
         } catch {
-            throw WindowedAudioReaderError(kind: .cannotOpenFile, detail: error.localizedDescription)
+            throw WindowedAudioReaderError(
+                kind: .cannotOpenFile,
+                detail: "\(url.lastPathComponent): \(Self.diagnosticDescription(for: error))")
         }
         let sourceFormat = file.processingFormat
         guard sourceFormat.sampleRate > 0, sourceFormat.channelCount > 0 else {
@@ -110,7 +139,9 @@ public struct WindowedAudioReader: Sendable {
         do {
             file = try AVAudioFile(forReading: url)
         } catch {
-            throw WindowedAudioReaderError(kind: .cannotOpenFile, detail: error.localizedDescription)
+            throw WindowedAudioReaderError(
+                kind: .cannotOpenFile,
+                detail: "\(url.lastPathComponent): \(Self.diagnosticDescription(for: error))")
         }
         let sourceFormat = file.processingFormat
         guard sourceFormat.sampleRate > 0, sourceFormat.channelCount > 0 else {
@@ -159,7 +190,8 @@ public struct WindowedAudioReader: Sendable {
         do {
             try file.read(into: inBuffer, frameCount: sourceWindowFrames)
         } catch {
-            throw WindowedAudioReaderError(kind: .readFailed, detail: error.localizedDescription)
+            throw WindowedAudioReaderError(
+                kind: .readFailed, detail: Self.diagnosticDescription(for: error))
         }
         guard inBuffer.frameLength > 0 else { return output }
 
@@ -190,7 +222,8 @@ public struct WindowedAudioReader: Sendable {
         if status == .error {
             throw WindowedAudioReaderError(
                 kind: .readFailed,
-                detail: conversionError?.localizedDescription ?? "conversion failed")
+                detail: conversionError.map { Self.diagnosticDescription(for: $0) }
+                    ?? "conversion failed")
         }
 
         guard let channelData = outBuffer.floatChannelData else { return output }

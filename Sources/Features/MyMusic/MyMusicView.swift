@@ -49,6 +49,7 @@ struct MyMusicView: View {
         case albums = "Albums"
         case songs = "Songs"
         case genres = "Genres"
+        case unlabeled = "Unlabeled"
         var id: String { rawValue }
 
         var title: LocalizedStringKey {
@@ -58,6 +59,7 @@ struct MyMusicView: View {
             case .albums: "Albums"
             case .songs: "Songs"
             case .genres: "Genres"
+            case .unlabeled: "Unlabeled"
             #if os(iOS)
             case .onMyWatch: "On My Watch"
             #endif
@@ -73,6 +75,7 @@ struct MyMusicView: View {
             case .albums: return .albums
             case .songs: return .songs
             case .genres: return .genres
+            case .unlabeled: return nil
             #if os(iOS)
             case .onMyWatch: return nil
             #endif
@@ -130,6 +133,11 @@ struct MyMusicView: View {
                             emptyMessage: "Your favorite music will appear here.",
                             identifier: "mymusic.content.favorites",
                             showNeverRecommend: true)
+                    case .unlabeled:
+                        MyMusicTrackCollection(
+                            rows: UnlabeledTrackPolicy.rows(from: appState.allTracks),
+                            emptyMessage: "Tracks missing an artist or album will appear here. Long-press one to edit it.",
+                            identifier: "mymusic.content.unlabeled")
                     case .artists, .albums, .songs, .genres:
                         LibraryView(ownsNavigationStack: false, externalMode: libraryModeBinding,
                                     filter: .init(), searchRows: nil, searchRowsRevision: 0,

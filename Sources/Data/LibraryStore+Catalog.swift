@@ -116,20 +116,30 @@ extension LibraryStore {
         }
     }
 
-    /// Owner-editable title/artist correction (real report: an imported
+    /// Owner-editable title/artist/album correction (real report: an imported
     /// file's own embedded tags were wrong — "Calming Nature 4k" tagged with
     /// two different, both-incorrect artist names across two duplicate
     /// imports). Mirrors the "Change Artwork" pattern: a per-track fix, never
     /// mutating the shared `album` row other tracks in the same album/folder
-    /// import batch also point to. `artistName: nil` leaves the track's
-    /// artist untouched; an empty/whitespace-only name clears it.
-    public func updateTrackMetadata(trackId: Int64, title: String, artistName: String?) throws {
+    /// import batch also point to.
+    ///
+    /// `artistName: nil` leaves the track's artist untouched; an
+    /// empty/whitespace-only name clears it. `albumTitle` follows the same
+    /// convention: `nil` leaves the album untouched, an empty string detaches
+    /// the track from its album (shown as Unknown Album), and a non-empty
+    /// title moves only this track to the matching album in its source — or
+    /// creates that album when it does not exist yet.
+    public func updateTrackMetadata(
+        trackId: Int64, title: String, artistName: String?, albumTitle: String? = nil
+    ) throws {
         var resolvedArtistId: Int64??
+        var resolvedArtistName: String?
         if let artistName {
             if let normalized = ArtistNamePolicy.normalize(artistName) {
                 let artist = try findOrCreateArtist(
                     name: normalized, sortName: ArtistNamePolicy.sortName(for: normalized))
                 resolvedArtistId = .some(artist.id)
+                resolvedArtistName = normalized
             } else {
                 resolvedArtistId = .some(nil)
             }
@@ -139,6 +149,38 @@ extension LibraryStore {
             let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
             if !trimmedTitle.isEmpty { track.title = trimmedTitle }
             if let resolvedArtistId { track.artistId = resolvedArtistId }
+            if let albumTitle {
+                let trimmedAlbum = albumTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+                if trimmedAlbum.isEmpty {
+                    track.albumId = nil
+                } else if let existing = try Album.fetchOne(
+                    db,
+                    sql: """
+                        SELECT * FROM album
+                        WHERE sourceId = ? AND title = ? COLLATE NOCASE
+                        LIMIT 1
+                        """,
+                    arguments: [track.sourceId, trimmedAlbum])
+                {
+                    track.albumId = existing.id
+                } else {
+                    let effectiveArtistId: Int64? = {
+                        if let resolvedArtistId { return resolvedArtistId }
+                        return track.artistId
+                    }()
+                    let effectiveArtistName: String? = resolvedArtistName
+                        ?? effectiveArtistId.flatMap { id in
+                            (try? Artist.fetchOne(db, key: id))?.name
+                        }
+                    var album = Album(
+                        id: nil, sourceId: track.sourceId, title: trimmedAlbum,
+                        artist: effectiveArtistName, artistId: effectiveArtistId,
+                        albumArtist: effectiveArtistName, genre: nil, year: nil,
+                        artworkId: nil)
+                    try album.insert(db)
+                    track.albumId = album.id
+                }
+            }
             try track.update(db)
             try TrackIdentityStore.rebuild(trackId: trackId, db: db)
         }

@@ -120,6 +120,35 @@ import Testing
             p.detail.contains("Could not read audio window from the source file."), "\(p.detail)")
     }
 
+    @Test func testRetryDetailNamesTheFailedTrackAndArtist() {
+        let p = IndexStatusPresentation.make(
+            from: snapshot(
+                coverage(
+                    total: 100, complete: 90, waiting: 10,
+                    waitingBreakdown: [.retryScheduled: 10],
+                    mostRecentFailureError: IndexJobRepository.JobErrorSample(
+                        code: "windowReadFailed",
+                        message: "Could not read audio: The operation could not be completed.",
+                        trackTitle: "Calming Nature 4k",
+                        artistName: "Real Artist"))))
+        #expect(p.detail.contains("Calming Nature 4k"), "\(p.detail)")
+        #expect(p.detail.contains("Real Artist"), "\(p.detail)")
+        #expect(p.detail.contains("The operation could not be completed."), "\(p.detail)")
+    }
+
+    @Test func testFailedDetailNamesTheFailedTrack() {
+        let p = IndexStatusPresentation.make(
+            from: snapshot(
+                coverage(
+                    total: 100, complete: 95, failed: 5,
+                    mostRecentFailureError: IndexJobRepository.JobErrorSample(
+                        code: "windowReadFailed",
+                        message: "Could not read audio.",
+                        trackTitle: "Calming Nature 4k"))))
+        #expect(p.detail.contains("Calming Nature 4k"), "\(p.detail)")
+        #expect(p.detail.contains("Could not read audio."), "\(p.detail)")
+    }
+
     /// A `.waiting` snapshot with no breakdown at all (an older/synthetic
     /// caller) must still fall back to the previous, still-honest generic
     /// text rather than crash or show nothing.

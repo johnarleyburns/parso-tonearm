@@ -82,6 +82,15 @@ import Testing
         #expect(entries.first?.rows.map { $0.track.title } == ["Track A", "Track B"])
     }
 
+    /// Legacy imports copied the filename into the album-artist field, which
+    /// used to make the Artists scope echo the track title. That is a
+    /// placeholder, not an artist.
+    @Test func testFilenameUsedAsAlbumArtistGroupsAsUnknownArtist() {
+        let row = row(id: 1, title: "Calming Nature 4k", artist: "Calming Nature 4k")
+        let entries = LibraryBrowse.sections(for: .artists, rows: [row]).flatMap(\.entries)
+        #expect(entries.map(\.title) == ["Unknown Artist"])
+    }
+
     @Test func testGenresPreferTrackThenAlbumAndGroupUnknowns() {
         let rows = [
             row(id: 1, title: "Track Folk", artist: "A", albumGenre: "Album Rock", trackGenre: "Folk"),

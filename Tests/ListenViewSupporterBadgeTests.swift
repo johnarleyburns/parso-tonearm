@@ -37,19 +37,28 @@ import Testing
         #expect(count == 1, "listen.supporterBadge identifier must be present exactly once")
     }
 
-    /// Pins the badge to the real nav-bar toolbar (matching voxglass) instead of the scrolling
-    /// body — a `ToolbarItemGroup(placement: .primaryAction)` alongside Settings.
-    @Test func testBadgeLivesInToolbarNotBody() throws {
+    /// Owner request: the Supporter badge belongs on the far left, standalone,
+    /// separate from Settings on the top right — not grouped beside it.
+    @Test func testBadgeLivesInTheLeadingToolbarAndSettingsStaysTrailing() throws {
         let source = try listenViewSource()
         let toolbarRange = try #require(source.range(of: ".toolbar {"))
-        let groupRange = try #require(source.range(of: "ToolbarItemGroup(placement: .primaryAction)"))
-        let guardRange = try #require(source.range(of: "if support.isSupporter {\n                    supporterBadge"))
-        #expect(toolbarRange.lowerBound < groupRange.lowerBound,
-            "the supporter badge's toolbar group must be declared inside a .toolbar { } block")
-        #expect(groupRange.lowerBound < guardRange.lowerBound,
-            "the isSupporter guard must sit inside the ToolbarItemGroup")
+        let leadingRange = try #require(source.range(of: "ToolbarItem(placement: .topBarLeading)"))
+        let guardRange = try #require(source.range(of: "if support.isSupporter {"))
+        let badgeRange = try #require(source.range(of: "supporterBadge"))
+        let primaryRange = try #require(source.range(of: "ToolbarItem(placement: .primaryAction)"))
+
+        #expect(toolbarRange.lowerBound < guardRange.lowerBound,
+            "the supporter badge must be declared inside a .toolbar { } block")
+        #expect(guardRange.lowerBound < leadingRange.lowerBound,
+            "the isSupporter guard must wrap the leading ToolbarItem")
+        #expect(leadingRange.lowerBound < badgeRange.lowerBound,
+            "the badge must be the content of the leading ToolbarItem")
+        #expect(badgeRange.lowerBound < primaryRange.lowerBound,
+            "Settings has its own trailing ToolbarItem, separate from the leading badge")
+        #expect(!source.contains("ToolbarItemGroup(placement: .primaryAction)"),
+            "the badge must not share Settings' grouped toolbar item")
         #expect(source.contains("settingsButton"),
-            "Settings must be factored into its own view alongside the badge in the same group")
+            "Settings must remain its own trailing toolbar button")
 
         #expect(!source.contains("} else {\n                    Spacer().frame(height: 16)"),
             "the old body-inline badge/else-spacer branch must be gone")
