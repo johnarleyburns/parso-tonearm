@@ -11,6 +11,11 @@ public struct FilenameQueryParser {
         var title: String?
         /// Whole cleaned string, used for last-resort term searches.
         var cleanedTerm: String
+        /// True only when `artist` came from the explicit "Artist - Title"
+        /// split. A bare filename is still a useful artwork-search term, but
+        /// it is NOT tagged artist metadata — copying it there made a ripped
+        /// MP3's filename show up as its own artist.
+        var artistIsFromTitleSplit: Bool = false
     }
 
     /// Noise tokens (mix/edit/quality qualifiers) removed before splitting.
@@ -47,13 +52,16 @@ public struct FilenameQueryParser {
         // 6. Split on " - " into artist / title candidates.
         var artist: String?
         var title: String?
+        var artistIsFromTitleSplit = false
         if let range = s.range(of: " - ") {
             let left = String(s[s.startIndex..<range.lowerBound]).trimmingCharacters(in: .whitespaces)
             let right = String(s[range.upperBound...]).trimmingCharacters(in: .whitespaces)
             if !left.isEmpty { artist = Self.stripNoise(left) }
             if !right.isEmpty { title = Self.stripNoise(right) }
+            artistIsFromTitleSplit = true
         } else {
-            // No dash: whole cleaned string is the artist term (bare "Solomun").
+            // No dash: whole cleaned string is the artist term for artwork
+            // lookup (bare "Solomun"), never tagged artist metadata.
             let cleaned = Self.stripNoise(s)
             if !cleaned.isEmpty { artist = cleaned }
         }
@@ -61,7 +69,8 @@ public struct FilenameQueryParser {
         let cleanedTerm = Self.stripNoise(s)
         return Query(artist: artist?.nilIfEmpty,
                      title: title?.nilIfEmpty,
-                     cleanedTerm: cleanedTerm)
+                     cleanedTerm: cleanedTerm,
+                     artistIsFromTitleSplit: artistIsFromTitleSplit)
     }
 
     // MARK: - Helpers

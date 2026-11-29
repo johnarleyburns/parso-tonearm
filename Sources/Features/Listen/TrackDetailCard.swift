@@ -85,9 +85,10 @@ struct TrackDetailCard: View {
     }
 
     private var subtitle: String {
-        row.artist?.name
-            ?? row.album?.artist
-            ?? (row.asset?.kind == .remote ? PlaybackDisplayPolicy.providerName(for: row.source) : String(localized: "On device"))
+        if let artist = TrackArtistDisplayPolicy.artistName(for: row) { return artist }
+        return row.asset?.kind == .remote
+            ? PlaybackDisplayPolicy.providerName(for: row.source)
+            : String(localized: "Unknown Artist")
     }
 
     /// Duration (`TimeFmt.mmss`, the same formatter `TrackContextMenu`'s row

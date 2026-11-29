@@ -12,7 +12,10 @@ import SwiftUI
 /// (`CarPlayRootBuilder`). The App Shortcuts ("Play a song in
 /// Platterhead") work either way.
 struct SiriSettingsCard: View {
-    @State private var status = SiriAuthorization.status
+    /// Read on appear, not in the property initializer: constructing the
+    /// card during a Settings body pass must not make a synchronous SiriKit
+    /// status query on the main thread.
+    @State private var status = INSiriAuthorizationStatus.notDetermined
     @State private var requesting = false
 
     var body: some View {

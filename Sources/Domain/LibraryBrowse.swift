@@ -118,9 +118,7 @@ public enum LibraryBrowse {
         let entries = grouped.map { group in
             let sortedRows = sortTracks(group.rows)
             let album = sortedRows.first?.album
-            let artist = album?.albumArtist?.nilIfBlank
-                ?? album?.artist?.nilIfBlank
-                ?? artistDisplayName(sortedRows.first)
+            let artist = artistDisplayName(sortedRows.first)
             let year = album?.year.map(String.init)
             let subtitle = [artist, year].compactMap { $0?.nilIfBlank }.joined(separator: " · ")
             return Entry(id: "album:\(group.key)",
@@ -238,8 +236,7 @@ public enum LibraryBrowse {
 
     private static func artistDisplayName(_ row: TrackRow?) -> String {
         guard let row else { return String(localized: "Unknown Artist", bundle: .module) }
-        return row.album?.albumArtist?.nilIfBlank
-            ?? row.album?.artist?.nilIfBlank
+        return TrackArtistDisplayPolicy.artistName(for: row)
             ?? String(localized: "Unknown Artist", bundle: .module)
     }
 

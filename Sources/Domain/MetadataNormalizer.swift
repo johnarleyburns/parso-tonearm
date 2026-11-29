@@ -125,10 +125,25 @@ public struct MetadataNormalizer {
     ) -> TrackMetadata {
         let fallback = FilenameQueryParser().parse(fallbackFilename)
         let fallbackTitle = fallback.title ?? fallback.cleanedTerm.nilIfEmpty
+        // A bare filename is an artwork-search term, not an artist tag. Only
+        // an explicit "Artist - Title" split can safely supply a fallback
+        // artist; otherwise a ripped "Song Name.mp3" would be stored with
+        // "Song Name" as both its title and artist.
+        let fallbackArtist = fallback.artistIsFromTitleSplit ? fallback.artist : nil
+        let explicitArtist = best(.artist, candidates)
 
         var metadata = TrackMetadata()
         metadata.title = clean(best(.title, candidates)) ?? fallbackTitle
-        metadata.artist = ArtistNamePolicy.normalize(best(.artist, candidates) ?? fallback.artist)
+        var artistName = ArtistNamePolicy.normalize(explicitArtist ?? fallbackArtist)
+        if explicitArtist == nil, let currentArtist = artistName, let title = metadata.title,
+           currentArtist.compare(title, options: [.caseInsensitive, .diacriticInsensitive])
+            == .orderedSame
+        {
+            // Even a parsed "Artist - Title" can collapse to the same string
+            // (e.g. a DJ-set filename with its title stripped as noise).
+            artistName = nil
+        }
+        metadata.artist = artistName
         metadata.albumTitle = clean(best(.albumTitle, candidates))
         metadata.albumArtist = ArtistNamePolicy.normalize(best(.albumArtist, candidates))
         metadata.genre = clean(best(.genre, candidates))

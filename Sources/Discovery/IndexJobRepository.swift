@@ -337,10 +337,24 @@ public actor IndexJobRepository {
     }
 
     /// One representative (job's own) transient-failure error, for the status
-    /// surface's "why" text — never a fabricated or generic string.
+    /// surface's "why" text — never a fabricated or generic string. Carries the
+    /// failed track's own title/artist so the surface can name the track the
+    /// user needs to fix, not just an opaque framework message.
     public struct JobErrorSample: Equatable, Sendable {
         public let code: String
         public let message: String?
+        public let trackTitle: String?
+        public let artistName: String?
+
+        public init(
+            code: String, message: String?, trackTitle: String? = nil,
+            artistName: String? = nil
+        ) {
+            self.code = code
+            self.message = message
+            self.trackTitle = trackTitle
+            self.artistName = artistName
+        }
     }
 
     /// Coverage counts for the whole catalog scope, derived before musical
@@ -391,15 +405,23 @@ public actor IndexJobRepository {
             let errorRow = try Row.fetchOne(
                 db,
                 sql: """
-                    SELECT errorCode, errorMessage FROM discovery_index_job
-                    WHERE pipelineVersion = ? AND state IN ('retryScheduled', 'failed')
-                        AND errorCode IS NOT NULL
-                    ORDER BY updatedAt DESC LIMIT 1
+                    SELECT j.errorCode AS errorCode, j.errorMessage AS errorMessage,
+                           t.title AS trackTitle, a.name AS artistName
+                    FROM discovery_index_job j
+                    LEFT JOIN track t ON t.id = j.trackId
+                    LEFT JOIN artist a ON a.id = t.artistId
+                    WHERE j.pipelineVersion = ?
+                        AND j.state IN ('retryScheduled', 'failed')
+                        AND j.errorCode IS NOT NULL
+                    ORDER BY j.updatedAt DESC LIMIT 1
                     """,
                 arguments: [pipelineVersion])
             let mostRecentFailureError: JobErrorSample? = errorRow.flatMap { row in
                 (row["errorCode"] as String?).map { code in
-                    JobErrorSample(code: code, message: row["errorMessage"] as String?)
+                    JobErrorSample(
+                        code: code, message: row["errorMessage"] as String?,
+                        trackTitle: row["trackTitle"] as String?,
+                        artistName: row["artistName"] as String?)
                 }
             }
 

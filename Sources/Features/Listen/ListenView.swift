@@ -32,10 +32,12 @@ struct ListenView: View {
         .navigationTitle("Listen")
         .largeNavigationTitle()
         .toolbar {
-            ToolbarItemGroup(placement: .primaryAction) {
-                if support.isSupporter {
+            if support.isSupporter {
+                ToolbarItem(placement: .topBarLeading) {
                     supporterBadge
                 }
+            }
+            ToolbarItem(placement: .primaryAction) {
                 settingsButton
             }
         }
@@ -53,11 +55,9 @@ struct ListenView: View {
     /// Shown only when `SupportDevelopmentStore.isSupporter` is true — the
     /// one, purely cosmetic acknowledgement of the optional "Contribute to
     /// Development" purchase (business decision: nothing in Tonearm is
-    /// gated, so this badge unlocks nothing either). Lives in the real
-    /// nav-bar toolbar next to Settings (matching `../parso-voxglass`'s
-    /// integrated glass toolbar) rather than as inline body content —
-    /// native iOS 26+ toolbar glass renders it, no manual glass modifier
-    /// needed.
+    /// gated, so this badge unlocks nothing either). Owner request: keep it
+    /// standalone on the far left, separate from Settings on the top right.
+    /// Native iOS 26+ toolbar glass renders it, so no manual glass modifier.
     private var supporterBadge: some View {
         // An HStack, not `Label`: a `Label` placed in a navigation-bar
         // toolbar collapses to its icon, so the heart rendered but the word
@@ -153,10 +153,10 @@ struct ListenView: View {
     }
 
     private func artistName(for row: TrackRow) -> String {
-        row.artist?.name ?? row.album?.artist
-            ?? (row.asset?.kind == .remote
-                ? PlaybackDisplayPolicy.providerName(for: row.source)
-                : String(localized: "On device"))
+        if let artist = TrackArtistDisplayPolicy.artistName(for: row) { return artist }
+        return row.asset?.kind == .remote
+            ? PlaybackDisplayPolicy.providerName(for: row.source)
+            : String(localized: "Unknown Artist")
     }
 
     // MARK: - Listening Stats

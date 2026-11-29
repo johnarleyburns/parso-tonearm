@@ -20,7 +20,6 @@ enum SettingsSheet: Identifiable {
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var appState: AppState
-    @EnvironmentObject var player: AudioPlayer
     @State var cacheUsed: Int64 = 0
     @State var cacheLimit: Int64 = SparseCacheStore.defaultLimit
     @State var cachedCount: Int = 0
@@ -51,17 +50,13 @@ struct SettingsView: View {
                     cacheSummaryCard
                 }
                 settingsSection("Playback", identifier: "settings.section.playback") {
-                    behaviorCard
-                    keepPlayingCard
-                    SiriSettingsCard()
+                    playbackSection
                 }
                 settingsSection("Apple Watch", identifier: "settings.section.watch") {
                     watchCard
                 }
-                settingsSection("Account & About", identifier: "settings.section.account") {
-                    appearanceCard
-                    privacyCard
-                    aboutCard
+                settingsSection("About", identifier: "settings.section.about") {
+                    aboutSection
                 }
                 settingsSection("Advanced", identifier: "settings.section.advanced") {
                     advancedSection
@@ -123,7 +118,10 @@ struct SettingsView: View {
     @ViewBuilder
     private func settingsLayout<Content: View>(@ViewBuilder content: @escaping () -> Content) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) { content() }
+            // Lazy so scrolling does not keep every card's material/blur
+            // layers alive at once — the root stays short anyway now that
+            // Playback and About are their own pushed screens.
+            LazyVStack(alignment: .leading, spacing: 16) { content() }
                 .padding(.horizontal, 18)
                 .padding(.top, 16)
                 .padding(.bottom, 48)
@@ -164,8 +162,9 @@ struct SettingsView: View {
         case "settings.section.support": "Help keep Platterhead free and open source"
         case "settings.section.storage": "Cached audio and custom artwork"
         case "settings.section.watch": "Music on your Apple Watch"
+        case "settings.section.about": "Appearance, privacy, terms and version"
         case "settings.section.advanced": "Tools, credentials and cleanup"
-        default: "Appearance, privacy and support"
+        default: ""
         }
     }
 

@@ -58,9 +58,7 @@ enum WidgetSnapshotPublisher {
 
 extension WidgetSnapshotBuilder.TrackInput {
     init(row: TrackRow) {
-        let artist = row.album?.albumArtist
-            ?? row.album?.artist
-            ?? row.artist?.name
+        let artist = TrackArtistDisplayPolicy.artistName(for: row)
             ?? (row.asset?.kind == .remote ? PlaybackDisplayPolicy.providerName(for: row.source) : row.source?.title)
         self.init(
             id: row.track.id,

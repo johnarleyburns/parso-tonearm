@@ -32,6 +32,21 @@ import Testing
         #expect(summary.topAlbums.first?.artworkRow?.id == 1)
     }
 
+    /// Real report: home-page artist shelves echoed an imported file's
+    /// filename because the album artist was a duplicate fallback. A real
+    /// per-track artist must win over a placeholder/duplicated album artist.
+    @Test func testTopArtistsIgnoreADuplicatedAlbumArtistFallback() {
+        let row = track(id: 1, title: "Calming Nature 4k", artist: "Calming Nature 4k",
+                        trackArtist: "Real Artist", album: "Album", duration: 180)
+        let date = Date(timeIntervalSince1970: 10_000)
+        let summary = ListeningStats.summarize(
+            events: [event(trackId: 1, at: date)],
+            tracks: [row],
+            now: date)
+
+        #expect(summary.topArtists.map(\.name) == ["Real Artist"])
+    }
+
     @Test func testDeterministicTieBreaking() {
         let beta = track(id: 2, title: "Beta", artist: "Same", album: "Album", duration: 100)
         let alpha = track(id: 1, title: "Alpha", artist: "Same", album: "Album", duration: 100)
@@ -108,10 +123,12 @@ import Testing
         id: Int64,
         title: String = "Track",
         artist: String = "Artist",
+        trackArtist: String? = nil,
         album: String = "Album",
         duration: TimeInterval
     ) -> TrackRow {
-        TrackRow(
+        let artistRow = trackArtist.map { Artist(id: 1, name: $0, sortName: $0) }
+        return TrackRow(
             track: Track(id: id, albumId: id, sourceId: 1, title: title,
                          trackNo: nil, discNo: nil, durationSec: duration,
                          codec: nil, sampleRate: nil, bitDepthOrBitrate: nil,
@@ -120,7 +137,8 @@ import Testing
                          artistId: nil, albumArtist: artist, genre: nil,
                          year: nil, artworkId: nil),
             source: nil,
-            asset: nil)
+            asset: nil,
+            artist: artistRow)
     }
 
     private func event(trackId: Int64, at date: Date) -> PlayEvent {

@@ -1,7 +1,7 @@
 import SwiftUI
 import TonearmCore
 
-/// Owner-editable title/artist correction — same tier as "Change Artwork"
+/// Owner-editable title/artist/album correction — same tier as "Change Artwork"
 /// (real report: an imported file's own embedded tags were wrong, with no
 /// way to fix it short of re-tagging the file outside the app).
 struct EditTrackMetadataSheet: View {
@@ -11,12 +11,15 @@ struct EditTrackMetadataSheet: View {
 
     @State private var title: String
     @State private var artist: String
+    @State private var album: String
     @State private var isSaving = false
 
     init(row: TrackRow) {
         self.row = row
-        _title = State(initialValue: row.track.title)
-        _artist = State(initialValue: row.artist?.name ?? row.album?.artist ?? "")
+        let draft = TrackMetadataEditDraft(row: row)
+        _title = State(initialValue: draft.title)
+        _artist = State(initialValue: draft.artist)
+        _album = State(initialValue: draft.album)
     }
 
     var body: some View {
@@ -30,6 +33,10 @@ struct EditTrackMetadataSheet: View {
                     TextField("Artist", text: $artist)
                         .accessibilityIdentifier("editMetadata.artist")
                 }
+                Section("Album") {
+                    TextField("Album", text: $album)
+                        .accessibilityIdentifier("editMetadata.album")
+                }
             }
             .navigationTitle("Edit Track Info")
             .compactNavigationTitle()
@@ -42,7 +49,8 @@ struct EditTrackMetadataSheet: View {
                         Task {
                             isSaving = true
                             _ = await appState.editTrackMetadata(
-                                row: row, title: title, artistName: artist)
+                                row: row, title: title, artistName: artist,
+                                albumTitle: album)
                             isSaving = false
                             dismiss()
                         }
