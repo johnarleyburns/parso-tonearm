@@ -114,12 +114,12 @@ struct FindView: View {
         }
         .task(id: appState.pendingFindCreativeCommons) {
             guard appState.pendingFindCreativeCommons else { return }
-            appState.pendingFindCreativeCommons = false
             mode = .all
             queryFocused = false
             appState.searchText = ""
             creativeCommonsSession = UUID()
             creativeCommonsActive = true
+            appState.pendingFindCreativeCommons = false
         }
         #if DEBUG
         .task {
