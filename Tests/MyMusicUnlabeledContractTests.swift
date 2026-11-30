@@ -45,7 +45,7 @@ import Testing
             #expect(text.contains(".trackContextMenu("), "\(path) lost its long-press track menu")
         }
         let components = try source("Sources/Features/Components.swift")
-        #expect(components.contains("appState.metadataEditTrackRow = row"),
+        #expect(components.contains("appState?.metadataEditTrackRow = row"),
             "Edit Track Info must remain in the shared long-press menu")
     }
 }

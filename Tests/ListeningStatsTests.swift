@@ -133,6 +133,21 @@ import Testing
         #expect(summary.dailyRollups.map(\.listeningTime) == [90])
     }
 
+    /// Owner request: once listening time reaches an hour, the compact stat
+    /// shows whole hours only (no minutes); once it reaches 96 hours it shows
+    /// whole days only; once it reaches 90 days it shows whole months only.
+    @Test func testDurationTextDropsSmallerUnitsAsTimeGrows() {
+        #expect(ListeningStats.durationText(59 * 60 + 59) == "59m")
+        #expect(ListeningStats.durationText(60 * 60) == "1h")
+        #expect(ListeningStats.durationText(2 * 3_600 + 45 * 60) == "2h")
+        #expect(ListeningStats.durationText(95 * 3_600 + 59 * 60) == "95h")
+        #expect(ListeningStats.durationText(96 * 3_600) == "4d")
+        #expect(ListeningStats.durationText(10 * 24 * 3_600 + 23 * 3_600) == "10d")
+        #expect(ListeningStats.durationText(89 * 24 * 3_600) == "89d")
+        #expect(ListeningStats.durationText(90 * 24 * 3_600) == "3mo")
+        #expect(ListeningStats.durationText(365 * 24 * 3_600) == "12mo")
+    }
+
     private func track(
         id: Int64,
         title: String = "Track",

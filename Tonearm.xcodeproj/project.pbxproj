@@ -205,7 +205,6 @@
 		FC6146640BA316353B3BB646 /* WatchTogglePlaybackIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD674AF4EAEDC623D887969 /* WatchTogglePlaybackIntent.swift */; };
 		FCAB348675295B0F4304AAF4 /* AppState+FavoritesPlaylists.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E0B2058320CCB395106630 /* AppState+FavoritesPlaylists.swift */; };
 		FDF068EFDA72F93C5CC09111 /* PhoneWatchDownloadAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12BE4175EE11F1CFC76A3575 /* PhoneWatchDownloadAdapter.swift */; };
-		FF4140A4A21260571388F632 /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E666B8D84233392E2587377A /* ToolsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -462,7 +461,6 @@
 		E08FD7930B1AABFA3C2825E0 /* SourcesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourcesView.swift; sourceTree = "<group>"; };
 		E38162EF6D932D8762B6D123 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E38CB1BF7D38667CEFEBA735 /* ambient-rain.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "ambient-rain.wav"; sourceTree = "<group>"; };
-		E666B8D84233392E2587377A /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
 		E8C8B4A708B46F295FFFBBCD /* WatchStorageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchStorageView.swift; sourceTree = "<group>"; };
 		E9E0B2058320CCB395106630 /* AppState+FavoritesPlaylists.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppState+FavoritesPlaylists.swift"; sourceTree = "<group>"; };
 		F050FDF819A0D40258D11F51 /* JamendoBrowseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JamendoBrowseView.swift; sourceTree = "<group>"; };
@@ -1028,7 +1026,6 @@
 				6E9FB2D91C051DAB10A3A3B5 /* SettingsView+Sections.swift */,
 				3AB385B4AB921E5BA4F27DB0 /* SiriSettingsCard.swift */,
 				3D1A3156BDFCD3989806B338 /* SupportDevelopmentCard.swift */,
-				E666B8D84233392E2587377A /* ToolsView.swift */,
 				174BBA2ECE78CF32CFAC192C /* WatchSettingsView.swift */,
 			);
 			path = Settings;
@@ -1461,7 +1458,6 @@
 				7BCD9C0D5042BD0C8228401E /* ToastBanner.swift in Sources */,
 				70FA6AC49B5601AA50FB421C /* ToastCenter.swift in Sources */,
 				01EBEFA7CCFCA3A96D612CDC /* TonearmApp.swift in Sources */,
-				FF4140A4A21260571388F632 /* ToolsView.swift in Sources */,
 				DA431A641AF843C00F285BCE /* TrackDetailCard.swift in Sources */,
 				E66A50843229DA01FFD6E2D7 /* Typography.swift in Sources */,
 				1A0ED14038DAB24DEC322BEC /* UpNextView.swift in Sources */,

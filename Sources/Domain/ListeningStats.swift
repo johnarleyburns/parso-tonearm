@@ -317,11 +317,18 @@ public enum ListeningStats {
             .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
     }
 
+    /// Compact listening-time label. Owner request from field testing: don't
+    /// keep listing a smaller unit once a larger one is meaningful — over an
+    /// hour shows whole hours only, over 96 hours shows whole days only, and
+    /// over 90 days shows whole months only. A 30-day month keeps the label
+    /// stable (and matches how the yearly review already talks about months).
     public static func durationText(_ duration: TimeInterval) -> String {
         let minutes = max(0, Int(duration.rounded()) / 60)
         if minutes < 60 { return "\(minutes)m" }
         let hours = minutes / 60
-        let remainder = minutes % 60
-        return remainder == 0 ? "\(hours)h" : "\(hours)h \(remainder)m"
+        if hours < 96 { return "\(hours)h" }
+        let days = hours / 24
+        if days < 90 { return "\(days)d" }
+        return "\(days / 30)mo"
     }
 }

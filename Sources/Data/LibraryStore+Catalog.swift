@@ -258,23 +258,6 @@ extension LibraryStore {
         }
     }
 
-    /// Merges one duplicate group chosen by the Tools scanner, moving
-    /// favorites/history/playlist rows onto the chosen survivor instead of
-    /// deleting them with the loser.
-    @discardableResult
-    public func mergeDuplicateTracks(trackIDs: [Int64]) throws -> Int {
-        try dbQueue.write { db in
-            let unique = Array(Set(trackIDs))
-            guard unique.count > 1 else { return 0 }
-            let survivor = try TrackMerger.chooseSurvivor(db: db, tracks: unique)
-            let losers = unique.filter { $0 != survivor }
-            guard !losers.isEmpty else { return 0 }
-            try TrackMerger.mergeGroup(db: db, survivor: survivor, losers: losers)
-            try Self.refreshSearchIndex(trackID: survivor, db: db)
-            return losers.count
-        }
-    }
-
     public func consolidateLocalDuplicates() throws -> (groupsMerged: Int, tracksRemoved: Int) {
         try dbQueue.write { db in
             let report = try LocalTrackConsolidator.run(db: db)
@@ -373,91 +356,6 @@ extension LibraryStore {
     public func allTrackRows() throws -> [TrackRow] {
         try dbQueue.read { db in
             try self.hydrateAll(Track.order(Column("sortKey")).fetchAll(db), db: db)
-        }
-    }
-
-    public func smartPlaylistRows(_ playlist: SmartPlaylist) throws -> [TrackRow] {
-        let query = playlist.compiledQuery()
-        return try dbQueue.read { db in
-            try self.hydrateAll(Track.fetchAll(db, sql: query.sql, arguments: query.arguments), db: db)
-        }
-    }
-
-    @discardableResult
-    public func applyTagEditPlan(_ plan: TagEdit.Plan) throws -> Int {
-        guard plan.canApply else { return 0 }
-        return try dbQueue.write { db in
-            var applied = 0
-            for operation in plan.operations {
-                guard var track = try Track.fetchOne(db, key: operation.trackID) else { continue }
-                var album = try track.albumId.flatMap { try Album.fetchOne(db, key: $0) }
-                var changed = false
-                var albumChanged = false
-
-                for change in operation.changes {
-                    switch change.field {
-                    case .title:
-                        if let value = change.after?.textValue {
-                            track.title = value
-                            changed = true
-                        }
-                    case .artist:
-                        if let value = change.after?.textValue {
-                            track.artistId = try self.artistID(for: value, db: db)
-                        } else {
-                            track.artistId = nil
-                        }
-                        changed = true
-                    case .albumTitle:
-                        if album != nil {
-                            album?.title = change.after?.textValue ?? ""
-                            albumChanged = true
-                        }
-                    case .albumArtist:
-                        if album != nil {
-                            album?.albumArtist = change.after?.textValue
-                            album?.artist = change.after?.textValue
-                            album?.artistId = try change.after?.textValue.flatMap { try self.artistID(for: $0, db: db) }
-                            albumChanged = true
-                        }
-                    case .genre:
-                        track.genre = change.after?.textValue
-                        changed = true
-                    case .composer:
-                        track.composer = change.after?.textValue
-                        changed = true
-                    case .trackNumber:
-                        track.trackNo = change.after?.integerValue
-                        if let trackNo = track.trackNo {
-                            track.sortKey = String(format: "%04d", trackNo)
-                        }
-                        changed = true
-                    case .discNumber:
-                        track.discNo = change.after?.integerValue
-                        changed = true
-                    case .year:
-                        if album != nil {
-                            album?.year = change.after?.integerValue
-                            albumChanged = true
-                        }
-                    }
-                }
-
-                if changed {
-                    try track.update(db)
-                    if let id = track.id { try TrackIdentityStore.rebuild(trackId: id, db: db) }
-                }
-                if albumChanged, let album {
-                    try album.update(db)
-                    let albumTrackIDs = try Int64.fetchAll(db, sql: "SELECT id FROM track WHERE albumId = ?", arguments: [album.id])
-                    for id in albumTrackIDs { try TrackIdentityStore.rebuild(trackId: id, db: db) }
-                }
-                if changed || albumChanged {
-                    try self.refreshSearchIndex(trackID: track.id, db: db)
-                    applied += 1
-                }
-            }
-            return applied
         }
     }
 

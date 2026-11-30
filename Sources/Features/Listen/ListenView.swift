@@ -5,6 +5,9 @@ struct ListenView: View {
     @EnvironmentObject var appState: AppState
     @EnvironmentObject var player: AudioPlayer
     @ObservedObject private var support = SupportDevelopmentStore.shared
+    /// Settings › Support can hide the purely cosmetic badge without giving
+    /// up supporter status. On by default, as it was before the knob existed.
+    @AppStorage("showSupporterHeartOnListen") private var showSupporterHeartOnListen = true
 
     /// Backs the shared `trackDetailSheet` (plan §3.6) — every track tap on
     /// this screen sets this instead of calling `player.play(...)` directly.
@@ -32,7 +35,7 @@ struct ListenView: View {
         .navigationTitle("Listen")
         .largeNavigationTitle()
         .toolbar {
-            if support.isSupporter {
+            if support.isSupporter && showSupporterHeartOnListen {
                 ToolbarItem(placement: .topBarLeading) {
                     supporterBadge
                 }
@@ -68,6 +71,9 @@ struct ListenView: View {
         }
         .font(Typography.caption)
         .foregroundStyle(Palette.accent)
+        // The native toolbar glass hugs its content; without breathing room
+        // it clips the right edge of the word "Supporter".
+        .padding(.horizontal, 8)
         .fixedSize()
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("listen.supporterBadge")

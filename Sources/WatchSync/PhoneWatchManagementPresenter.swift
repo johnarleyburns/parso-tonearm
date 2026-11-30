@@ -99,6 +99,33 @@ public enum PhoneWatchManagementPresenter {
         public var title: String
         public var isInstalled: Bool
         public var activity: ActivityRow?
+        /// The phone-library row when it can be resolved. On My Watch uses it
+        /// for the artist/album line and for the phone artwork thumbnail.
+        public var artworkRow: TrackRow?
+
+        public init(id: String, title: String, isInstalled: Bool, activity: ActivityRow?,
+                    artworkRow: TrackRow? = nil) {
+            self.id = id
+            self.title = title
+            self.isInstalled = isInstalled
+            self.activity = activity
+            self.artworkRow = artworkRow
+        }
+
+        /// "Artist · Album" when either is known; `nil` rather than a
+        /// placeholder caption when neither is.
+        public var artistAndAlbumText: String? {
+            guard let artworkRow else { return nil }
+            var parts: [String] = []
+            if let artist = TrackArtistDisplayPolicy.artistName(for: artworkRow) {
+                parts.append(artist)
+            }
+            if let album = artworkRow.album?.title.trimmingCharacters(in: .whitespacesAndNewlines),
+               !album.isEmpty {
+                parts.append(album)
+            }
+            return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        }
     }
 
     public struct SpaceShortfall: Equatable, Sendable {
@@ -216,9 +243,11 @@ public enum PhoneWatchManagementPresenter {
                                 stalledTrackIDs: Set<String> = [],
                                 chunkProgress: [String: PhoneWatchResumableAudioTransfer.Progress] = [:],
                                 syncHistory: SyncHistory = .init(),
-                                trackTitles: [String: String] = [:]) -> Snapshot {
+                                trackTitles: [String: String] = [:],
+                                trackRows: [String: TrackRow] = [:]) -> Snapshot {
         let installed = Set(manifestEntries.map(\.trackID))
-        let titles = trackTitleIndex(roots: roots).merging(trackTitles) { _, libraryTitle in libraryTitle }
+        var titles = trackTitleIndex(roots: roots).merging(trackTitles) { _, libraryTitle in libraryTitle }
+        for (trackID, row) in trackRows { titles[trackID] = row.track.title }
 
         // Storage
         var storage: Storage?
@@ -314,7 +343,8 @@ public enum PhoneWatchManagementPresenter {
         let selected = installed.union(roots.flatMap(\.desiredTrackIDs))
         snapshot.watchTracks = selected.map { id in
             WatchTrackRow(id: id, title: titles[id] ?? "Track", isInstalled: installed.contains(id),
-                activity: installed.contains(id) ? nil : activity.first { $0.trackID == id })
+                activity: installed.contains(id) ? nil : activity.first { $0.trackID == id },
+                artworkRow: trackRows[id])
         }.sorted { $0.title == $1.title ? $0.id < $1.id : $0.title.localizedStandardCompare($1.title) == .orderedAscending }
         return snapshot
     }

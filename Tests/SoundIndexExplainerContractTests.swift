@@ -16,4 +16,11 @@ import Testing
         let explainer = try #require(view.range(of: "soundIndex.explainer"))
         #expect(scroll.lowerBound < explainer.lowerBound)
     }
+
+    @Test func testSoundIndexDismissesWithABackChevronInsteadOfDone() throws {
+        let view = try source("Sources/Features/Discovery/IndexStatusView.swift")
+        #expect(!view.contains("Button(\"Done\") { dismiss() }"))
+        #expect(view.contains("Image(systemName: \"chevron.left\")"))
+        #expect(view.contains(".accessibilityLabel(\"Back\")"))
+    }
 }

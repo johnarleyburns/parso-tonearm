@@ -35,6 +35,13 @@ enum MyMusicRoute: Equatable, Sendable {
 
 @MainActor
 final class AppState: ObservableObject {
+    /// Stable, non-observing access for context-menu actions. Reading a
+    /// property through `@EnvironmentObject` subscribes the reader to every
+    /// `@Published` change (the watch-transfer tick alone is every few
+    /// seconds), which made long-press menus rebuild while open. Actions and
+    /// menu labels use this reference instead and therefore do not subscribe.
+    static weak var shared: AppState?
+
     let store: LibraryStore
     /// Injectable so `download(rows:)`/`makeOffline(source:)` can be exercised against a stubbed
     /// response in tests instead of making a real network call.
@@ -178,6 +185,7 @@ final class AppState: ObservableObject {
 
     init(store: LibraryStore = .shared) {
         self.store = store
+        Self.shared = self
         if let saved = UserDefaults.standard.object(forKey: Self.lastTabKey) as? Int,
             let restored = AppTab(rawValue: saved)
         {

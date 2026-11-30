@@ -22,6 +22,30 @@ import TonearmWatchProtocol
         #expect(snapshot.watchTracks.first { $0.id == "submitted" }?.activity?.stage == .awaitingInstallation)
     }
 
+    /// Owner request: an installed row shows the real artist and album instead
+    /// of the literal "Installed on Apple Watch" caption, and carries the
+    /// library row so the view can show its phone artwork.
+    @Test func testOnMyWatchRowsCarryArtistAlbumAndArtworkMetadata() {
+        let row = TrackRow(
+            track: Track(id: 7, albumId: 9, sourceId: 1, title: "Kind of Blue",
+                         trackNo: 1, discNo: nil, durationSec: 300, codec: nil,
+                         sampleRate: nil, bitDepthOrBitrate: nil, sortKey: "1",
+                         genre: nil, composer: nil, artistId: 3),
+            album: Album(id: 9, sourceId: 1, title: "Kind of Blue", artist: "Miles Davis",
+                         artistId: 3, albumArtist: "Miles Davis", genre: nil, year: 1959,
+                         artworkId: "art"),
+            source: nil, asset: nil,
+            artist: Artist(id: 3, name: "Miles Davis", sortName: "Davis, Miles"))
+
+        let snapshot = P.snapshot(pairing: .pairedNotReachable,
+            roots: [root("r", tracks: ["7"])], jobs: [], manifestEntries: [entry("7")],
+            watchManifest: nil, now: t0, trackRows: ["7": row])
+
+        let watchRow = snapshot.watchTracks.first { $0.id == "7" }
+        #expect(watchRow?.artworkRow?.id == 7)
+        #expect(watchRow?.artistAndAlbumText == "Miles Davis · Kind of Blue")
+    }
+
     @Test func testPlaylistMembersUseLibraryTitlesInsteadOfGUIDs() {
         let id = "C9FBC56A-1F9B-4775-ABF7-BF92F7374A63"
         let snapshot = P.snapshot(pairing: .pairedNotReachable,

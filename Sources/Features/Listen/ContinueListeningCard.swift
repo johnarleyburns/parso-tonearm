@@ -8,6 +8,9 @@ struct ContinueListeningCard: View {
     let presentation: ContinueListeningPresentation
     let onResume: () -> Void
 
+    /// Exactly 2× the 48pt artwork used by every `ListenShelfCell`.
+    private let artworkSide: CGFloat = 96
+
     private var headline: LocalizedStringKey {
         switch presentation.context {
         case .album: "Continue your album"
@@ -52,7 +55,7 @@ struct ContinueListeningCard: View {
                         seed: presentation.currentTrack.album?.title
                             ?? presentation.currentTrack.track.title,
                         cornerRadius: Metrics.cornerSmall)
-                        .frame(width: 64, height: 64)
+                        .frame(width: artworkSide, height: artworkSide)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(presentation.currentTrack.track.title)
@@ -85,9 +88,11 @@ struct ContinueListeningCard: View {
                         .tint(Palette.accent)
                 }
             }
-            .padding(14)
+            // Deliberately no inset card/glass and no internal padding: the
+            // headline, artwork and progress track share the Listen page's
+            // own 16pt content margin, and the trailing play button/progress
+            // edge line up with each shelf row's "More" text.
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassSurface(cornerRadius: 18)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)

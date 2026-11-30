@@ -198,8 +198,8 @@ enum DiscoveryMigrations {
                 """)
 
         // Track metadata edited (title/artist/genre/etc. via any writer,
-        // including TagEdit): presentation-only invalidation, never
-        // re-embeds audio (plan §4).
+        // including the metadata editor): presentation-only invalidation,
+        // never re-embeds audio (plan §4).
         try db.execute(
             sql: """
                 CREATE TRIGGER discovery_change_track_updated

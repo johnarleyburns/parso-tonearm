@@ -136,25 +136,6 @@ public actor LibraryStore {
         }
     }
 
-    func artistID(for rawName: String, db: Database) throws -> Int64? {
-        guard let name = ArtistNamePolicy.normalize(rawName) else { return nil }
-        if let existing = try Artist.fetchOne(
-            db,
-            sql: "SELECT * FROM artist WHERE name = ? COLLATE NOCASE",
-            arguments: [name]
-        ) {
-            return existing.id
-        }
-        var artist = Artist(
-            id: nil,
-            name: name,
-            sortName: ArtistNamePolicy.sortName(for: name),
-            syncID: UUID().uuidString
-        )
-        try artist.insert(db)
-        return artist.id
-    }
-
     func refreshSearchIndex(trackID: Int64?, db: Database) throws {
         guard let trackID else { return }
         try Self.refreshSearchIndex(trackID: trackID, db: db)

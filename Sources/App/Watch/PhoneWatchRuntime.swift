@@ -504,13 +504,13 @@ final class PhoneWatchRuntime {
         if !connected { connectedSince = nil }
 
         let roots = (try? await downloadStore.roots()) ?? []
-        var trackTitles: [String: String] = [:]
+        var trackRows: [String: TrackRow] = [:]
         for rawID in installedTrackIDs.union(roots.flatMap(\.desiredTrackIDs)).union(jobs.map(\.trackID)) {
             let id = WatchTrackID(rawID)
             let row: TrackRow?
             if let localID = PhoneWatchID.trackRowID(id) { row = try? await store.trackRow(id: localID) }
             else { row = try? await store.trackRow(syncID: id.rawValue) }
-            if let row { trackTitles[rawID] = row.track.title }
+            if let row { trackRows[rawID] = row }
         }
         let fractions = PhoneWatchProtocolAdapter.activeAudioTransferFractions()
         let stalled = await downloadManager.stalledTrackIDs(transferFractions: fractions)
@@ -519,7 +519,7 @@ final class PhoneWatchRuntime {
             roots: roots, jobs: jobs, manifestEntries: entries,
             watchManifest: lastWatchManifest, now: Date(),
             transferFractions: fractions, stalledTrackIDs: stalled,
-            syncHistory: syncHistory, trackTitles: trackTitles)
+            syncHistory: syncHistory, trackRows: trackRows)
 
         onChange?()
     }
