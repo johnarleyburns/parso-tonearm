@@ -120,9 +120,9 @@
     Private lists require your archive.org username and password, stored only in Keychain as above.</li>
     <li><strong>Apple's iTunes Search API</strong> — to look up missing cover art for tracks
     that don't already have embedded artwork.</li>
-    <li><strong>Apple's Speech framework</strong> — only when you start CarPlay voice search.
-    Platterhead prefers on-device recognition when the language supports it; otherwise Apple
-    processes the audio. Platterhead never stores the audio or the transcript.</li>
+    <li><strong>Apple's Speech framework</strong> — only when you start CarPlay voice search,
+    and only with an on-device recognition model. The microphone audio and transcript stay on
+    your iPhone; Platterhead never stores them and never sends them to Apple.</li>
     <li><strong>Any remote library provider you explicitly connect</strong>: Dropbox, Google
     Drive, OneDrive, pCloud, Subsonic/Navidrome, WebDAV, Jellyfin, Plex, or an SMB share. Each
     connection is made directly between your device and that provider — Platterhead is never an
