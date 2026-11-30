@@ -246,6 +246,8 @@ struct SourceDetailView: View {
                     .font(Typography.body).foregroundStyle(Palette.accent)
                     .frame(width: 33, height: 33).glassSurface(cornerRadius: 16.5)
             }
+            .accessibilityLabel("More")
+            .accessibilityIdentifier("source.overflow")
         }
         .padding(.top, 8)
         .artworkImagePicker(isPresented: $showArtworkPicker) { data in

@@ -406,7 +406,6 @@ private struct OnMyWatchMusicView: View {
                             if row.isInstalled, let detail = row.artistAndAlbumText {
                                 Text(detail).font(Typography.caption)
                                     .foregroundStyle(Palette.inkTertiary)
-                                    .lineLimit(1)
                             }
                         }
                         Spacer()
@@ -430,6 +429,11 @@ private struct OnMyWatchMusicView: View {
                 }
                 .padding(.vertical, 4)
                 .accessibilityIdentifier("mymusic.watch.track.\(row.id)")
+                // Swipe actions are not reliably reachable with VoiceOver;
+                // expose the same destructive flow as a named rotor action.
+                .accessibilityAction(named: Text("Remove from Apple Watch")) {
+                    removal = row
+                }
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                     Button(role: .destructive) { removal = row } label: {
                         Label("Delete", systemImage: "trash")

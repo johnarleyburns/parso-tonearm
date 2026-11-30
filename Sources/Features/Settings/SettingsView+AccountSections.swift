@@ -196,6 +196,7 @@ extension SettingsView {
                     Text("Change in iPhone Settings").font(Typography.callout)
                     Spacer()
                     Image(systemName: "arrow.up.right").font(Typography.caption).foregroundStyle(Palette.inkTertiary)
+                        .accessibilityHidden(true)
                 }
                 Text("Platterhead is available in \(names.count) languages. It follows your iPhone’s language, or you can choose a language just for Platterhead in iPhone Settings.")
                     .font(Typography.caption).foregroundStyle(Palette.inkTertiary)

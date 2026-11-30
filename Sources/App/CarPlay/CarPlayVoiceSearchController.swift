@@ -49,6 +49,9 @@ final class CarPlayVoiceSearchController: NSObject {
     private func beginListening() async {
         guard await requestAuthorization() else { return showUnavailable() }
         guard let recognizer, recognizer.isAvailable else { return showUnavailable() }
+        // Privacy: never fall back to Apple's server recognition. The matching
+        // Privacy Policy promise is that microphone audio stays on this iPhone.
+        guard recognizer.supportsOnDeviceRecognition else { return showUnavailable() }
         do {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.record, mode: .measurement, options: [.duckOthers, .allowBluetoothHFP])
@@ -57,6 +60,9 @@ final class CarPlayVoiceSearchController: NSObject {
             let engine = AVAudioEngine()
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
+            // Never use Apple's server recognition: the audio and transcript
+            // stay on this iPhone, matching the Privacy Policy.
+            request.requiresOnDeviceRecognition = true
             Self.installTap(on: engine.inputNode, feeding: request)
             audioEngine = engine
             recognitionTask = Self.startRecognition(recognizer, request: request) { [weak self] phrase in

@@ -1,10 +1,21 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 enum Motion {
     static let standard = Animation.easeInOut(duration: 0.22)
     static let emphasized = Animation.easeInOut(duration: 0.36)
 
     @MainActor static func perform(_ animation: Animation = standard, _ changes: () -> Void) {
+        #if canImport(UIKit)
+        // The `.motion` modifier already honors Reduce Motion; these one-shot
+        // programmatic transitions must honor it too.
+        guard !UIAccessibility.isReduceMotionEnabled else {
+            changes()
+            return
+        }
+        #endif
         withAnimation(animation, changes)
     }
 }

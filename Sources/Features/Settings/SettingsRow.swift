@@ -29,6 +29,7 @@ struct SettingsRow: View {
                     RoundedRectangle(cornerRadius: 9, style: .continuous)
                         .fill(tint.opacity(0.14))
                 }
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(Typography.callout).minimumScaleFactor(0.82)
@@ -53,6 +54,7 @@ struct SettingsRow: View {
                 Image(systemName: trailingIcon)
                     .font(Typography.callout)
                     .foregroundStyle(Palette.inkTertiary)
+                    .accessibilityHidden(true)
             }
         }
     }

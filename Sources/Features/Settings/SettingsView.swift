@@ -213,6 +213,7 @@ struct PrivacyView: View {
                 privacyPoint("No accounts", "There is no sign-in and no server that belongs to Platterhead. Your library, playlists, favorites, play history, custom artwork, and settings stay on this device.")
                 privacyPoint("No ads, no analytics", "No tracking of any kind. OAuth tokens are used only for services you explicitly connect.")
                 privacyPoint("Network contact", "Jamendo for its Creative Commons genre libraries, archive.org for libraries you added by URL (public items, lists, and collections require only the URL; private lists require your archive.org username/password stored locally in Keychain), Apple's iTunes Search for missing cover art, and remote-library providers you add yourself: \(RemoteConnectorCatalog.proDisplayList).")
+                privacyPoint("CarPlay voice search", "CarPlay voice search uses Apple's Speech framework entirely on this device. The microphone audio and transcript never leave your iPhone, and Platterhead never stores them.")
                 privacyPoint("Your files stay yours", "Local music is referenced in place by secure bookmark and never uploaded.")
                 privacyPoint("The cache is temporary", "Streamed audio is kept in an LRU cache so recently played music works offline. It is evicted automatically and can be cleared anytime.")
             }
@@ -237,6 +238,7 @@ struct PrivacyView: View {
     private func privacyPoint(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(Typography.body).foregroundStyle(Palette.accent)
+                .accessibilityAddTraits(.isHeader)
             Text(body).font(Typography.callout).foregroundStyle(Palette.inkSecondary)
         }
     }
@@ -301,6 +303,7 @@ struct ThirdPartyNoticesView: View {
     private func privacyPoint(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(Typography.body).foregroundStyle(Palette.accent)
+                .accessibilityAddTraits(.isHeader)
             Text(body).font(Typography.callout).foregroundStyle(Palette.inkSecondary)
         }
     }

@@ -52980,6 +52980,534 @@
           }
         }
       }
+    },
+    "Add Music to Apple Watch" : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Musik zur Apple Watch hinzufügen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add Music to Apple Watch" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añadir música al Apple Watch" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajouter de la musique à l’Apple Watch" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch に音楽を追加" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicionar música ao Apple Watch" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "将音乐添加到 Apple Watch" } }
+      }
+    },
+    "Add to Watch" : {
+      "comment" : "UI text shown in: Watch Add Music (Sources/Features/MyMusic/WatchAddMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zur Watch hinzufügen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add to Watch" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añadir al reloj" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajouter à la montre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ウォッチに追加" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicionar ao relógio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "添加到手表" } }
+      }
+    },
+    "Appearance" : {
+      "comment" : "UI text shown in: Settings Account Sections (Sources/Features/Settings/SettingsView+AccountSections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Darstellung" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Appearance" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Apariencia" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Apparence" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "外観" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aparência" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "外观" } }
+      }
+    },
+    "Appearance, Privacy Policy, license and version" : {
+      "comment" : "UI text shown in: Settings Account Sections (Sources/Features/Settings/SettingsView+AccountSections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Darstellung, Datenschutzrichtlinie, Lizenz und Version" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Appearance, Privacy Policy, license and version" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Apariencia, política de privacidad, licencia y versión" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Apparence, politique de confidentialité, licence et version" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "外観、プライバシーポリシー、ライセンス、バージョン" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aparência, Política de Privacidade, licença e versão" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "外观、隐私政策、许可证和版本" } }
+      }
+    },
+    "Apple Watch & Sync" : {
+      "comment" : "UI text shown in: Settings Watch (Sources/Features/Settings/WatchSettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch & Synchronisierung" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Watch & Sync" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch y sincronización" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch et synchronisation" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch と同期" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch e sincronização" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch 与同步" } }
+      }
+    },
+    "Cached audio size and eviction" : {
+      "comment" : "UI text shown in: Settings (Sources/Features/Settings/SettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Größe des Audio-Caches und Löschverhalten" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cached audio size and eviction" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Tamaño de la caché de audio y eliminación" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Taille du cache audio et suppression" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声キャッシュのサイズと削除" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Tamanho do cache de áudio e remoção" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音频缓存大小与清除" } }
+      }
+    },
+    "Cancel its pending transfer and remove it from every selected watch collection. Your iPhone copy is kept." : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Bricht die ausstehende Übertragung ab und entfernt den Titel aus allen ausgewählten Watch-Sammlungen. Deine iPhone-Kopie bleibt erhalten." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel its pending transfer and remove it from every selected watch collection. Your iPhone copy is kept." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Cancela su transferencia pendiente y lo elimina de todas las colecciones seleccionadas del reloj. Tu copia del iPhone se conserva." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Annule son transfert en attente et le retire de toutes les collections sélectionnées de la montre. Votre copie iPhone est conservée." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "保留中の転送をキャンセルし、選択したすべてのウォッチコレクションから削除します。iPhone のコピーは残ります。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Cancela a transferência pendente e remove a faixa de todas as coleções selecionadas do relógio. Sua cópia no iPhone é mantida." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "取消其待处理的传输，并从所选的所有手表集合中移除。iPhone 上的副本会保留。" } }
+      }
+    },
+    "CarPlay voice search" : {
+      "comment" : "UI text shown in: Privacy Policy (Sources/Features/Settings/SettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "CarPlay-Sprachsuche" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CarPlay voice search" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Búsqueda por voz en CarPlay" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Recherche vocale CarPlay" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "CarPlay の音声検索" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Busca por voz no CarPlay" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "CarPlay 语音搜索" } }
+      }
+    },
+    "Check Downloaded Cloud Tracks" : {
+      "comment" : "UI text shown in: Settings Account Sections (Sources/Features/Settings/SettingsView+AccountSections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Heruntergeladene Cloud-Titel prüfen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check Downloaded Cloud Tracks" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Comprobar pistas descargadas de la nube" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Vérifier les titres cloud téléchargés" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロード済みのクラウド曲を確認" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Verificar faixas da nuvem baixadas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "检查已下载的云端曲目" } }
+      }
+    },
+    "Clear" : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Leeren" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Clear" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Borrar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Effacer" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "クリア" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Limpar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "清除" } }
+      }
+    },
+    "Clear Jump Back In?" : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "„Weiterhören“ leeren?" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Clear Jump Back In?" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "¿Borrar Retomar?" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Effacer « Reprendre l’écoute » ?" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "「再び聴く」をクリアしますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Limpar \"Retomar\"?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "清除“继续聆听”？" } }
+      }
+    },
+    "Download to watch?" : {
+      "comment" : "UI text shown in: Watch Add Music (Sources/Features/MyMusic/WatchAddMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Auf die Watch laden?" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Download to watch?" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "¿Descargar al reloj?" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Télécharger sur la montre ?" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ウォッチにダウンロードしますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixar para o relógio?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "下载到手表？" } }
+      }
+    },
+    "Downloads, connection and sync" : {
+      "comment" : "UI text shown in: Settings Library Sections (Sources/Features/Settings/SettingsView+LibrarySections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Downloads, Verbindung und Synchronisierung" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Downloads, connection and sync" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargas, conexión y sincronización" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargements, connexion et synchronisation" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロード、接続、同期" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Downloads, conexão e sincronização" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "下载、连接与同步" } }
+      }
+    },
+    "Downloads, repairs and custom artwork" : {
+      "comment" : "UI text shown in: Settings (Sources/Features/Settings/SettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Downloads, Reparaturen und eigene Cover" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Downloads, repairs and custom artwork" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargas, reparaciones y carátulas personalizadas" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargements, réparations et pochettes personnalisées" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロード、修復、カスタムアートワーク" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Downloads, reparos e capas personalizadas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "下载、修复和自定义封面" } }
+      }
+    },
+    "Follows your iPhone or choose a language for Platterhead" : {
+      "comment" : "UI text shown in: Settings (Sources/Features/Settings/SettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Folgt deinem iPhone – oder wähle eine Sprache nur für Platterhead" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Follows your iPhone or choose a language for Platterhead" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sigue tu iPhone o elige un idioma para Platterhead" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Suit votre iPhone ou choisissez une langue pour Platterhead" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone に合わせるか、Platterhead 専用の言語を選択できます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Segue o seu iPhone ou escolha um idioma para o Platterhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "跟随你的 iPhone，或为 Platterhead 单独选择语言" } }
+      }
+    },
+    "Jamendo Key" : {
+      "comment" : "UI text shown in: Settings (Sources/Features/Settings)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo-Schlüssel" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Jamendo Key" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Clave de Jamendo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Clé Jamendo" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo キー" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Chave da Jamendo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo 密钥" } }
+      }
+    },
+    "License" : {
+      "comment" : "UI text shown in: Settings Account Sections (Sources/Features/Settings/SettingsView+AccountSections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Lizenz" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "License" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Licencia" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Licence" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ライセンス" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Licença" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "许可证" } }
+      }
+    },
+    "Listening, crossfade and Siri" : {
+      "comment" : "UI text shown in: Settings Library Sections (Sources/Features/Settings/SettingsView+LibrarySections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wiedergabe, Überblendung und Siri" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Listening, crossfade and Siri" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproducción, fundido cruzado y Siri" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lecture, fondu enchaîné et Siri" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "再生、クロスフェード、Siri" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Reprodução, crossfade e Siri" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "播放、交叉淡入淡出与 Siri" } }
+      }
+    },
+    "Music comes from this iPhone. Download tracks or playlists from My Music or Now Playing." : {
+      "comment" : "UI text shown in: Settings Watch (Sources/Features/Settings/WatchSettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Musik stammt von diesem iPhone. Lade Titel oder Playlists über „Meine Musik“ oder „Wiedergabe“ herunter." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Music comes from this iPhone. Download tracks or playlists from My Music or Now Playing." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La música proviene de este iPhone. Descarga pistas o listas desde Mi música o Reproducción." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La musique provient de cet iPhone. Téléchargez des titres ou des playlists depuis Ma musique ou Lecture en cours." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音楽はこの iPhone から取り込まれます。マイミュージックまたは再生画面から曲やプレイリストをダウンロードしてください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A música vem deste iPhone. Baixe faixas ou playlists em Minhas músicas ou Reprodução." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音乐来自这台 iPhone。可从“我的音乐”或“正在播放”下载曲目或播放列表。" } }
+      }
+    },
+    "No accounts of ours · no ads · no analytics · talks only to archive.org (URL only for public; Keychain for private lists), Apple artwork search, and libraries you explicitly connect" : {
+      "comment" : "UI text shown in: Settings Account Sections (Sources/Features/Settings/SettingsView+AccountSections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Keine Konten bei uns · keine Werbung · keine Analyse · kontaktiert nur archive.org (nur URL für öffentliche Listen; Keychain für private Listen), die Apple-Coversuche und Bibliotheken, die du selbst verbindest" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No accounts of ours · no ads · no analytics · talks only to archive.org (URL only for public; Keychain for private lists), Apple artwork search, and libraries you explicitly connect" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sin cuentas nuestras · sin anuncios · sin analíticas · solo contacta archive.org (URL para listas públicas; Keychain para privadas), la búsqueda de carátulas de Apple y las bibliotecas que conectes" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun compte chez nous · aucune publicité · aucune analyse · contacte uniquement archive.org (URL seule pour les listes publiques ; Keychain pour les listes privées), la recherche de pochettes d’Apple et les bibliothèques que vous connectez" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "当社のアカウントなし・広告なし・解析なし・archive.org（公開リストは URL のみ、非公開リストは Keychain）、Apple のアートワーク検索、あなたが接続したライブラリのみと通信します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sem contas nossas · sem anúncios · sem análises · fala apenas com o archive.org (somente URL para listas públicas; Keychain para listas privadas), a busca de capas da Apple e as bibliotecas que você conectar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "没有我们的账户 · 无广告 · 无分析 · 仅连接 archive.org（公开列表仅需网址；私有列表使用钥匙串）、Apple 封面搜索以及你主动连接的媒体库" } }
+      }
+    },
+    "On My Watch" : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Auf meiner Watch" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "On My Watch" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "En mi reloj" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sur ma montre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ウォッチ内" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "No meu relógio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "我的手表上" } }
+      }
+    },
+    "Privacy Policy" : {
+      "comment" : "UI text shown in: Settings (Sources/Features/Settings)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Datenschutzrichtlinie" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy Policy" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Política de privacidad" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Politique de confidentialité" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "プライバシーポリシー" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Política de Privacidade" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "隐私政策" } }
+      }
+    },
+    "Read the full policy" : {
+      "comment" : "UI text shown in: Settings Account Sections (Sources/Features/Settings/SettingsView+AccountSections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Vollständige Richtlinie lesen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Read the full policy" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Leer la política completa" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lire la politique complète" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ポリシー全文を読む" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Ler a política completa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "阅读完整政策" } }
+      }
+    },
+    "Removal requested; waiting for the watch report." : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Entfernung angefordert; warte auf den Watch-Bericht." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Removal requested; waiting for the watch report." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Eliminación solicitada; esperando el informe del reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Suppression demandée ; en attente du rapport de la montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "削除を要求しました。ウォッチのレポートを待っています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Remoção solicitada; aguardando o relatório do relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已请求移除；正在等待手表报告。" } }
+      }
+    },
+    "Remove from Apple Watch?" : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Von der Apple Watch entfernen?" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remove from Apple Watch?" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "¿Eliminar del Apple Watch?" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Retirer de l’Apple Watch ?" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch から削除しますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Remover do Apple Watch?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "从 Apple Watch 移除？" } }
+      }
+    },
+    "Scheduled for Apple Watch" : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Für Apple Watch geplant" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Scheduled for Apple Watch" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Programado para el Apple Watch" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Prévu pour l’Apple Watch" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch 用に予定" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Programado para o Apple Watch" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已安排到 Apple Watch" } }
+      }
+    },
+    "Show supporter heart on Listen" : {
+      "comment" : "UI text shown in: Settings Support (Sources/Features/Settings/SupportDevelopmentCard.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Supporter-Herz in „Hören“ anzeigen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show supporter heart on Listen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrar corazón de colaborador en Escuchar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Afficher le cœur de soutien dans Écouter" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "「聴く」にサポーターのハートを表示" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrar coração de apoiador em Ouvir" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "在“聆听”中显示支持者爱心" } }
+      }
+    },
+    "Show the heart and Supporter badge on the Listen tab" : {
+      "comment" : "UI text shown in: Settings Support (Sources/Features/Settings/SupportDevelopmentCard.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Herz und Unterstützer-Abzeichen im Tab „Hören“ anzeigen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show the heart and Supporter badge on the Listen tab" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrar el corazón y la insignia de colaborador en la pestaña Escuchar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Afficher le cœur et le badge Soutien dans l’onglet Écouter" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "「聴く」タブにハートとサポーターバッジを表示します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrar o coração e o selo de apoiador na aba Ouvir" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "在“聆听”标签中显示爱心和支持者徽章" } }
+      }
+    },
+    "Sync" : {
+      "comment" : "UI text shown in: Settings Watch (Sources/Features/Settings/WatchSettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchronisieren" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronizar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchroniser" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "同期" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronizar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "同步" } }
+      }
+    },
+    "Sync now" : {
+      "comment" : "UI text shown in: Settings Watch (Sources/Features/Settings/WatchSettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Jetzt synchronisieren" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync now" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronizar ahora" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchroniser maintenant" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "今すぐ同期" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronizar agora" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "立即同步" } }
+      }
+    },
+    "Sync updates your watch's music list and status. Audio files transfer separately; submitted files count as downloaded only after installation." : {
+      "comment" : "UI text shown in: Settings Watch (Sources/Features/Settings/WatchSettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Synchronisierung aktualisiert Musikliste und Status deiner Watch. Audiodateien werden separat übertragen; gesendete Dateien gelten erst nach der Installation als heruntergeladen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync updates your watch's music list and status. Audio files transfer separately; submitted files count as downloaded only after installation." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La sincronización actualiza la lista de música y el estado del reloj. Los archivos de audio se transfieren por separado; los archivos enviados cuentan como descargados solo tras la instalación." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La synchronisation met à jour la liste de musique et l’état de votre montre. Les fichiers audio sont transférés séparément ; les fichiers envoyés ne comptent comme téléchargés qu’après l’installation." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "同期はウォッチの音楽リストと状態を更新します。音声ファイルは別途転送され、送信済みファイルはインストール後にのみダウンロード済みとして扱われます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A sincronização atualiza a lista de músicas e o status do relógio. Os arquivos de áudio são transferidos separadamente; arquivos enviados só contam como baixados após a instalação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "同步会更新手表的音乐列表和状态。音频文件单独传输；已发送的文件只有在安装后才算作已下载。" } }
+      }
+    },
+    "Thanks for supporting Platterhead" : {
+      "comment" : "UI text shown in: Settings Support (Sources/Features/Settings/SupportDevelopmentCard.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Danke, dass du Platterhead unterstützt" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thanks for supporting Platterhead" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Gracias por apoyar a Platterhead" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Merci de soutenir Platterhead" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead を支援していただきありがとうございます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Obrigado por apoiar o Platterhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "感谢支持 Platterhead" } }
+      }
+    },
+    "The App Store couldn't load the contribution. Tap to try again." : {
+      "comment" : "UI text shown in: Support Store (Sources/Support/SupportDevelopmentStore.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der App Store konnte den Beitrag nicht laden. Tippe, um es erneut zu versuchen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The App Store couldn't load the contribution. Tap to try again." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El App Store no pudo cargar la contribución. Toca para intentarlo de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’App Store n’a pas pu charger la contribution. Touchez pour réessayer." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "App Store から支援を読み込めませんでした。タップして再試行してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A App Store não conseguiu carregar a contribuição. Toque para tentar novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "App Store 无法加载此资助。轻点重试。" } }
+      }
+    },
+    "The App Store couldn't verify the purchase. Nothing was unlocked." : {
+      "comment" : "UI text shown in: Support Store (Sources/Support/SupportDevelopmentStore.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der App Store konnte den Kauf nicht verifizieren. Es wurde nichts freigeschaltet." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The App Store couldn't verify the purchase. Nothing was unlocked." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El App Store no pudo verificar la compra. No se desbloqueó nada." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’App Store n’a pas pu vérifier l’achat. Rien n’a été débloqué." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "App Store が購入を確認できませんでした。何も解除されていません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A App Store não conseguiu verificar a compra. Nada foi desbloqueado." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "App Store 无法验证购买。未解锁任何内容。" } }
+      }
+    },
+    "The contribution did not complete. Please try again." : {
+      "comment" : "UI text shown in: Support Store (Sources/Support/SupportDevelopmentStore.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der Beitrag wurde nicht abgeschlossen. Bitte versuche es erneut." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The contribution did not complete. Please try again." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La contribución no se completó. Inténtalo de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La contribution n’a pas abouti. Veuillez réessayer." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "支援は完了しませんでした。もう一度お試しください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A contribuição não foi concluída. Tente novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "资助未完成。请重试。" } }
+      }
+    },
+    "The contribution isn't available from the App Store right now." : {
+      "comment" : "UI text shown in: Support Store (Sources/Support/SupportDevelopmentStore.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der Beitrag ist derzeit nicht im App Store verfügbar." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The contribution isn't available from the App Store right now." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La contribución no está disponible en el App Store en este momento." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La contribution n’est pas disponible sur l’App Store pour le moment." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "現在、App Store でこの支援を利用できません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A contribuição não está disponível na App Store no momento." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "目前无法从 App Store 获取此资助。" } }
+      }
+    },
+    "This also resets Listening Stats — play counts, streaks, Top 10s, and Year in Review. This cannot be undone." : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dadurch werden auch die Hörstatistiken zurückgesetzt – Wiedergaben, Serien, Top 10 und der Jahresrückblick. Dies kann nicht rückgängig gemacht werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This also resets Listening Stats — play counts, streaks, Top 10s, and Year in Review. This cannot be undone." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esto también restablece las estadísticas de escucha: reproducciones, rachas, mejores 10 y resumen del año. No se puede deshacer." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cela réinitialise aussi les statistiques d’écoute : écoutes, séries, tops 10 et bilan annuel. Action irréversible." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "再生統計（再生回数、連続日数、トップ10、年間レビュー）もリセットされます。元に戻せません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Isso também redefine as estatísticas de audição: reproduções, sequências, top 10 e resumo do ano. Não pode ser desfeito." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "这也会重置聆听统计——播放次数、连续天数、前 10 名和年度回顾。此操作无法撤销。" } }
+      }
+    },
+    "Version" : {
+      "comment" : "UI text shown in: Settings Account Sections (Sources/Features/Settings/SettingsView+AccountSections.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Version" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Versión" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Version" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "バージョン" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Versão" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "版本" } }
+      }
+    },
+    "Yes, download" : {
+      "comment" : "UI text shown in: Watch Add Music (Sources/Features/MyMusic/WatchAddMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ja, laden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yes, download" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sí, descargar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Oui, télécharger" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "はい、ダウンロード" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sim, baixar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "是，下载" } }
+      }
+    },
+    "You can download any track to your watch and listen offline, it is recommended you turn OFF bluetooth and connect both watch and phone to the same wifi for best syncing of tracks from the phone to the watch" : {
+      "comment" : "UI text shown in: My Music (Sources/Features/MyMusic/MyMusicView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Du kannst jeden Titel auf deine Apple Watch laden und offline hören. Es wird empfohlen, Bluetooth AUSZUSCHALTEN und Watch und iPhone mit demselben WLAN zu verbinden, damit Titel am besten vom iPhone auf die Watch übertragen werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You can download any track to your watch and listen offline, it is recommended you turn OFF bluetooth and connect both watch and phone to the same wifi for best syncing of tracks from the phone to the watch" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Puedes descargar cualquier pista a tu Apple Watch y escucharla sin conexión. Se recomienda DESACTIVAR Bluetooth y conectar el reloj y el iPhone a la misma wifi para sincronizar mejor las pistas del iPhone al reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Vous pouvez télécharger n’importe quel titre sur votre Apple Watch et l’écouter hors ligne. Il est recommandé de DÉSACTIVER le Bluetooth et de connecter la montre et l’iPhone au même Wi-Fi pour une meilleure synchronisation des titres de l’iPhone vers la montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "どの曲でも Apple Watch にダウンロードしてオフラインで聴けます。iPhone からウォッチへの同期を最適化するには、Bluetooth をオフにし、ウォッチと iPhone を同じ Wi-Fi に接続することをおすすめします。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Você pode baixar qualquer faixa para o seu Apple Watch e ouvi-la offline. Recomendamos DESLIGAR o Bluetooth e conectar o relógio e o iPhone à mesma rede Wi-Fi para sincronizar melhor as faixas do iPhone para o relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "你可以将任意曲目下载到 Apple Watch 并离线收听。建议关闭蓝牙，并让手表和 iPhone 连接同一 Wi-Fi，以便更好地将曲目从 iPhone 同步到手表。" } }
+      }
+    },
+    "You have the Supporter badge" : {
+      "comment" : "UI text shown in: Settings Support (Sources/Features/Settings/SupportDevelopmentCard.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Du hast das Unterstützer-Abzeichen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You have the Supporter badge" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Tienes la insignia de colaborador" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Vous avez le badge Soutien" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サポーターバッジがあります" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Você tem o selo de apoiador" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "你已拥有支持者徽章" } }
+      }
+    },
+    "Your contribution is pending approval." : {
+      "comment" : "UI text shown in: Support Store (Sources/Support/SupportDevelopmentStore.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dein Beitrag wartet auf Genehmigung." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your contribution is pending approval." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Tu contribución está pendiente de aprobación." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Votre contribution est en attente d’approbation." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "支援は承認待ちです。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sua contribuição está aguardando aprovação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "你的资助正在等待批准。" } }
+      }
+    },
+    "A one-time, optional %@ — every feature is already free" : {
+      "comment" : "UI text shown in: Settings Support (Sources/Features/Settings/SupportDevelopmentCard.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Einmalig und optional: %@ – alle Funktionen sind bereits kostenlos" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "A one-time, optional %@ — every feature is already free" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Pago único y opcional: %@ — todas las funciones ya son gratuitas" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Paiement unique et facultatif : %@ — toutes les fonctions sont déjà gratuites" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "1 回限りの任意の %@ — すべての機能はすでに無料です" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pagamento único e opcional: %@ — todos os recursos já são gratuitos" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "一次性可选 %@——所有功能均已免费" } }
+      }
+    },
+    "CarPlay voice search uses Apple's Speech framework entirely on this device. The microphone audio and transcript never leave your iPhone, and Platterhead never stores them." : {
+      "comment" : "UI text shown in: Privacy Policy (Sources/Features/Settings/SettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Sprachsuche in CarPlay verwendet Apples Speech-Framework vollständig auf diesem Gerät. Mikrofon-Audio und Transkript verlassen dein iPhone nie, und Platterhead speichert sie nicht." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CarPlay voice search uses Apple's Speech framework entirely on this device. The microphone audio and transcript never leave your iPhone, and Platterhead never stores them." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La búsqueda por voz en CarPlay usa el marco Speech de Apple completamente en este dispositivo. El audio del micrófono y la transcripción nunca salen de tu iPhone, y Platterhead nunca los almacena." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La recherche vocale dans CarPlay utilise entièrement le framework Speech d’Apple sur cet appareil. L’audio du microphone et la transcription ne quittent jamais votre iPhone, et Platterhead ne les conserve jamais." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "CarPlay の音声検索は Apple の Speech フレームワークをこのデバイス上だけで使用します。マイクの音声と書き起こしが iPhone の外に出ることはなく、Platterhead はそれらを保存しません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A busca por voz no CarPlay usa o framework Speech da Apple inteiramente neste dispositivo. O áudio do microfone e a transcrição nunca saem do seu iPhone, e o Platterhead nunca os armazena." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "CarPlay 语音搜索完全在此设备上使用 Apple 的 Speech 框架。麦克风音频和转录文本绝不会离开你的 iPhone，Platterhead 也不会存储它们。" } }
+      }
     }
   },
   "version" : "1.0"
