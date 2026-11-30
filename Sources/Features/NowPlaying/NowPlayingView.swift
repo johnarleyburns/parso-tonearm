@@ -99,6 +99,7 @@ struct NowPlayingView: View {
         // specifically to a tap on "<", so a swipe-triggered pop still syncs `showNowPlaying`
         // exactly as before).
         .navigationBarBackButtonHidden(true)
+        .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 actionsMenu

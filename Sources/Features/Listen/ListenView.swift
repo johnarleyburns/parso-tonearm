@@ -45,6 +45,8 @@ struct ListenView: View {
                     .redacted(reason: appState.didLoadLibraryOnce ? [] : .placeholder)
                 creativeCommonsTop40
             }
+            .frame(maxWidth: 860, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16)
             .padding(.top, 16)
             .padding(.bottom, 160)

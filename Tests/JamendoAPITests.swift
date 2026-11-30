@@ -181,6 +181,27 @@ private func envelope(_ ids: [String]) -> String {
         #expect(tracks.count == 40)
     }
 
+    @Test func testTopTracksRetriesATransientEmptyChart() async throws {
+        let api = makeAPI()
+        JamendoStubProtocol.bodySequence = [envelope([]), envelope(["1", "2"])]
+        let tracks = try await api.topTracks(limit: 2)
+        #expect(tracks.map(\.id) == ["1", "2"])
+        #expect(JamendoStubProtocol.requests.count == 2,
+                "an empty success envelope is the known transient Jamendo flake")
+    }
+
+    @Test func testTopTracksFallsBackToAllTimeChart() async throws {
+        let api = makeAPI()
+        // Monthly empty for all retries; the fallback total chart has rows.
+        JamendoStubProtocol.bodySequence = [
+            envelope([]), envelope([]), envelope([]), envelope(["1"]),
+        ]
+        let tracks = try await api.topTracks(limit: 1)
+        let last = try #require(JamendoStubProtocol.requests.last?.url)
+        #expect(tracks.map(\.id) == ["1"])
+        #expect(last.absoluteString.contains("order=popularity_total"))
+    }
+
     @Test func testTopTracksRejectsAnEmptyClientID() async throws {
         JamendoStubProtocol.requests = []
         let api = JamendoAPI(clientID: "")

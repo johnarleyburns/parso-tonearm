@@ -617,14 +617,38 @@ public struct JamendoAPI: Sendable {
         guard !clientID.isEmpty else { throw JamendoGenreError.notConfigured }
         let pageLimit = min(max(1, limit), Self.maxPageLimit)
 
+        // The same confirmed-live transient-empty flake that affects tag and
+        // id lookups also hits the unfiltered chart endpoint, so retry an empty
+        // success envelope. If the monthly chart is genuinely empty, fall back
+        // to the all-time chart rather than showing an error.
+        var lastError: Error?
+        for order in ["popularity_month", "popularity_total"] {
+            for attempt in 0...maxEmptyFirstPageRetries {
+                do {
+                    let tracks = try await fetchTopTracksPage(order: order, limit: pageLimit)
+                    if !tracks.isEmpty { return tracks }
+                } catch {
+                    lastError = error
+                }
+                if attempt < maxEmptyFirstPageRetries {
+                    try await Task.sleep(for: .milliseconds(400))
+                }
+            }
+        }
+        if let lastError { throw lastError }
+        return []
+    }
+
+    private func fetchTopTracksPage(order: String, limit: Int) async throws -> [JamendoTrack] {
         var components = URLComponents(
             url: baseURL.appendingPathComponent("tracks"),
             resolvingAgainstBaseURL: false)
         components?.queryItems = [
             URLQueryItem(name: "client_id", value: clientID),
             URLQueryItem(name: "format", value: "json"),
-            URLQueryItem(name: "order", value: "popularity_month"),
-            URLQueryItem(name: "limit", value: String(pageLimit)),
+            URLQueryItem(name: "order", value: order),
+            URLQueryItem(name: "limit", value: String(limit)),
+            URLQueryItem(name: "fullcount", value: "true"),
             URLQueryItem(name: "include", value: "musicinfo"),
             URLQueryItem(name: "audioformat", value: "mp32"),
             URLQueryItem(name: "audiodlformat", value: "mp32"),
