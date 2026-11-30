@@ -426,37 +426,40 @@ final class MutableTestClock: @unchecked Sendable {
             jobIds.append(job.id)
         }
 
+        let anonymousID = jobIds[0]
+        let explainedID = jobIds[1]
+        let failedID = jobIds[2]
         try await queue.write { db in
             try db.execute(
                 sql: "UPDATE discovery_index_job SET state='unsupported', "
                     + "musicalAnalysisStageState='unsupported', attemptCount=3, "
                     + "errorCode=NULL, errorMessage=NULL WHERE id=?",
-                arguments: [jobIds[0]])
+                arguments: [anonymousID])
             try db.execute(
                 sql: "UPDATE discovery_index_job SET state='unsupported', "
                     + "musicalAnalysisStageState='unsupported', attemptCount=3, "
                     + "errorCode='unsupportedFormat', errorMessage='no audio track' WHERE id=?",
-                arguments: [jobIds[1]])
+                arguments: [explainedID])
             try db.execute(
                 sql: "UPDATE discovery_index_job SET state='failed', attemptCount=5, "
                     + "errorCode='decodeFailed', errorMessage='boom' WHERE id=?",
-                arguments: [jobIds[2]])
+                arguments: [failedID])
         }
 
         let requeued = try await repo.requeueUnsupportedWithoutReason(pipelineVersion: 1)
         #expect(requeued == 1, "only the anonymous unsupported job needs a second look")
 
-        let retried = try await repo.job(id: jobIds[0])!
+        let retried = try await repo.job(id: anonymousID)!
         #expect(retried.state == .queued)
         #expect(retried.musicalAnalysisStageState == .pending)
         #expect(retried.attemptCount == 0)
         #expect(retried.errorCode == nil)
 
-        let explained = try await repo.job(id: jobIds[1])!
+        let explained = try await repo.job(id: explainedID)!
         #expect(explained.state == .unsupported)
         #expect(explained.errorCode == "unsupportedFormat")
 
-        let failed = try await repo.job(id: jobIds[2])!
+        let failed = try await repo.job(id: failedID)!
         #expect(failed.state == .failed)
 
         // A second launch must not requeue anything again.
