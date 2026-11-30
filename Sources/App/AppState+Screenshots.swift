@@ -24,9 +24,7 @@ extension AppState {
 
         let ids = builtIn.compactMap(\.track.id)
         for index in 0..<14 {
-            if let id = ids[index % ids.count] {
-                try? await store.recordPlay(trackId: id)
-            }
+            try? await store.recordPlay(trackId: ids[index % ids.count])
         }
         for row in builtIn.prefix(2) {
             await toggleFavorite(row)
