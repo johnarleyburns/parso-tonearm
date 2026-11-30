@@ -17,7 +17,7 @@ import Testing
         let hint = "You can download any track to your watch and listen offline, it is recommended you turn OFF bluetooth and connect both watch and phone to the same wifi for best syncing of tracks from the phone to the watch"
         #expect(music.contains(hint))
         let hintRange = try #require(music.range(of: hint))
-        let firstRowRange = try #require(music.range(of: "ForEach(appState.watchManagement.watchTracks)"))
+        let firstRowRange = try #require(music.range(of: "ForEach(appState.watchManagement.watchTracks"))
         #expect(hintRange.lowerBound < firstRowRange.lowerBound,
                 "the guidance belongs above every On My Watch row")
     }
