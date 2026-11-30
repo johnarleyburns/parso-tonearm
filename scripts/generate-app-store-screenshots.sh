@@ -10,6 +10,8 @@
 #   -PlatterheadScreenshotSettings 1
 #   -PlatterheadScreenshotCreativeCommons 1
 #   -PlatterheadScreenshotSupportPurchase 1
+#   -PlatterheadScreenshotSupporter 1
+#   -PlatterheadScreenshotResetSupporter 1
 #
 # Each invocation runs ONE simulator only. Run iPhone and iPad as separate CI
 # jobs; running multiple simulators on one standard runner can crash the
@@ -120,7 +122,7 @@ xcrun simctl install "$udid" "$app"
 launch() {
   local delay="$1"; shift
   xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
-  xcrun simctl launch "$udid" guru.parso.tonearm "$@" >/dev/null
+  xcrun simctl launch "$udid" guru.parso.tonearm "$@" -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
   sleep "$delay"
 }
 
@@ -144,28 +146,28 @@ if [ ! -f "$marker" ]; then
 fi
 sleep 3
 
-launch 12 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen
+launch 12 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSupporter 1
 capture "listen"
 
-launch 6 -PlatterheadScreenshotInitialTab myMusic
+launch 6 -PlatterheadScreenshotInitialTab myMusic -PlatterheadScreenshotSupporter 1
 capture "my-music"
 
-launch 6 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query"
+launch 6 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query" -PlatterheadScreenshotSupporter 1
 capture "find"
 
-launch 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1
+launch 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
 capture "find-creative-commons"
 
-launch 7 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotNowPlaying 1
+launch 7 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotNowPlaying 1 -PlatterheadScreenshotSupporter 1
 capture "now-playing"
 
-launch 6 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1
+launch 6 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotResetSupporter 1
 capture "settings"
 
 if [ "$mode" = "iphone" ]; then
   # StoreKit test configuration is wired into the Debug scheme, so this opens
   # the real purchase sheet for the one optional contribution.
-  launch 8 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1
+  launch 8 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1 -PlatterheadScreenshotResetSupporter 1
   capture "support-purchase"
 fi
 

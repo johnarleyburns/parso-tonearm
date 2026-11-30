@@ -46,6 +46,13 @@ import Testing
         #expect(myMusic.contains("AmbientLibraryPolicy.visibleRows(appState.recentlyPlayed)"))
         #expect(myMusic.contains("AmbientLibraryPolicy.visibleRows(appState.favoriteRows)"))
 
+        let playlists = try String(
+            contentsOf: root.appendingPathComponent("Sources/Features/Playlists/PlaylistsView.swift"),
+            encoding: .utf8)
+        #expect(!playlists.contains("playlist.ambient"),
+                "the old Ambient playlist row is replaced by the Ambient tab")
+        #expect(!playlists.contains("AmbientPlaylistView()"))
+
         let library = try String(
             contentsOf: root.appendingPathComponent("Sources/Features/Library/LibraryView.swift"),
             encoding: .utf8)

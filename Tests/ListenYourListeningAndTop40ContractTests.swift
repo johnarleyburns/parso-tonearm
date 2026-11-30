@@ -105,7 +105,8 @@ import Testing
         for flag in ["-PlatterheadScreenshotSeed", "-PlatterheadScreenshotInitialTab",
                      "-PlatterheadScreenshotSearch", "-PlatterheadScreenshotNowPlaying",
                      "-PlatterheadScreenshotSettings", "-PlatterheadScreenshotCreativeCommons",
-                     "-PlatterheadScreenshotSupportPurchase"] {
+                     "-PlatterheadScreenshotSupportPurchase", "-PlatterheadScreenshotSupporter",
+                     "-PlatterheadScreenshotResetSupporter", "-PlatterheadScreenshotSkipQueueRestore"] {
             #expect(automation.contains(flag), "missing \(flag)")
         }
         let script = try source("scripts/generate-app-store-screenshots.sh")
@@ -118,6 +119,11 @@ import Testing
                 "each mode clears only its own previous captures")
         #expect(script.contains("support-purchase"),
                 "the phone set needs an attempted-purchase screenshot")
+        #expect(script.contains("-PlatterheadScreenshotSupporter 1"))
+        #expect(script.contains("-PlatterheadScreenshotResetSupporter 1"))
+        #expect(script.contains("-PlatterheadScreenshotSkipQueueRestore 1"))
+        let appStateSource = try source("Sources/App/AppState.swift")
+        #expect(appStateSource.contains("ScreenshotAutomation.skipQueueRestoreRequested"))
         let settings = try source("Sources/Features/Settings/SettingsView.swift")
         #expect(settings.contains("ScreenshotAutomation.supportPurchaseRequested"))
         #expect(settings.contains("support.purchase()"))

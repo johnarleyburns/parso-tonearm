@@ -63,17 +63,6 @@ struct PlaylistsView: View {
                     // included, into one accessibility element with one
                     // identifier — which is what XCUITest's single-match
                     // identifier lookup needs.
-                    ZStack(alignment: .leading) {
-                        NavigationLink(value: "ambient") { EmptyView() }.opacity(0)
-                        NavigationRow(icon: "leaf.fill",
-                                      title: String(localized: "Ambient"),
-                                      subtitle: String(localized: "Built-in nature sounds for focus, relaxation, or sleep"))
-                    }
-                        .accessibilityElement(children: .combine)
-                        .accessibilityIdentifier("playlist.ambient")
-                        .listRowInsets(EdgeInsets(top: 0, leading: 18, bottom: 0, trailing: 18))
-                        .listRowBackground(Color.clear)
-
                     ForEach(sortedPlaylists) { playlist in
                         ZStack(alignment: .leading) {
                             NavigationLink(value: playlist) { EmptyView() }.opacity(0)
@@ -139,9 +128,6 @@ struct PlaylistsView: View {
             .onAppear { pinnedIds = PinnedPlaylistsStore.pinnedIds() }
             .navigationDestination(for: Playlist.self) { playlist in
                 PlaylistDetailView(playlist: playlist)
-            }
-            .navigationDestination(for: String.self) { value in
-                if value == "ambient" { AmbientPlaylistView() }
             }
             .hiddenNavigationBar(when: ownsNavigationStack)
             .renamePlaylistAlert(
@@ -504,7 +490,7 @@ struct NavigationRow: View {
         // child (icon/title/subtitle/chevron) exposes its own element, all
         // carrying whatever `.accessibilityIdentifier` the caller applies to
         // the row as a whole — which broke the UI smoke test ("Multiple
-        // matching elements found for identifier 'playlist.ambient'").
+        // matching elements found for a caller-applied row identifier).
         .accessibilityElement(children: .combine)
     }
 }

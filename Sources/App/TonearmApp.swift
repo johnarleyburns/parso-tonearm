@@ -34,6 +34,12 @@ struct TonearmApp: App {
         if ScreenshotAutomation.seedLibraryRequested {
             UserDefaults.standard.set(true, forKey: "didOnboard")
         }
+        if ScreenshotAutomation.resetSupporterRequested {
+            UserDefaults.standard.removeObject(forKey: "supporter.isSupporter")
+        }
+        if ScreenshotAutomation.supporterRequested {
+            UserDefaults.standard.set(true, forKey: "supporter.isSupporter")
+        }
         #endif
         // Everything is free — no Pro entitlement, no paywall (see
         // docs/plans/unified-my-music-transition-lab-status.md §11). The one

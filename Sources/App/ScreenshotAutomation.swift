@@ -28,6 +28,22 @@ enum ScreenshotAutomation {
         value(for: "-PlatterheadScreenshotSupportPurchase") != nil
     }
 
+    static var supporterRequested: Bool {
+        value(for: "-PlatterheadScreenshotSupporter") != nil
+    }
+
+    static var resetSupporterRequested: Bool {
+        value(for: "-PlatterheadScreenshotResetSupporter") != nil
+    }
+
+    /// Screenshot launches must not restore the previous capture's queue:
+    /// a stale, partially-cached Jamendo row otherwise raises a failure toast
+    /// over the very screen being captured. Seed launches still start their
+    /// own queue explicitly.
+    static var skipQueueRestoreRequested: Bool {
+        value(for: "-PlatterheadScreenshotSkipQueueRestore") != nil
+    }
+
     static var initialTab: AppTab? {
         switch value(for: "-PlatterheadScreenshotInitialTab")?.lowercased() {
         case "listen": return .listen

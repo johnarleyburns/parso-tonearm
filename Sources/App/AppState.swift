@@ -230,7 +230,13 @@ final class AppState: ObservableObject {
         await seedBuiltInLibraryContentIfNeeded()
         await ArtworkService.shared.migrateCacheIfNeeded()
         applySettingsToPlayer()
+        #if DEBUG
+        if !ScreenshotAutomation.skipQueueRestoreRequested {
+            await AudioPlayer.shared.restorePersistedQueue()
+        }
+        #else
         await AudioPlayer.shared.restorePersistedQueue()
+        #endif
         await reload()
         Task { [weak self] in await self?.backfillLocalContentFingerprintsOnce() }
         await AudioCache.shared.garbageCollectStalePartials()
