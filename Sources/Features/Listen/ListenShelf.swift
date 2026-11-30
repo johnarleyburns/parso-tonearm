@@ -1,5 +1,8 @@
 import SwiftUI
 import TonearmCore
+#if os(iOS)
+import UIKit
+#endif
 
 /// One shelf entry: small artwork plus exactly two lines of text.
 struct ListenShelfItem: Identifiable {
@@ -31,25 +34,49 @@ struct ListenShelfSection: View {
                     .accessibilityIdentifier("\(identifier).more")
             }
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                LazyHGrid(
-                    rows: Array(
-                        repeating: GridItem(.fixed(48), spacing: 8),
-                        count: max(1, rowCount)),
-                    spacing: 12
+            if usesTwoColumns {
+                LazyVGrid(
+                    columns: [
+                        GridItem(.flexible(), spacing: 12),
+                        GridItem(.flexible(), spacing: 12),
+                    ],
+                    alignment: .leading,
+                    spacing: 8
                 ) {
-                    ForEach(items) { item in
+                    ForEach(Array(items.prefix(max(2, rowCount * 2)))) { item in
                         ListenShelfCell(item: item)
-                            .containerRelativeFrame(.horizontal)
                             .accessibilityIdentifier("\(identifier).item.\(item.id)")
                     }
                 }
-                .scrollTargetLayout()
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHGrid(
+                        rows: Array(
+                            repeating: GridItem(.fixed(48), spacing: 8),
+                            count: max(1, rowCount)),
+                        spacing: 12
+                    ) {
+                        ForEach(items) { item in
+                            ListenShelfCell(item: item)
+                                .containerRelativeFrame(.horizontal)
+                                .accessibilityIdentifier("\(identifier).item.\(item.id)")
+                        }
+                    }
+                    .scrollTargetLayout()
+                }
+                .scrollTargetBehavior(.viewAligned)
             }
-            .scrollTargetBehavior(.viewAligned)
         }
         .padding(.bottom, 20)
         .accessibilityIdentifier(identifier)
+    }
+
+    private var usesTwoColumns: Bool {
+        #if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .pad
+        #else
+        false
+        #endif
     }
 }
 

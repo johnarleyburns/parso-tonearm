@@ -562,34 +562,35 @@ public struct JamendoAPI: Sendable {
 
     /// Looks up specific tracks by Jamendo id (the curated starter blends, and —
     /// `JamendoLocatorRefresh.configured`'s `refresh` closure — every already-imported Jamendo
-    /// track's play-time stream-URL refresh). Order is the API's, so callers reorder by the ids
-    /// they asked for.
+    /// track's play-time stream-URL refresh). Results are returned in request order.
     ///
-    /// Real report: "Find -> Genre" Jamendo tracks (already imported, not the live browse
-    /// screen) wouldn't play at all. Root cause: `JamendoLocatorResolver.refreshURL` treats ANY
-    /// failure from this lookup — including a merely empty/partial result — as immediately fatal
-    /// (`JamendoResolveError.refreshFailed`), with no retry of its own. This lookup is subject to
-    /// the exact same confirmed-live upstream flake as `tracks(tag:offset:limit:)` (an identical
-    /// request answering a well-formed `success` envelope with zero/partial rows, then full rows
-    /// moments later) — a *single* track-ID lookup landing on that flake meant every play attempt
-    /// failed permanently, with nothing above this layer able to recover. Retry here, same as the
-    /// tag lookup, rather than relying on a higher layer that was never built to retry this.
+    /// The documented `/tracks?id=` filter currently answers a successful envelope with zero
+    /// rows for real app keys, so this uses the working `/artists/tracks?track_id=` endpoint
+    /// first, retrying its known transient-empty flake, and only then tries the legacy filter.
     public func tracks(ids: [String]) async throws -> [JamendoTrack] {
         guard !clientID.isEmpty else { throw JamendoGenreError.notConfigured }
         guard !ids.isEmpty else { return [] }
-        var envelope = try await fetchByIDs(ids)
-        var attempt = 0
-        while Set(envelope.results.map(\.id)).intersection(ids).isEmpty, attempt < maxEmptyFirstPageRetries {
-            attempt += 1
-            try await Task.sleep(for: .milliseconds(400))
-            envelope = try await fetchByIDs(ids)
+        var lastError: Error?
+        for attempt in 0...maxEmptyFirstPageRetries {
+            do {
+                let resolved = try await chartTrackDetails(ids: ids)
+                if !resolved.isEmpty { return resolved }
+            } catch {
+                lastError = error
+            }
+            if attempt < maxEmptyFirstPageRetries {
+                try await Task.sleep(for: .milliseconds(400))
+            }
         }
-        let matching = Set(envelope.results.map(\.id)).intersection(ids).count
-        if envelope.results.isEmpty || matching < ids.count {
-            Logger(subsystem: "guru.parso.platterhead", category: "jamendo").info(
-                "Jamendo id lookup: requested \(ids.count, privacy: .public), returned \(envelope.results.count, privacy: .public), matching \(matching, privacy: .public), status \(envelope.headers.status, privacy: .public), code \(envelope.headers.code, privacy: .public)")
+        // Legacy fallback for a future where /artists/tracks changes. The
+        // top-level id filter is the broken path today, so this is last.
+        if let legacy = try? await fetchByIDs(ids) {
+            let requested = Set(ids)
+            let matching = legacy.results.filter { requested.contains($0.id) }
+            if !matching.isEmpty { return matching }
         }
-        return envelope.results
+        if let lastError { throw lastError }
+        return []
     }
 
     private func fetchByIDs(_ ids: [String]) async throws -> JamendoEnvelope {

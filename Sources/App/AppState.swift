@@ -127,6 +127,9 @@ final class AppState: ObservableObject {
     @Published var pendingAlbumFilter: Int64?
     /// Scope to land on after a Listen shelf's "More…"; consumed by MyMusicView.
     @Published var pendingMyMusicRoute: MyMusicRoute?
+    /// One-shot route from Listen's Top 40 "More…" into Find's Creative
+    /// Commons scope, always reset to All genres and an empty query.
+    @Published var pendingFindCreativeCommons = false
     @Published var downloadRevision = 0
     /// Bumped (coalesced) when off-actor phone-download lookups land, so rows re-read the cache.
     @Published var phoneDownloadResolvedTick = 0
@@ -337,6 +340,13 @@ final class AppState: ObservableObject {
     func openMyMusic(_ route: MyMusicRoute) {
         pendingMyMusicRoute = route
         tab = .myMusic
+    }
+
+    /// Listen's Top 40 "More…": open Find on the full Creative Commons chart,
+    /// All genres, no text query.
+    func openFindCreativeCommons() {
+        pendingFindCreativeCommons = true
+        tab = .find
     }
 
     func applySettingsToPlayer() {

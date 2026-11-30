@@ -30,31 +30,29 @@ extension AppState {
         builtIn = allTracks.filter { $0.asset?.kind == .builtIn }
 
         let ids = builtIn.compactMap(\.track.id)
-        for index in 0..<14 {
-            try? await store.recordPlay(trackId: ids[index % ids.count])
-        }
-        for row in builtIn.prefix(2) {
-            await toggleFavorite(row)
-        }
 
         let jamendoIDs = await seedScreenshotJamendoTracks()
         await reload()
         let jamendoRows = allTracks.filter {
             $0.track.id.map(jamendoIDs.contains) ?? false
         }
-        for row in jamendoRows {
-            guard let id = row.track.id else { continue }
-            for _ in 0..<3 { try? await store.recordPlay(trackId: id) }
-        }
-        if let firstJamendo = jamendoRows.first {
-            await toggleFavorite(firstJamendo)
+        if jamendoRows.isEmpty {
+            // Offline fallback only: still give the screenshot some real
+            // history rather than an empty Listen page. Online runs always
+            // prefer the live Creative Commons tracks.
+            for index in 0..<10 {
+                try? await store.recordPlay(trackId: ids[index % ids.count])
+            }
+        } else {
+            for row in jamendoRows {
+                guard let id = row.track.id else { continue }
+                for _ in 0..<5 { try? await store.recordPlay(trackId: id) }
+            }
+            for row in jamendoRows.prefix(2) {
+                await toggleFavorite(row)
+            }
         }
 
-        if (try? await store.allPlaylists())?.isEmpty != false {
-            _ = try? await store.createManualPlaylist(
-                title: "Ambient Collection",
-                trackIds: ids)
-        }
         if !jamendoIDs.isEmpty {
             _ = try? await store.createManualPlaylist(
                 title: "Creative Commons Picks",

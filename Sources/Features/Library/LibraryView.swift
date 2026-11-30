@@ -1,6 +1,9 @@
 import SwiftUI
 import TonearmCore
 import TonearmDiscovery
+#if os(iOS)
+import UIKit
+#endif
 
 struct LibraryView: View {
     static let contentAreaMinHeight: CGFloat = 320
@@ -50,6 +53,16 @@ struct LibraryView: View {
         nonmutating set {
             if let externalMode { externalMode.wrappedValue = newValue } else { internalMode = newValue }
         }
+    }
+
+    /// Owner request: iPad gets two columns for Songs/Albums/Artists (and
+    /// Find's local results) regardless of split-view width.
+    private var usesTwoColumns: Bool {
+        #if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .pad
+        #else
+        false
+        #endif
     }
 
     private var renderToken: LibraryRenderToken {
@@ -148,9 +161,30 @@ struct LibraryView: View {
                                                   trailing: "\(section.entries.count)")
                                         .id(section.indexTitle)
                                         .padding(.top, 6)
-                                    ForEach(section.entries) { entry in
-                                        entryRow(entry, playbackRows: renderedPlaybackRows)
-                                        Divider().overlay(Palette.hairline)
+                                    if usesTwoColumns {
+                                        LazyVGrid(
+                                            columns: [
+                                                GridItem(.flexible(), spacing: 12),
+                                                GridItem(.flexible(), spacing: 12),
+                                            ],
+                                            alignment: .leading,
+                                            spacing: 6
+                                        ) {
+                                            ForEach(section.entries) { entry in
+                                                entryRow(entry, playbackRows: renderedPlaybackRows)
+                                                    .padding(.vertical, 4)
+                                                    .padding(.horizontal, 6)
+                                                    .background(
+                                                        Palette.surface.opacity(0.55),
+                                                        in: RoundedRectangle(cornerRadius: 10))
+                                            }
+                                        }
+                                        .padding(.bottom, 4)
+                                    } else {
+                                        ForEach(section.entries) { entry in
+                                            entryRow(entry, playbackRows: renderedPlaybackRows)
+                                            Divider().overlay(Palette.hairline)
+                                        }
                                     }
                                 }
                             }
@@ -177,7 +211,8 @@ struct LibraryView: View {
             await appState.runSearch()
         }
         .task(id: renderToken) {
-            let source = searchRows ?? (appState.searchText.isEmpty ? appState.allTracks : appState.searchResults)
+            let source = AmbientLibraryPolicy.visibleRows(
+                searchRows ?? (appState.searchText.isEmpty ? appState.allTracks : appState.searchResults))
             let info = appState.musicalInfo
             let selectedMode = mode
             let selectedFilter = filter
@@ -395,18 +430,29 @@ private struct LibraryGroupDetailView: View {
                         .padding(.top, 3)
                 }
                 cta.padding(.top, 14).padding(.bottom, 12)
-                ForEach(Array(entry.rows.enumerated()), id: \.element.id) { idx, row in
-                    Button {
-                        Task {
-                            let fresh = await appState.freshenedQueueStart(entry.rows, startAt: idx)
-                            player.play(tracks: fresh, startAt: idx, source: .library)
+                if usesTwoColumns {
+                    LazyVGrid(
+                        columns: [
+                            GridItem(.flexible(), spacing: 12),
+                            GridItem(.flexible(), spacing: 12),
+                        ],
+                        alignment: .leading,
+                        spacing: 6
+                    ) {
+                        ForEach(Array(entry.rows.enumerated()), id: \.element.id) { idx, row in
+                            detailTrackButton(row, index: idx)
+                                .padding(.vertical, 4)
+                                .padding(.horizontal, 6)
+                                .background(
+                                    Palette.surface.opacity(0.55),
+                                    in: RoundedRectangle(cornerRadius: 10))
                         }
-                    } label: {
-                        TrackRowView(row: row, showArtwork: true)
                     }
-                    .buttonStyle(.plain)
-                    .trackContextMenu(row)
-                    Divider().overlay(Palette.hairline)
+                } else {
+                    ForEach(Array(entry.rows.enumerated()), id: \.element.id) { idx, row in
+                        detailTrackButton(row, index: idx)
+                        Divider().overlay(Palette.hairline)
+                    }
                 }
             }
             .padding(.horizontal, 18)
@@ -436,6 +482,27 @@ private struct LibraryGroupDetailView: View {
                 dismiss()
             }
         }
+    }
+
+    private func detailTrackButton(_ row: TrackRow, index: Int) -> some View {
+        Button {
+            Task {
+                let fresh = await appState.freshenedQueueStart(entry.rows, startAt: index)
+                player.play(tracks: fresh, startAt: index, source: .library)
+            }
+        } label: {
+            TrackRowView(row: row, showArtwork: true)
+        }
+        .buttonStyle(.plain)
+        .trackContextMenu(row)
+    }
+
+    private var usesTwoColumns: Bool {
+        #if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .pad
+        #else
+        false
+        #endif
     }
 
     private var navRow: some View {

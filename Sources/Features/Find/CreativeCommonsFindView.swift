@@ -1,5 +1,9 @@
+import Foundation
 import SwiftUI
 import TonearmCore
+#if os(iOS)
+import UIKit
+#endif
 
 /// Find's inline Creative Commons scope. It searches Jamendo's catalogue when
 /// the text-search endpoint is healthy, and falls back to the current chart
@@ -100,21 +104,53 @@ struct CreativeCommonsFindView: View {
                 .padding(24)
         case .loaded:
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(nodes.enumerated()), id: \.element.id) { index, node in
-                        Button { Task { await play(at: index) } } label: {
-                            CreativeCommonsTrackRow(node: node)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("find.creativeCommons.track.\(node.id)")
-                        Divider().overlay(Palette.hairline)
+                if usesTwoColumns {
+                    LazyVGrid(
+                        columns: [
+                            GridItem(.flexible(), spacing: 12),
+                            GridItem(.flexible(), spacing: 12),
+                        ],
+                        alignment: .leading,
+                        spacing: 6
+                    ) {
+                        resultButtons
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 160)
+                } else {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        resultButtons
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 160)
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 160)
             }
             .accessibilityIdentifier("find.creativeCommons.results")
         }
+    }
+
+    @ViewBuilder
+    private var resultButtons: some View {
+        ForEach(Array(nodes.enumerated()), id: \.element.id) { index, node in
+            let isLoading = player.isLoadingCurrentTrack
+                && player.currentTrack?.asset?.remoteNodeID == node.id
+            Button { Task { await play(at: index) } } label: {
+                CreativeCommonsTrackRow(node: node, isLoading: isLoading)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("find.creativeCommons.track.\(node.id)")
+            if !usesTwoColumns {
+                Divider().overlay(Palette.hairline)
+            }
+        }
+    }
+
+    private var usesTwoColumns: Bool {
+        #if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .pad
+        #else
+        false
+        #endif
     }
 
     private func reload() async {
@@ -247,6 +283,7 @@ struct CreativeCommonsFindView: View {
 
 private struct CreativeCommonsTrackRow: View {
     let node: RemoteNode
+    let isLoading: Bool
 
     var body: some View {
         HStack(spacing: 10) {
@@ -265,10 +302,17 @@ private struct CreativeCommonsTrackRow: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 8)
-            Image(systemName: "play.circle.fill")
-                .font(Typography.headline)
-                .foregroundStyle(Palette.accent)
-                .accessibilityHidden(true)
+            if isLoading {
+                ProgressView()
+                    .controlSize(.small)
+                    .tint(Palette.accent)
+                    .accessibilityLabel("Starting track")
+            } else {
+                Image(systemName: "play.circle.fill")
+                    .font(Typography.headline)
+                    .foregroundStyle(Palette.accent)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.vertical, 8)
         .contentShape(Rectangle())
@@ -328,21 +372,31 @@ private struct CreativeCommonsGenrePicker: View {
                 .accessibilityIdentifier("find.creativeCommons.genre.\(parent.path)")
         }
         ForEach(nodes) { node in
-            if node.children.isEmpty {
-                Button {
-                    select(node)
-                } label: {
-                    HStack {
-                        Text(node.name)
-                        Spacer()
-                        if selected?.path == node.path { Image(systemName: "checkmark") }
-                    }
+            Button {
+                select(node)
+            } label: {
+                HStack {
+                    Text(node.name)
+                    Spacer()
+                    if selected?.path == node.path { Image(systemName: "checkmark") }
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("find.creativeCommons.genre.\(node.path)")
-            } else {
-                NavigationLink(node.name, value: node)
-                    .accessibilityIdentifier("find.creativeCommons.genre.\(node.path)")
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("find.creativeCommons.genre.\(node.path)")
+
+            if !node.children.isEmpty {
+                NavigationLink(value: node) {
+                    HStack {
+                        Text("Subgenres")
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(Typography.caption)
+                    }
+                    .font(Typography.caption)
+                    .foregroundStyle(Palette.accent)
+                }
+                .accessibilityIdentifier("find.creativeCommons.genre.\(node.path).subgenres")
             }
         }
     }

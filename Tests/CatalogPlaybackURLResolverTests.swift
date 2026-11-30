@@ -69,6 +69,17 @@ private final class Calls: @unchecked Sendable {
         #expect(store.row(key)?.cachedURL == fresh.absoluteString)
     }
 
+    @Test func testCachedURLLookupReturnsThePersistedLocatorWithoutRefreshing() async throws {
+        let store = FakeCatalog()
+        store.add(jamendoID: "99123", cached: stale)
+        let calls = Calls()
+        let row = Self.row(kind: .jamendoGenre, nodeID: "99123", url: fresh.absoluteString)
+        let cached = await resolver(store, calls).cachedURL(for: row)
+        #expect(cached == stale)
+        #expect(calls.refreshIDs.isEmpty)
+        #expect(calls.lookupCount == 1)
+    }
+
     @Test func testOrdinaryNonJamendoRowBypassesCatalogResolver() async throws {
         let store = FakeCatalog()
         let calls = Calls()

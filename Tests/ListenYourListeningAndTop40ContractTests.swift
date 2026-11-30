@@ -19,9 +19,12 @@ import Testing
                 "Your Listening must be above Continue your album/queue")
         #expect(listen.contains("TypewriterText(text: yourListeningText)"))
         #expect(listen.contains("SectionHeader(title: \"Your Listening\")"))
-        #expect(listen.contains(".lineLimit(2)"))
+        #expect(listen.contains(".font(Typography.caption)"))
+        #expect(listen.contains(".lineLimit(4)"))
         #expect(listen.contains("showFullYourListening"))
-        #expect(listen.contains(".alert(\"Your Listening\", isPresented: $showFullYourListening)"))
+        #expect(listen.contains("YourListeningFullTextSheet"))
+        #expect(listen.contains(".sheet(isPresented: $showFullYourListening)"))
+        #expect(!listen.contains(".alert(\"Your Listening\""))
         #expect(!listen.contains("yourListeningText = fallback"),
                 "the fallback must not be shown and then replaced by the model result")
         #expect(listen.contains("guard appState.didLoadLibraryOnce else { return }"))
@@ -42,7 +45,7 @@ import Testing
         let composer = try source("Sources/Domain/YourListeningSummary.swift")
         #expect(composer.contains("Libraries button above"))
         #expect(composer.contains("Creative Commons Top 40 below"))
-        #expect(composer.contains("at most two short sentences"))
+        #expect(composer.contains("at most four short sentences"))
         let appState = try source("Sources/App/AppState.swift")
         #expect(appState.contains("weeklyListening = derived.1"))
     }
@@ -55,6 +58,17 @@ import Testing
                 "Creative Commons Top 40 belongs below Listening Stats")
         #expect(listen.contains("SectionHeader(title: \"Creative Commons Top 40\")"))
         #expect(listen.contains("JamendoTopTracksStore.shared.snapshot"))
+        #expect(listen.contains("topTracks.prefix(5)"),
+                "Listen only previews five Top 40 rows")
+        #expect(listen.contains("listen.top40.more"))
+        #expect(listen.contains("appState.openFindCreativeCommons()"))
+        let appState = try source("Sources/App/AppState.swift")
+        #expect(appState.contains("pendingFindCreativeCommons"))
+        #expect(appState.contains("func openFindCreativeCommons()"))
+        let find = try source("Sources/Features/Find/FindView.swift")
+        #expect(find.contains("appState.pendingFindCreativeCommons = false"))
+        #expect(find.contains("creativeCommonsSession = UUID()"),
+                "More must reset the Creative Commons browser to All genres")
 
         let store = try source("Sources/Remote/JamendoTopTracksStore.swift")
         #expect(store.contains("inSameDayAs"))
@@ -90,7 +104,8 @@ import Testing
         let automation = try source("Sources/App/ScreenshotAutomation.swift")
         for flag in ["-PlatterheadScreenshotSeed", "-PlatterheadScreenshotInitialTab",
                      "-PlatterheadScreenshotSearch", "-PlatterheadScreenshotNowPlaying",
-                     "-PlatterheadScreenshotSettings", "-PlatterheadScreenshotCreativeCommons"] {
+                     "-PlatterheadScreenshotSettings", "-PlatterheadScreenshotCreativeCommons",
+                     "-PlatterheadScreenshotSupportPurchase"] {
             #expect(automation.contains(flag), "missing \(flag)")
         }
         let script = try source("scripts/generate-app-store-screenshots.sh")
@@ -101,6 +116,11 @@ import Testing
                 "captures belong in the sister directory, outside the repository")
         #expect(script.contains("\"$mode-*.png\""),
                 "each mode clears only its own previous captures")
+        #expect(script.contains("support-purchase"),
+                "the phone set needs an attempted-purchase screenshot")
+        let settings = try source("Sources/Features/Settings/SettingsView.swift")
+        #expect(settings.contains("ScreenshotAutomation.supportPurchaseRequested"))
+        #expect(settings.contains("support.purchase()"))
         let workflow = try source(".github/workflows/app-store-screenshots.yml")
         #expect(workflow.contains("modes=[\"iphone\",\"ipad\"]"))
         #expect(workflow.contains("screenshots-${{ matrix.mode }}"))

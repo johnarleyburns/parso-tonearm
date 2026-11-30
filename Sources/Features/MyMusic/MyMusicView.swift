@@ -48,6 +48,7 @@ struct MyMusicView: View {
         case artists = "Artists"
         case albums = "Albums"
         case songs = "Songs"
+        case ambient = "Ambient"
         case genres = "Genres"
         case unlabeled = "Unlabeled"
         var id: String { rawValue }
@@ -58,6 +59,7 @@ struct MyMusicView: View {
             case .artists: "Artists"
             case .albums: "Albums"
             case .songs: "Songs"
+            case .ambient: "Ambient"
             case .genres: "Genres"
             case .unlabeled: "Unlabeled"
             #if os(iOS)
@@ -74,6 +76,7 @@ struct MyMusicView: View {
             case .artists: return .artists
             case .albums: return .albums
             case .songs: return .songs
+            case .ambient: return nil
             case .genres: return .genres
             case .unlabeled: return nil
             #if os(iOS)
@@ -122,20 +125,26 @@ struct MyMusicView: View {
                             .accessibilityIdentifier("mymusic.content.playlists")
                     case .jumpBackIn:
                         MyMusicTrackCollection(
-                            rows: appState.recentlyPlayed,
+                            rows: AmbientLibraryPolicy.visibleRows(appState.recentlyPlayed),
                             emptyMessage: "Your recently played music will appear here.",
                             identifier: "mymusic.content.jumpBackIn",
                             clearAction: { showClearRecentConfirm = true },
                             showRemoveFromJumpBackIn: true)
                     case .favorites:
                         MyMusicTrackCollection(
-                            rows: appState.favoriteRows,
+                            rows: AmbientLibraryPolicy.visibleRows(appState.favoriteRows),
                             emptyMessage: "Your favorite music will appear here.",
                             identifier: "mymusic.content.favorites",
                             showNeverRecommend: true)
+                    case .ambient:
+                        MyMusicTrackCollection(
+                            rows: AmbientLibraryPolicy.ambientRows(appState.allTracks),
+                            emptyMessage: "The built-in ambient sounds will appear here.",
+                            identifier: "mymusic.content.ambient")
                     case .unlabeled:
                         MyMusicTrackCollection(
-                            rows: UnlabeledTrackPolicy.rows(from: appState.allTracks),
+                            rows: AmbientLibraryPolicy.visibleRows(
+                                UnlabeledTrackPolicy.rows(from: appState.allTracks)),
                             emptyMessage: "Tracks missing an artist or album will appear here. Long-press one to edit it.",
                             identifier: "mymusic.content.unlabeled")
                     case .artists, .albums, .songs, .genres:
@@ -384,7 +393,9 @@ private struct OnMyWatchMusicView: View {
                      : "No audio reported on your watch or scheduled for transfer.")
                     .foregroundStyle(Palette.inkSecondary)
             }
-            ForEach(appState.watchManagement.watchTracks) { row in
+            ForEach(appState.watchManagement.watchTracks.filter {
+                $0.artworkRow.map { !AmbientLibraryPolicy.isAmbient($0) } ?? true
+            }) { row in
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(spacing: 10) {
                         if let artworkRow = row.artworkRow,

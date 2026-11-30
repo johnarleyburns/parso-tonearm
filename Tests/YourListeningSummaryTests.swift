@@ -28,7 +28,7 @@ import Testing
         #expect(text.count <= YourListeningSummaryComposer.maximumLength)
     }
 
-    @Test func testPromptStaysWithinTwoSentencesAndNeverInventsData() {
+    @Test func testPromptAllowsFourSentencesAndNeverNamesTheUserPlatterhead() {
         let prompt = YourListeningSummaryComposer.prompt(
             for: YourListeningContext(
                 playCount: 3,
@@ -37,18 +37,21 @@ import Testing
                 topArtists: ["Artist"],
                 topTracks: ["Song"],
                 hasLibrary: true))
-        #expect(prompt.contains("at most two short sentences"))
+        #expect(prompt.contains("at most four short sentences"))
         #expect(prompt.contains("Never invent"))
         #expect(prompt.contains("Artist"))
         #expect(prompt.contains("Song"))
+        #expect(!prompt.contains("Platterhead"))
     }
 
-    @Test func testSanitizerStripsMarkdownAndCapsLength() {
+    @Test func testSanitizerStripsMarkdownWithoutTruncatingTheDialogText() {
         let long = String(repeating: "word ", count: 100)
         let cleaned = YourListeningSummaryComposer.sanitized("## **Bold**\n\n`code` \(long)")
         #expect(!cleaned.contains("*"))
         #expect(!cleaned.contains("#"))
         #expect(!cleaned.contains("\n"))
-        #expect(cleaned.count <= YourListeningSummaryComposer.maximumLength)
+        #expect(cleaned.count > YourListeningSummaryComposer.maximumLength,
+                "the full-text dialog must receive all of the generated text")
+        #expect(cleaned.hasSuffix("word"))
     }
 }

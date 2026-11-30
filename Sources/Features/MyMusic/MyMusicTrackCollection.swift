@@ -1,5 +1,8 @@
 import SwiftUI
 import TonearmCore
+#if os(iOS)
+import UIKit
+#endif
 
 /// A flat track list used by My Music's Jump Back In and Favorites scopes.
 /// They are real My Music destinations now, not duplicated Listen shelves.
@@ -31,22 +34,27 @@ struct MyMusicTrackCollection: View {
                         .foregroundStyle(Palette.inkTertiary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.top, 12)
+                } else if usesTwoColumns {
+                    LazyVGrid(
+                        columns: [
+                            GridItem(.flexible(), spacing: 12),
+                            GridItem(.flexible(), spacing: 12),
+                        ],
+                        alignment: .leading,
+                        spacing: 6
+                    ) {
+                        ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                            trackButton(row, index: index)
+                                .padding(.vertical, 4)
+                                .padding(.horizontal, 6)
+                                .background(
+                                    Palette.surface.opacity(0.55),
+                                    in: RoundedRectangle(cornerRadius: 10))
+                        }
+                    }
                 } else {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                        Button {
-                            Task {
-                                guard let appState = AppState.shared else { return }
-                                let fresh = await appState.freshenedQueueStart(rows, startAt: index)
-                                AudioPlayer.shared.play(tracks: fresh, startAt: index, source: .library)
-                            }
-                        } label: {
-                            TrackRowView(row: row, showArtwork: true)
-                        }
-                        .buttonStyle(.plain)
-                        .trackContextMenu(
-                            row,
-                            showRemoveFromJumpBackIn: showRemoveFromJumpBackIn,
-                            showNeverRecommend: showNeverRecommend)
+                        trackButton(row, index: index)
                         Divider().overlay(Palette.hairline)
                     }
                 }
@@ -55,5 +63,30 @@ struct MyMusicTrackCollection: View {
             .padding(.bottom, 160)
         }
         .accessibilityIdentifier(identifier)
+    }
+
+    private func trackButton(_ row: TrackRow, index: Int) -> some View {
+        Button {
+            Task {
+                guard let appState = AppState.shared else { return }
+                let fresh = await appState.freshenedQueueStart(rows, startAt: index)
+                AudioPlayer.shared.play(tracks: fresh, startAt: index, source: .library)
+            }
+        } label: {
+            TrackRowView(row: row, showArtwork: true)
+        }
+        .buttonStyle(.plain)
+        .trackContextMenu(
+            row,
+            showRemoveFromJumpBackIn: showRemoveFromJumpBackIn,
+            showNeverRecommend: showNeverRecommend)
+    }
+
+    private var usesTwoColumns: Bool {
+        #if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .pad
+        #else
+        false
+        #endif
     }
 }

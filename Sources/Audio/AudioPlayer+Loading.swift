@@ -125,6 +125,7 @@ extension AudioPlayer {
             pendingRestoreSeek = nil
         }
         cancelCatalogPlaybackLoad()
+        isLoadingCurrentTrack = false
         let generation = catalogPlaybackLoadGeneration
         // Loading any item ends the terminal boundary (waiting or exhausted).
         if keepPlayingBoundaryState != .idle { resetKeepPlayingBoundary() }
@@ -152,6 +153,7 @@ extension AudioPlayer {
                 return
             }
             stopOutgoingItemForAsyncResolve(newDuration: row.track.durationSec ?? 0)
+            isLoadingCurrentTrack = true
             startOrdinaryJamendoLoad(OrdinaryJamendoLoad(row: row, asset: asset, occurrence: occurrence,
                                                          generation: generation, retried: false),
                                      autoplay: autoplay)
@@ -165,6 +167,7 @@ extension AudioPlayer {
             // stored URL is stale and their auth headers are never persisted. Re-resolve through the
             // owning provider before every load, whatever UI path started playback.
             stopOutgoingItemForAsyncResolve(newDuration: row.track.durationSec ?? 0)
+            isLoadingCurrentTrack = true
             catalogPlaybackAutoplay = autoplay
             catalogPlaybackLoadTask?.cancel()
             catalogPlaybackLoadTask = Task { @MainActor [weak self] in
@@ -198,19 +201,34 @@ extension AudioPlayer {
         opusPreparationTask?.cancel()
         opusPreparationTask = nil
         ordinaryJamendoLoad = nil
+        isLoadingCurrentTrack = false
     }
 
     /// Resolves the durable `jamendo:<id>` locator off the render path, then builds the item with the
     /// fresh URL only if the exact occurrence/generation is still current.
     private func startOrdinaryJamendoLoad(_ load: OrdinaryJamendoLoad, autoplay: Bool) {
         ordinaryJamendoLoad = load
+        isLoadingCurrentTrack = true
         catalogPlaybackAutoplay = autoplay
         catalogPlaybackLoadTask?.cancel()
         let resolver = catalogPlaybackURLResolver
         catalogPlaybackLoadTask = Task { @MainActor [weak self] in
+            guard let self else { return }
             do {
+                if let cached = await resolver.cachedURL(for: load.row),
+                   let cachedLocal = self.cachedPlaybackURL(cached) {
+                    guard !Task.isCancelled,
+                          self.catalogPlaybackLoadGeneration == load.generation,
+                          self.queueOccurrences.indices.contains(self.index),
+                          self.queueOccurrences[self.index] == load.occurrence else { return }
+                    var transient = load.asset
+                    transient.remoteURL = cachedLocal.absoluteString
+                    self.finishOrdinaryLoad(
+                        row: load.row, asset: transient,
+                        autoplay: self.catalogPlaybackAutoplay)
+                    return
+                }
                 let resolved = try await resolver.resolve(row: load.row)
-                guard let self else { return }
                 guard !Task.isCancelled,
                       self.catalogPlaybackLoadGeneration == load.generation,
                       self.queueOccurrences.indices.contains(self.index),
@@ -221,7 +239,7 @@ extension AudioPlayer {
             } catch is CancellationError {
                 return
             } catch {
-                guard let self, !Task.isCancelled,
+                guard !Task.isCancelled,
                       self.catalogPlaybackLoadGeneration == load.generation else { return }
                 self.failRemotePlayback(.jamendoLocatorUnavailable)
             }
@@ -278,6 +296,7 @@ extension AudioPlayer {
     /// past-one-dead-track can come back later as its own carefully tested feature; until
     /// then, every failure is visible and the queue position never moves on its own.
     func failRemotePlayback(_ failure: RemotePlaybackFailure) {
+        isLoadingCurrentTrack = false
         ordinaryJamendoLoad = nil
         catalogPlaybackLoadTask?.cancel()
         catalogPlaybackLoadTask = nil
@@ -291,6 +310,11 @@ extension AudioPlayer {
         currentTime = 0
         catalogPlaybackAutoplay = false
         stallModel.resetSkipStreak()
+        // A failed load must not keep claiming the previous item was 100%
+        // cached; the next tap has to look like a real retry.
+        cacheState = .none
+        cachePercent = 0
+        cachedFraction = 0
         networkSkipMessage = failure.userMessage
         updateNowPlaying()
     }
@@ -381,6 +405,7 @@ extension AudioPlayer {
     /// Existing body of `loadCurrent` after its Starter/MixDeck checks. It receives the resolved
     /// transient asset and therefore keeps buildItem/cache behavior intact.
     private func finishOrdinaryLoad(row: TrackRow, asset: Asset, autoplay: Bool) {
+        isLoadingCurrentTrack = false
         cancelCrossfade(resetVolume: true)
         shutdownLoaders()
 
@@ -515,6 +540,7 @@ extension AudioPlayer {
     /// Controlled stop for a local item that cannot play: leaves the player idle
     /// (releasing the item and its scoped-access lease) and tells the user why.
     func failLocalPlayback(_ failure: LocalMediaFailure) {
+        isLoadingCurrentTrack = false
         localReadinessTask?.cancel()
         stallWatchTask?.cancel()
         stallWatchTask = nil

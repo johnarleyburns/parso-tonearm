@@ -62,6 +62,8 @@ import Testing
         #expect(shelf.contains(".scrollTargetLayout()"))
         #expect(shelf.contains(".scrollTargetBehavior(.viewAligned)"))
         #expect(shelf.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
+        #expect(shelf.contains("UIDevice.current.userInterfaceIdiom == .pad"))
+        #expect(shelf.contains("LazyVGrid("))
     }
 
     @Test func testSongAndAlbumEntriesShowPlayCounts() throws {
@@ -81,9 +83,12 @@ import Testing
 
     @Test func testShelvesShowTopTwentyEach() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
-        #expect(listen.contains("stats.topTracks.prefix(20)"))
-        #expect(listen.contains("stats.topArtists.prefix(20)"))
-        #expect(listen.contains("stats.topAlbums.prefix(20)"))
+        #expect(listen.contains("stats.topTracks"))
+        #expect(listen.contains("stats.topArtists"))
+        #expect(listen.contains("stats.topAlbums"))
+        #expect(listen.contains(".prefix(20)"))
+        #expect(listen.contains("AmbientLibraryPolicy.isAmbient"),
+                "ambient rows stay out of Listen's Songs/Artists/Albums shelves")
         let appState = try source("Sources/App/AppState.swift")
         #expect(appState.contains("rankLimit: 20"),
                 "the summary must rank at least 20 so the shelves are not short")

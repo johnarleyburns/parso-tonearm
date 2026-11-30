@@ -133,9 +133,9 @@ struct ListenView: View {
             if let yourListeningText {
                 Button { showFullYourListening = true } label: {
                     TypewriterText(text: yourListeningText)
-                        .font(Typography.callout)
+                        .font(Typography.caption)
                         .foregroundStyle(Palette.inkSecondary)
-                        .lineLimit(2)
+                        .lineLimit(4)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
@@ -152,11 +152,22 @@ struct ListenView: View {
             }
         }
         .padding(.bottom, 22)
-        .alert("Your Listening", isPresented: $showFullYourListening) {
-            Button("Done", role: .cancel) {}
-        } message: {
-            Text(verbatim: yourListeningText ?? "")
+        .sheet(isPresented: $showFullYourListening) {
+            YourListeningFullTextSheet(text: yourListeningText ?? "")
+                .presentationDetents([.medium, .large])
         }
+    }
+
+    private var ambientArtistNames: Set<String> {
+        Set(appState.allTracks
+            .filter(AmbientLibraryPolicy.isAmbient)
+            .compactMap { TrackArtistDisplayPolicy.artistName(for: $0) })
+    }
+
+    private var ambientAlbumTitles: Set<String> {
+        Set(appState.allTracks
+            .filter(AmbientLibraryPolicy.isAmbient)
+            .compactMap { $0.album?.title })
     }
 
     private var yourListeningContext: YourListeningContext {
@@ -165,9 +176,13 @@ struct ListenView: View {
             playCount: weekly.playCount,
             listeningTime: weekly.listeningTime,
             activeDays: weekly.activeDays,
-            topArtists: weekly.topArtists.map(\.name),
-            topTracks: weekly.topTracks.map { $0.row.track.title },
-            hasLibrary: !appState.allTracks.isEmpty)
+            topArtists: weekly.topArtists
+                .filter { !ambientArtistNames.contains($0.name) }
+                .map(\.name),
+            topTracks: weekly.topTracks
+                .filter { !AmbientLibraryPolicy.isAmbient($0.row) }
+                .map { $0.row.track.title },
+            hasLibrary: !AmbientLibraryPolicy.visibleRows(appState.allTracks).isEmpty)
     }
 
     private func refreshYourListening() async {
@@ -203,9 +218,15 @@ struct ListenView: View {
     @ViewBuilder
     private var shelves: some View {
         let stats = appState.listeningStats
-        let songs = Array(stats.topTracks.prefix(20))
-        let artists = Array(stats.topArtists.prefix(20))
-        let albums = Array(stats.topAlbums.prefix(20))
+        let songs = Array(stats.topTracks
+            .filter { !AmbientLibraryPolicy.isAmbient($0.row) }
+            .prefix(20))
+        let artists = Array(stats.topArtists
+            .filter { !ambientArtistNames.contains($0.name) }
+            .prefix(20))
+        let albums = Array(stats.topAlbums
+            .filter { !ambientAlbumTitles.contains($0.name) }
+            .prefix(20))
 
         if !songs.isEmpty {
             ListenShelfSection(
@@ -415,12 +436,29 @@ struct ListenView: View {
                         .foregroundStyle(Palette.inkTertiary)
                         .padding(.vertical, 12)
                 } else {
-                    ForEach(Array(topTracks.enumerated()), id: \.element.id) { index, node in
+                    let visible = Array(topTracks.prefix(5))
+                    ForEach(Array(visible.enumerated()), id: \.element.id) { index, node in
                         topTrackRow(node, index: index)
-                        if index < topTracks.count - 1 {
-                            Divider().overlay(Palette.hairline)
-                        }
+                        Divider().overlay(Palette.hairline)
                     }
+                    Button {
+                        appState.openFindCreativeCommons()
+                    } label: {
+                        HStack {
+                            Text("More…")
+                                .font(Typography.callout)
+                                .foregroundStyle(Palette.accent)
+                            Spacer()
+                            Text("Top 40")
+                                .font(Typography.caption)
+                                .foregroundStyle(Palette.inkTertiary)
+                        }
+                        .padding(.vertical, 10)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("listen.top40.more")
+                    .accessibilityHint(Text("Opens the full Creative Commons Top 40 in Find"))
                 }
             }
         }
@@ -429,7 +467,9 @@ struct ListenView: View {
     }
 
     private func topTrackRow(_ node: RemoteNode, index: Int) -> some View {
-        Button {
+        let isLoading = player.isLoadingCurrentTrack
+            && player.currentTrack?.asset?.remoteNodeID == node.id
+        return Button {
             Task { await playTopTrack(at: index) }
         } label: {
             HStack(spacing: 10) {
@@ -452,10 +492,17 @@ struct ListenView: View {
                         .lineLimit(1)
                 }
                 Spacer(minLength: 8)
-                Image(systemName: "play.circle.fill")
-                    .font(Typography.headline)
-                    .foregroundStyle(Palette.accent)
-                    .accessibilityHidden(true)
+                if isLoading {
+                    ProgressView()
+                        .controlSize(.small)
+                        .tint(Palette.accent)
+                        .accessibilityLabel("Starting track")
+                } else {
+                    Image(systemName: "play.circle.fill")
+                        .font(Typography.headline)
+                        .foregroundStyle(Palette.accent)
+                        .accessibilityHidden(true)
+                }
             }
             .padding(.vertical, 7)
             .contentShape(Rectangle())
@@ -501,5 +548,34 @@ struct ListenView: View {
             tracks: rows,
             startAt: min(index, rows.count - 1),
             source: .source(Self.topTracksSource))
+    }
+}
+
+/// Full copy of the generated blurb. A sheet (not an alert) because alerts
+/// truncate long messages; this scrolls and always shows every word.
+private struct YourListeningFullTextSheet: View {
+    let text: String
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                Text(text)
+                    .font(Typography.callout)
+                    .foregroundStyle(Palette.ink)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(20)
+                    .textSelection(.enabled)
+            }
+            .background(Palette.libraryBackground.ignoresSafeArea())
+            .navigationTitle("Your Listening")
+            .compactNavigationTitle()
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .accessibilityIdentifier("listen.yourListening.fullText")
     }
 }

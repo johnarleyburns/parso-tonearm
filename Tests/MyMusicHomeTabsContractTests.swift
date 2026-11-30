@@ -16,8 +16,8 @@ import Testing
         #expect(myMusic.contains("case .jumpBackIn:"))
         #expect(myMusic.contains("case .favorites:"))
         #expect(myMusic.contains("MyMusicTrackCollection("))
-        #expect(myMusic.contains("rows: appState.recentlyPlayed"))
-        #expect(myMusic.contains("rows: appState.favoriteRows"))
+        #expect(myMusic.contains("AmbientLibraryPolicy.visibleRows(appState.recentlyPlayed)"))
+        #expect(myMusic.contains("AmbientLibraryPolicy.visibleRows(appState.favoriteRows)"))
     }
 
     @Test func testScopeCanBeRequestedAcrossTabs() throws {

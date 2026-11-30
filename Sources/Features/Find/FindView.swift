@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import TonearmCore
 import TonearmDiscovery
@@ -13,6 +14,7 @@ struct FindView: View {
     @State private var mixKey: String?
     @State private var queryFocused = false
     @State private var creativeCommonsActive = false
+    @State private var creativeCommonsSession = UUID()
 
     // Reduced from 320 — a tall header (BPM/Key's two chip rows) plus a 320pt floor could still
     // exceed a small device's available content height even once the header itself can compress
@@ -56,6 +58,7 @@ struct FindView: View {
                 Group {
                 if creativeCommonsActive {
                     CreativeCommonsFindView(query: appState.searchText)
+                        .id(creativeCommonsSession)
                         .accessibilityIdentifier("find.creativeCommons")
                 } else if hasSearchInput {
                 LibraryView(ownsNavigationStack: false,
@@ -108,6 +111,15 @@ struct FindView: View {
         .task(id: appState.didLoadLibraryOnce) {
             guard appState.didLoadLibraryOnce else { return }
             await appState.reload()
+        }
+        .task(id: appState.pendingFindCreativeCommons) {
+            guard appState.pendingFindCreativeCommons else { return }
+            mode = .all
+            queryFocused = false
+            appState.searchText = ""
+            creativeCommonsSession = UUID()
+            creativeCommonsActive = true
+            appState.pendingFindCreativeCommons = false
         }
         #if DEBUG
         .task {
