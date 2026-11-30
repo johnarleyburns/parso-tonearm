@@ -71,14 +71,21 @@ PR; owner/App Store Connect actions are listed separately.
   in all seven catalog languages: English, German, Spanish, French, Japanese,
   Brazilian Portuguese and Simplified Chinese. Non-English entries carry
   `needs_review` until a native speaker checks them in context.
-- **Residual pre-existing backlog:** a heuristic source scan still finds about
-  129 English UI literals that were never added to the catalogs — most are in the
-  Watch diagnostics/browse screens, with a smaller set in older iPhone screens
-  (Find tab label, AirPlay prompts, onboarding/import copy). This is a quality
-  gap, not an App Store rejection blocker. Run
-  `scripts/sync-localization-catalogs.sh` on a Mac, add the missing keys, and
-  complete a native-speaker pass before advertising complete translation
-  coverage.
+- The former backlog of English-only UI literals is closed: every extracted
+  literal in the app, Watch app, widgets, Watch widgets, Share extension, Siri
+  extension and Discovery target now has a catalog entry in all seven languages.
+  `scripts/check-localization-catalogs.sh` now scans each target against its own
+  catalog, so a new English literal fails CI. Non-English entries remain marked
+  `needs_review` until a native-speaker pass.
+
+## Screenshots
+
+`scripts/generate-app-store-screenshots.sh` (and the **App Store Screenshots**
+workflow) build a Debug app and capture deterministic iPhone and iPad sets:
+Listen, My Music, Find, Now Playing and Settings. The workflow runs after a
+successful `iOS Build & TestFlight` run and uploads both the per-device and
+combined artifact bundles. Review the generated images for accidental explicit
+Jamendo chart titles/artwork before uploading them to App Store Connect.
 
 ## Owner actions before submission
 

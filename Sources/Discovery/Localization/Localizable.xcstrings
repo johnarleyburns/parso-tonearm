@@ -2791,6 +2791,50 @@
         }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
+    },
+    "Finishing up…" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wird abgeschlossen …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Finishing up…" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Terminando…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Finalisation…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "仕上げ中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Finalizando…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在完成…" } }
+      }
+    },
+    "cannot add track output" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Track-Ausgabe kann nicht hinzugefügt werden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "cannot add track output" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "no se puede añadir la salida de pista" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "impossible d’ajouter la sortie de piste" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "トラック出力を追加できません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "não é possível adicionar a saída da faixa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法添加曲目输出" } }
+      }
+    },
+    "invalid duration" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "ungültige Dauer" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "invalid duration" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "duración no válida" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "durée non valide" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "無効な再生時間" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "duração inválida" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "时长无效" } }
+      }
+    },
+    "no audio track" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "kein Audiotrack" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "no audio track" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "no hay pista de audio" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "aucune piste audio" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声トラックがありません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "nenhuma faixa de áudio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "没有音频轨道" } }
+      }
     }
   },
   "version" : "1.0"

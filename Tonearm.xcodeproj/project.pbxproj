@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04B1E7D9365EF6E14201CE13 /* YourListeningGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0648B3B8B1755848F798713F /* YourListeningGenerator.swift */; };
+		6238FFFAF743DFE31EA21155 /* TypewriterText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD71E1E3037E58727E474B8 /* TypewriterText.swift */; };
+		CC710D73CC4BFAA294AAE553 /* ScreenshotAutomation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F82D762C85D667C5E2274C65 /* ScreenshotAutomation.swift */; };
+		7262099D57DD9A2BAA8D4739 /* AppState+Screenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91A551DA01F49185E54EDD4D /* AppState+Screenshots.swift */; };
 		0169598632F916C24B1FFBB0 /* IndexStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47DD3B84A16E9E29F467F25 /* IndexStatusView.swift */; };
 		01EBEFA7CCFCA3A96D612CDC /* TonearmApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 706DA4B73090EF9C76A51174 /* TonearmApp.swift */; };
 		04AB1C915EDC9668DB183B57 /* ambient-flowing-water.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6B30803B3705FC80247E98A8 /* ambient-flowing-water.wav */; };
@@ -284,6 +288,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0648B3B8B1755848F798713F /* YourListeningGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "YourListeningGenerator.swift"; sourceTree = "<group>"; };
+		CDD71E1E3037E58727E474B8 /* TypewriterText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TypewriterText.swift"; sourceTree = "<group>"; };
+		F82D762C85D667C5E2274C65 /* ScreenshotAutomation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenshotAutomation.swift"; sourceTree = "<group>"; };
+		91A551DA01F49185E54EDD4D /* AppState+Screenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppState+Screenshots.swift"; sourceTree = "<group>"; };
 		017148BE727DF3DC34D3928C /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		020095373C3215492D72D4BD /* WatchAppAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchAppAssembly.swift; sourceTree = "<group>"; };
 		03F8D50546EA57779B3C1C36 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -623,6 +631,8 @@
 			isa = PBXGroup;
 			children = (
 				B97FF4E2C42647407E4F4E0F /* ListenView.swift */,
+				CDD71E1E3037E58727E474B8 /* TypewriterText.swift */,
+				0648B3B8B1755848F798713F /* YourListeningGenerator.swift */,
 				7E1BD28A2C0AA7F0AC32331A /* MoodPillPicker.swift */,
 				A36CFE314EF66DE2810ECBA9 /* TrackDetailCard.swift */,
 			);
@@ -850,6 +860,8 @@
 				0AE3D9BA840241DCED71A095 /* AppState+RemoteServers.swift */,
 				A96CA438842FCA6E4E863EB7 /* AppState+SourceArtwork.swift */,
 				642414839821D38BCEA39933 /* AppState+Watch.swift */,
+				91A551DA01F49185E54EDD4D /* AppState+Screenshots.swift */,
+				F82D762C85D667C5E2274C65 /* ScreenshotAutomation.swift */,
 				A85E6D6571EE7327C77DACB5 /* DiscoveryBackgroundTaskAdapter.swift */,
 				C55CE08A58DEB1BB867E399B /* DiscoveryModelResources.swift */,
 				2691BB73DBF1FEEB2FF9DC14 /* DiscoveryRuntimeController.swift */,
@@ -1416,6 +1428,8 @@
 				493D2A5834C417A802025D18 /* KeywordArtwork.swift in Sources */,
 				8553DC45ADAE9EC2DCB3101A /* LibraryView.swift in Sources */,
 				2B12111CBDF1D49C39714944 /* ListenView.swift in Sources */,
+				6238FFFAF743DFE31EA21155 /* TypewriterText.swift in Sources */,
+				04B1E7D9365EF6E14201CE13 /* YourListeningGenerator.swift in Sources */,
 				BD14A00BAA2C1005D83AE935 /* LocalMediaPipeline.swift in Sources */,
 				B85A66E82620EA180EAF7A67 /* LoopingVideoView.swift in Sources */,
 				AAD287FF1055A8EE2BE162D8 /* MoodPillPicker.swift in Sources */,
@@ -1458,6 +1472,8 @@
 				7BCD9C0D5042BD0C8228401E /* ToastBanner.swift in Sources */,
 				70FA6AC49B5601AA50FB421C /* ToastCenter.swift in Sources */,
 				01EBEFA7CCFCA3A96D612CDC /* TonearmApp.swift in Sources */,
+				7262099D57DD9A2BAA8D4739 /* AppState+Screenshots.swift in Sources */,
+				CC710D73CC4BFAA294AAE553 /* ScreenshotAutomation.swift in Sources */,
 				DA431A641AF843C00F285BCE /* TrackDetailCard.swift in Sources */,
 				E66A50843229DA01FFD6E2D7 /* Typography.swift in Sources */,
 				1A0ED14038DAB24DEC322BEC /* UpNextView.swift in Sources */,
@@ -1639,7 +1655,7 @@
 				SDKROOT = iphoneos;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1663,7 +1679,7 @@
 				SKIP_INSTALL = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -1686,7 +1702,7 @@
 				SKIP_INSTALL = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1711,7 +1727,7 @@
 				SKIP_INSTALL = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -1758,7 +1774,7 @@
 				SDKROOT = iphoneos;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -1780,7 +1796,7 @@
 				SKIP_INSTALL = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1871,7 +1887,7 @@
 				SKIP_INSTALL = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1921,7 +1937,7 @@
 				SKIP_INSTALL = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};

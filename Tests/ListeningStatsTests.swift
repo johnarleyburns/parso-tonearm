@@ -148,6 +148,27 @@ import Testing
         #expect(ListeningStats.durationText(365 * 24 * 3_600) == "12mo")
     }
 
+    @Test func testLastSevenDaysUsesOnlyTheRollingWindow() {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        let recent = track(id: 1, title: "Recent", artist: "Artist A", duration: 120)
+        let old = track(id: 2, title: "Old", artist: "Artist B", duration: 600)
+        let snapshot = ListeningStats.lastSevenDays(
+            events: [
+                event(trackId: 1, at: now.addingTimeInterval(-60)),
+                event(trackId: 1, at: now.addingTimeInterval(-2 * 86_400)),
+                event(trackId: 2, at: now.addingTimeInterval(-8 * 86_400)),
+            ],
+            tracks: [recent, old],
+            calendar: Calendar(identifier: .gregorian),
+            now: now)
+
+        #expect(snapshot.playCount == 2)
+        #expect(snapshot.listeningTime == 240)
+        #expect(snapshot.activeDays == 2)
+        #expect(snapshot.topTracks.map(\.row.track.title) == ["Recent"])
+        #expect(snapshot.topArtists.map(\.name) == ["Artist A"])
+    }
+
     private func track(
         id: Int64,
         title: String = "Track",

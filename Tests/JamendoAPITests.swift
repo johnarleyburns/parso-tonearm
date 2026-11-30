@@ -168,4 +168,28 @@ private func envelope(_ ids: [String]) -> String {
         #expect(page.tracks.isEmpty)
         #expect(JamendoStubProtocol.requests.count == 1, "no retry past the first page")
     }
+
+    @Test func testTopTracksUsesMonthlyPopularityAndTopForty() async throws {
+        JamendoStubProtocol.body = envelope((0..<40).map(String.init))
+        let tracks = try await makeAPI().topTracks()
+        let query = try rawQuery()
+        for part in ["order=popularity_month", "limit=40", "include=musicinfo",
+                     "audioformat=mp32", "audiodlformat=mp32"] {
+            #expect(query.contains(part), "\(part) missing from \(query)")
+        }
+        #expect(!query.contains("tags="), "the chart is catalogue-wide")
+        #expect(tracks.count == 40)
+    }
+
+    @Test func testTopTracksRejectsAnEmptyClientID() async throws {
+        JamendoStubProtocol.requests = []
+        let api = JamendoAPI(clientID: "")
+        do {
+            _ = try await api.topTracks()
+            Issue.record("an empty client id must not make a Jamendo request")
+        } catch {
+            #expect(error as? JamendoGenreError == .notConfigured)
+        }
+        #expect(JamendoStubProtocol.requests.isEmpty)
+    }
 }

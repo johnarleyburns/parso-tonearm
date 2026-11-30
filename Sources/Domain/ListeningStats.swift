@@ -61,6 +61,26 @@ public enum ListeningStats {
         public var shareText: String
     }
 
+    /// The small rolling window used by Listen's generated "Your Listening"
+    /// blurb. It deliberately excludes older history so the copy describes
+    /// the past seven calendar days, not all-time totals.
+    public struct WeeklySnapshot: Equatable, Sendable {
+        public var start: Date
+        public var playCount: Int
+        public var listeningTime: TimeInterval
+        public var activeDays: Int
+        public var topTracks: [TrackRank]
+        public var topArtists: [NameRank]
+
+        public static let empty = WeeklySnapshot(
+            start: .distantPast,
+            playCount: 0,
+            listeningTime: 0,
+            activeDays: 0,
+            topTracks: [],
+            topArtists: [])
+    }
+
     public static func summarize(
         events: [PlayEvent],
         tracks: [TrackRow],
@@ -113,6 +133,46 @@ public enum ListeningStats {
             monthlyRollups: monthlyRollups,
             yearlyRollups: yearlyRollups,
             yearInReview: yearInReview)
+    }
+
+    /// Rolling seven-calendar-day view for the Listen blurb. "Seven days"
+    /// means today plus the six preceding local calendar days.
+    public static func lastSevenDays(
+        events: [PlayEvent],
+        tracks: [TrackRow],
+        calendar: Calendar = .current,
+        now: Date = Date(),
+        rankLimit: Int = 3
+    ) -> WeeklySnapshot {
+        let today = calendar.startOfDay(for: now)
+        guard let start = calendar.date(byAdding: .day, value: -6, to: today) else {
+            return .empty
+        }
+        let rowsByID = Dictionary(uniqueKeysWithValues: tracks.map { ($0.id, $0) })
+        let recent = events.filter { $0.playedAt >= start && $0.playedAt <= now }
+
+        var trackBuckets: [Int64: TrackBucket] = [:]
+        var artistBuckets: [String: NameBucket] = [:]
+        var totalListeningTime: TimeInterval = 0
+        var activeDays: Set<Date> = []
+        for event in recent {
+            guard let row = rowsByID[event.trackId] else { continue }
+            let duration = max(0, row.track.durationSec ?? 0)
+            totalListeningTime += duration
+            activeDays.insert(calendar.startOfDay(for: event.playedAt))
+            trackBuckets[event.trackId, default: TrackBucket(row: row)].addPlay(duration: duration)
+            let artist = artistName(for: row)
+            artistBuckets[artist, default: NameBucket(name: artist, artworkRow: row)]
+                .addPlay(duration: duration)
+        }
+
+        return WeeklySnapshot(
+            start: start,
+            playCount: recent.count,
+            listeningTime: totalListeningTime,
+            activeDays: activeDays.count,
+            topTracks: rankedTracks(Array(trackBuckets.values), limit: rankLimit),
+            topArtists: rankedNames(Array(artistBuckets.values), limit: rankLimit))
     }
 
     private enum Period {

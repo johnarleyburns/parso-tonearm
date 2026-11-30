@@ -1,0 +1,45 @@
+import Foundation
+
+#if DEBUG
+/// Debug-only launch hooks used by `scripts/generate-app-store-screenshots.sh`.
+/// Compiled out of Release/App Store builds.
+enum ScreenshotAutomation {
+    static var seedLibraryRequested: Bool {
+        value(for: "-PlatterheadScreenshotSeed") != nil
+    }
+
+    static var searchQuery: String? {
+        value(for: "-PlatterheadScreenshotSearch")
+    }
+
+    static var settingsRequested: Bool {
+        value(for: "-PlatterheadScreenshotSettings") != nil
+    }
+
+    static var nowPlayingRequested: Bool {
+        value(for: "-PlatterheadScreenshotNowPlaying") != nil
+    }
+
+    static var initialTab: AppTab? {
+        switch value(for: "-PlatterheadScreenshotInitialTab")?.lowercased() {
+        case "listen": return .listen
+        case "mymusic", "library": return .myMusic
+        case "find", "search": return .find
+        default: return nil
+        }
+    }
+
+    static var seedMarkerURL: URL {
+        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return documents.appendingPathComponent("PlatterheadScreenshotsSeeded")
+    }
+
+    private static func value(for flag: String) -> String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: flag),
+              arguments.indices.contains(index + 1) else { return nil }
+        let value = arguments[index + 1].trimmingCharacters(in: .whitespacesAndNewlines)
+        return value.isEmpty ? nil : value
+    }
+}
+#endif
