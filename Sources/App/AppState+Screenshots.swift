@@ -54,9 +54,12 @@ extension AppState {
         }
 
         if !jamendoIDs.isEmpty {
-            _ = try? await store.createManualPlaylist(
-                title: "Creative Commons Picks",
-                trackIds: jamendoIDs)
+            let playlists = (try? await store.allPlaylists()) ?? []
+            if !playlists.contains(where: { $0.title == "Creative Commons Picks" }) {
+                _ = try? await store.createManualPlaylist(
+                    title: "Creative Commons Picks",
+                    trackIds: jamendoIDs)
+            }
         }
 
         await reload()

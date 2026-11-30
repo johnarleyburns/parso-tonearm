@@ -159,7 +159,7 @@ struct FindView: View {
     private var findScopePicker: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     ForEach(findScopeOptions) { candidate in
                         let selected = candidate == browseMode && !creativeCommonsActive
                         Button {
@@ -167,10 +167,10 @@ struct FindView: View {
                             browseMode = candidate
                         } label: {
                             Text(candidate.title)
-                                .font(Typography.callout)
+                                .font(Typography.caption)
                                 .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 8)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 7)
                                 .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
                                             in: Capsule())
                         }
@@ -183,10 +183,10 @@ struct FindView: View {
                     let creativeCommonsSelected = creativeCommonsActive
                     Button { creativeCommonsActive = true } label: {
                         Text("Creative Commons")
-                            .font(Typography.callout)
+                            .font(Typography.caption)
                             .foregroundStyle(creativeCommonsSelected ? Palette.accentOnFill : Palette.inkSecondary)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 8)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
                             .background(creativeCommonsSelected ? Palette.accent : Palette.ink.opacity(0.07),
                                         in: Capsule())
                     }
