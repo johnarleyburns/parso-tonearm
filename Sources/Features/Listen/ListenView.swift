@@ -13,10 +13,26 @@ struct ListenView: View {
     /// this screen sets this instead of calling `player.play(...)` directly.
     @State private var selectedTrackForDetail: TrackRow?
     @State private var showSettings = false
+    @State private var yourListeningText: String?
+    @State private var lastYourListeningSignature: String?
+    @State private var topTracks: [RemoteNode] = []
+    @State private var topTracksState: TopTracksState = .idle
+    @State private var topTracksAreStale = false
+
+    private enum TopTracksState: Equatable {
+        case idle
+        case loading
+        case loaded
+        case failed(String)
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
+                if support.isSupporter && showSupporterHeartOnListen {
+                    supporterRow
+                }
+                yourListening
                 if let presentation = player.continueListeningPresentation {
                     ContinueListeningCard(presentation: presentation) {
                         player.resumePlayback()
@@ -27,6 +43,7 @@ struct ListenView: View {
                 shelves
                 statsCard(appState.listeningStats)
                     .redacted(reason: appState.didLoadLibraryOnce ? [] : .placeholder)
+                creativeCommonsTop40
             }
             .padding(.horizontal, 16)
             .padding(.top, 16)
@@ -35,48 +52,71 @@ struct ListenView: View {
         .navigationTitle("Listen")
         .largeNavigationTitle()
         .toolbar {
-            if support.isSupporter && showSupporterHeartOnListen {
-                ToolbarItem(placement: .topBarLeading) {
-                    supporterBadge
-                }
-            }
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItemGroup(placement: .primaryAction) {
+                librariesButton
                 settingsButton
             }
         }
         .foregroundStyle(Palette.ink)
         .task {
-            guard appState.didLoadLibraryOnce else { return }
-            await appState.reload()
+            if appState.didLoadLibraryOnce {
+                await appState.reload()
+            }
+            await refreshYourListening()
+            await loadTopTracks()
         }
+        .onChange(of: appState.weeklyListening) { _, _ in
+            Task { await refreshYourListening() }
+        }
+        .onChange(of: appState.allTracks.count) { _, _ in
+            Task { await refreshYourListening() }
+        }
+        #if DEBUG
+        .task {
+            if ScreenshotAutomation.settingsRequested {
+                showSettings = true
+            }
+        }
+        #endif
         .trackDetailSheet(for: $selectedTrackForDetail)
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
     }
 
-    /// Shown only when `SupportDevelopmentStore.isSupporter` is true — the
-    /// one, purely cosmetic acknowledgement of the optional "Contribute to
-    /// Development" purchase (business decision: nothing in Tonearm is
-    /// gated, so this badge unlocks nothing either). Owner request: keep it
-    /// standalone on the far left, separate from Settings on the top right.
-    /// Native iOS 26+ toolbar glass renders it, so no manual glass modifier.
+    /// Left-aligned with the "Listen" title. The badge is a content row, not a
+    /// toolbar item, so the page's own 16pt margin is the alignment authority.
+    private var supporterRow: some View {
+        HStack {
+            supporterBadge
+            Spacer(minLength: 0)
+        }
+        .padding(.bottom, 18)
+    }
+
     private var supporterBadge: some View {
-        // An HStack, not `Label`: a `Label` placed in a navigation-bar
-        // toolbar collapses to its icon, so the heart rendered but the word
-        // "Supporter" never did. Voxglass spells the badge out the same way.
         HStack(spacing: 4) {
             Image(systemName: "heart.fill")
             Text("Supporter")
         }
         .font(Typography.caption)
         .foregroundStyle(Palette.accent)
-        // The native toolbar glass hugs its content; without breathing room
-        // it clips the right edge of the word "Supporter".
-        .padding(.horizontal, 8)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .glassSurface(cornerRadius: 14)
         .fixedSize()
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("listen.supporterBadge")
+    }
+
+    private var librariesButton: some View {
+        NavigationLink {
+            SourcesView(ownsNavigationStack: false, showsBackButton: true)
+        } label: {
+            Image(systemName: "externaldrive.connected.to.line.below")
+        }
+        .accessibilityLabel("Libraries")
+        .accessibilityIdentifier("listen.libraries")
     }
 
     private var settingsButton: some View {
@@ -85,6 +125,64 @@ struct ListenView: View {
         }
         .accessibilityLabel("Settings")
         .accessibilityIdentifier("listen.settings")
+    }
+
+    // MARK: - Your Listening
+
+    /// Two-line summary of the past seven days. The first value is the
+    /// deterministic fallback, replaced by Apple's on-device Foundation Model
+    /// when it is available; unavailable devices keep the fallback.
+    private var yourListening: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionHeader(title: "Your Listening")
+            if let yourListeningText {
+                TypewriterText(text: yourListeningText)
+                    .font(Typography.callout)
+                    .foregroundStyle(Palette.inkSecondary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("listen.yourListening")
+            } else {
+                Text("Listening to your week…")
+                    .font(Typography.callout)
+                    .foregroundStyle(Palette.inkTertiary)
+                    .lineLimit(1)
+                    .accessibilityIdentifier("listen.yourListening.loading")
+            }
+        }
+        .padding(.bottom, 22)
+    }
+
+    private var yourListeningContext: YourListeningContext {
+        let weekly = appState.weeklyListening
+        return YourListeningContext(
+            playCount: weekly.playCount,
+            listeningTime: weekly.listeningTime,
+            activeDays: weekly.activeDays,
+            topArtists: weekly.topArtists.map(\.name),
+            topTracks: weekly.topTracks.map { $0.row.track.title },
+            hasLibrary: !appState.allTracks.isEmpty)
+    }
+
+    private func refreshYourListening() async {
+        let context = yourListeningContext
+        let signature = [
+            "\(context.playCount)",
+            "\(Int(context.listeningTime.rounded()))",
+            "\(context.activeDays)",
+            context.topArtists.joined(separator: "|"),
+            context.topTracks.joined(separator: "|"),
+            "\(context.hasLibrary)",
+        ].joined(separator: "::")
+        guard signature != lastYourListeningSignature else { return }
+        lastYourListeningSignature = signature
+        let fallback = YourListeningSummaryComposer.fallback(for: context)
+        yourListeningText = fallback
+        let generated = await YourListeningGenerator.summary(for: context)
+        guard !Task.isCancelled else { return }
+        if generated != yourListeningText {
+            yourListeningText = generated
+        }
     }
 
 
@@ -251,5 +349,145 @@ struct ListenView: View {
         .frame(height: 58, alignment: .bottom)
         .padding(12)
         .glassSurface(cornerRadius: 8)
+    }
+
+    // MARK: - Creative Commons Top 40
+
+    private static let topTracksSource = Source(
+        id: nil,
+        kind: .jamendoGenre,
+        iaIdentifier: "listen-top-40",
+        originalURL: nil,
+        title: "Creative Commons Top 40",
+        addedAt: Date(),
+        lastResolvedAt: nil,
+        followUpdates: false,
+        licenseText: nil,
+        memberCapHit: false)
+
+    @ViewBuilder
+    private var creativeCommonsTop40: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionHeader(title: "Creative Commons Top 40")
+            if topTracksAreStale {
+                Text("Showing the last saved chart.")
+                    .font(Typography.caption)
+                    .foregroundStyle(Palette.inkTertiary)
+                    .padding(.horizontal, 2)
+            }
+            switch topTracksState {
+            case .idle, .loading:
+                HStack(spacing: 10) {
+                    ProgressView().tint(Palette.accent)
+                    Text("Loading Creative Commons charts…")
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.inkTertiary)
+                }
+                .padding(.vertical, 12)
+            case .failed(let message):
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(message)
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.inkSecondary)
+                    Button("Retry") {
+                        Task { await loadTopTracks(forceRefresh: true) }
+                    }
+                    .font(Typography.callout)
+                    .foregroundStyle(Palette.accent)
+                }
+                .padding(.vertical, 12)
+            case .loaded:
+                if topTracks.isEmpty {
+                    Text("No Creative Commons tracks are available right now.")
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.inkTertiary)
+                        .padding(.vertical, 12)
+                } else {
+                    ForEach(Array(topTracks.enumerated()), id: \.element.id) { index, node in
+                        topTrackRow(node, index: index)
+                        if index < topTracks.count - 1 {
+                            Divider().overlay(Palette.hairline)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.bottom, 22)
+        .accessibilityIdentifier("listen.top40")
+    }
+
+    private func topTrackRow(_ node: RemoteNode, index: Int) -> some View {
+        Button {
+            Task { await playTopTrack(at: index) }
+        } label: {
+            HStack(spacing: 10) {
+                Text(verbatim: "\(index + 1)")
+                    .font(Typography.caption.monospacedDigit())
+                    .foregroundStyle(Palette.inkTertiary)
+                    .frame(width: 24, alignment: .trailing)
+                if let artwork = node.metadata?.artwork {
+                    RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
+                        .frame(width: 40, height: 40)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(node.title)
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.ink)
+                        .lineLimit(1)
+                    Text(node.metadata?.artist ?? String(localized: "Unknown Artist"))
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.inkTertiary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "play.circle.fill")
+                    .font(Typography.headline)
+                    .foregroundStyle(Palette.accent)
+                    .accessibilityHidden(true)
+            }
+            .padding(.vertical, 7)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(
+            Text(verbatim: "\(index + 1). \(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))"))
+        .accessibilityHint(Text("Plays this track"))
+        .accessibilityIdentifier("listen.top40.track.\(node.id)")
+    }
+
+    private func loadTopTracks(forceRefresh: Bool = false) async {
+        guard topTracksState != .loading else { return }
+        topTracksState = .loading
+        do {
+            let snapshot = try await JamendoTopTracksStore.shared.snapshot(forceRefresh: forceRefresh)
+            topTracks = JamendoGenreProvider.nodes(from: snapshot.tracks)
+            topTracksAreStale = snapshot.isStale
+            topTracksState = .loaded
+        } catch {
+            topTracksState = .failed(
+                (error as? LocalizedError)?.errorDescription
+                    ?? String(localized: "Couldn't load Creative Commons charts."))
+        }
+    }
+
+    private func playTopTrack(at index: Int) async {
+        guard topTracks.indices.contains(index) else { return }
+        let provider = JamendoGenreProvider(clientID: JamendoAppConfig.clientID)
+        var rows: [TrackRow] = []
+        rows.reserveCapacity(topTracks.count)
+        for (offset, node) in topTracks.enumerated() {
+            guard let resolved = try? await provider.resolve(node: node) else { continue }
+            rows.append(RemoteTrackRowFactory.row(
+                source: Self.topTracksSource,
+                node: node,
+                resolved: resolved,
+                index: offset))
+        }
+        guard !rows.isEmpty else { return }
+        player.play(
+            tracks: rows,
+            startAt: min(index, rows.count - 1),
+            source: .source(Self.topTracksSource))
     }
 }

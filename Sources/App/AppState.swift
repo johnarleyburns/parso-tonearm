@@ -89,6 +89,10 @@ final class AppState: ObservableObject {
     /// awaits the first one's in-flight `Task` instead of starting its own.
     var pendingRemotePersists: [String: Task<TrackRow?, Never>] = [:]
     @Published var listeningStats: ListeningStats.Summary = .empty
+    /// Rolling seven-day view used by Listen's generated "Your Listening"
+    /// blurb. Kept alongside the all-time summary so the copy never mistakes
+    /// lifetime totals for this week.
+    @Published var weeklyListening = ListeningStats.WeeklySnapshot.empty
     @Published var searchText: String = ""
     /// True only while the Find query field has keyboard focus. The root shell combines it with
     /// the active tab (`FindSearchChromeState`) so a stale value can never hide other tabs' chrome.
@@ -369,10 +373,14 @@ final class AppState: ObservableObject {
             recentlyAdded = loadedRecentlyAdded
             favoriteRows = loadedFavoriteRows
             favoriteIds = loadedFavoriteIds
-            let stats = await Task.detached(priority: .utility) {
-                ListeningStats.summarize(events: playEvents, tracks: loadedTracks, rankLimit: 20)
+            let derived = await Task.detached(priority: .utility) {
+                (
+                    ListeningStats.summarize(events: playEvents, tracks: loadedTracks, rankLimit: 20),
+                    ListeningStats.lastSevenDays(events: playEvents, tracks: loadedTracks)
+                )
             }.value
-            listeningStats = stats
+            listeningStats = derived.0
+            weeklyListening = derived.1
             WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
         } catch {
             AppLogger.app.error("Reload failed: \(error.localizedDescription, privacy: .public)")

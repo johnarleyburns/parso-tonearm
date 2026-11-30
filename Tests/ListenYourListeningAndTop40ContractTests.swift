@@ -1,0 +1,98 @@
+import Foundation
+import Testing
+
+/// Source-level contracts for Listen's new generated weekly summary, grouped
+/// toolbar and daily Creative Commons chart.
+@Suite struct ListenYourListeningAndTop40ContractTests {
+    private func source(_ path: String) throws -> String {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
+    }
+
+    @Test func testYourListeningSitsAboveContinueAndUsesTheCopiedTypewriter() throws {
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        let bodyStart = try #require(listen.range(of: "var body: some View {"))
+        let body = listen[bodyStart.upperBound...]
+        let listening = try #require(body.range(of: "yourListening"))
+        let continueCard = try #require(body.range(of: "ContinueListeningCard("))
+        #expect(listening.lowerBound < continueCard.lowerBound,
+                "Your Listening must be above Continue your album/queue")
+        #expect(listen.contains("TypewriterText(text: yourListeningText)"))
+        #expect(listen.contains("SectionHeader(title: \"Your Listening\")"))
+        #expect(listen.contains(".lineLimit(2)"))
+
+        let typewriter = try source("Sources/Features/Listen/TypewriterText.swift")
+        #expect(typewriter.contains("struct TypewriterText: View"))
+        #expect(typewriter.contains("accessibilityReduceMotion"))
+        #expect(typewriter.contains("revealedCount"))
+    }
+
+    @Test func testWeeklySummaryUsesAppleFoundationModelsWithFallback() throws {
+        let generator = try source("Sources/Features/Listen/YourListeningGenerator.swift")
+        #expect(generator.contains("import FoundationModels"))
+        #expect(generator.contains("SystemLanguageModel.default.availability"))
+        #expect(generator.contains("LanguageModelSession"))
+        #expect(generator.contains("YourListeningSummaryComposer.fallback"))
+
+        let composer = try source("Sources/Domain/YourListeningSummary.swift")
+        #expect(composer.contains("Libraries button above"))
+        #expect(composer.contains("Creative Commons Top 40 below"))
+        #expect(composer.contains("at most two short sentences"))
+        let appState = try source("Sources/App/AppState.swift")
+        #expect(appState.contains("weeklyListening = derived.1"))
+    }
+
+    @Test func testCreativeCommonsTop40IsBelowStatsAndDailyCached() throws {
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        let stats = try #require(listen.range(of: "statsCard(appState.listeningStats)"))
+        let top40 = try #require(listen.range(of: "creativeCommonsTop40"))
+        #expect(stats.lowerBound < top40.lowerBound,
+                "Creative Commons Top 40 belongs below Listening Stats")
+        #expect(listen.contains("SectionHeader(title: \"Creative Commons Top 40\")"))
+        #expect(listen.contains("JamendoTopTracksStore.shared.snapshot"))
+
+        let store = try source("Sources/Remote/JamendoTopTracksStore.swift")
+        #expect(store.contains("inSameDayAs"))
+        #expect(store.contains("lastAttemptAt"))
+        #expect(store.contains("jamendo-top-40.json"))
+
+        let api = try source("Sources/Remote/Providers/JamendoGenreProvider.swift")
+        #expect(api.contains("order\", value: \"popularity_month\""))
+        #expect(api.contains("limit\", value: String(pageLimit)"))
+    }
+
+    @Test func testListenToolbarGroupsLibrariesAndSettings() throws {
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        let group = try #require(listen.range(of: "ToolbarItemGroup(placement: .primaryAction)"))
+        let rest = listen[group.upperBound...]
+        let libraries = try #require(rest.range(of: "librariesButton"))
+        let settings = try #require(rest.range(of: "settingsButton"))
+        #expect(libraries.lowerBound < settings.lowerBound)
+        #expect(listen.contains("SourcesView(ownsNavigationStack: false, showsBackButton: true)"))
+        #expect(listen.contains("listen.libraries"))
+    }
+
+    @Test func testMyMusicPlusLosesTheExtraGlassCircle() throws {
+        let music = try source("Sources/Features/MyMusic/MyMusicView.swift")
+        let plus = try #require(music.range(of: "Image(systemName: \"plus\")"))
+        let block = music[plus.lowerBound...].prefix(180)
+        #expect(!block.contains("glassSurface"))
+        #expect(block.contains(".frame(width: 44, height: 44)"))
+    }
+
+    @Test func testScreenshotAutomationSeedsAndNavigatesForBothDevices() throws {
+        let automation = try source("Sources/App/ScreenshotAutomation.swift")
+        for flag in ["-PlatterheadScreenshotSeed", "-PlatterheadScreenshotInitialTab",
+                     "-PlatterheadScreenshotSearch", "-PlatterheadScreenshotNowPlaying",
+                     "-PlatterheadScreenshotSettings"] {
+            #expect(automation.contains(flag), "missing \(flag)")
+        }
+        let script = try source("scripts/generate-app-store-screenshots.sh")
+        #expect(script.contains("--mode iphone|ipad"))
+        #expect(script.contains("iphone"))
+        #expect(script.contains("ipad"))
+        let workflow = try source(".github/workflows/app-store-screenshots.yml")
+        #expect(workflow.contains("modes=[\"iphone\",\"ipad\"]"))
+        #expect(workflow.contains("screenshots-${{ matrix.mode }}"))
+    }
+}

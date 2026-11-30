@@ -156,7 +156,7 @@ struct MyMusicView: View {
                         Button { appState.showCreatePlaylist = true } label: {
                             Image(systemName: "plus")
                                 .font(Typography.body).foregroundStyle(Palette.accent)
-                                .frame(width: 33, height: 33).glassSurface(cornerRadius: 16.5)
+                                .frame(width: 44, height: 44)
                         }
                         .accessibilityLabel("Create Playlist")
                         .accessibilityIdentifier("playlists.create")
@@ -168,7 +168,7 @@ struct MyMusicView: View {
                         Button { showWatchMusicPicker = true } label: {
                             Image(systemName: "plus")
                                 .font(Typography.body).foregroundStyle(Palette.accent)
-                                .frame(width: 33, height: 33).glassSurface(cornerRadius: 16.5)
+                                .frame(width: 44, height: 44)
                         }
                         .accessibilityLabel("Add Music to Apple Watch")
                         .accessibilityIdentifier("mymusic.watch.add")

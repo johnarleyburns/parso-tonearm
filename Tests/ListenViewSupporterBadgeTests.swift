@@ -1,12 +1,9 @@
 import Foundation
 import Testing
 
-/// Real report: the supporter badge rendered as the first element of the Listen tab's scrolling
-/// body (under the large "Listen" title) instead of the integrated top-right glass toolbar
-/// `../parso-voxglass` uses (a `ToolbarItemGroup` next to Settings, no manual glass modifier —
-/// native iOS 26+ toolbar glass renders it). These tests pin the corrected shape via source
-/// inspection (no simulator), matching this repo's established convention — see
-/// `Tests/RootTabNavigationContractTests.swift`.
+/// The supporter badge is now the first content row on Listen, left-aligned with the large
+/// "Listen" title, while Libraries and Settings share the trailing glass toolbar group. These
+/// source-level tests pin that shape without a simulator.
 @Suite struct ListenViewSupporterBadgeTests {
     private func listenViewSource() throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -39,37 +36,40 @@ import Testing
         #expect(count == 1, "listen.supporterBadge identifier must be present exactly once")
     }
 
-    /// Owner request: the Supporter badge belongs on the far left, standalone,
-    /// separate from Settings on the top right — not grouped beside it.
-    @Test func testBadgeLivesInTheLeadingToolbarAndSettingsStaysTrailing() throws {
+    /// Owner request: the Supporter section is left-justified with "Listen";
+    /// Libraries and Settings share one trailing glass toolbar group.
+    @Test func testSupporterRowIsLeftAlignedAndToolbarGroupsLibrariesWithSettings() throws {
         let source = try listenViewSource()
-        let toolbarRange = try #require(source.range(of: ".toolbar {"))
-        let leadingRange = try #require(source.range(of: "ToolbarItem(placement: .topBarLeading)"))
+        let bodyStart = try #require(source.range(of: "var body: some View {"))
+        let body = source[bodyStart.upperBound...]
         let guardRange = try #require(
-            source.range(of: "if support.isSupporter && showSupporterHeartOnListen {"))
-        let badgeRange = try #require(source.range(of: "supporterBadge"))
-        let primaryRange = try #require(source.range(of: "ToolbarItem(placement: .primaryAction)"))
+            body.range(of: "if support.isSupporter && showSupporterHeartOnListen {"))
+        let rowRange = try #require(body.range(of: "supporterRow"))
+        let listeningRange = try #require(body.range(of: "yourListening"))
+        #expect(guardRange.lowerBound < rowRange.lowerBound)
+        #expect(rowRange.lowerBound < listeningRange.lowerBound,
+                "Supporter sits above Your Listening and Continue")
+        #expect(!source.contains("ToolbarItem(placement: .topBarLeading)"),
+                "Supporter is a content row now, not a leading toolbar item")
+        #expect(source.contains("ToolbarItemGroup(placement: .primaryAction)"))
 
-        #expect(toolbarRange.lowerBound < guardRange.lowerBound,
-            "the supporter badge must be declared inside a .toolbar { } block")
-        #expect(guardRange.lowerBound < leadingRange.lowerBound,
-            "the isSupporter guard must wrap the leading ToolbarItem")
-        #expect(leadingRange.lowerBound < badgeRange.lowerBound,
-            "the badge must be the content of the leading ToolbarItem")
-        #expect(badgeRange.lowerBound < primaryRange.lowerBound,
-            "Settings has its own trailing ToolbarItem, separate from the leading badge")
-        #expect(!source.contains("ToolbarItemGroup(placement: .primaryAction)"),
-            "the badge must not share Settings' grouped toolbar item")
-        #expect(source.contains("settingsButton"),
-            "Settings must remain its own trailing toolbar button")
+        let groupRange = try #require(source.range(of: "ToolbarItemGroup(placement: .primaryAction)"))
+        let afterGroup = source[groupRange.upperBound...]
+        let librariesRange = try #require(afterGroup.range(of: "librariesButton"))
+        let settingsRange = try #require(afterGroup.range(of: "settingsButton"))
+        #expect(librariesRange.lowerBound < settingsRange.lowerBound,
+                "Libraries and Settings are grouped in that order")
+        #expect(source.contains("listen.libraries"))
 
-        #expect(!source.contains("} else {\n                    Spacer().frame(height: 16)"),
-            "the old body-inline badge/else-spacer branch must be gone")
+        let rowDecl = try #require(source.range(of: "private var supporterRow: some View {"))
+        let rowEnd = try #require(source.range(of: "\n    }", range: rowDecl.upperBound..<source.endIndex))
+        let rowBody = source[rowDecl.upperBound..<rowEnd.lowerBound]
+        #expect(rowBody.contains("HStack"))
+        #expect(rowBody.contains("Spacer(minLength: 0)"))
     }
 
-    /// Real report: the home page showed only a heart; the word "Supporter" was missing. A
-    /// `Label` in a navigation-bar toolbar collapses to its icon, so the badge must spell the
-    /// text out explicitly (the same HStack shape voxglass uses).
+    /// The badge spells the word out explicitly rather than relying on a
+    /// `Label`, so VoiceOver and the visual capsule always include it.
     @Test func testBadgeRendersTheWordSupporterBesideTheHeart() throws {
         let source = try listenViewSource()
         let declRange = try #require(source.range(of: "private var supporterBadge: some View {"))
@@ -82,25 +82,16 @@ import Testing
             "Label collapses to heart-only in a nav-bar toolbar")
     }
 
-    /// Owner report: the toolbar glass clipped the right edge of "Supporter".
-    /// The badge needs its own horizontal breathing room inside the system glass.
+    /// The content-row capsule needs breathing room so the full word Supporter
+    /// is covered by the glass.
     @Test func testBadgeAddsHorizontalRoomForTheFullWord() throws {
         let source = try listenViewSource()
         let declRange = try #require(source.range(of: "private var supporterBadge: some View {"))
         let closeRange = try #require(source.range(of: "\n    }", range: declRange.upperBound..<source.endIndex))
         let body = source[declRange.upperBound..<closeRange.lowerBound]
-        #expect(body.contains(".padding(.horizontal, 8)"),
+        #expect(body.contains(".padding(.horizontal, 10)"),
             "the glass needs padding so the full word Supporter is covered")
-    }
-
-    /// No manual glass surface on the badge — native iOS 26+ toolbar glass renders it, matching
-    /// voxglass's badge (which has no explicit glass modifier either).
-    @Test func testBadgeHasNoManualGlassSurface() throws {
-        let source = try listenViewSource()
-        let declRange = try #require(source.range(of: "private var supporterBadge: some View {"))
-        let closeRange = try #require(source.range(of: "\n    }", range: declRange.upperBound..<source.endIndex))
-        let body = source[declRange.upperBound..<closeRange.lowerBound]
-        #expect(!body.contains(".glassSurface"),
-            "native toolbar glass replaces the manual glassSurface modifier")
+        #expect(body.contains(".glassSurface(cornerRadius: 14)"),
+            "the content-row badge owns its glass capsule")
     }
 }

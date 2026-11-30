@@ -427,6 +427,9 @@
           }
         }
       }
+    },
+    "Tomorrow Never Knows" : {
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

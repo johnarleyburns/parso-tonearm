@@ -893,6 +893,15 @@
         }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
+    },
+    "Clair de lune" : {
+      "shouldTranslate" : false
+    },
+    "Nocturne in E-flat major" : {
+      "shouldTranslate" : false
+    },
+    "Piano Sonata No. 14" : {
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

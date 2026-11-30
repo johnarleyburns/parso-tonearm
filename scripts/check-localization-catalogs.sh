@@ -106,6 +106,45 @@ for root in (pathlib.Path("Sources"), pathlib.Path("WatchApp"), pathlib.Path("Wi
 if len(plural_hits) > 1:
     errors.append(f"hand-written plural branches grew from the current baseline of 1 to {len(plural_hits)}")
 
+
+# Target-aware source coverage. The app, Watch app, widgets and extensions use
+# separate catalogs; comparing every target to the app catalog produced false
+# positives in earlier audits. This check mirrors the literal call shapes the
+# app actually uses and requires every extracted literal to exist in the
+# catalog the target compiles.
+coverage = [
+    (["Sources/Features", "Sources/App", "Sources/DesignSystem", "Sources/Domain",
+      "Sources/Support", "Sources/Remote"], "Resources/Localizable.xcstrings"),
+    (["WatchApp"], "WatchApp/Localizable.xcstrings"),
+    (["WidgetsExtension"], "WidgetsExtension/Localizable.xcstrings"),
+    (["WatchWidgets"], "WatchWidgets/Localizable.xcstrings"),
+    (["ShareExtension"], "ShareExtension/Localizable.xcstrings"),
+    (["SiriIntentsExtension"], "SiriIntentsExtension/Localizable.xcstrings"),
+    (["Sources/Discovery"], "Sources/Discovery/Localization/Localizable.xcstrings"),
+]
+ui_calls = re.compile(
+    r'\b(?:Text|Button|Label|Section|Toggle|Picker|NavigationLink|confirmationDialog|alert|'
+    r'navigationTitle|SettingsRow|settingToggle|aboutRow|privacyPoint)\s*\(\s*"((?:\\.|[^"\\])*)"')
+ui_labels = re.compile(
+    r'\b(?:title|detail|message|placeholder|prompt|accessibilityLabel|accessibilityHint|'
+    r'accessibilityValue|navigationTitle)\s*:\s*(?:Text\()?"((?:\\.|[^"\\])*)"')
+localized_init = re.compile(r'String\(localized:\s*"((?:\\.|[^"\\])*)"')
+def unescape(value):
+    return value.replace(r'\n', '\n').replace(r'\"', '"').replace(r'\\', '\\')
+for roots, catalog_path in coverage:
+    catalog = json.loads(pathlib.Path(catalog_path).read_text()).get("strings", {})
+    for root in roots:
+        for path in pathlib.Path(root).rglob("*.swift"):
+            text = path.read_text(errors="ignore")
+            for pattern in (ui_calls, ui_labels, localized_init):
+                for match in pattern.finditer(text):
+                    raw = match.group(1)
+                    if "\\(" in raw or not raw.strip() or raw.startswith("http"):
+                        continue
+                    key = unescape(raw)
+                    if key not in catalog:
+                        errors.append(f"{catalog_path}: {path} literal missing {key!r}")
+
 if errors:
     print("localization catalog guard failed:")
     print("\n".join(f"  - {error}" for error in errors))

@@ -53508,6 +53508,752 @@
         "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A busca por voz no CarPlay usa o framework Speech da Apple inteiramente neste dispositivo. O áudio do microfone e a transcrição nunca saem do seu iPhone, e o Platterhead nunca os armazena." } },
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "CarPlay 语音搜索完全在此设备上使用 Apple 的 Speech 框架。麦克风音频和转录文本绝不会离开你的 iPhone，Platterhead 也不会存储它们。" } }
       }
+    },
+    "Add Folder to My Music" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ordner zu „Meine Musik“ hinzufügen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add Folder to My Music" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añadir carpeta a Mi música" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajouter un dossier à Ma musique" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "マイミュージックにフォルダを追加" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicionar pasta a Minhas músicas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "将文件夹添加到“我的音乐”" } }
+      }
+    },
+    "Add This Folder to My Music" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diesen Ordner zu „Meine Musik“ hinzufügen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add This Folder to My Music" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añadir esta carpeta a Mi música" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajouter ce dossier à Ma musique" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このフォルダをマイミュージックに追加" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicionar esta pasta a Minhas músicas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "将此文件夹添加到“我的音乐”" } }
+      }
+    },
+    "Add a local folder to play music straight from your device." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Füge einen lokalen Ordner hinzu, um Musik direkt von deinem Gerät abzuspielen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add a local folder to play music straight from your device." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añade una carpeta local para reproducir música directamente desde tu dispositivo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajoutez un dossier local pour lire la musique directement depuis votre appareil." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ローカルフォルダを追加すると、デバイスから直接音楽を再生できます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicione uma pasta local para reproduzir músicas diretamente do seu dispositivo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "添加本地文件夹，直接从你的设备播放音乐。" } }
+      }
+    },
+    "Add to Apple Watch" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zur Apple Watch hinzufügen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add to Apple Watch" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añadir al Apple Watch" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajouter à l’Apple Watch" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch に追加" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicionar ao Apple Watch" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "添加到 Apple Watch" } }
+      }
+    },
+    "Added by you" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Von dir hinzugefügt" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Added by you" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añadido por ti" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajouté par vous" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "あなたが追加" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicionado por você" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "由你添加" } }
+      }
+    },
+    "Background sync can still deliver queued music. Open Platterhead on the watch to see Sync Status." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Hintergrundsynchronisierung kann vorgemerkte Musik weiterhin übertragen. Öffne Platterhead auf der Watch, um den Synchronisierungsstatus zu sehen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Background sync can still deliver queued music. Open Platterhead on the watch to see Sync Status." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La sincronización en segundo plano aún puede entregar la música en cola. Abre Platterhead en el reloj para ver el estado de sincronización." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La synchronisation en arrière-plan peut toujours livrer la musique en attente. Ouvrez Platterhead sur la montre pour voir l’état de synchronisation." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "バックグラウンド同期は予約済みの音楽を引き続き配信できます。ウォッチで Platterhead を開き、同期ステータスを確認してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A sincronização em segundo plano ainda pode entregar a música na fila. Abra o Platterhead no relógio para ver o status da sincronização." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "后台同步仍可传输已排队的音乐。请在手表上打开 Platterhead 查看同步状态。" } }
+      }
+    },
+    "Choose the same folder to renew access to this library." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wähle denselben Ordner, um den Zugriff auf diese Bibliothek zu erneuern." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose the same folder to renew access to this library." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Elige la misma carpeta para renovar el acceso a esta biblioteca." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Choisissez le même dossier pour renouveler l’accès à cette bibliothèque." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このライブラリへのアクセスを更新するには、同じフォルダを選択してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Escolha a mesma pasta para renovar o acesso a esta biblioteca." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "选择同一文件夹以重新获得对此媒体库的访问权限。" } }
+      }
+    },
+    "Couldn't load Creative Commons charts." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Creative-Commons-Charts konnten nicht geladen werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Creative Commons charts." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudieron cargar las listas de Creative Commons." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de charger les classements Creative Commons." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons チャートを読み込めませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível carregar as paradas do Creative Commons." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法加载 Creative Commons 榜单。" } }
+      }
+    },
+    "Creative Commons Top 40" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative-Commons-Top-40" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Creative Commons Top 40" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Top 40 de Creative Commons" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Top 40 Creative Commons" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons トップ40" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Top 40 do Creative Commons" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons 前 40 名" } }
+      }
+    },
+    "Download" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Laden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Download" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Télécharger" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロード" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "下载" } }
+      }
+    },
+    "Download to Apple Watch?" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Auf die Apple Watch laden?" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Download to Apple Watch?" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "¿Descargar al Apple Watch?" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Télécharger sur l’Apple Watch ?" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch にダウンロードしますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixar para o Apple Watch?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "下载到 Apple Watch？" } }
+      }
+    },
+    "Downloading to Apple Watch" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wird auf die Apple Watch geladen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Downloading to Apple Watch" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargando al Apple Watch" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargement vers l’Apple Watch" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch にダウンロード中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixando para o Apple Watch" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在下载到 Apple Watch" } }
+      }
+    },
+    "Find" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Suchen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Find" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Buscar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Rechercher" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "検索" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Buscar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "查找" } }
+      }
+    },
+    "Indexing now" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wird gerade indiziert" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Indexing now" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexando ahora" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexation en cours" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "インデックス作成中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexando agora" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在建立索引" } }
+      }
+    },
+    "Listening to your week…" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Deine Woche wird gehört …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Listening to your week…" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Escuchando tu semana…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lecture de votre semaine…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "今週の音楽を確認しています…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Ouvindo sua semana…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在回顾你的一周…" } }
+      }
+    },
+    "Loading Creative Commons charts…" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative-Commons-Charts werden geladen …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading Creative Commons charts…" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Cargando listas de Creative Commons…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Chargement des classements Creative Commons…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons チャートを読み込み中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Carregando paradas do Creative Commons…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在加载 Creative Commons 榜单…" } }
+      }
+    },
+    "Never Recommend This Track" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diesen Titel nie empfehlen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Never Recommend This Track" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No recomendar nunca esta pista" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ne jamais recommander ce titre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲を二度とおすすめしない" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nunca recomendar esta faixa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "不再推荐此曲目" } }
+      }
+    },
+    "No" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Nein" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Non" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "いいえ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "否" } }
+      }
+    },
+    "No Creative Commons tracks are available right now." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Derzeit sind keine Creative-Commons-Titel verfügbar." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Creative Commons tracks are available right now." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No hay pistas de Creative Commons disponibles en este momento." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun titre Creative Commons n’est disponible pour le moment." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "現在利用できる Creative Commons の曲はありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhuma faixa do Creative Commons está disponível no momento." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "目前没有可用的 Creative Commons 曲目。" } }
+      }
+    },
+    "No folders yet" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Noch keine Ordner" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No folders yet" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Aún no hay carpetas" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun dossier pour le moment" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "フォルダはまだありません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Ainda não há pastas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "还没有文件夹" } }
+      }
+    },
+    "No tracks found in this folder." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "In diesem Ordner wurden keine Titel gefunden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No tracks found in this folder." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se encontraron pistas en esta carpeta." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun titre trouvé dans ce dossier." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このフォルダに曲が見つかりません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhuma faixa encontrada nesta pasta." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此文件夹中未找到曲目。" } }
+      }
+    },
+    "On This Device" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Auf diesem Gerät" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "On This Device" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "En este dispositivo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sur cet appareil" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このデバイス上" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Neste dispositivo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此设备上" } }
+      }
+    },
+    "Paired · Watch app not reachable" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Gekoppelt · Watch-App nicht erreichbar" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Paired · Watch app not reachable" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Emparejado · App del reloj no disponible" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Jumelé · App de la montre inaccessible" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ペアリング済み · ウォッチアプリに接続できません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Emparelhado · App do relógio inacessível" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已配对 · 手表 App 无法连接" } }
+      }
+    },
+    "Play All" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Alle abspielen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Play All" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproducir todo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Tout lire" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "すべて再生" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduzir tudo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "全部播放" } }
+      }
+    },
+    "Plays this track" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Spielt diesen Titel ab" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduce esta pista" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lit ce titre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲を再生します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduz esta faixa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "播放此曲目" } }
+      }
+    },
+    "Preparing 128 kbps AAC" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "128-kbps-AAC wird vorbereitet" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Preparing 128 kbps AAC" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Preparando AAC de 128 kbps" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Préparation de l’AAC 128 kbps" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "128 kbps AAC を準備中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Preparando AAC de 128 kbps" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在准备 128 kbps AAC" } }
+      }
+    },
+    "Queued in Apple transfer service" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Im Apple-Übertragungsdienst eingereiht" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Queued in Apple transfer service" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "En cola en el servicio de transferencia de Apple" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En file d’attente dans le service de transfert Apple" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple の転送サービスにキュー登録済み" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Na fila do serviço de transferência da Apple" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已加入 Apple 传输服务队列" } }
+      }
+    },
+    "Reconnect Library" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Bibliothek erneut verbinden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reconnect Library" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Volver a conectar la biblioteca" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Reconnecter la bibliothèque" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ライブラリを再接続" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Reconectar biblioteca" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "重新连接媒体库" } }
+      }
+    },
+    "Remote" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Remote" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remote" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Remoto" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Distant" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "リモート" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Remoto" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "远程" } }
+      }
+    },
+    "Remove Download" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Download entfernen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remove Download" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Eliminar descarga" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Supprimer le téléchargement" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロードを削除" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Remover download" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "移除下载" } }
+      }
+    },
+    "Remove from Jump Back In" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Aus „Weiterhören“ entfernen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remove from Jump Back In" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Quitar de Retomar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Retirer de « Reprendre l’écoute »" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "「再び聴く」から削除" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Remover de Retomar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "从“继续聆听”中移除" } }
+      }
+    },
+    "Repeat Off" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wiederholung aus" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Repeat Off" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Repetición desactivada" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Répétition désactivée" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "リピートなし" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Repetição desligada" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "关闭重复" } }
+      }
+    },
+    "Repeat One" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Einen Titel wiederholen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Repeat One" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Repetir una" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Répéter un titre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "1曲リピート" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Repetir uma" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "单曲重复" } }
+      }
+    },
+    "Retry Apple Watch Transfer" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple-Watch-Übertragung erneut versuchen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Retry Apple Watch Transfer" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reintentar transferencia al Apple Watch" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Réessayer le transfert vers l’Apple Watch" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch への転送を再試行" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Tentar novamente a transferência para o Apple Watch" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "重试 Apple Watch 传输" } }
+      }
+    },
+    "Search your music to see results." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Suche in deiner Musik, um Ergebnisse zu sehen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search your music to see results." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Busca en tu música para ver resultados." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Recherchez dans votre musique pour voir des résultats." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音楽を検索すると結果が表示されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pesquise sua música para ver resultados." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "搜索你的音乐以查看结果。" } }
+      }
+    },
+    "Showing the last saved chart." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die zuletzt gespeicherte Chart-Liste wird angezeigt." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Showing the last saved chart." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrando la última lista guardada." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Affichage du dernier classement enregistré." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最後に保存したチャートを表示しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrando a última parada salva." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在显示上次保存的榜单。" } }
+      }
+    },
+    "Shuffle On" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zufällige Wiedergabe an" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shuffle On" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproducción aleatoria activada" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lecture aléatoire activée" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "シャッフルオン" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aleatório ativado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "随机播放已开启" } }
+      }
+    },
+    "Sign in to the same account to reconnect this library. Add a separate library to use another account." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Melde dich mit demselben Konto an, um diese Bibliothek erneut zu verbinden. Füge eine separate Bibliothek hinzu, um ein anderes Konto zu verwenden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign in to the same account to reconnect this library. Add a separate library to use another account." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Inicia sesión con la misma cuenta para volver a conectar esta biblioteca. Añade una biblioteca separada para usar otra cuenta." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Connectez-vous avec le même compte pour reconnecter cette bibliothèque. Ajoutez une bibliothèque distincte pour utiliser un autre compte." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このライブラリを再接続するには、同じアカウントでサインインしてください。別のアカウントを使うには、別のライブラリを追加してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Entre com a mesma conta para reconectar esta biblioteca. Adicione uma biblioteca separada para usar outra conta." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "使用同一账户登录以重新连接此媒体库。要使用其他账户，请添加单独的媒体库。" } }
+      }
+    },
+    "Sleep Timer On" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Schlaf-Timer an" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sleep Timer On" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Temporizador de sueño activado" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Minuteur de sommeil activé" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "スリープタイマーオン" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Timer de sono ativado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "睡眠定时已开启" } }
+      }
+    },
+    "Sound Index: indexing" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: wird indiziert" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound Index: indexing" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: indexando" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index : indexation" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンドインデックス：インデックス作成中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: indexando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "声音索引：正在建立索引" } }
+      }
+    },
+    "Sound Index: needs attention" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: Aufmerksamkeit erforderlich" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound Index: needs attention" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: requiere atención" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index : attention requise" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンドインデックス：対応が必要" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: requer atenção" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "声音索引：需要注意" } }
+      }
+    },
+    "Sound Index: paused" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: pausiert" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound Index: paused" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: en pausa" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index : en pause" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンドインデックス：一時停止中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: pausado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "声音索引：已暂停" } }
+      }
+    },
+    "Sound Index: waiting" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: wartet" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound Index: waiting" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: en espera" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index : en attente" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンドインデックス：待機中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sound Index: aguardando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "声音索引：等待中" } }
+      }
+    },
+    "Stuck — tap Try Again" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Hängt – tippe auf „Erneut versuchen“" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Stuck — tap Try Again" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Atascado: toca Reintentar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Bloqué — touchez Réessayer" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "停止しています —「再試行」をタップ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Travado — toque em Tentar novamente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "卡住了——轻点“重试”" } }
+      }
+    },
+    "Tap the AirPlay icon to choose a device." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Tippe auf das AirPlay-Symbol, um ein Gerät auszuwählen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tap the AirPlay icon to choose a device." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Toca el icono de AirPlay para elegir un dispositivo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Touchez l’icône AirPlay pour choisir un appareil." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "AirPlay アイコンをタップしてデバイスを選択します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Toque no ícone do AirPlay para escolher um dispositivo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "轻点 AirPlay 图标以选择设备。" } }
+      }
+    },
+    "The watch app can respond now. Downloaded tracks are counted only after installation on the watch." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Watch-App kann jetzt antworten. Heruntergeladene Titel werden erst nach der Installation auf der Watch gezählt." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The watch app can respond now. Downloaded tracks are counted only after installation on the watch." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La app del reloj ya puede responder. Las pistas descargadas solo se cuentan después de instalarse en el reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’app de la montre peut répondre maintenant. Les titres téléchargés ne sont comptés qu’après leur installation sur la montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ウォッチアプリが応答できる状態です。ダウンロードした曲は、ウォッチへのインストール後にのみカウントされます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O app do relógio já pode responder. As faixas baixadas só são contadas após a instalação no relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "手表 App 现在可以响应。已下载的曲目只有在手表上安装后才会被计入。" } }
+      }
+    },
+    "Track BPM" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Titel-BPM" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Track BPM" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "BPM de la pista" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "BPM du titre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "曲の BPM" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "BPM da faixa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "曲目 BPM" } }
+      }
+    },
+    "Transfer submitted — syncing device status" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Übertragung übermittelt – Gerätestatus wird synchronisiert" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transfer submitted — syncing device status" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Transferencia enviada: sincronizando estado del dispositivo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Transfert envoyé — synchronisation de l’état de l’appareil" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "転送を送信しました — デバイス状態を同期中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Transferência enviada — sincronizando status do dispositivo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "传输已提交——正在同步设备状态" } }
+      }
+    },
+    "Waiting for saved-chunk confirmation" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warten auf Bestätigung der gespeicherten Chunks" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for saved-chunk confirmation" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando confirmación de fragmentos guardados" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente de confirmation des segments enregistrés" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "保存済みチャンクの確認を待っています" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando confirmação dos blocos salvos" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待已保存分块的确认" } }
+      }
+    },
+    "Watch app reachable" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Watch-App erreichbar" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Watch app reachable" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "App del reloj disponible" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "App de la montre accessible" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ウォッチアプリに接続可能" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "App do relógio acessível" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "手表 App 可连接" } }
+      }
+    },
+    "Your Listening" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Deine Hörwoche" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your Listening" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Tu semana de escucha" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Votre semaine d’écoute" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "あなたの今週の音楽" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sua semana de audição" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "你的聆听" } }
+      }
+    },
+    "AVG %@ BPM" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ø %1$@ BPM" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "AVG %@ BPM" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "PROM %1$@ BPM" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "MOY. %1$@ BPM" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "平均 %1$@ BPM" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "MÉD. %1$@ BPM" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "平均 %1$@ BPM" } }
+      }
+    },
+    "Add your own music with the Libraries button above, or explore the Creative Commons Top 40 below." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Füge deine eigene Musik über die Schaltfläche „Bibliotheken“ oben hinzu oder entdecke unten die Creative-Commons-Top-40." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add your own music with the Libraries button above, or explore the Creative Commons Top 40 below." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añade tu propia música con el botón Bibliotecas de arriba o explora el Top 40 de Creative Commons abajo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajoutez votre propre musique avec le bouton Bibliothèques ci-dessus, ou explorez le Top 40 Creative Commons ci-dessous." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "上の「ライブラリ」ボタンから自分の音楽を追加するか、下の Creative Commons トップ40 を聴いてみましょう。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicione sua própria música com o botão Bibliotecas acima ou explore o Top 40 do Creative Commons abaixo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "使用上方的“媒体库”按钮添加你自己的音乐，或浏览下方的 Creative Commons 前 40 名。" } }
+      }
+    },
+    "This week you played %lld tracks for %@, led by %@. %@ was your most-played song." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diese Woche hast du %1$lld Titel für %2$@ gehört, angeführt von %3$@. %4$@ war dein meistgespielter Song." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This week you played %lld tracks for %@, led by %@. %@ was your most-played song." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana reprodujiste %1$lld pistas durante %2$@, lideradas por %3$@. %4$@ fue tu canción más reproducida." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cette semaine, vous avez écouté %1$lld titres pendant %2$@, menés par %3$@. %4$@ était votre morceau le plus écouté." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "今週は %2$@ の間に %1$lld 曲を再生し、%3$@ が最も多く聴かれました。最も再生した曲は %4$@ です。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana você reproduziu %1$lld faixas por %2$@, lideradas por %3$@. %4$@ foi sua música mais reproduzida." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "本周你播放了 %1$lld 首曲目，共 %2$@，最常听的是 %3$@。%4$@ 是你播放次数最多的歌曲。" } }
+      }
+    },
+    "This week you played %lld tracks for %@. %@ was your top artist." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diese Woche hast du %1$lld Titel für %2$@ gehört. %3$@ war dein Top-Künstler." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This week you played %lld tracks for %@. %@ was your top artist." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana reprodujiste %1$lld pistas durante %2$@. %3$@ fue tu artista principal." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cette semaine, vous avez écouté %1$lld titres pendant %2$@. %3$@ était votre artiste principal." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "今週は %2$@ の間に %1$lld 曲を再生しました。トップアーティストは %3$@ です。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana você reproduziu %1$lld faixas por %2$@. %3$@ foi seu artista principal." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "本周你播放了 %1$lld 首曲目，共 %2$@。%3$@ 是你最常听的艺术家。" } }
+      }
+    },
+    "your library" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "deiner Bibliothek" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "your library" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "tu biblioteca" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "votre bibliothèque" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "あなたのライブラリ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "sua biblioteca" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "你的媒体库" } }
+      }
+    },
+    "-" : {
+      "shouldTranslate" : false
+    },
+    "AirPlay" : {
+      "shouldTranslate" : false
+    },
+    "Ambient Collection" : {
+      "shouldTranslate" : false
+    },
+    "Ambient Sounds" : {
+      "shouldTranslate" : false
+    },
+    "Bach — Open Goldberg Variations" : {
+      "shouldTranslate" : false
+    },
+    "Bach — Well-Tempered Clavier, Book 1" : {
+      "shouldTranslate" : false
+    },
+    "Beethoven — Complete Piano Sonatas" : {
+      "shouldTranslate" : false
+    },
+    "Camelot Key" : {
+      "shouldTranslate" : false
+    },
+    "Chopin — Musopen" : {
+      "shouldTranslate" : false
+    },
+    "Classical Piano Sonatas" : {
+      "shouldTranslate" : false
+    },
+    "Jellyfin — Demo Server" : {
+      "shouldTranslate" : false
+    },
+    "Navidrome — Demo Music" : {
+      "shouldTranslate" : false
+    },
+    "Prerequisites" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Voraussetzungen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prerequisites" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Requisitos" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Prérequis" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "前提条件" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pré-requisitos" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "前提条件" } }
+      }
+    },
+    "Setup" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Einrichtung" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Setup" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Configuración" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Configuration" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "セットアップ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Configuração" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "设置" } }
+      }
+    },
+    "Troubleshooting" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Fehlerbehebung" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Troubleshooting" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Solución de problemas" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Dépannage" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "トラブルシューティング" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Solução de problemas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "故障排除" } }
+      }
+    },
+    "Local Files" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Lokale Dateien" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Local Files" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Archivos locales" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Fichiers locaux" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ローカルファイル" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Arquivos locais" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "本地文件" } }
+      }
+    },
+    "archive.org (Private List)" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "archive.org (private Liste)" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "archive.org (Private List)" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "archive.org (lista privada)" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "archive.org (liste privée)" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "archive.org（非公開リスト）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "archive.org (lista privada)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "archive.org（私有列表）" } }
+      }
+    },
+    "Box" : {
+      "shouldTranslate" : false
+    },
+    "Dropbox" : {
+      "shouldTranslate" : false
+    },
+    "Emby" : {
+      "shouldTranslate" : false
+    },
+    "Google Drive" : {
+      "shouldTranslate" : false
+    },
+    "Jellyfin" : {
+      "shouldTranslate" : false
+    },
+    "OneDrive" : {
+      "shouldTranslate" : false
+    },
+    "Plex" : {
+      "shouldTranslate" : false
+    },
+    "SMB" : {
+      "shouldTranslate" : false
+    },
+    "Subsonic" : {
+      "shouldTranslate" : false
+    },
+    "WebDAV" : {
+      "shouldTranslate" : false
+    },
+    "Yandex.Disk" : {
+      "shouldTranslate" : false
+    },
+    "archive.org" : {
+      "shouldTranslate" : false
+    },
+    "pCloud" : {
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

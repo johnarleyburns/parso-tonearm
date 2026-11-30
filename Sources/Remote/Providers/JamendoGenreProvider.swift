@@ -609,6 +609,38 @@ public struct JamendoAPI: Sendable {
         }
         return Page(tracks: envelope.results, totalCount: envelope.headers.resultsFullcount)
     }
+
+    /// The current most-popular tracks across the whole Jamendo catalogue,
+    /// popularity-ranked for the month. Listen's Creative Commons Top 40 uses
+    /// this once a day through `JamendoTopTracksStore`'s cache.
+    public func topTracks(limit: Int = 40) async throws -> [JamendoTrack] {
+        guard !clientID.isEmpty else { throw JamendoGenreError.notConfigured }
+        let pageLimit = min(max(1, limit), Self.maxPageLimit)
+
+        var components = URLComponents(
+            url: baseURL.appendingPathComponent("tracks"),
+            resolvingAgainstBaseURL: false)
+        components?.queryItems = [
+            URLQueryItem(name: "client_id", value: clientID),
+            URLQueryItem(name: "format", value: "json"),
+            URLQueryItem(name: "order", value: "popularity_month"),
+            URLQueryItem(name: "limit", value: String(pageLimit)),
+            URLQueryItem(name: "include", value: "musicinfo"),
+            URLQueryItem(name: "audioformat", value: "mp32"),
+            URLQueryItem(name: "audiodlformat", value: "mp32"),
+        ]
+        guard let url = components?.url else { throw JamendoGenreError.transport }
+
+        let (data, response) = try await session.data(for: URLRequest(url: url))
+        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
+            throw JamendoGenreError.transport
+        }
+        let envelope = try JSONDecoder().decode(JamendoEnvelope.self, from: data)
+        guard envelope.headers.code == 0, envelope.headers.status == "success" else {
+            throw JamendoGenreError.catalogue(envelope.headers.errorMessage)
+        }
+        return envelope.results
+    }
 }
 
 /// The genre-library connector — a normal `RemoteLibraryProvider`, registered

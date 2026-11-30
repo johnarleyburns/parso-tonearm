@@ -323,7 +323,7 @@ private struct LibraryBrowseEntryRow: View {
                         .lineLimit(1)
                 }
                 if let averageBPM = entry.averageBPM {
-                    Text("AVG " + String(format: "%.1f", averageBPM) + " BPM")
+                    Text("AVG \(String(format: "%.1f", averageBPM)) BPM")
                         .font(Typography.monoStrong)
                         .foregroundStyle(Palette.accent)
                 }

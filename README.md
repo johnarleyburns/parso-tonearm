@@ -138,10 +138,9 @@ The iPhone app, Apple Watch app, widgets, Share extension, CarPlay, Siri and App
 
 The translations are first drafts. Every entry is marked `needs_review` until a native speaker checks it in context. Strings are extracted by the Swift compiler: after changing UI text, run `scripts/sync-localization-catalogs.sh`, add the new keys in all seven languages, and `scripts/check-localization-catalogs.sh` (part of `make ci-guards`) fails if any language is missing.
 
-A heuristic audit still finds older English literals that predate the catalog
-work, mostly in Watch diagnostics/browse screens and a few import/Find strings.
-They are tracked in `docs/app-store-review.md`; complete that sweep before
-claiming complete translation coverage in App Store metadata.
+`scripts/check-localization-catalogs.sh` scans every target against its own
+catalog (the app, Watch app, widgets, Watch widgets, Share/Siri extensions and
+Discovery), so a newly added English literal fails CI until it is translated.
 
 ## Building
 
@@ -164,7 +163,8 @@ machine, so the ODR tag for a missing one is not in the project. Without that
 overlay the spec has no include to read and xcodegen stops; run `make project`
 once after cloning.
 
-Requires iOS 18. Single dependency: [GRDB](https://github.com/groue/GRDB.swift).
+Requires iOS 27.0 or later (built with the iOS 27 SDK), on iPhone or iPad. Single
+dependency: [GRDB](https://github.com/groue/GRDB.swift).
 
 Every commit runs `swift test` via a local pre-commit hook; CI does the same on push.
 That is the only automated test suite in this repo — there is no simulator-based UI

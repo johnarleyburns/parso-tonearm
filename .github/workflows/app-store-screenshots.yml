@@ -1,0 +1,114 @@
+name: App Store Screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Screenshot mode to generate
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - iphone
+          - ipad
+  workflow_run:
+    workflows: ["iOS Build & TestFlight"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Select screenshot modes
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    outputs:
+      modes: ${{ steps.modes.outputs.modes }}
+    steps:
+      - name: Resolve mode matrix
+        id: modes
+        env:
+          MODE: ${{ github.event.inputs.mode || 'all' }}
+        run: |
+          case "$MODE" in
+            all) echo 'modes=["iphone","ipad"]' >> "$GITHUB_OUTPUT" ;;
+            iphone|ipad) echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT" ;;
+            *) echo "unknown screenshot mode: $MODE" >&2; exit 2 ;;
+          esac
+
+  screenshots:
+    name: ${{ matrix.mode }} screenshots
+    needs: prepare
+    # One simulator per job. The xcode-27 image ships iOS simulator runtimes
+    # preinstalled; standard macos images do not.
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ${{ fromJSON(needs.prepare.outputs.modes) }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 27
+        run: |
+          XCODE=$(find /Applications -maxdepth 1 -type d -name 'Xcode_*.app' ! -iname '*beta*' ! -iname '*rc*' -print | sort -V | tail -1)
+          test -n "$XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Write screenshot credentials
+        env:
+          TONEARM_JAMENDO_CLIENT_ID: ${{ secrets.TONEARM_JAMENDO_CLIENT_ID }}
+        run: |
+          mkdir -p Config
+          if [ -n "${TONEARM_JAMENDO_CLIENT_ID:-}" ]; then
+            printf 'TONEARM_JAMENDO_CLIENT_ID = %s\n' "$TONEARM_JAMENDO_CLIENT_ID" > Config/Secrets.xcconfig
+          else
+            echo "::warning::TONEARM_JAMENDO_CLIENT_ID is not set; Top 40 may show its unavailable state."
+          fi
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: make project
+
+      - name: Generate ${{ matrix.mode }} screenshots
+        run: |
+          bash scripts/generate-app-store-screenshots.sh \
+            --mode "${{ matrix.mode }}" \
+            --output "$RUNNER_TEMP/screenshots-${{ matrix.mode }}"
+
+      - name: Upload ${{ matrix.mode }} screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.mode }}
+          path: ${{ runner.temp }}/screenshots-${{ matrix.mode }}
+          if-no-files-found: error
+
+  bundle:
+    name: Bundle all screenshots
+    needs: screenshots
+    if: needs.screenshots.result == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all screenshot artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: screenshots-*
+          path: screenshots
+          merge-multiple: true
+
+      - name: Upload combined screenshot bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screenshots
+          path: screenshots
+          if-no-files-found: error

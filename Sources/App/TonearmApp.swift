@@ -30,6 +30,11 @@ struct TonearmApp: App {
         if isUITesting {
             UserDefaults.standard.set(true, forKey: "didOnboard")
         }
+        #if DEBUG
+        if ScreenshotAutomation.seedLibraryRequested {
+            UserDefaults.standard.set(true, forKey: "didOnboard")
+        }
+        #endif
         // Everything is free — no Pro entitlement, no paywall (see
         // docs/plans/unified-my-music-transition-lab-status.md §11). The one
         // remaining purchase — "Contribute to Development" — unlocks nothing;
@@ -64,6 +69,21 @@ struct TonearmApp: App {
                     await appState.bootstrap()
                     didCompleteBootstrap = true
                     await DiscoveryRuntimeController.shared.startAfterBootstrap()
+                    #if DEBUG
+                    if ScreenshotAutomation.seedLibraryRequested {
+                        await appState.prepareScreenshotsIfRequested()
+                    }
+                    if let tab = ScreenshotAutomation.initialTab {
+                        appState.tab = tab
+                    }
+                    if let query = ScreenshotAutomation.searchQuery {
+                        appState.searchText = query
+                        appState.tab = .find
+                    }
+                    if ScreenshotAutomation.nowPlayingRequested {
+                        appState.showNowPlaying = true
+                    }
+                    #endif
                 }
                 .onOpenURL { url in
                     Task { await appState.handleIncomingURL(url) }
