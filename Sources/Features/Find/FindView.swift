@@ -145,43 +145,54 @@ struct FindView: View {
     }
 
     private var findScopePicker: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(findScopeOptions) { candidate in
-                    let selected = candidate == browseMode && !creativeCommonsActive
-                    Button {
-                        creativeCommonsActive = false
-                        browseMode = candidate
-                    } label: {
-                        Text(candidate.title)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(findScopeOptions) { candidate in
+                        let selected = candidate == browseMode && !creativeCommonsActive
+                        Button {
+                            creativeCommonsActive = false
+                            browseMode = candidate
+                        } label: {
+                            Text(candidate.title)
+                                .font(Typography.callout)
+                                .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 8)
+                                .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
+                                            in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .id("find.scope.\(candidate.rawValue.lowercased())")
+                        .accessibilityIdentifier("find.scope.\(candidate.rawValue.lowercased())")
+                        .accessibilityValue(selected ? "selected" : "not selected")
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    }
+                    let creativeCommonsSelected = creativeCommonsActive
+                    Button { creativeCommonsActive = true } label: {
+                        Text("Creative Commons")
                             .font(Typography.callout)
-                            .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
+                            .foregroundStyle(creativeCommonsSelected ? Palette.accentOnFill : Palette.inkSecondary)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
-                            .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
+                            .background(creativeCommonsSelected ? Palette.accent : Palette.ink.opacity(0.07),
                                         in: Capsule())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityIdentifier("find.scope.\(candidate.rawValue.lowercased())")
-                    .accessibilityValue(selected ? "selected" : "not selected")
-                    .accessibilityAddTraits(selected ? .isSelected : [])
+                    .id("find.scope.creativecommons")
+                    .accessibilityIdentifier("find.scope.creativecommons")
+                    .accessibilityValue(creativeCommonsSelected ? "selected" : "not selected")
+                    .accessibilityAddTraits(creativeCommonsSelected ? .isSelected : [])
                 }
-                let creativeCommonsSelected = creativeCommonsActive
-                Button { creativeCommonsActive = true } label: {
-                    Text("Creative Commons")
-                        .font(Typography.callout)
-                        .foregroundStyle(creativeCommonsSelected ? Palette.accentOnFill : Palette.inkSecondary)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(creativeCommonsSelected ? Palette.accent : Palette.ink.opacity(0.07),
-                                    in: Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("find.scope.creativecommons")
-                .accessibilityValue(creativeCommonsSelected ? "selected" : "not selected")
-                .accessibilityAddTraits(creativeCommonsSelected ? .isSelected : [])
+                .padding(.horizontal, 16)
             }
-            .padding(.horizontal, 16)
+            // The four chips are wider than a compact iPhone; keep the
+            // selected scope (notably the new Creative Commons one) fully
+            // visible instead of leaving its trailing edge clipped.
+            .onChange(of: creativeCommonsActive) { _, active in
+                guard active else { return }
+                proxy.scrollTo("find.scope.creativecommons", anchor: .trailing)
+            }
         }
         .padding(.top, 4)
         .padding(.bottom, 8)

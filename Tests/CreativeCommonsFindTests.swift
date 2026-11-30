@@ -69,6 +69,9 @@ import Testing
         #expect(albums.lowerBound < chip.lowerBound, "Creative Commons comes after the Albums scope")
         #expect(find.contains("CreativeCommonsFindView(query: appState.searchText)"))
         #expect(find.contains("\"find.scope.creativecommons\""))
+        #expect(find.contains("ScrollViewReader"),
+                "the last scope chip must scroll fully into view on a compact iPhone")
+        #expect(find.contains("proxy.scrollTo(\"find.scope.creativecommons\""))
 
         let browser = try String(
             contentsOf: root.appendingPathComponent("Sources/Features/Find/CreativeCommonsFindView.swift"),
