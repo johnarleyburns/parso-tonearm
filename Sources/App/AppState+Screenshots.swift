@@ -22,6 +22,13 @@ extension AppState {
             return
         }
 
+        // The bundled starter database can carry its ambient tracks without
+        // artist rows; repair them from the real CC0 credits so the seeded
+        // Listen shelves do not collapse everything into "Unknown Artist".
+        await backfillBuiltInScreenshotArtists(builtIn)
+        await reload()
+        builtIn = allTracks.filter { $0.asset?.kind == .builtIn }
+
         let ids = builtIn.compactMap(\.track.id)
         for index in 0..<14 {
             try? await store.recordPlay(trackId: ids[index % ids.count])
@@ -60,6 +67,21 @@ extension AppState {
         try? await Task.sleep(for: .seconds(1))
         AudioPlayer.shared.pausePlayback()
         try? Data("seeded".utf8).write(to: marker)
+    }
+
+    /// The starter DB is built from a bundled SQLite file, so its ambient rows
+    /// may predate the code that creates artist rows. Match them by title and
+    /// write the real credit before recording screenshot plays.
+    private func backfillBuiltInScreenshotArtists(_ rows: [TrackRow]) async {
+        for row in rows {
+            guard let id = row.track.id,
+                  let ambient = BuiltInContentProvider.tracks.first(where: {
+                      $0.title.caseInsensitiveCompare(row.track.title) == .orderedSame
+                  })
+            else { continue }
+            _ = try? await store.updateTrackMetadata(
+                trackId: id, title: row.track.title, artistName: ambient.artist)
+        }
     }
 
     /// Adds a handful of real current Jamendo chart tracks to the screenshot

@@ -137,6 +137,28 @@ import Testing
         #expect(row?.audioLocator() == .jamendo(trackID: "99123", cachedURL: stream, expiry: nil))
     }
 
+    /// Jamendo nodes carry real artist metadata, but the generic remote
+    /// track/album shape does not. Persist that credit so Listen's shelves and
+    /// generated summary never collapse imported Jamendo tracks into
+    /// "Unknown Artist".
+    @Test func testJamendoIngestAttachesTheRealArtistCredit() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let source = try await jamendoSource(in: store)
+        let node = RemoteNode(
+            id: "99123", title: "Broken Heart", path: "track/99123", kind: .audio,
+            metadata: RemoteTrackMetadata(
+                title: "Broken Heart", artist: "Kirill Kharchenko",
+                album: "Broken Heart"))
+        let result = await RemotePlaylistIngest.persist(
+            nodes: [node],
+            resolve: { _ in ResolvedAsset(url: URL(string: "https://stream.example.test/99123")!) },
+            source: source, store: store)
+        let trackID = try #require(result.trackIDs.first)
+        let row = try #require(try await store.trackRow(id: trackID))
+        #expect(row.artist?.name == "Kirill Kharchenko")
+        #expect(TrackArtistDisplayPolicy.artistName(for: row) == "Kirill Kharchenko")
+    }
+
     @Test func testInvalidJamendoNodeIDsAreSkippedButNonJamendoIsNotValidated() async throws {
         let store = try LibraryStore(inMemory: true)
         let jamendo = try await jamendoSource(in: store)

@@ -45,6 +45,20 @@ public struct RemotePlaylistIngest: Sendable {
             return Result(trackIDs: [], skipped: nodes.count)
         }
 
+        /// Jamendo rows carry their real artist in the node metadata even
+        /// though the generic remote track shape stores the source's shared
+        /// album. Attach the artist row so Listen's Songs/Artists shelves and
+        /// generated summary name the actual performer instead of
+        /// "Unknown Artist".
+        func applyJamendoArtist(trackID: Int64, title: String, artist: String?) async {
+            guard source.kind == .jamendoGenre,
+                  let artist = artist?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !artist.isEmpty
+            else { return }
+            _ = try? await store.updateTrackMetadata(
+                trackId: trackID, title: title, artistName: artist)
+        }
+
         var ids: [Int64] = []
         var skipped = 0
         for (index, node) in nodes.enumerated() {
@@ -70,6 +84,13 @@ public struct RemotePlaylistIngest: Sendable {
                         }
                         throw error
                     }
+                    // Older imports kept every Jamendo track under the source's
+                    // generic album with no artist row, so Listen showed
+                    // "Unknown Artist". Backfill the real credit.
+                    await applyJamendoArtist(
+                        trackID: id,
+                        title: node.metadata?.title ?? node.title,
+                        artist: node.metadata?.artist)
                     existing[url] = id
                     ids.append(id)
                     continue
@@ -95,6 +116,10 @@ public struct RemotePlaylistIngest: Sendable {
                         remoteNodeID: node.id, remoteNodePath: node.path,
                         remoteContentType: node.contentType))
                 let trackID = outcome.trackID
+                await applyJamendoArtist(
+                    trackID: trackID,
+                    title: metadata?.title ?? node.title,
+                    artist: metadata?.artist)
                 if !outcome.created, source.kind != .jamendoGenre {
                     existing[url] = trackID
                     ids.append(trackID)
