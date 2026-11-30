@@ -45,8 +45,7 @@ struct SiriSettingsCard: View {
                     .accessibilityIdentifier("settings.siri.status")
             }
         }
-        .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .padding(.vertical, 8)
         .onAppear { status = SiriAuthorization.status }
     }
 

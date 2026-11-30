@@ -35,8 +35,11 @@ struct WatchSettingsView: View {
             .navigationTitle("Apple Watch")
             .compactNavigationTitle()
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Palette.accent)
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "chevron.left")
+                    }
+                    .accessibilityLabel("Back")
                 }
             }
             .accessibilityIdentifier("settings.watch")

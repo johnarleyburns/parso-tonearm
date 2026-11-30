@@ -156,7 +156,6 @@ struct TrackRowView: View {
     /// request ("in playlists, I'd like to show a small artwork icon to the
     /// left of the track name").
     var showArtwork = false
-    @EnvironmentObject var player: AudioPlayer
     @EnvironmentObject var appState: AppState
 
     var body: some View {
@@ -241,47 +240,60 @@ enum TimeFmt {
     }
 }
 
+/// The context menu is deliberately not an `@EnvironmentObject` reader.
+/// Real report: long-pressing a My Music row made the popup flash and
+/// redisplay. The player publishes `currentTime` several times a second while
+/// music plays, and `AppState`'s watch-transfer tick publishes every few
+/// seconds for the app's whole lifetime; observing either rebuilt the open
+/// menu's hosting row on every tick. The actions below read the stable
+/// singletons instead, so opening the menu does not subscribe to that churn.
 struct TrackContextMenu: ViewModifier {
     let row: TrackRow
     var showRemoveFromJumpBackIn: Bool = false
     var showNeverRecommend: Bool = false
-    @EnvironmentObject var appState: AppState
-    @EnvironmentObject var player: AudioPlayer
     @State private var watchConfirmation: WatchTransferConfirmation?
     @State private var showWatchConfirmation = false
 
+    private var appState: AppState? { AppState.shared }
+
     func body(content: Content) -> some View {
         content.contextMenu {
-            Button { player.playSingle(row) } label: { Label("Play", systemImage: "play.fill") }
-            Button { player.insertNext(row) } label: {
+            Button { AudioPlayer.shared.playSingle(row) } label: {
+                Label("Play", systemImage: "play.fill")
+            }
+            Button { AudioPlayer.shared.insertNext(row) } label: {
                 Label("Play Next", systemImage: "arrowshape.turn.up.right.fill")
             }
-            Button { player.appendToQueue(row) } label: {
+            Button { AudioPlayer.shared.appendToQueue(row) } label: {
                 Label("Add to Queue", systemImage: "text.badge.plus")
             }
             Divider()
             Button {
-                appState.artworkChangeTrackRow = row
+                appState?.artworkChangeTrackRow = row
             } label: {
                 Label("Change Artwork", systemImage: "photo.badge.plus")
             }
             Button {
-                appState.metadataEditTrackRow = row
+                appState?.metadataEditTrackRow = row
             } label: {
                 Label("Edit Track Info", systemImage: "pencil")
             }
             phoneMenuItems
             Divider()
             Button {
-                Task { await appState.toggleFavorite(row) }
+                Task {
+                    if let appState { await appState.toggleFavorite(row) }
+                }
             } label: {
-                let fav = appState.isFavorite(row)
+                let fav = appState?.isFavorite(row) ?? false
                 Label(fav ? "Remove from Favorites" : "Add to Favorites",
                       systemImage: fav ? "heart.slash" : "heart")
             }
             if showRemoveFromJumpBackIn {
                 Button {
-                    Task { await appState.dismissFromJumpBackIn(row) }
+                    Task {
+                        if let appState { await appState.dismissFromJumpBackIn(row) }
+                    }
                 } label: {
                     Label("Remove from Jump Back In", systemImage: "xmark.circle")
                 }
@@ -289,7 +301,9 @@ struct TrackContextMenu: ViewModifier {
             }
             if showNeverRecommend, row.source != nil, row.asset?.remoteNodeID != nil {
                 Button {
-                    Task { await appState.excludeFromRecommendations(row) }
+                    Task {
+                        if let appState { await appState.excludeFromRecommendations(row) }
+                    }
                 } label: {
                     Label("Never Recommend This Track", systemImage: "hand.thumbsdown")
                 }
@@ -301,7 +315,7 @@ struct TrackContextMenu: ViewModifier {
                             titleVisibility: .visible) {
             Button(watchConfirmation?.confirmTitle ?? "Confirm") {
                 Task {
-                    guard let action = watchConfirmation else { return }
+                    guard let action = watchConfirmation, let appState else { return }
                     switch action {
                     case .download: await appState.downloadToWatch(rows: [row])
                     case .remove: await appState.removeFromWatch(rows: [row])
@@ -316,7 +330,7 @@ struct TrackContextMenu: ViewModifier {
 
     @ViewBuilder
     private var watchMenuItems: some View {
-        let state = appState.watchGlyphState(for: row)
+        let state = appState?.watchGlyphState(for: row) ?? .notOnWatch
         switch state {
         case .notOnWatch:
             Button { watchConfirmation = .download; showWatchConfirmation = true } label: {
@@ -337,17 +351,21 @@ struct TrackContextMenu: ViewModifier {
 
     @ViewBuilder
     private var phoneMenuItems: some View {
-        let state = appState.phoneDownloadState(for: row)
+        let state = appState?.phoneDownloadState(for: row) ?? .notDownloaded
         switch state {
         case .notDownloaded:
             Button {
-                Task { await appState.download(rows: [row]) }
+                Task {
+                    if let appState { await appState.download(rows: [row]) }
+                }
             } label: {
                 Label("Download to Phone", systemImage: "arrow.down.circle")
             }
         case .downloaded:
             Button {
-                Task { await appState.removeDownloadFromPhone(rows: [row]) }
+                Task {
+                    if let appState { await appState.removeDownloadFromPhone(rows: [row]) }
+                }
             } label: {
                 Label("Remove from Phone", systemImage: "arrow.down.circle.fill")
             }

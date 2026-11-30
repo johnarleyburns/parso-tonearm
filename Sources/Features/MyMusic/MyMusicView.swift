@@ -349,6 +349,12 @@ private struct OnMyWatchMusicView: View {
 
     var body: some View {
         List {
+            Text("You can download any track to your watch and listen offline, it is recommended you turn OFF bluetooth and connect both watch and phone to the same wifi for best syncing of tracks from the phone to the watch")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkSecondary)
+                .listRowSeparator(.hidden)
+                .accessibilityIdentifier("mymusic.watch.offlineHint")
+
             if let message = PhoneWatchManagementPresenter.failureBadgeMessage(failedCount: appState.watchFailedCount),
                dismissedFailureCount != appState.watchFailedCount {
                 Section {
@@ -380,22 +386,34 @@ private struct OnMyWatchMusicView: View {
             }
             ForEach(appState.watchManagement.watchTracks) { row in
                 VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Image(systemName: row.isInstalled ? "checkmark.circle.fill" : "applewatch")
-                            .foregroundStyle(row.isInstalled ? Palette.accent : Palette.inkTertiary)
-                            .accessibilityLabel(row.isInstalled ? "Installed on Apple Watch" : "Not confirmed installed")
-                        Text(row.title).font(Typography.callout)
+                    HStack(spacing: 10) {
+                        if let artworkRow = row.artworkRow,
+                           appState.phoneDownloadState(for: artworkRow) == .downloaded {
+                            ArtworkView(
+                                trackRow: artworkRow,
+                                seed: artworkRow.album?.title ?? artworkRow.track.title,
+                                cornerRadius: Metrics.cornerSmall,
+                                thumbnailMaxDimension: 40)
+                                .frame(width: 40, height: 40)
+                                .accessibilityHidden(true)
+                        } else {
+                            Image(systemName: "applewatch")
+                                .foregroundStyle(Palette.inkTertiary)
+                                .accessibilityHidden(true)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(row.title).font(Typography.callout)
+                            if row.isInstalled, let detail = row.artistAndAlbumText {
+                                Text(detail).font(Typography.caption)
+                                    .foregroundStyle(Palette.inkTertiary)
+                                    .lineLimit(1)
+                            }
+                        }
                         Spacer()
-                        Button(role: .destructive) { removal = row } label: {
-                            Image(systemName: "trash")
-                        }.buttonStyle(.borderless).disabled(pendingRemovalIDs.contains(row.id))
-                            .accessibilityIdentifier("mymusic.watch.remove.\(row.id)")
                     }
                     if pendingRemovalIDs.contains(row.id) {
                         Text("Removal requested; waiting for the watch report.").font(Typography.caption)
-                    } else if row.isInstalled {
-                        Text("Installed on Apple Watch").font(Typography.caption)
-                    } else if let activity = row.activity {
+                    } else if !row.isInstalled, let activity = row.activity {
                         Text(WatchStageCopy.text(activity.stage)).font(Typography.caption)
                         if activity.stage == .transferring, let fraction = activity.fractionComplete {
                             ProgressView(value: fraction)
@@ -406,12 +424,19 @@ private struct OnMyWatchMusicView: View {
                             Button("Try Again") { Task { await appState.retryWatchJob(activity.requestID) } }
                                 .buttonStyle(.borderless)
                         }
-                    } else {
+                    } else if !row.isInstalled {
                         Text("Scheduled for Apple Watch").font(Typography.caption)
                     }
                 }
                 .padding(.vertical, 4)
                 .accessibilityIdentifier("mymusic.watch.track.\(row.id)")
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    Button(role: .destructive) { removal = row } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                    .disabled(pendingRemovalIDs.contains(row.id))
+                    .accessibilityIdentifier("mymusic.watch.remove.\(row.id)")
+                }
             }
         }
         .listStyle(.plain)

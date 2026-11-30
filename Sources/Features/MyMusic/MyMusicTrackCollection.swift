@@ -4,9 +4,6 @@ import TonearmCore
 /// A flat track list used by My Music's Jump Back In and Favorites scopes.
 /// They are real My Music destinations now, not duplicated Listen shelves.
 struct MyMusicTrackCollection: View {
-    @EnvironmentObject private var appState: AppState
-    @EnvironmentObject private var player: AudioPlayer
-
     let rows: [TrackRow]
     let emptyMessage: LocalizedStringKey
     let identifier: String
@@ -38,8 +35,9 @@ struct MyMusicTrackCollection: View {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                         Button {
                             Task {
+                                guard let appState = AppState.shared else { return }
                                 let fresh = await appState.freshenedQueueStart(rows, startAt: index)
-                                player.play(tracks: fresh, startAt: index, source: .library)
+                                AudioPlayer.shared.play(tracks: fresh, startAt: index, source: .library)
                             }
                         } label: {
                             TrackRowView(row: row, showArtwork: true)

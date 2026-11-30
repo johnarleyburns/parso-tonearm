@@ -12,24 +12,27 @@ extension SettingsView {
             aboutForm
         } label: {
             SettingsRow(icon: "info.circle", title: "About",
-                        detail: Text("Appearance, privacy, terms and version"))
-                .padding(15)
+                        detail: Text("Appearance, Privacy Policy, license and version"))
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.about")
-        .glassSurface(cornerRadius: 18)
     }
 
+    /// The Privacy section used to be titled "Privacy" with a second "Privacy"
+    /// card inside it, and the License section held a duplicate external
+    /// Privacy Policy link plus the Language row that now lives directly on
+    /// the Settings root. Every section below is one Form card (no nested
+    /// glass cards).
     var aboutForm: some View {
         Form {
             Section("Appearance") {
                 appearanceCard
             }
-            Section("Privacy") {
+            Section("Privacy Policy") {
                 privacyCard
             }
-            Section("About") {
+            Section("License") {
                 aboutCard
             }
         }
@@ -46,8 +49,6 @@ extension SettingsView {
                           "When your queue is about to end, keep music playing with similar-sounding tracks",
                           $appState.keepPlayingEnabled, id: "settings.keepPlaying")
         }
-        .padding(15)
-        .glassSurface(cornerRadius: 18)
         .onChange(of: appState.keepPlayingEnabled) { _, _ in appState.applySettingsToPlayer() }
     }
 
@@ -58,8 +59,7 @@ extension SettingsView {
                 Spacer()
                 Text(TimeFmt.megabytes(cacheUsed)).font(Typography.callout).foregroundStyle(Palette.inkTertiary)
             }
-            .padding(15)
-            .glassSurface(cornerRadius: 18)
+            .padding(.vertical, 8)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -99,8 +99,7 @@ extension SettingsView {
                     .foregroundStyle(Palette.inkTertiary)
             }
         }
-        .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .padding(.vertical, 8)
         .contentShape(Rectangle())
         .accessibilityIdentifier("settings.repairCloudDownloads")
     }
@@ -130,24 +129,27 @@ extension SettingsView {
             .disabled(customArtworkBytes == 0)
             .opacity(customArtworkBytes == 0 ? 0.4 : 1)
         }
-        .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .padding(.vertical, 8)
     }
 
+    /// The section header already says "Privacy Policy"; the row deliberately
+    /// does not repeat that title. Plain Form row, no nested card.
     var privacyCard: some View {
         NavigationLink {
             PrivacyView(ownsNavigationStack: false)
         } label: {
-            SettingsRow(icon: "hand.raised", title: "Privacy",
+            SettingsRow(icon: "hand.raised", title: "Read the full policy",
                         detail: Text("No accounts of ours · no ads · no analytics · talks only to archive.org (URL only for public; Keychain for private lists), Apple artwork search, and libraries you explicitly connect"))
-                .padding(15)
-                .glassSurface(cornerRadius: 18)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.privacy")
     }
 
+    /// Rows for the About screen's License section. It is a plain row stack:
+    /// the Form section already draws the one card. The duplicate external
+    /// Privacy Policy link is gone (the section above owns it) and Language
+    /// moved to its own top-level Settings section.
     var aboutCard: some View {
         VStack(spacing: 0) {
             NavigationLink {
@@ -159,14 +161,6 @@ extension SettingsView {
             .buttonStyle(.plain)
             .accessibilityIdentifier("settings.thirdPartyNotices")
             Divider().overlay(Palette.hairline)
-            Link(destination: URL(string: "https://johnarleyburns.github.io/parso-tonearm/")!) {
-                SettingsRow(icon: "shield", title: "Privacy Policy",
-                            detail: Text("View the full policy"), trailingIcon: "arrow.up.right")
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("settings.privacyPolicyURL")
-            Divider().overlay(Palette.hairline)
             Link(destination: URL(string: "https://github.com/johnarleyburns/parso-tonearm")!) {
                 SettingsRow(icon: "chevron.left.forwardslash.chevron.right", title: "Source",
                             detail: Text("View on GitHub"), trailingIcon: "arrow.up.right")
@@ -174,12 +168,8 @@ extension SettingsView {
             }
             .buttonStyle(.plain)
             Divider().overlay(Palette.hairline)
-            aboutRow("About", "Platterhead \(appVersionString) — you bring the records")
-            Divider().overlay(Palette.hairline)
-            languagesRow
+            aboutRow("Version", "Platterhead \(appVersionString) — you bring the records")
         }
-        .padding(15)
-        .glassSurface(cornerRadius: 18)
     }
 
     /// Every language this build ships, named in its own language, read from
@@ -195,13 +185,16 @@ extension SettingsView {
             }
     }
 
+    /// Content of the root Settings › Language section. The section header
+    /// already says "Language", so the row does not repeat that title.
     var languagesRow: some View {
         let names = Self.shippedLanguageNames
         let destination = URL(string: UIApplication.openSettingsURLString)!
         return Link(destination: destination) {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    aboutRow("Language", "Change in iPhone Settings")
+                    Text("Change in iPhone Settings").font(Typography.callout)
+                    Spacer()
                     Image(systemName: "arrow.up.right").font(Typography.caption).foregroundStyle(Palette.inkTertiary)
                 }
                 Text("Platterhead is available in \(names.count) languages. It follows your iPhone’s language, or you can choose a language just for Platterhead in iPhone Settings.")
@@ -211,7 +204,6 @@ extension SettingsView {
                     .font(Typography.caption).foregroundStyle(Palette.ink)
                     .accessibilityIdentifier("settings.about.languages")
             }
-            .padding(.bottom, 8)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

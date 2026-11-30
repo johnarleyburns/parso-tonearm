@@ -13,17 +13,19 @@ extension SettingsView {
         } label: {
             SettingsRow(icon: "play.circle", title: "Playback",
                         detail: Text("Listening, crossfade and Siri"))
-                .padding(15)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.playback")
-        .glassSurface(cornerRadius: 18)
     }
 
+    /// One layer: the Form's section is the card. The old nested glass cards
+    /// (`behaviorCard`/`keepPlayingCard`/`SiriSettingsCard`) made each row a
+    /// card inside that card, and an untitled Section header duplicated the
+    /// pushed view's own "Playback" navigation title.
     var playbackForm: some View {
         Form {
-            Section("Playback") {
+            Section {
                 behaviorCard
                 keepPlayingCard
                 SiriSettingsCard()
@@ -53,8 +55,6 @@ extension SettingsView {
                           "Ask Apple's iTunes Search for covers your files lack",
                           $appState.artworkLookup, id: "settings.artworkLookup")
         }
-        .padding(15)
-        .glassSurface(cornerRadius: 18)
         .onChange(of: appState.streamOnCellular) { _, _ in appState.applySettingsToPlayer() }
         .onChange(of: appState.preferFLAC) { _, _ in appState.applySettingsToPlayer() }
         .onChange(of: appState.prefetchDepth) { _, _ in appState.applySettingsToPlayer() }
@@ -103,8 +103,6 @@ extension SettingsView {
         Button { showWatchSettings = true } label: {
             SettingsRow(icon: "applewatch", title: "Apple Watch",
                         detail: Text("Downloads, connection and sync"))
-                .padding(15)
-                .glassSurface(cornerRadius: 18)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -119,26 +117,12 @@ extension SettingsView {
     /// then takes precedence (plan 6.3).
     var jamendoCard: some View {
         Button { activeSheet = .jamendoKey } label: {
-            SettingsRow(icon: "key", title: "Jamendo key",
+            SettingsRow(icon: "key", title: "Jamendo Key",
                         detail: Text("Use your own application key for genre libraries"))
-                .padding(15)
-                .glassSurface(cornerRadius: 18)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.jamendo.key")
-    }
-
-    var toolsCard: some View {
-        Button { activeSheet = .tools } label: {
-            SettingsRow(icon: "wrench.and.screwdriver", title: "Tools",
-                        detail: Text("Smart playlists, tags, duplicates, parametric EQ and more"))
-                .padding(15)
-                .glassSurface(cornerRadius: 18)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("settings.tools")
     }
 
     func settingToggle(

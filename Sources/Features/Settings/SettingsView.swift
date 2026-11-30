@@ -13,7 +13,7 @@ import UIKit
 /// A single `.sheet(item:)` bound to one optional value doesn't have this
 /// failure mode, since there is only ever one sheet identity to track.
 enum SettingsSheet: Identifiable {
-    case eq, tools, jamendoKey, cacheManagement
+    case eq, jamendoKey, cacheManagement
     var id: Self { self }
 }
 
@@ -46,7 +46,7 @@ struct SettingsView: View {
                 settingsSection("Support", identifier: "settings.section.support") {
                     SupportDevelopmentCard()
                 }
-                settingsSection("Storage & Cache", identifier: "settings.section.storage") {
+                settingsSection("Streaming Cache", identifier: "settings.section.storage") {
                     cacheSummaryCard
                 }
                 settingsSection("Playback", identifier: "settings.section.playback") {
@@ -55,11 +55,25 @@ struct SettingsView: View {
                 settingsSection("Apple Watch", identifier: "settings.section.watch") {
                     watchCard
                 }
+                // Formerly Advanced › Storage. Each row now sits directly in
+                // this one section card instead of a card inside a card.
+                settingsSection("Storage", identifier: "settings.section.advanced.storage") {
+                    clearCard
+                    Divider().overlay(Palette.hairline)
+                    cloudDownloadRepairCard
+                    Divider().overlay(Palette.hairline)
+                    customArtworkCard
+                }
+                // Formerly Advanced › Preparation, now named for its only
+                // remaining row. The Tools menu was removed in the same pass.
+                settingsSection("Jamendo Key", identifier: "settings.section.jamendo") {
+                    jamendoCard
+                }
                 settingsSection("About", identifier: "settings.section.about") {
                     aboutSection
                 }
-                settingsSection("Advanced", identifier: "settings.section.advanced") {
-                    advancedSection
+                settingsSection("Language", identifier: "settings.section.language") {
+                    languagesRow
                 }
             }
             .foregroundStyle(Palette.ink)
@@ -67,8 +81,12 @@ struct SettingsView: View {
             .background(Palette.libraryBackground.ignoresSafeArea())
             .navigationTitle("Settings")
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.accessibilityIdentifier("settings.done")
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "chevron.left")
+                    }
+                    .accessibilityLabel("Back")
+                    .accessibilityIdentifier("settings.back")
                 }
             }
         }
@@ -76,7 +94,6 @@ struct SettingsView: View {
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
             case .eq: EQView()
-            case .tools: ToolsView()
             case .jamendoKey: JamendoCredentialView()
             case .cacheManagement: cacheManagementSheet
             }
@@ -160,10 +177,11 @@ struct SettingsView: View {
         switch id {
         case "settings.section.playback": "Listening, crossfade and Siri"
         case "settings.section.support": "Help keep Platterhead free and open source"
-        case "settings.section.storage": "Cached audio and custom artwork"
+        case "settings.section.storage": "Cached audio size and eviction"
         case "settings.section.watch": "Music on your Apple Watch"
-        case "settings.section.about": "Appearance, privacy, terms and version"
-        case "settings.section.advanced": "Tools, credentials and cleanup"
+        case "settings.section.advanced.storage": "Downloads, repairs and custom artwork"
+        case "settings.section.about": "Appearance, Privacy Policy, license and version"
+        case "settings.section.language": "Follows your iPhone or choose a language for Platterhead"
         default: ""
         }
     }
@@ -202,12 +220,15 @@ struct PrivacyView: View {
             .padding(20)
         }
         .background(Palette.libraryBackground.ignoresSafeArea())
-        .navigationTitle("Privacy")
+        .navigationTitle("Privacy Policy")
         .compactNavigationTitle()
         .toolbar {
             if ownsNavigationStack {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Palette.accent)
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "chevron.left")
+                    }
+                    .accessibilityLabel("Back")
                 }
             }
         }
@@ -267,8 +288,11 @@ struct ThirdPartyNoticesView: View {
         .compactNavigationTitle()
         .toolbar {
             if ownsNavigationStack {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Palette.accent)
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "chevron.left")
+                    }
+                    .accessibilityLabel("Back")
                 }
             }
         }

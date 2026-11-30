@@ -15,18 +15,20 @@ import Testing
             encoding: .utf8)
     }
 
-    /// Pins the one gate on the badge: it must render only when
-    /// `SupportDevelopmentStore.shared.isSupporter` is true, via the local
-    /// `support` ObservedObject — never unconditionally.
-    @Test func testBadgeIsGatedBehindIsSupporter() throws {
+    /// Pins the gate on the badge: it must render only when the listener has
+    /// supported AND has not turned the badge off in Settings > Support.
+    @Test func testBadgeIsGatedBehindIsSupporterAndTheShowHeartSetting() throws {
         let source = try listenViewSource()
         #expect(source.contains("@ObservedObject private var support = SupportDevelopmentStore.shared"),
             "ListenView must observe SupportDevelopmentStore.shared to react live to a purchase completing")
+        #expect(source.contains("@AppStorage(\"showSupporterHeartOnListen\") private var showSupporterHeartOnListen = true"),
+            "the Settings > Support knob is on by default after a purchase")
 
-        let guardRange = try #require(source.range(of: "if support.isSupporter {"))
+        let guardRange = try #require(
+            source.range(of: "if support.isSupporter && showSupporterHeartOnListen {"))
         let badgeCallRange = try #require(source.range(of: "supporterBadge"))
         #expect(guardRange.lowerBound < badgeCallRange.lowerBound,
-            "the isSupporter guard must come before the first supporterBadge reference")
+            "the supporter + setting guard must come before the first supporterBadge reference")
     }
 
     /// Pins the accessibility identifier the (hand-run, out-of-scope-here)
@@ -43,7 +45,8 @@ import Testing
         let source = try listenViewSource()
         let toolbarRange = try #require(source.range(of: ".toolbar {"))
         let leadingRange = try #require(source.range(of: "ToolbarItem(placement: .topBarLeading)"))
-        let guardRange = try #require(source.range(of: "if support.isSupporter {"))
+        let guardRange = try #require(
+            source.range(of: "if support.isSupporter && showSupporterHeartOnListen {"))
         let badgeRange = try #require(source.range(of: "supporterBadge"))
         let primaryRange = try #require(source.range(of: "ToolbarItem(placement: .primaryAction)"))
 
@@ -77,6 +80,17 @@ import Testing
             "the toolbar renders a Label icon-only; the word must be an explicit Text")
         #expect(!body.contains("Label(\"Supporter\""),
             "Label collapses to heart-only in a nav-bar toolbar")
+    }
+
+    /// Owner report: the toolbar glass clipped the right edge of "Supporter".
+    /// The badge needs its own horizontal breathing room inside the system glass.
+    @Test func testBadgeAddsHorizontalRoomForTheFullWord() throws {
+        let source = try listenViewSource()
+        let declRange = try #require(source.range(of: "private var supporterBadge: some View {"))
+        let closeRange = try #require(source.range(of: "\n    }", range: declRange.upperBound..<source.endIndex))
+        let body = source[declRange.upperBound..<closeRange.lowerBound]
+        #expect(body.contains(".padding(.horizontal, 8)"),
+            "the glass needs padding so the full word Supporter is covered")
     }
 
     /// No manual glass surface on the badge — native iOS 26+ toolbar glass renders it, matching

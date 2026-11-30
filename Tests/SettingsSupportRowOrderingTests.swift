@@ -24,7 +24,8 @@ import Testing
             "SupportDevelopmentCard() must still be called somewhere in SettingsView.body")
 
         for marker in ["watchCard", "settingsSection(\"Playback\"",
-                       "settingsSection(\"About\"", "advancedSection"] {
+                       "settingsSection(\"Storage\"", "settingsSection(\"About\"",
+                       "settingsSection(\"Language\"", "settingsSection(\"Jamendo Key\""] {
             let markerRange = try #require(afterBody.range(of: marker),
                 "expected marker \"\(marker)\" not found in SettingsView.body")
             #expect(supportCardRange.lowerBound < markerRange.lowerBound,
@@ -35,7 +36,7 @@ import Testing
     /// Real report: Settings lagged while scrolling, especially during
     /// playback. Root cause: SettingsView observed `AudioPlayer` even though
     /// it never used it, so every `currentTime` tick re-evaluated the whole
-    /// scroll view. Child screens (EQ/Tools) still observe the player where
+    /// scroll view. Child screens (EQ) still observe the player where
     /// they actually read it.
     @Test func testSettingsRootDoesNotObserveTheHighFrequencyAudioPlayer() throws {
         let source = try settingsViewSource()
@@ -79,10 +80,10 @@ import Testing
         let body = try #require(s.range(of: "var body: some View {"))
         let after = s[body.upperBound...]
         var last = after.startIndex
-        for m in ["settingsSection(\"Support\"", "settingsSection(\"Storage & Cache\"",
-                  "settingsSection(\"Playback\"",
-                  "settingsSection(\"Apple Watch\"", "settingsSection(\"About\"",
-                  "settingsSection(\"Advanced\""] {
+        for m in ["settingsSection(\"Support\"", "settingsSection(\"Streaming Cache\"",
+                  "settingsSection(\"Playback\"", "settingsSection(\"Apple Watch\"",
+                  "settingsSection(\"Storage\"", "settingsSection(\"Jamendo Key\"",
+                  "settingsSection(\"About\"", "settingsSection(\"Language\""] {
             let r = try #require(after.range(of: m), "\(m)")
             #expect(last < r.lowerBound, "\(m)")
             last = r.lowerBound

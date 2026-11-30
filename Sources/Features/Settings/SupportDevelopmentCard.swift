@@ -7,17 +7,41 @@ import TonearmCore
 /// It never imports StoreKit itself; that stays behind `SupportDevelopmentStore`.
 struct SupportDevelopmentCard: View {
     @ObservedObject private var store = SupportDevelopmentStore.shared
+    /// The supporter badge is cosmetic; this lets a supporter keep the
+    /// acknowledgement off without changing the purchase or its status.
+    @AppStorage("showSupporterHeartOnListen") private var showSupporterHeartOnListen = true
 
     var body: some View {
-        Button {
-            Task { await activate() }
-        } label: {
-            SettingsRow(icon: "heart.fill", title: titleKey, detail: Text(detailText),
-                        trailingIcon: nil)
+        VStack(spacing: 0) {
+            Button {
+                Task { await activate() }
+            } label: {
+                SettingsRow(icon: "heart.fill", title: titleKey, detail: Text(detailText),
+                            trailingIcon: nil)
+            }
+            .buttonStyle(.plain)
+            .disabled(store.purchasing)
+            .accessibilityIdentifier("settings.support")
+
+            if store.isSupporter {
+                Divider().overlay(Palette.hairline).padding(.vertical, 10)
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Show supporter heart on Listen")
+                            .font(Typography.callout)
+                        Text("Show the heart and Supporter badge on the Listen tab")
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkTertiary)
+                    }
+                    Spacer(minLength: 10)
+                    Toggle("Show supporter heart on Listen",
+                           isOn: $showSupporterHeartOnListen)
+                        .labelsHidden()
+                        .tint(Palette.accent)
+                        .accessibilityIdentifier("settings.support.showHeart")
+                }
+            }
         }
-        .buttonStyle(.plain)
-        .disabled(store.purchasing)
-        .accessibilityIdentifier("settings.support")
         .task { await store.loadProduct() }
     }
 

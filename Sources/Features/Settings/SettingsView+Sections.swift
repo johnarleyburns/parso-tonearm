@@ -14,45 +14,6 @@ extension SettingsView {
         .sensoryFeedback(.selection, trigger: appearanceMode)
     }
 
-    /// Low-frequency actions moved into their own Form (docs/plans/
-    /// ui-simplification-plan.md item 1) — everything here is still
-    /// reachable, just behind one extra tap instead of always visible.
-    var advancedSection: some View {
-        NavigationLink {
-            advancedForm
-        } label: {
-            SettingsRow(icon: "ellipsis.circle", title: "Advanced", detail: nil)
-                .padding(15)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("settings.advanced")
-        .glassSurface(cornerRadius: 18)
-    }
-
-    /// Pushed from `advancedSection` onto Settings' own `NavigationStack` — no
-    /// stack/Done button of its own (same reasoning as `SourcesView.
-    /// ownsNavigationStack`); its own rows (`toolsCard`/`jamendoCard`) still
-    /// present their sheets from here exactly as they did from Settings' root.
-    var advancedForm: some View {
-        Form {
-            Section("Preparation") {
-                toolsCard
-                jamendoCard
-            }
-            Section("Storage") {
-                clearCard
-                cloudDownloadRepairCard
-                customArtworkCard
-            }
-        }
-        .foregroundStyle(Palette.ink)
-        .scrollContentBackground(.hidden)
-        .background(Palette.libraryBackground.ignoresSafeArea())
-        .navigationTitle("Advanced")
-        .compactNavigationTitle()
-    }
-
     var appVersionString: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1"
     }
@@ -70,8 +31,11 @@ extension SettingsView {
             .navigationTitle("Streaming Cache")
             .compactNavigationTitle()
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { activeSheet = nil }.tint(Palette.accent)
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { activeSheet = nil } label: {
+                        Image(systemName: "chevron.left")
+                    }
+                    .accessibilityLabel("Back")
                 }
             }
         }
@@ -88,12 +52,12 @@ extension SettingsView {
     /// Collapsed summary row (docs/plans/ui-simplification-plan.md item 2)
     /// — the full preset/custom-limit controls (`cacheCard`) move into a
     /// sheet opened from here; nothing about setting the limit changes.
+    /// No glass card here: `settingsSection` already supplies the one card,
+    /// so this is a plain row rather than a card inside a card.
     var cacheSummaryCard: some View {
         Button { activeSheet = .cacheManagement } label: {
             SettingsRow(icon: "internaldrive", title: "Streaming Cache",
                         detail: Text("\(TimeFmt.megabytes(cacheUsed)) of \(TimeFmt.megabytes(cacheLimit)) used"))
-                .padding(15)
-                .glassSurface(cornerRadius: 18)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

@@ -75,10 +75,13 @@ struct JamendoCredentialView: View {
                     }
                 }
             }
-            .navigationTitle("Jamendo key")
+            .navigationTitle("Jamendo Key")
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "chevron.left")
+                    }
+                    .accessibilityLabel("Back")
                 }
             }
             .onAppear(perform: load)

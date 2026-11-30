@@ -56,17 +56,6 @@ extension AudioPlayer {
                                 gains: store.effectiveBands(for: normalized).map(Double.init))
     }
 
-    /// Pushes the current Pro Audio settings into the live tap (from the Pro Tools
-    /// audio sliders). Mirrors `updateEQ(settings:)`.
-    public func updateProAudio(_ settings: ProAudioSettings) {
-        ProAudioSettingsPersistence.save(settings)
-        let eqSettings = EQSettingsPersistence.load()
-        let store = EQSettingsStore(presets: EQSettingsPersistence.allPresets())
-        let gains = eqSettings.enabled ? store.effectiveBands(for: eqSettings).map(Double.init)
-            : Array(repeating: 0, count: EQEngine.bandCount)
-        pushLiveAudioProcessing(eqEnabled: eqSettings.enabled, gains: gains)
-    }
-
     /// Shared live-update path: pushes EQ + Pro Audio + ReplayGain into the running
     /// tap without interrupting playback, attaching or clearing the mix as the
     /// combined transparency changes.
@@ -106,14 +95,5 @@ extension AudioPlayer {
         loadedSourceSampleRate
     }
 
-    /// Honest bit-perfect plan for the current state: derived from the REAL
-    /// hardware/source rates and the live ReplayGain, never from view `@State`.
-    public func bitPerfectPlan(for settings: ProAudioSettings) -> BitPerfectOutputPlan {
-        let replayGain = currentTrack.map { replayGainValue(for: $0.track) } ?? 1
-        return settings.bitPerfectPlan(
-            hardwareSampleRate: hardwareSampleRate,
-            sourceSampleRate: currentSourceSampleRate,
-            replayGainActive: replayGain != 1)
-    }
 }
 #endif
