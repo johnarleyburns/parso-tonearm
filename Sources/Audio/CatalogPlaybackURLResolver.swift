@@ -22,7 +22,10 @@ struct CatalogPlaybackURLResolver: Sendable {
     /// track playable offline even when the queue row carries a newer
     /// (re-signed) URL with no matching cache blob.
     func cachedURL(for row: TrackRow) async -> URL? {
+        // Browse/search rows deliberately have no catalog entry; the caller
+        // already checks their in-memory asset URL's cache before this.
         guard row.source?.kind == .jamendoGenre,
+              row.source?.id != nil,
               let id = Self.jamendoTrackID(for: row)
         else { return nil }
         let key = BlendCatalogTrack.jamendoKey(trackID: id)
