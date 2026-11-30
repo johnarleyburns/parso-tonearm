@@ -1,9 +1,8 @@
 import Foundation
 import Testing
 
-/// The supporter badge is now the first content row on Listen, left-aligned with the large
-/// "Listen" title, while Libraries and Settings share the trailing glass toolbar group. These
-/// source-level tests pin that shape without a simulator.
+/// Owner request: the supporter badge stays in the top-left toolbar (not in the scrolling
+/// content), while Libraries and Settings share the trailing glass toolbar group.
 @Suite struct ListenViewSupporterBadgeTests {
     private func listenViewSource() throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -36,22 +35,20 @@ import Testing
         #expect(count == 1, "listen.supporterBadge identifier must be present exactly once")
     }
 
-    /// Owner request: the Supporter section is left-justified with "Listen";
-    /// Libraries and Settings share one trailing glass toolbar group.
-    @Test func testSupporterRowIsLeftAlignedAndToolbarGroupsLibrariesWithSettings() throws {
+    /// Owner request: Supporter is the top-left toolbar item; Libraries and
+    /// Settings share the trailing glass toolbar group.
+    @Test func testBadgeLivesInLeadingToolbarAndToolbarGroupsLibrariesWithSettings() throws {
         let source = try listenViewSource()
-        let bodyStart = try #require(source.range(of: "var body: some View {"))
-        let body = source[bodyStart.upperBound...]
+        let toolbarRange = try #require(source.range(of: ".toolbar {"))
         let guardRange = try #require(
-            body.range(of: "if support.isSupporter && showSupporterHeartOnListen {"))
-        let rowRange = try #require(body.range(of: "supporterRow"))
-        let listeningRange = try #require(body.range(of: "yourListening"))
-        #expect(guardRange.lowerBound < rowRange.lowerBound)
-        #expect(rowRange.lowerBound < listeningRange.lowerBound,
-                "Supporter sits above Your Listening and Continue")
-        #expect(!source.contains("ToolbarItem(placement: .topBarLeading)"),
-                "Supporter is a content row now, not a leading toolbar item")
-        #expect(source.contains("ToolbarItemGroup(placement: .primaryAction)"))
+            source.range(of: "if support.isSupporter && showSupporterHeartOnListen {"))
+        let leadingRange = try #require(source.range(of: "ToolbarItem(placement: .topBarLeading)"))
+        let badgeRange = try #require(source.range(of: "supporterBadge"))
+        #expect(toolbarRange.lowerBound < guardRange.lowerBound)
+        #expect(guardRange.lowerBound < leadingRange.lowerBound)
+        #expect(leadingRange.lowerBound < badgeRange.lowerBound)
+        #expect(!source.contains("supporterRow"),
+                "Supporter must not be moved into the scrolling content")
 
         let groupRange = try #require(source.range(of: "ToolbarItemGroup(placement: .primaryAction)"))
         let afterGroup = source[groupRange.upperBound...]
@@ -60,12 +57,6 @@ import Testing
         #expect(librariesRange.lowerBound < settingsRange.lowerBound,
                 "Libraries and Settings are grouped in that order")
         #expect(source.contains("listen.libraries"))
-
-        let rowDecl = try #require(source.range(of: "private var supporterRow: some View {"))
-        let rowEnd = try #require(source.range(of: "\n    }", range: rowDecl.upperBound..<source.endIndex))
-        let rowBody = source[rowDecl.upperBound..<rowEnd.lowerBound]
-        #expect(rowBody.contains("HStack"))
-        #expect(rowBody.contains("Spacer(minLength: 0)"))
     }
 
     /// The badge spells the word out explicitly rather than relying on a
@@ -90,8 +81,8 @@ import Testing
         let closeRange = try #require(source.range(of: "\n    }", range: declRange.upperBound..<source.endIndex))
         let body = source[declRange.upperBound..<closeRange.lowerBound]
         #expect(body.contains(".padding(.horizontal, 10)"),
-            "the glass needs padding so the full word Supporter is covered")
-        #expect(body.contains(".glassSurface(cornerRadius: 14)"),
-            "the content-row badge owns its glass capsule")
+            "the toolbar glass needs padding so the full word Supporter is covered")
+        #expect(!body.contains(".glassSurface"),
+            "native toolbar glass replaces a manual content capsule")
     }
 }

@@ -2835,6 +2835,50 @@
         "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "nenhuma faixa de áudio" } },
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "没有音频轨道" } }
       }
+    },
+    "This library type can't be sampled for indexing." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieser Bibliothekstyp kann nicht für die Indizierung gesampelt werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This library type can't be sampled for indexing." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Este tipo de biblioteca no se puede muestrear para indexar." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ce type de bibliothèque ne peut pas être échantillonné pour l’indexation." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このライブラリ形式はインデックス用にサンプリングできません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Este tipo de biblioteca não pode ser amostrado para indexação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此媒体库类型无法为建立索引进行采样。" } }
+      }
+    },
+    "This server can't stream part of a file, so this track can't be sampled." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieser Server kann keinen Teil einer Datei streamen, daher kann dieser Titel nicht gesampelt werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This server can't stream part of a file, so this track can't be sampled." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Este servidor no puede transmitir parte de un archivo, así que esta pista no se puede muestrear." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ce serveur ne peut pas diffuser une partie d’un fichier ; ce titre ne peut donc pas être échantillonné." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このサーバーはファイルの一部をストリーミングできないため、この曲はサンプリングできません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Este servidor não consegue transmitir parte de um arquivo, então esta faixa não pode ser amostrada." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此服务器无法流式传输文件的一部分，因此无法采样此曲目。" } }
+      }
+    },
+    "This track reports an invalid duration." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieser Titel meldet eine ungültige Dauer." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This track reports an invalid duration." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta pista indica una duración no válida." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ce titre signale une durée non valide." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲の再生時間は無効です。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta faixa informa uma duração inválida." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此曲目报告的时长无效。" } }
+      }
+    },
+    "No decodable audio was found in this track." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "In diesem Titel wurde kein dekodierbares Audio gefunden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No decodable audio was found in this track." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se encontró audio decodificable en esta pista." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun audio décodable n’a été trouvé dans ce titre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲にデコード可能な音声が見つかりません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhum áudio decodificável foi encontrado nesta faixa." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此曲目中未找到可解码的音频。" } }
+      }
     }
   },
   "version" : "1.0"

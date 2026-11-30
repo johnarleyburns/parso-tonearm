@@ -381,6 +381,22 @@ public struct JamendoEnvelope: Codable, Equatable, Sendable {
     public let results: [JamendoTrack]
 }
 
+/// Jamendo's `/charts/track` endpoint returns only ordered references, not
+/// full track metadata. The chart is the working "current top tracks" source;
+/// the generic `tracks?order=popularity_*` query currently returns empty
+/// success envelopes for real app keys.
+public struct JamendoChartEnvelope: Codable, Equatable, Sendable {
+    public struct Entry: Codable, Equatable, Sendable {
+        public let id: Int64
+        public let artistId: String?
+        public let position: Int?
+        public let type: String?
+    }
+
+    public let headers: JamendoEnvelope.Headers
+    public let results: [Entry]
+}
+
 public struct JamendoTrack: Codable, Equatable, Hashable, Sendable {
     public let id: String
     public let name: String
@@ -414,6 +430,69 @@ public struct JamendoTrack: Codable, Equatable, Hashable, Sendable {
         case audiodownloadAllowed = "audiodownload_allowed"
         case albumImage = "album_image"
     }
+}
+
+extension JamendoTrack {
+    /// `/artists/tracks` encodes duration as a string while `/tracks` uses a
+    /// number. Accept both so chart resolution can use the working nested
+    /// artist endpoint without losing durations.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        duration = (try? c.decode(Int.self, forKey: .duration))
+            ?? (try? c.decode(String.self, forKey: .duration)).flatMap(Int.init)
+        artistID = try c.decodeIfPresent(String.self, forKey: .artistID)
+        artistName = try c.decodeIfPresent(String.self, forKey: .artistName)
+        albumName = try c.decodeIfPresent(String.self, forKey: .albumName)
+        albumID = try c.decodeIfPresent(String.self, forKey: .albumID)
+        licenseCcurl = try c.decodeIfPresent(String.self, forKey: .licenseCcurl)
+        audio = try c.decodeIfPresent(String.self, forKey: .audio)
+        audiodownload = try c.decodeIfPresent(String.self, forKey: .audiodownload)
+        audiodownloadAllowed = try c.decodeIfPresent(Bool.self, forKey: .audiodownloadAllowed)
+        albumImage = try c.decodeIfPresent(String.self, forKey: .albumImage)
+        musicinfo = try c.decodeIfPresent(MusicInfo.self, forKey: .musicinfo)
+    }
+
+    /// `/artists/tracks` puts the artist id and name on the artist wrapper,
+    /// not on each nested track. Chart rows need both for display and for
+    /// artist-level genre lookups.
+    func withArtist(inheritedID: String?, name inheritedName: String?) -> JamendoTrack {
+        JamendoTrack(
+            id: id, name: name, duration: duration,
+            artistID: artistID ?? inheritedID,
+            artistName: artistName ?? inheritedName,
+            albumName: albumName, albumID: albumID,
+            licenseCcurl: licenseCcurl, audio: audio,
+            audiodownload: audiodownload,
+            audiodownloadAllowed: audiodownloadAllowed,
+            albumImage: albumImage, musicinfo: musicinfo)
+    }
+}
+
+public struct JamendoArtistTracksEnvelope: Codable, Equatable, Sendable {
+    public struct Artist: Codable, Equatable, Sendable {
+        public let id: String
+        public let name: String?
+        public let tracks: [JamendoTrack]
+    }
+
+    public let headers: JamendoEnvelope.Headers
+    public let results: [Artist]
+}
+
+public struct JamendoArtistMusicInfoEnvelope: Codable, Equatable, Sendable {
+    public struct Artist: Codable, Equatable, Sendable {
+        public struct MusicInfo: Codable, Equatable, Sendable {
+            public let tags: [String]?
+        }
+
+        public let id: String
+        public let musicinfo: MusicInfo?
+    }
+
+    public let headers: JamendoEnvelope.Headers
+    public let results: [Artist]
 }
 
 /// The Jamendo v3.0 read client. Constructed with an injected `URLSession` so
@@ -610,27 +689,214 @@ public struct JamendoAPI: Sendable {
         return Page(tracks: envelope.results, totalCount: envelope.headers.resultsFullcount)
     }
 
-    /// The current most-popular tracks across the whole Jamendo catalogue,
-    /// popularity-ranked for the month. Listen's Creative Commons Top 40 uses
-    /// this once a day through `JamendoTopTracksStore`'s cache.
+    /// The current most-popular tracks across the whole Jamendo catalogue.
+    /// This uses the working `/charts/track` endpoint, not the
+    /// `tracks?order=popularity_*` filter (that filter currently answers a
+    /// well-formed success envelope with zero rows for real app keys).
     public func topTracks(limit: Int = 40) async throws -> [JamendoTrack] {
+        try await chartTracks(limit: limit)
+    }
+
+    /// Trending-track chart, optionally scoped to one of Jamendo's supported
+    /// chart tags (punk, pop, rock, electronic, hiphop, jazz, indie,
+    /// soundtrack, classical, dance, chillout, ambient, folk, metal, latino,
+    /// funk, rnb, reggae, country, house, emotional, energetic, romance, sad,
+    /// world, blues, happy). Chart entries carry only ids, so this resolves
+    /// them through the detail endpoint and preserves chart order.
+    public func chartTracks(limit: Int = 40, tag: String? = nil) async throws -> [JamendoTrack] {
         guard !clientID.isEmpty else { throw JamendoGenreError.notConfigured }
         let pageLimit = min(max(1, limit), Self.maxPageLimit)
+        let normalizedTag = tag?.trimmingCharacters(in: .whitespacesAndNewlines)
 
+        var lastError: Error?
+        for attempt in 0...maxEmptyFirstPageRetries {
+            do {
+                let entries = try await fetchChartPage(limit: pageLimit, tag: normalizedTag)
+                if !entries.isEmpty {
+                    let ids = entries.map { String($0.id) }
+                    let detailed = try await chartTrackDetails(ids: ids)
+                    let byID = Dictionary(
+                        detailed.map { ($0.id, $0) },
+                        uniquingKeysWith: { first, _ in first })
+                    let ordered = ids.compactMap { byID[$0] }
+                    if !ordered.isEmpty { return ordered }
+                }
+            } catch {
+                lastError = error
+            }
+            if attempt < maxEmptyFirstPageRetries {
+                try await Task.sleep(for: .milliseconds(400))
+            }
+        }
+
+        // Last-resort fallback: current releases, newest first. This keeps the
+        // section useful during a chart outage without pretending the order is
+        // popularity-ranked.
+        if let newest = try? await recentTracks(limit: pageLimit), !newest.isEmpty {
+            return newest
+        }
+        if let lastError { throw lastError }
+        return []
+    }
+
+    /// Newest catalogue tracks, newest first. Used only as an honest fallback
+    /// when the chart endpoint is unavailable.
+    public func recentTracks(limit: Int = 40) async throws -> [JamendoTrack] {
+        guard !clientID.isEmpty else { throw JamendoGenreError.notConfigured }
+        let pageLimit = min(max(1, limit), Self.maxPageLimit)
         var components = URLComponents(
             url: baseURL.appendingPathComponent("tracks"),
             resolvingAgainstBaseURL: false)
         components?.queryItems = [
             URLQueryItem(name: "client_id", value: clientID),
             URLQueryItem(name: "format", value: "json"),
-            URLQueryItem(name: "order", value: "popularity_month"),
+            URLQueryItem(name: "order", value: "id_desc"),
             URLQueryItem(name: "limit", value: String(pageLimit)),
             URLQueryItem(name: "include", value: "musicinfo"),
             URLQueryItem(name: "audioformat", value: "mp32"),
             URLQueryItem(name: "audiodlformat", value: "mp32"),
         ]
+        return try await decodeTracksPage(components: components)
+    }
+
+    /// Jamendo's id-list parameters accept roughly 50 ids per request; larger
+    /// lists answer a failed envelope. Chart pages can be 200, so details are
+    /// fetched in bounded batches and merged back into chart order.
+    private static let idBatchSize = 50
+
+    /// Resolve chart ids through the working nested artist endpoint. The
+    /// top-level `/tracks?id=` filter currently returns an empty success
+    /// envelope for real keys; `/artists/tracks?track_id=` still works and
+    /// returns the same track records (with duration as a string, handled by
+    /// `JamendoTrack`'s flexible decoder).
+    public func chartTrackDetails(ids: [String]) async throws -> [JamendoTrack] {
+        guard !ids.isEmpty else { return [] }
+        var byID: [String: JamendoTrack] = [:]
+        var firstError: Error?
+        for start in stride(from: 0, to: ids.count, by: Self.idBatchSize) {
+            let batch = Array(ids[start..<min(start + Self.idBatchSize, ids.count)])
+            do {
+                for track in try await fetchChartTrackDetails(ids: batch) {
+                    byID[track.id] = track
+                }
+            } catch {
+                firstError = firstError ?? error
+            }
+        }
+        if byID.isEmpty, let firstError { throw firstError }
+        return ids.compactMap { byID[$0] }
+    }
+
+    private func fetchChartTrackDetails(ids: [String]) async throws -> [JamendoTrack] {
+        var components = URLComponents(
+            url: baseURL.appendingPathComponent("artists/tracks"),
+            resolvingAgainstBaseURL: false)
+        components?.queryItems = [
+            URLQueryItem(name: "client_id", value: clientID),
+            URLQueryItem(name: "format", value: "json"),
+            URLQueryItem(name: "limit", value: String(min(ids.count, Self.maxPageLimit))),
+            URLQueryItem(name: "track_id", value: ids.joined(separator: "+")),
+            URLQueryItem(name: "audioformat", value: "mp32"),
+            URLQueryItem(name: "audiodlformat", value: "mp32"),
+        ]
+        guard let encoded = components?.percentEncodedQuery else { throw JamendoGenreError.transport }
+        // Jamendo requires the plus separators to be percent-encoded.
+        components?.percentEncodedQuery = encoded.replacingOccurrences(
+            of: "track_id=" + ids.joined(separator: "+"),
+            with: "track_id=" + ids.joined(separator: "%2B"))
+        guard let url = components?.url else { throw JamendoGenreError.transport }
+        let (data, response) = try await session.data(for: URLRequest(url: url))
+        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
+            throw JamendoGenreError.transport
+        }
+        let envelope = try JSONDecoder().decode(JamendoArtistTracksEnvelope.self, from: data)
+        guard envelope.headers.code == 0, envelope.headers.status == "success" else {
+            throw JamendoGenreError.catalogue(envelope.headers.errorMessage)
+        }
+        return envelope.results.flatMap { artist in
+            artist.tracks.map {
+                $0.withArtist(inheritedID: artist.id, name: artist.name)
+            }
+        }
+    }
+
+    /// Artist-level tags, used to make subgenre filtering work even though the
+    /// chart detail endpoint does not return per-track `musicinfo`.
+    public func artistGenres(ids: [String]) async throws -> [String: Set<String>] {
+        let unique = Array(Set(ids)).filter { !$0.isEmpty }
+        guard !unique.isEmpty else { return [:] }
+        var result: [String: Set<String>] = [:]
+        var firstError: Error?
+        for start in stride(from: 0, to: unique.count, by: Self.idBatchSize) {
+            let batch = Array(unique[start..<min(start + Self.idBatchSize, unique.count)])
+            do {
+                result.merge(try await fetchArtistGenres(ids: batch)) { existing, _ in existing }
+            } catch {
+                firstError = firstError ?? error
+            }
+        }
+        if result.isEmpty, let firstError { throw firstError }
+        return result
+    }
+
+    private func fetchArtistGenres(ids: [String]) async throws -> [String: Set<String>] {
+        var components = URLComponents(
+            url: baseURL.appendingPathComponent("artists/musicinfo"),
+            resolvingAgainstBaseURL: false)
+        components?.queryItems = [
+            URLQueryItem(name: "client_id", value: clientID),
+            URLQueryItem(name: "format", value: "json"),
+            URLQueryItem(name: "limit", value: String(min(ids.count, Self.maxPageLimit))),
+            URLQueryItem(name: "id", value: ids.joined(separator: "+")),
+        ]
+        guard let encoded = components?.percentEncodedQuery else { throw JamendoGenreError.transport }
+        components?.percentEncodedQuery = encoded.replacingOccurrences(
+            of: "id=" + ids.joined(separator: "+"),
+            with: "id=" + ids.joined(separator: "%2B"))
+        guard let url = components?.url else { throw JamendoGenreError.transport }
+        let (data, response) = try await session.data(for: URLRequest(url: url))
+        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
+            throw JamendoGenreError.transport
+        }
+        let envelope = try JSONDecoder().decode(JamendoArtistMusicInfoEnvelope.self, from: data)
+        guard envelope.headers.code == 0, envelope.headers.status == "success" else {
+            throw JamendoGenreError.catalogue(envelope.headers.errorMessage)
+        }
+        return Dictionary(uniqueKeysWithValues: envelope.results.compactMap { artist in
+            guard let tags = artist.musicinfo?.tags, !tags.isEmpty else { return nil }
+            return (artist.id, Set(tags))
+        })
+    }
+
+    private func fetchChartPage(limit: Int, tag: String?) async throws -> [JamendoChartEnvelope.Entry] {
+        var components = URLComponents(
+            url: baseURL.appendingPathComponent("charts/track"),
+            resolvingAgainstBaseURL: false)
+        var queryItems = [
+            URLQueryItem(name: "client_id", value: clientID),
+            URLQueryItem(name: "format", value: "json"),
+            URLQueryItem(name: "order", value: "trending"),
+            URLQueryItem(name: "limit", value: String(limit)),
+        ]
+        if let tag, !tag.isEmpty {
+            queryItems.append(URLQueryItem(name: "tag", value: tag))
+        }
+        components?.queryItems = queryItems
         guard let url = components?.url else { throw JamendoGenreError.transport }
 
+        let (data, response) = try await session.data(for: URLRequest(url: url))
+        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
+            throw JamendoGenreError.transport
+        }
+        let envelope = try JSONDecoder().decode(JamendoChartEnvelope.self, from: data)
+        guard envelope.headers.code == 0, envelope.headers.status == "success" else {
+            throw JamendoGenreError.catalogue(envelope.headers.errorMessage)
+        }
+        return envelope.results
+    }
+
+    private func decodeTracksPage(components: URLComponents?) async throws -> [JamendoTrack] {
+        guard let url = components?.url else { throw JamendoGenreError.transport }
         let (data, response) = try await session.data(for: URLRequest(url: url))
         guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
             throw JamendoGenreError.transport

@@ -20,6 +20,10 @@ enum ScreenshotAutomation {
         value(for: "-PlatterheadScreenshotNowPlaying") != nil
     }
 
+    static var creativeCommonsRequested: Bool {
+        value(for: "-PlatterheadScreenshotCreativeCommons") != nil
+    }
+
     static var initialTab: AppTab? {
         switch value(for: "-PlatterheadScreenshotInitialTab")?.lowercased() {
         case "listen": return .listen

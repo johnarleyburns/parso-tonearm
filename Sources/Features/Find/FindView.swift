@@ -12,6 +12,7 @@ struct FindView: View {
     @State private var bpmPreset: MixBPMPreset?
     @State private var mixKey: String?
     @State private var queryFocused = false
+    @State private var creativeCommonsActive = false
 
     // Reduced from 320 — a tall header (BPM/Key's two chip rows) plus a 320pt floor could still
     // exceed a small device's available content height even once the header itself can compress
@@ -53,7 +54,10 @@ struct FindView: View {
                     }
 
                 Group {
-                if hasSearchInput {
+                if creativeCommonsActive {
+                    CreativeCommonsFindView(query: appState.searchText)
+                        .accessibilityIdentifier("find.creativeCommons")
+                } else if hasSearchInput {
                 LibraryView(ownsNavigationStack: false,
                             externalMode: $browseMode,
                             filter: filter,
@@ -89,7 +93,10 @@ struct FindView: View {
             if tab != .find { queryFocused = false }
         }
         .onChange(of: mode) { _, newMode in
-            if newMode == .mix { browseMode = .songs }
+            if newMode == .mix {
+                browseMode = .songs
+                creativeCommonsActive = false
+            }
         }
         .onChange(of: appState.showNowPlaying) { _, showing in
             if showing { queryFocused = false }
@@ -102,6 +109,13 @@ struct FindView: View {
             guard appState.didLoadLibraryOnce else { return }
             await appState.reload()
         }
+        #if DEBUG
+        .task {
+            if ScreenshotAutomation.creativeCommonsRequested {
+                creativeCommonsActive = true
+            }
+        }
+        #endif
     }
 
     private func modeButton(
@@ -134,8 +148,11 @@ struct FindView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(findScopeOptions) { candidate in
-                    let selected = candidate == browseMode
-                    Button { browseMode = candidate } label: {
+                    let selected = candidate == browseMode && !creativeCommonsActive
+                    Button {
+                        creativeCommonsActive = false
+                        browseMode = candidate
+                    } label: {
                         Text(candidate.title)
                             .font(Typography.callout)
                             .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
@@ -149,6 +166,20 @@ struct FindView: View {
                     .accessibilityValue(selected ? "selected" : "not selected")
                     .accessibilityAddTraits(selected ? .isSelected : [])
                 }
+                let creativeCommonsSelected = creativeCommonsActive
+                Button { creativeCommonsActive = true } label: {
+                    Text("Creative Commons")
+                        .font(Typography.callout)
+                        .foregroundStyle(creativeCommonsSelected ? Palette.accentOnFill : Palette.inkSecondary)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background(creativeCommonsSelected ? Palette.accent : Palette.ink.opacity(0.07),
+                                    in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("find.scope.creativecommons")
+                .accessibilityValue(creativeCommonsSelected ? "selected" : "not selected")
+                .accessibilityAddTraits(creativeCommonsSelected ? .isSelected : [])
             }
             .padding(.horizontal, 16)
         }

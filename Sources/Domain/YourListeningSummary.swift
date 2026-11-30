@@ -33,12 +33,13 @@ public struct YourListeningContext: Equatable, Sendable {
 /// Deterministic prompt/fallback composition for "Your Listening". The
 /// Foundation Models session lives in the app target; this type stays pure.
 public enum YourListeningSummaryComposer {
-    public static let maximumLength = 180
+    /// Keep the blurb inside two lines at the default Dynamic Type size.
+    public static let maximumLength = 90
 
     public static func fallback(for context: YourListeningContext) -> String {
         guard context.hasHistory else {
             return String(
-                localized: "Add your own music with the Libraries button above, or explore the Creative Commons Top 40 below.",
+                localized: "Add your own music with Libraries above, or explore Creative Commons Top 40 below.",
                 bundle: .module)
         }
 
@@ -46,11 +47,11 @@ public enum YourListeningSummaryComposer {
         let artist = context.topArtists.first ?? String(localized: "your library", bundle: .module)
         if let track = context.topTracks.first {
             return sanitized(String(
-                localized: "This week you played \(context.playCount) tracks for \(time), led by \(artist). \(track) was your most-played song.",
+                localized: "This week: \(context.playCount) plays, \(time), led by \(artist). Top song: \(track).",
                 bundle: .module))
         }
         return sanitized(String(
-            localized: "This week you played \(context.playCount) tracks for \(time). \(artist) was your top artist.",
+            localized: "This week: \(context.playCount) plays, \(time). Top artist: \(artist).",
             bundle: .module))
     }
 

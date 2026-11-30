@@ -54081,39 +54081,6 @@
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "平均 %1$@ BPM" } }
       }
     },
-    "Add your own music with the Libraries button above, or explore the Creative Commons Top 40 below." : {
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Füge deine eigene Musik über die Schaltfläche „Bibliotheken“ oben hinzu oder entdecke unten die Creative-Commons-Top-40." } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add your own music with the Libraries button above, or explore the Creative Commons Top 40 below." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añade tu propia música con el botón Bibliotecas de arriba o explora el Top 40 de Creative Commons abajo." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajoutez votre propre musique avec le bouton Bibliothèques ci-dessus, ou explorez le Top 40 Creative Commons ci-dessous." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "上の「ライブラリ」ボタンから自分の音楽を追加するか、下の Creative Commons トップ40 を聴いてみましょう。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicione sua própria música com o botão Bibliotecas acima ou explore o Top 40 do Creative Commons abaixo." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "使用上方的“媒体库”按钮添加你自己的音乐，或浏览下方的 Creative Commons 前 40 名。" } }
-      }
-    },
-    "This week you played %lld tracks for %@, led by %@. %@ was your most-played song." : {
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diese Woche hast du %1$lld Titel für %2$@ gehört, angeführt von %3$@. %4$@ war dein meistgespielter Song." } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "This week you played %lld tracks for %@, led by %@. %@ was your most-played song." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana reprodujiste %1$lld pistas durante %2$@, lideradas por %3$@. %4$@ fue tu canción más reproducida." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cette semaine, vous avez écouté %1$lld titres pendant %2$@, menés par %3$@. %4$@ était votre morceau le plus écouté." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "今週は %2$@ の間に %1$lld 曲を再生し、%3$@ が最も多く聴かれました。最も再生した曲は %4$@ です。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana você reproduziu %1$lld faixas por %2$@, lideradas por %3$@. %4$@ foi sua música mais reproduzida." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "本周你播放了 %1$lld 首曲目，共 %2$@，最常听的是 %3$@。%4$@ 是你播放次数最多的歌曲。" } }
-      }
-    },
-    "This week you played %lld tracks for %@. %@ was your top artist." : {
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diese Woche hast du %1$lld Titel für %2$@ gehört. %3$@ war dein Top-Künstler." } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "This week you played %lld tracks for %@. %@ was your top artist." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana reprodujiste %1$lld pistas durante %2$@. %3$@ fue tu artista principal." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cette semaine, vous avez écouté %1$lld titres pendant %2$@. %3$@ était votre artiste principal." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "今週は %2$@ の間に %1$lld 曲を再生しました。トップアーティストは %3$@ です。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana você reproduziu %1$lld faixas por %2$@. %3$@ foi seu artista principal." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "本周你播放了 %1$lld 首曲目，共 %2$@。%3$@ 是你最常听的艺术家。" } }
-      }
-    },
     "your library" : {
       "localizations" : {
         "de" : { "stringUnit" : { "state" : "needs_review", "value" : "deiner Bibliothek" } },
@@ -54254,6 +54221,160 @@
     },
     "pCloud" : {
       "shouldTranslate" : false
+    },
+    "Add your own music with Libraries above, or explore Creative Commons Top 40 below." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Füge oben über „Bibliotheken“ eigene Musik hinzu oder entdecke unten die Creative-Commons-Top-40." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add your own music with Libraries above, or explore Creative Commons Top 40 below." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añade tu música con Bibliotecas arriba o explora abajo el Top 40 de Creative Commons." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajoutez votre musique via Bibliothèques ci-dessus ou explorez le Top 40 Creative Commons ci-dessous." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "上の「ライブラリ」から音楽を追加するか、下の Creative Commons トップ40 をどうぞ。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicione sua música em Bibliotecas acima ou explore o Top 40 do Creative Commons abaixo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "使用上方的“媒体库”添加音乐，或浏览下方的 Creative Commons 前 40 名。" } }
+      }
+    },
+    "This week: %lld plays, %@, led by %@. Top song: %@." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diese Woche: %1$lld Wiedergaben, %2$@, angeführt von %3$@. Top-Song: %4$@." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This week: %lld plays, %@, led by %@. Top song: %@." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana: %1$lld reproducciones, %2$@, lideradas por %3$@. Canción principal: %4$@." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cette semaine : %1$lld écoutes, %2$@, menées par %3$@. Titre phare : %4$@." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "今週：%1$lld 回再生、%2$@、トップは %3$@。トップ曲：%4$@。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana: %1$lld reproduções, %2$@, lideradas por %3$@. Música principal: %4$@." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "本周：%1$lld 次播放，共 %2$@，最常听 %3$@。热门曲目：%4$@。" } }
+      }
+    },
+    "This week: %lld plays, %@. Top artist: %@." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diese Woche: %1$lld Wiedergaben, %2$@. Top-Künstler: %3$@." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This week: %lld plays, %@. Top artist: %@." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana: %1$lld reproducciones, %2$@. Artista principal: %3$@." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cette semaine : %1$lld écoutes, %2$@. Artiste principal : %3$@." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "今週：%1$lld 回再生、%2$@。トップアーティスト：%3$@。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta semana: %1$lld reproduções, %2$@. Artista principal: %3$@." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "本周：%1$lld 次播放，共 %2$@。最常听艺术家：%3$@。" } }
+      }
+    },
+    "Creative Commons" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Creative Commons" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "クリエイティブ・コモンズ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "知识共享" } }
+      }
+    },
+    "All genres" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Alle Genres" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "All genres" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Todos los géneros" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Tous les genres" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "すべてのジャンル" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Todos os gêneros" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "所有风格" } }
+      }
+    },
+    "Creative Commons genre" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative-Commons-Genre" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Creative Commons genre" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Género de Creative Commons" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Genre Creative Commons" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "クリエイティブ・コモンズのジャンル" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Gênero do Creative Commons" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons 风格" } }
+      }
+    },
+    "Searching Creative Commons…" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons wird durchsucht …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Searching Creative Commons…" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Buscando en Creative Commons…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Recherche dans Creative Commons…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "クリエイティブ・コモンズを検索中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pesquisando no Creative Commons…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在搜索 Creative Commons…" } }
+      }
+    },
+    "No Creative Commons tracks match." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Keine Creative-Commons-Titel passen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Creative Commons tracks match." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Ninguna pista de Creative Commons coincide." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun titre Creative Commons ne correspond." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "一致するクリエイティブ・コモンズの曲はありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhuma faixa do Creative Commons corresponde." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "没有匹配的 Creative Commons 曲目。" } }
+      }
+    },
+    "Jamendo text search is unavailable; showing matches from current charts and new releases." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Jamendo-Textsuche ist derzeit nicht verfügbar; passende Titel aus aktuellen Charts und Neuerscheinungen werden angezeigt." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Jamendo text search is unavailable; showing matches from current charts and new releases." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La búsqueda de texto de Jamendo no está disponible; se muestran coincidencias de las listas y novedades actuales." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La recherche textuelle Jamendo est indisponible ; affichage des correspondances dans les classements et nouveautés actuels." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo のテキスト検索は利用できないため、現在のチャートと新着曲から一致するものを表示しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A busca por texto da Jamendo está indisponível; mostrando correspondências das paradas e lançamentos atuais." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo 文本搜索暂不可用，正在显示来自当前榜单和新发行作品的匹配结果。" } }
+      }
+    },
+    "Couldn't load Creative Commons tracks." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative-Commons-Titel konnten nicht geladen werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Creative Commons tracks." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudieron cargar las pistas de Creative Commons." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de charger les titres Creative Commons." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "クリエイティブ・コモンズの曲を読み込めませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível carregar as faixas do Creative Commons." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法加载 Creative Commons 曲目。" } }
+      }
+    },
+    "Shows the full summary" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zeigt die vollständige Zusammenfassung" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows the full summary" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Muestra el resumen completo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Affiche le résumé complet" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "全文の要約を表示します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostra o resumo completo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "显示完整摘要" } }
+      }
+    },
+    "All %@" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Alle %@" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "All %@" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Todos: %@" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Tous les %@" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "すべての%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Todos: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "所有%@" } }
+      }
+    },
+    "Creative Commons Picks" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative-Commons-Auswahl" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Creative Commons Picks" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Selección Creative Commons" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sélection Creative Commons" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "クリエイティブ・コモンズ ピック" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Seleção Creative Commons" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons 精选" } }
+      }
+    },
+    "Jamendo — Creative Commons" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo — Creative Commons" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Jamendo — Creative Commons" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo — Creative Commons" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo — Creative Commons" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo — クリエイティブ・コモンズ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo — Creative Commons" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo — 知识共享" } }
+      }
     }
   },
   "version" : "1.0"

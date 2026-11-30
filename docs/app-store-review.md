@@ -82,10 +82,13 @@ PR; owner/App Store Connect actions are listed separately.
 
 `scripts/generate-app-store-screenshots.sh` (and the **App Store Screenshots**
 workflow) build a Debug app and capture deterministic iPhone and iPad sets:
-Listen, My Music, Find, Now Playing and Settings. The workflow runs after a
-successful `iOS Build & TestFlight` run and uploads both the per-device and
-combined artifact bundles. Review the generated images for accidental explicit
-Jamendo chart titles/artwork before uploading them to App Store Connect.
+Listen, My Music, Find, Creative Commons, Now Playing and Settings. Locally the
+script writes to the sister directory `../tonearm-screenshots` (outside this
+repository), preserving both device families in one place. The workflow runs
+after a successful `iOS Build & TestFlight` run and uploads both the per-device
+and combined artifact bundles. Review the generated images for accidental
+explicit Jamendo chart titles/artwork before uploading them to App Store
+Connect.
 
 ## Owner actions before submission
 

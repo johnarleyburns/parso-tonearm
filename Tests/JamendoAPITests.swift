@@ -38,6 +38,24 @@ private func envelope(_ ids: [String]) -> String {
     #"{"headers":{"status":"success","code":0,"error_message":""},"results":[\#(ids.map(trackJSON).joined(separator: ","))]}"#
 }
 
+private func chartEnvelope(_ ids: [String]) -> String {
+    let entries = ids.enumerated().map { index, id in
+        #"{"id":\#(id),"artistId":"1","position":\#(index + 1),"type":"track"}"#
+    }
+    return #"{"headers":{"status":"success","code":0,"error_message":"","results_count":\#(ids.count)},"results":[\#(entries.joined(separator: ","))]}"#
+}
+
+private func artistTracksEnvelope(_ ids: [String]) -> String {
+    #"{"headers":{"status":"success","code":0,"error_message":"","results_count":1},"results":[{"id":"1","name":"Artist","tracks":[\#(ids.map(trackJSON).joined(separator: ","))]}]}"#
+}
+
+private func artistMusicInfoEnvelope(_ ids: [String]) -> String {
+    let results = ids.map {
+        #"{"id":"\#($0)","musicinfo":{"tags":["rock"]}}"#
+    }.joined(separator: ",")
+    return #"{"headers":{"status":"success","code":0,"error_message":"","results_count":\#(ids.count)},"results":[\#(results)]}"#
+}
+
 @MainActor
 /// Serialized because `URLProtocol` registration is process-wide and
 /// `JamendoStubProtocol` records each request in static storage shared by every
@@ -169,16 +187,101 @@ private func envelope(_ ids: [String]) -> String {
         #expect(JamendoStubProtocol.requests.count == 1, "no retry past the first page")
     }
 
-    @Test func testTopTracksUsesMonthlyPopularityAndTopForty() async throws {
-        JamendoStubProtocol.body = envelope((0..<40).map(String.init))
-        let tracks = try await makeAPI().topTracks()
-        let query = try rawQuery()
-        for part in ["order=popularity_month", "limit=40", "include=musicinfo",
-                     "audioformat=mp32", "audiodlformat=mp32"] {
-            #expect(query.contains(part), "\(part) missing from \(query)")
+    @Test func testTopTracksUsesTheTrendingChartAndResolvesDetails() async throws {
+        let api = makeAPI()
+        JamendoStubProtocol.bodySequence = [
+            chartEnvelope((0..<40).map(String.init)),
+            artistTracksEnvelope((0..<40).map(String.init)),
+        ]
+        let tracks = try await api.topTracks()
+        let chartURL = try #require(JamendoStubProtocol.requests.first?.url)
+        let chartQuery = try #require(
+            URLComponents(url: chartURL, resolvingAgainstBaseURL: false)?.percentEncodedQuery)
+        for part in ["order=trending", "limit=40"] {
+            #expect(chartQuery.contains(part), "\(part) missing from \(chartQuery)")
         }
-        #expect(!query.contains("tags="), "the chart is catalogue-wide")
+        #expect(chartURL.path.hasSuffix("/charts/track"), "\(chartURL)")
+        let detailURL = try #require(JamendoStubProtocol.requests.dropFirst().first?.url)
+        #expect(detailURL.path.hasSuffix("/artists/tracks"), "\(detailURL)")
         #expect(tracks.count == 40)
+    }
+
+    @Test func testTopTracksRetriesATransientEmptyChart() async throws {
+        let api = makeAPI()
+        JamendoStubProtocol.bodySequence = [
+            chartEnvelope([]), chartEnvelope(["1", "2"]), artistTracksEnvelope(["1", "2"]),
+        ]
+        let tracks = try await api.topTracks(limit: 2)
+        #expect(tracks.map(\.id) == ["1", "2"])
+        #expect(JamendoStubProtocol.requests.count == 3,
+                "one empty chart attempt, one retry, then the detail lookup")
+    }
+
+    @Test func testTopTracksFallsBackToNewestReleases() async throws {
+        let api = makeAPI()
+        // Chart empty for all retries; the fallback newest-tracks page has rows.
+        JamendoStubProtocol.bodySequence = [
+            chartEnvelope([]), chartEnvelope([]), chartEnvelope([]), envelope(["1"]),
+        ]
+        let tracks = try await api.topTracks(limit: 1)
+        let last = try #require(JamendoStubProtocol.requests.last?.url)
+        #expect(tracks.map(\.id) == ["1"])
+        #expect(last.absoluteString.contains("order=id_desc"))
+    }
+
+    @Test func testArtistTrackDurationStringDecodes() throws {
+        let json = #"{"album_id":"1","album_name":"A","id":"2330946","name":"Broken Heart","duration":"183","audio":"https://example.test/a.mp3"}"#
+        let track = try JSONDecoder().decode(JamendoTrack.self, from: Data(json.utf8))
+        #expect(track.duration == 183)
+        #expect(track.id == "2330946")
+    }
+
+    @Test func testChartDetailsInheritArtistIDForGenreLookups() async throws {
+        JamendoStubProtocol.body = artistTracksEnvelope(["1", "2"])
+        let tracks = try await makeAPI().chartTrackDetails(ids: ["1", "2"])
+        #expect(tracks.map(\.id) == ["1", "2"])
+        #expect(tracks.allSatisfy { $0.artistID == "1" })
+        #expect(tracks.allSatisfy { $0.artistName == "Artist" })
+        let query = try rawQuery()
+        #expect(query.contains("track_id=1%2B2"), "\(query)")
+    }
+
+    @Test func testChartDetailsBatchPastTheServerIDLimit() async throws {
+        let api = makeAPI()
+        let ids = (0..<60).map(String.init)
+        JamendoStubProtocol.bodySequence = [
+            artistTracksEnvelope(Array(ids[0..<50])),
+            artistTracksEnvelope(Array(ids[50..<60])),
+        ]
+        let tracks = try await api.chartTrackDetails(ids: ids)
+        #expect(tracks.map(\.id) == ids)
+        #expect(JamendoStubProtocol.requests.count == 2,
+                "more than 50 ids must be split into bounded batches")
+    }
+
+    @Test func testArtistGenresBatchesPastTheServerIDLimit() async throws {
+        let api = makeAPI()
+        let ids = (0..<60).map(String.init)
+        JamendoStubProtocol.bodySequence = [
+            artistMusicInfoEnvelope(Array(ids[0..<50])),
+            artistMusicInfoEnvelope(Array(ids[50..<60])),
+        ]
+        let tags = try await api.artistGenres(ids: ids)
+        #expect(tags.count == 60)
+        #expect(tags.values.allSatisfy { $0 == ["rock"] })
+        #expect(JamendoStubProtocol.requests.count == 2,
+                "artist tag lookup must use the same bounded batches")
+    }
+
+    @Test func testArtistGenresRequestsAllIDsWithALimit() async throws {
+        let body = #"{"headers":{"status":"success","code":0,"error_message":"","results_count":2},"results":[{"id":"1","musicinfo":{"tags":["electronic","house"]}},{"id":"2","musicinfo":{"tags":["rock"]}}]}"#
+        JamendoStubProtocol.body = body
+        let tags = try await makeAPI().artistGenres(ids: ["1", "2", "1"])
+        #expect(tags["1"] == ["electronic", "house"])
+        #expect(tags["2"] == ["rock"])
+        let query = try rawQuery()
+        #expect(query.contains("id=1%2B2") || query.contains("id=2%2B1"), "\(query)")
+        #expect(query.contains("limit=2"), "\(query)")
     }
 
     @Test func testTopTracksRejectsAnEmptyClientID() async throws {

@@ -38,6 +38,9 @@ extension AppState {
                 // should carry the track's actual duration (Now Playing's
                 // scrubber, TrackDetailCard, etc. all read it).
                 let duration = (try? await AVURLAsset(url: url).load(.duration).seconds) ?? 0
+                let artist = try? await store.findOrCreateArtist(
+                    name: ambient.artist,
+                    sortName: ArtistNamePolicy.sortName(for: ambient.artist))
 
                 let track = try await store.insertTrack(Track(
                     id: nil, albumId: album.id, sourceId: sourceId,
@@ -45,7 +48,7 @@ extension AppState {
                     durationSec: duration.isFinite ? duration : 0,
                     codec: url.pathExtension.uppercased(), sampleRate: nil, bitDepthOrBitrate: nil,
                     sortKey: ambient.title.lowercased(), genre: "Ambient", composer: nil,
-                    artistId: nil))
+                    artistId: artist?.id))
                 guard let trackId = track.id else { continue }
                 _ = try await store.insertAsset(Asset(
                     id: nil, trackId: trackId, kind: .builtIn, bookmark: nil,

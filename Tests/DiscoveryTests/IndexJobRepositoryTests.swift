@@ -354,7 +354,7 @@ final class MutableTestClock: @unchecked Sendable {
         _ = try await seedTrack(queue)  // creates the source row the FK needs
 
         var jobIds: [String] = []
-        for i in 0..<3 {
+        for i in 0..<4 {
             let trackID = try await queue.write { db -> Int64 in
                 try db.execute(
                     sql: "INSERT INTO track (sourceId, title, sortKey) VALUES "
@@ -367,8 +367,9 @@ final class MutableTestClock: @unchecked Sendable {
         }
 
         // Force the first two jobs terminal-failed (as five transient failures
-        // would); leave the third queued.
+        // would), the third terminal-unsupported, and leave the fourth queued.
         let failedIds = Array(jobIds.prefix(2))
+        let unsupportedID = jobIds[2]
         try await queue.write { db in
             for id in failedIds {
                 try db.execute(
@@ -376,17 +377,22 @@ final class MutableTestClock: @unchecked Sendable {
                         + "errorCode='x', errorMessage='boom' WHERE id=?",
                     arguments: [id])
             }
+            try db.execute(
+                sql: "UPDATE discovery_index_job SET state='unsupported', "
+                    + "errorCode='unsupportedFormat', errorMessage='no audio track' WHERE id=?",
+                arguments: [unsupportedID])
         }
 
         let before = try await repo.coverage(pipelineVersion: 1)
-        #expect(before.failed == 2)
+        #expect(before.failed == 3)
+        #expect(before.retryableFailed == 2)
         #expect(before.queuedOrRunning == 1)
 
         let requeued = try await repo.retryAllFailed(pipelineVersion: 1)
-        #expect(requeued == 2)
+        #expect(requeued == 2, "terminal unsupported files must not be retried forever")
 
         let after = try await repo.coverage(pipelineVersion: 1)
-        #expect(after.failed == 0)
+        #expect(after.failed == 1, "the unsupported track remains visibly failed")
         #expect(after.queuedOrRunning == 3)
         for id in failedIds {
             let job = try await repo.job(id: id)!
@@ -394,6 +400,71 @@ final class MutableTestClock: @unchecked Sendable {
             #expect(job.attemptCount == 0)
             #expect(job.errorCode == nil)
         }
+        let unsupported = try await repo.job(id: unsupportedID)!
+        #expect(unsupported.state == .unsupported)
+        #expect(unsupported.errorCode == "unsupportedFormat")
+    }
+
+    /// Existing installs from before this fix have `.unsupported` jobs with no
+    /// persisted reason, so the status list can't explain them. Requeue only
+    /// those once; a job that already carries its real reason stays terminal.
+    @Test func testRequeueUnsupportedWithoutReasonIsOneTimeAndSkipsExplainedJobs() async throws {
+        let queue = try makeQueue()
+        let repo = IndexJobRepository(writer: queue)
+        _ = try await seedTrack(queue)  // creates the source row the FK needs
+
+        var jobIds: [String] = []
+        for i in 0..<3 {
+            let trackID = try await queue.write { db -> Int64 in
+                try db.execute(
+                    sql: "INSERT INTO track (sourceId, title, sortKey) VALUES "
+                        + "((SELECT id FROM source LIMIT 1), 'U\(i)', 'u\(i)')")
+                return db.lastInsertedRowID
+            }
+            let job = try await repo.enqueueOrRestart(
+                trackId: trackID, selectedAssetId: nil, assetRevision: nil, pipelineVersion: 1)
+            jobIds.append(job.id)
+        }
+
+        let anonymousID = jobIds[0]
+        let explainedID = jobIds[1]
+        let failedID = jobIds[2]
+        try await queue.write { db in
+            try db.execute(
+                sql: "UPDATE discovery_index_job SET state='unsupported', "
+                    + "musicalAnalysisStageState='unsupported', attemptCount=3, "
+                    + "errorCode=NULL, errorMessage=NULL WHERE id=?",
+                arguments: [anonymousID])
+            try db.execute(
+                sql: "UPDATE discovery_index_job SET state='unsupported', "
+                    + "musicalAnalysisStageState='unsupported', attemptCount=3, "
+                    + "errorCode='unsupportedFormat', errorMessage='no audio track' WHERE id=?",
+                arguments: [explainedID])
+            try db.execute(
+                sql: "UPDATE discovery_index_job SET state='failed', attemptCount=5, "
+                    + "errorCode='decodeFailed', errorMessage='boom' WHERE id=?",
+                arguments: [failedID])
+        }
+
+        let requeued = try await repo.requeueUnsupportedWithoutReason(pipelineVersion: 1)
+        #expect(requeued == 1, "only the anonymous unsupported job needs a second look")
+
+        let retried = try await repo.job(id: anonymousID)!
+        #expect(retried.state == .queued)
+        #expect(retried.musicalAnalysisStageState == .pending)
+        #expect(retried.attemptCount == 0)
+        #expect(retried.errorCode == nil)
+
+        let explained = try await repo.job(id: explainedID)!
+        #expect(explained.state == .unsupported)
+        #expect(explained.errorCode == "unsupportedFormat")
+
+        let failed = try await repo.job(id: failedID)!
+        #expect(failed.state == .failed)
+
+        // A second launch must not requeue anything again.
+        let again = try await repo.requeueUnsupportedWithoutReason(pipelineVersion: 1)
+        #expect(again == 0)
     }
 
     // MARK: - trackSummaries (real report: "let me see what's actually indexed")
@@ -492,8 +563,8 @@ final class MutableTestClock: @unchecked Sendable {
         let list = try await repo.trackSummaries(for: .failed, pipelineVersion: 1)
         #expect(list.count == coverage.failed)
         #expect(list.map(\.title) == ["Gamma Failed"])
-        #expect(list.first?.detail == "could not decode audio",
-                       "must surface the real recorded error, not a generic label")
+        #expect(list.first?.detail == "could not decode audio (decodeFailed)",
+                       "must surface the real recorded error and code, not a generic label")
     }
 
     // MARK: - Live per-track progress + ETA (real report: "what track is being indexed, the %

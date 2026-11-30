@@ -22,6 +22,11 @@ public protocol IndexJobExecuting: Sendable {
 public enum IndexWorkOutcome: Error, Equatable, Sendable {
     /// The musical-analysis stage reached a terminal state.
     case musicalAnalysisStageFinished(DiscoveryStageState)
+    /// The asset itself cannot be analyzed (unsupported container/codec,
+    /// provider cannot be sampled, no decodable audio). This is terminal:
+    /// retrying the same unchanged file will fail the same way, so the
+    /// specific reason is persisted and shown in the failed-track list.
+    case unsupported(code: String, message: String?)
     /// Could not make progress for a non-transient reason.
     case waiting(reason: DiscoveryJobState, retryAfterSeconds: TimeInterval?)
     /// A transient failure (decode error, read error). Consumes one retry

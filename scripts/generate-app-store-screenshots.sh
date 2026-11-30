@@ -8,13 +8,17 @@
 #   -PlatterheadScreenshotSearch "Rainy"
 #   -PlatterheadScreenshotNowPlaying 1
 #   -PlatterheadScreenshotSettings 1
+#   -PlatterheadScreenshotCreativeCommons 1
 #
 # Each invocation runs ONE simulator only. Run iPhone and iPad as separate CI
 # jobs; running multiple simulators on one standard runner can crash the
 # simulator service.
 #
+# Screenshots are written outside this repository by default, in the sister
+# directory `../tonearm-screenshots`; pass --output to override.
+#
 # Usage:
-#   scripts/generate-app-store-screenshots.sh --mode iphone|ipad --output DIR
+#   scripts/generate-app-store-screenshots.sh --mode iphone|ipad [--output DIR]
 #
 set -euo pipefail
 
@@ -22,12 +26,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 mode="iphone"
-output_dir="$ROOT/.build/app-store-screenshots"
+output_dir="$(cd "$ROOT/.." && pwd)/tonearm-screenshots"
 search_query="Rainy"
 derived_data="${TONEARM_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshot-build}"
 
 usage() {
-  sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ "$#" -gt 0 ]; do
@@ -47,7 +51,9 @@ case "$mode" in
 esac
 
 mkdir -p "$output_dir"
-find "$output_dir" -maxdepth 1 -name '*.png' -delete
+# Only clear this mode's previous captures; iPhone and iPad share the sister
+# output directory by default.
+find "$output_dir" -maxdepth 1 -name "$mode-*.png" -delete
 
 destinations="$(mktemp)"
 xcodebuild -project Tonearm.xcodeproj -scheme Tonearm -showdestinations \
@@ -145,6 +151,9 @@ capture "my-music"
 
 launch 6 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query"
 capture "find"
+
+launch 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1
+capture "find-creative-commons"
 
 launch 7 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotNowPlaying 1
 capture "now-playing"
