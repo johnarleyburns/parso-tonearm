@@ -54375,6 +54375,72 @@
         "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo — Creative Commons" } },
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Jamendo — 知识共享" } }
       }
+    },
+    "Subgenres" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Untergenres" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Subgenres" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Subgéneros" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sous-genres" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サブジャンル" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Subgêneros" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "子类型" } }
+      }
+    },
+    "Starting track" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Titel wird gestartet" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Starting track" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Iniciando pista" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lecture du titre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "曲を開始中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Iniciando faixa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在开始播放曲目" } }
+      }
+    },
+    "Top 40" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Top 40" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Top 40" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Top 40" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Top 40" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "トップ40" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Top 40" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "前 40 名" } }
+      }
+    },
+    "More…" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Mehr …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "More…" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Más…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Plus…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "もっと見る…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mais…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "更多…" } }
+      }
+    },
+    "The built-in ambient sounds will appear here." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die integrierten Ambient-Klänge erscheinen hier." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The built-in ambient sounds will appear here." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Los sonidos ambientales integrados aparecerán aquí." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Les sons d’ambiance intégrés apparaîtront ici." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "内蔵のアンビエントサウンドがここに表示されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Os sons ambiente integrados aparecerão aqui." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "内置环境音将显示在这里。" } }
+      }
+    },
+    "Opens the full Creative Commons Top 40 in Find" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Öffnet die vollständigen Creative-Commons-Top-40 in Find" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens the full Creative Commons Top 40 in Find" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Abre el Top 40 completo de Creative Commons en Buscar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ouvre le Top 40 Creative Commons complet dans Rechercher" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Find でクリエイティブ・コモンズのトップ40全体を開きます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Abre o Top 40 completo do Creative Commons no Find" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "在“查找”中打开完整的 Creative Commons 前 40 名" } }
+      }
     }
   },
   "version" : "1.0"

@@ -62,12 +62,16 @@ private func artistMusicInfoEnvelope(_ ids: [String]) -> String {
 /// test in this suite; concurrent async tests would otherwise see each other's
 /// requests and responses.
 @Suite(.serialized) struct JamendoAPITests {
-    private func makeAPI() -> JamendoAPI {
+    private func makeSession() -> URLSession {
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [JamendoStubProtocol.self]
         JamendoStubProtocol.requests = []
         JamendoStubProtocol.bodySequence = []
-        return JamendoAPI(clientID: "cid", session: URLSession(configuration: config))
+        return URLSession(configuration: config)
+    }
+
+    private func makeAPI() -> JamendoAPI {
+        JamendoAPI(clientID: "cid", session: makeSession())
     }
 
     private func rawQuery() throws -> String {
@@ -75,20 +79,23 @@ private func artistMusicInfoEnvelope(_ ids: [String]) -> String {
         return try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedQuery)
     }
 
-    @Test func testMultipleIDsUsePercentEncodedPlus() async throws {
-        JamendoStubProtocol.body = envelope(["1884163"])
-        _ = try await makeAPI().tracks(ids: ["1884163", "1876521", "1892244"])
+    @Test func testMultipleIDsUseTheWorkingArtistDetailEndpoint() async throws {
+        JamendoStubProtocol.body = artistTracksEnvelope(["1884163"])
+        let tracks = try await makeAPI().tracks(ids: ["1884163", "1876521", "1892244"])
+        let url = try #require(JamendoStubProtocol.requests.last?.url)
         let query = try rawQuery()
-        #expect(query.contains("id=1884163%2B1876521%2B1892244"), "\(query)")
+        #expect(url.path.hasSuffix("/artists/tracks"), "\(url)")
+        #expect(query.contains("track_id=1884163%2B1876521%2B1892244"), "\(query)")
         #expect(!query.contains("id=1884163+1876521+1892244"), "\(query)")
         #expect(!query.contains("%20"), "\(query)")
+        #expect(tracks.first?.audio == "https://example.test/1884163.mp3")
     }
 
     @Test func testSingleIDHasNoSeparator() async throws {
-        JamendoStubProtocol.body = envelope(["1892244"])
+        JamendoStubProtocol.body = artistTracksEnvelope(["1892244"])
         _ = try await makeAPI().tracks(ids: ["1892244"])
         let query = try rawQuery()
-        #expect(query.contains("id=1892244&"), "\(query)")
+        #expect(query.contains("track_id=1892244"), "\(query)")
         #expect(!query.contains("%2B"), "\(query)")
         #expect(!query.contains("+"), "\(query)")
     }
@@ -99,26 +106,39 @@ private func artistMusicInfoEnvelope(_ ids: [String]) -> String {
         #expect(JamendoStubProtocol.requests.isEmpty)
     }
 
+    /// The playback locator must refresh through the same working endpoint;
+    /// this is the path that runs before AVFoundation opens a Jamendo item.
+    @Test func testLocatorRefreshGetsPlayableAudioFromArtistEndpoint() async throws {
+        JamendoStubProtocol.body = artistTracksEnvelope(["42"])
+        let session = makeSession()
+        let resolver = JamendoLocatorResolver.configured(clientID: "cid", session: session)
+        let fresh = try await resolver.refreshOnly(
+            .jamendo(trackID: "42", cachedURL: nil, expiry: nil))
+        #expect(fresh.url.absoluteString == "https://example.test/42.mp3")
+        let url = try #require(JamendoStubProtocol.requests.last?.url)
+        #expect(url.path.hasSuffix("/artists/tracks"), "\(url)")
+    }
+
     @Test func testOtherQueryParametersArePreserved() async throws {
         // A non-empty, matching result — an empty one would now (correctly) trigger the
         // empty-lookup retry below and just slow this test down for no reason.
-        JamendoStubProtocol.body = envelope(["1"])
+        JamendoStubProtocol.body = artistTracksEnvelope(["1"])
         _ = try await makeAPI().tracks(ids: ["1", "2"])
         let query = try rawQuery()
-        for part in ["client_id=cid", "format=json", "limit=2", "include=musicinfo",
+        for part in ["client_id=cid", "format=json", "limit=2",
                      "audioformat=mp32", "audiodlformat=mp32"] {
             #expect(query.contains(part), "\(part) missing from \(query)")
         }
     }
 
-    @Test func testResponseDecodesInServerOrder() async throws {
+    @Test func testResponseKeepsRequestedOrderWhenSomeIDsAreMissing() async throws {
         let ids = ["10", "11", "12", "13", "14"]
         // Only three of the requested tracks come back, in reverse order.
         let available = [ids[4], ids[2], ids[0]]
-        JamendoStubProtocol.body = envelope(available)
+        JamendoStubProtocol.body = artistTracksEnvelope(available)
         let decoded = try await makeAPI().tracks(ids: ids)
-        #expect(decoded.map(\.id) == available)
-        #expect(decoded.first?.audio == "https://example.test/\(ids[4]).mp3")
+        #expect(decoded.map(\.id) == [ids[0], ids[2], ids[4]])
+        #expect(decoded.first?.audio == "https://example.test/\(ids[0]).mp3")
     }
 
     // MARK: - tracks(ids:) empty-lookup retry
@@ -131,25 +151,29 @@ private func artistMusicInfoEnvelope(_ ids: [String]) -> String {
     @Test func testEmptyIDLookupRetriesBeforeSucceeding() async throws {
         // makeAPI() resets bodySequence, so it must be set AFTER constructing the API, not before.
         let api = makeAPI()
-        JamendoStubProtocol.bodySequence = [envelope([]), envelope(["42"])]
+        JamendoStubProtocol.bodySequence = [
+            artistTracksEnvelope([]), artistTracksEnvelope(["42"]),
+        ]
         let tracks = try await api.tracks(ids: ["42"])
         #expect(tracks.map(\.id) == ["42"])
         #expect(JamendoStubProtocol.requests.count == 2, "initial attempt + 1 retry")
     }
 
     /// A genuinely gone/invalid id must still resolve to an empty array (the caller decides what
-    /// that means) rather than retrying forever.
+    /// that means) rather than retrying forever. After the artist-detail retries, one legacy
+    /// lookup gets the final word.
     @Test func testEmptyIDLookupGivesUpAfterExhaustingRetries() async throws {
-        JamendoStubProtocol.body = envelope([])
+        JamendoStubProtocol.body = artistTracksEnvelope([])
         let tracks = try await makeAPI().tracks(ids: ["999999"])
         #expect(tracks.isEmpty)
-        #expect(JamendoStubProtocol.requests.count == 3, "initial attempt + 2 retries, then stop")
+        #expect(JamendoStubProtocol.requests.count == 4,
+                "3 artist-detail attempts + 1 legacy fallback, then stop")
     }
 
     /// A partial match (some requested ids came back, some didn't) is not retried — only a
     /// complete miss is treated as the transient-flake case.
     @Test func testPartiallyMatchingIDLookupIsNotRetried() async throws {
-        JamendoStubProtocol.body = envelope(["1"])
+        JamendoStubProtocol.body = artistTracksEnvelope(["1"])
         let tracks = try await makeAPI().tracks(ids: ["1", "2"])
         #expect(tracks.map(\.id) == ["1"])
         #expect(JamendoStubProtocol.requests.count == 1)

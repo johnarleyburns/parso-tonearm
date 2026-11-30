@@ -5,10 +5,11 @@
 # The app accepts DEBUG-only launch arguments used here:
 #   -PlatterheadScreenshotSeed 1
 #   -PlatterheadScreenshotInitialTab listen|myMusic|find
-#   -PlatterheadScreenshotSearch "Rainy"
+#   -PlatterheadScreenshotSearch "a"
 #   -PlatterheadScreenshotNowPlaying 1
 #   -PlatterheadScreenshotSettings 1
 #   -PlatterheadScreenshotCreativeCommons 1
+#   -PlatterheadScreenshotSupportPurchase 1
 #
 # Each invocation runs ONE simulator only. Run iPhone and iPad as separate CI
 # jobs; running multiple simulators on one standard runner can crash the
@@ -27,11 +28,11 @@ cd "$ROOT"
 
 mode="iphone"
 output_dir="$(cd "$ROOT/.." && pwd)/tonearm-screenshots"
-search_query="Rainy"
+search_query="a"
 derived_data="${TONEARM_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshot-build}"
 
 usage() {
-  sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ "$#" -gt 0 ]; do
@@ -160,6 +161,13 @@ capture "now-playing"
 
 launch 6 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1
 capture "settings"
+
+if [ "$mode" = "iphone" ]; then
+  # StoreKit test configuration is wired into the Debug scheme, so this opens
+  # the real purchase sheet for the one optional contribution.
+  launch 8 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1
+  capture "support-purchase"
+fi
 
 xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
 

@@ -33,8 +33,10 @@ public struct YourListeningContext: Equatable, Sendable {
 /// Deterministic prompt/fallback composition for "Your Listening". The
 /// Foundation Models session lives in the app target; this type stays pure.
 public enum YourListeningSummaryComposer {
-    /// Keep the blurb inside two lines at the default Dynamic Type size.
-    public static let maximumLength = 90
+    /// Prompt budget for the four-line Listen blurb. The full dialog can
+    /// still show more than this; the visible label truncates only at four
+    /// lines, never the source text.
+    public static let maximumLength = 240
 
     public static func fallback(for context: YourListeningContext) -> String {
         guard context.hasHistory else {
@@ -57,9 +59,9 @@ public enum YourListeningSummaryComposer {
 
     public static func prompt(for context: YourListeningContext) -> String {
         var lines = [
-            "Write a warm, concise listening summary for Platterhead, a music player.",
+            "Write a warm, concise listening summary for a music player.",
             "Return plain text only. No markdown, bullets, emoji, or surrounding quotation marks.",
-            "Write at most two short sentences and \(maximumLength) characters.",
+            "Write at most four short sentences and \(maximumLength) characters.",
             "Mention at most one artist and one song, exactly as written.",
             "Never invent artists, songs, or listening time.",
         ]
@@ -83,8 +85,9 @@ public enum YourListeningSummaryComposer {
         return lines.joined(separator: "\n")
     }
 
-    /// Normalizes model output so it fits a two-line label: strip markdown and
-    /// line breaks, collapse whitespace, and cap the length.
+    /// Normalizes model output: strip markdown and line breaks and collapse
+    /// whitespace. Never truncates — the four-line Listen label handles display
+    /// height, while the full-text dialog must show every generated word.
     public static func sanitized(_ text: String) -> String {
         let stripped = text
             .replacingOccurrences(of: "*", with: "")
@@ -92,12 +95,9 @@ public enum YourListeningSummaryComposer {
             .replacingOccurrences(of: "`", with: "")
             .replacingOccurrences(of: "\r", with: " ")
             .replacingOccurrences(of: "\n", with: " ")
-        let collapsed = stripped
+        return stripped
             .split(whereSeparator: \.isWhitespace)
             .joined(separator: " ")
-        let trimmed = collapsed.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard trimmed.count > maximumLength else { return trimmed }
-        let end = trimmed.index(trimmed.startIndex, offsetBy: maximumLength - 1)
-        return String(trimmed[..<end]).trimmingCharacters(in: .whitespacesAndNewlines) + "…"
+            .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }

@@ -19,8 +19,8 @@ struct TypewriterText: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            // Reserve the final size so a two-line blurb never jumps between
-            // one and two lines while it types.
+            // Reserve the final size so the blurb never jumps between line
+            // counts while it types.
             Text(text)
                 .opacity(0)
                 .accessibilityHidden(true)

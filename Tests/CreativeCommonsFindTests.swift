@@ -81,5 +81,13 @@ import Testing
         #expect(browser.contains("api.recentTracks("))
         #expect(browser.contains("CreativeCommonsFindPolicy.matching"))
         #expect(browser.contains("find.creativeCommons.genre"))
+        #expect(browser.contains("Button {\n                select(node)"),
+                "tapping a genre row must select/dismiss immediately, not navigate")
+        #expect(browser.contains("NavigationLink(value: node)"),
+                "parents still expose a separate Subgenres drill-down")
+        #expect(browser.contains("showGenrePicker = false"))
+        #expect(browser.contains("UIDevice.current.userInterfaceIdiom == .pad"),
+                "iPad Find results use two columns")
+        #expect(browser.contains("LazyVGrid("))
     }
 }

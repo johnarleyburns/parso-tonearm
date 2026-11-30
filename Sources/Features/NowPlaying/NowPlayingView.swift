@@ -335,7 +335,7 @@ struct NowPlayingView: View {
                 // Matches the mini player's buffering affordance (PlayerAccessory.swift): without
                 // it, this button looked falsely confident during exactly the window a tap might
                 // not do anything yet (still-unconfirmed first play, `shouldIgnoreToggle`).
-                if player.isStalled {
+                if player.isStalled || player.isLoadingCurrentTrack {
                     ProgressView()
                         .progressViewStyle(.circular)
                         .tint(Palette.ink)
@@ -347,9 +347,13 @@ struct NowPlayingView: View {
                         .frame(width: 66, height: 66).background(.ultraThinMaterial, in: Circle())
                 }
             }
-            .accessibilityLabel(player.isStalled ? "Buffering" : (player.isPlaying ? "Pause" : "Play"))
+            .accessibilityLabel(
+                player.isStalled || player.isLoadingCurrentTrack
+                    ? "Buffering" : (player.isPlaying ? "Pause" : "Play"))
             .accessibilityIdentifier("np.playpause")
-            .accessibilityValue(player.isStalled ? "Buffering" : (player.isPlaying ? "playing" : "paused"))
+            .accessibilityValue(
+                player.isStalled || player.isLoadingCurrentTrack
+                    ? "Buffering" : (player.isPlaying ? "playing" : "paused"))
             .sensoryFeedback(.impact(weight: .light), trigger: player.isPlaying)
             if !player.isAmbient {
                 Button { player.next() } label: {

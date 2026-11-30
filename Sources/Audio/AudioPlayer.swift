@@ -134,6 +134,11 @@ public final class AudioPlayer: ObservableObject {
     /// `buildItem` result) without ever confirming real progress. Bounds `skipUnplayableEntry`'s
     /// `next()` recursion — see its doc comment.
     var unplayableSkipCount = 0
+    /// True while the current queue occurrence is doing an async provider
+    /// resolve (Jamendo stream refresh or cloud-drive fresh URL) before
+    /// AVFoundation has an item. Rows use it to show immediate startup
+    /// feedback instead of looking like the tap did nothing.
+    @Published public internal(set) var isLoadingCurrentTrack = false
     @Published public internal(set) var cacheState: CacheGlyphState = .none
     @Published public internal(set) var cachePercent: Int = 0
     @Published public internal(set) var cachedFraction: Double = 0

@@ -16,6 +16,23 @@ struct CatalogPlaybackURLResolver: Sendable {
               })
     }
 
+    /// The catalog's last known stream URL, when there is one. The caller
+    /// checks whether that exact URL has a complete local cache before
+    /// spending a network refresh. This keeps a fully downloaded Jamendo
+    /// track playable offline even when the queue row carries a newer
+    /// (re-signed) URL with no matching cache blob.
+    func cachedURL(for row: TrackRow) async -> URL? {
+        guard row.source?.kind == .jamendoGenre,
+              let id = Self.jamendoTrackID(for: row)
+        else { return nil }
+        let key = BlendCatalogTrack.jamendoKey(trackID: id)
+        guard let catalog = await lookup(key),
+              let locator = catalog.audioLocator(),
+              case .jamendo(_, let cached, _) = locator
+        else { return nil }
+        return cached
+    }
+
     func resolve(row: TrackRow) async throws -> (catalogKey: String, url: URL)? {
         let id: String
         if row.source?.kind == .jamendoGenre {

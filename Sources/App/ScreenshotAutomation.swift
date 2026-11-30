@@ -24,6 +24,10 @@ enum ScreenshotAutomation {
         value(for: "-PlatterheadScreenshotCreativeCommons") != nil
     }
 
+    static var supportPurchaseRequested: Bool {
+        value(for: "-PlatterheadScreenshotSupportPurchase") != nil
+    }
+
     static var initialTab: AppTab? {
         switch value(for: "-PlatterheadScreenshotInitialTab")?.lowercased() {
         case "listen": return .listen

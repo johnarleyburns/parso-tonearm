@@ -82,7 +82,7 @@ PR; owner/App Store Connect actions are listed separately.
 
 `scripts/generate-app-store-screenshots.sh` (and the **App Store Screenshots**
 workflow) build a Debug app and capture deterministic iPhone and iPad sets:
-Listen, My Music, Find, Creative Commons, Now Playing and Settings. Locally the
+Listen, My Music, Find, Creative Commons, Now Playing, Settings and a phone-only attempted-contribution sheet. Locally the
 script writes to the sister directory `../tonearm-screenshots` (outside this
 repository), preserving both device families in one place. The workflow runs
 after a successful `iOS Build & TestFlight` run and uploads both the per-device

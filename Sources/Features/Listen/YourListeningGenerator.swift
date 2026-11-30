@@ -21,9 +21,9 @@ enum YourListeningGenerator {
         }
         do {
             let session = LanguageModelSession(instructions: """
-                You write short, friendly listening summaries for Platterhead, \
-                a music player. Keep the tone encouraging and specific. Never \
-                invent artists, songs, or listening time.
+                You write short, friendly listening summaries for a music player. \
+                Keep the tone encouraging and specific. Never invent artists, \
+                songs, or listening time.
                 """)
             let response = try await session.respond(
                 to: YourListeningSummaryComposer.prompt(for: context))

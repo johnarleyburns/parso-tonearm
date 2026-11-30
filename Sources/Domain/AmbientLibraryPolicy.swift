@@ -1,0 +1,33 @@
+import Foundation
+
+/// The bundled CC0 ambient sounds are a special library: they belong only on
+/// My Music's dedicated Ambient tab. Every other Songs/Albums/Artists surface
+/// (Listen shelves, My Music, Find's local results) hides them so real music
+/// browsing is not diluted by the built-in rain/ocean/water loops.
+public enum AmbientLibraryPolicy {
+    public static func isAmbient(_ row: TrackRow) -> Bool {
+        row.asset?.kind == .builtIn
+    }
+
+    public static func visibleRows(_ rows: [TrackRow]) -> [TrackRow] {
+        rows.filter { !isAmbient($0) }
+    }
+
+    public static func ambientRows(_ rows: [TrackRow]) -> [TrackRow] {
+        rows.filter(isAmbient)
+    }
+
+    public static func visibleSections(_ sections: [LibraryBrowse.Section]) -> [LibraryBrowse.Section] {
+        sections.compactMap { section in
+            let entries = section.entries.compactMap { entry -> LibraryBrowse.Entry? in
+                let rows = visibleRows(entry.rows)
+                guard !rows.isEmpty else { return nil }
+                var copy = entry
+                copy.rows = rows
+                return copy
+            }
+            guard !entries.isEmpty else { return nil }
+            return LibraryBrowse.Section(indexTitle: section.indexTitle, entries: entries)
+        }
+    }
+}
