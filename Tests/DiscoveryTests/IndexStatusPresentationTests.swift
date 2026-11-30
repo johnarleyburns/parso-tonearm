@@ -11,12 +11,13 @@ import Testing
 @Suite struct IndexStatusPresentationTests {
     private func coverage(
         total: Int, complete: Int = 0, queuedOrRunning: Int = 0, waiting: Int = 0, failed: Int = 0,
+        retryableFailed: Int? = nil,
         waitingBreakdown: [DiscoveryJobState: Int] = [:],
         mostRecentFailureError: IndexJobRepository.JobErrorSample? = nil
     ) -> IndexJobRepository.Coverage {
         IndexJobRepository.Coverage(
             total: total, complete: complete, queuedOrRunning: queuedOrRunning,
-            waiting: waiting, failed: failed,
+            waiting: waiting, failed: failed, retryableFailed: retryableFailed ?? failed,
             waitingBreakdown: waitingBreakdown, mostRecentFailureError: mostRecentFailureError)
     }
 
@@ -188,6 +189,15 @@ import Testing
         #expect(p.canRetryFailed)
     }
 
+    @Test func testUnsupportedFailuresAreListedWithoutEndlessRetry() {
+        let p = IndexStatusPresentation.make(
+            from: snapshot(coverage(total: 100, complete: 87, failed: 13, retryableFailed: 0)))
+        #expect(p.phase == .needsAttention)
+        #expect(p.failedCount == 13)
+        #expect(p.retryableFailedCount == 0)
+        #expect(!p.canRetryFailed)
+    }
+
     /// The regression this fix is for: real user report was "Sound Index
     /// says 0/2364 tracks... after 5+ minutes, not a single track has been
     /// indexed... [status screen] just says indexing, nothing about
@@ -304,7 +314,7 @@ import Testing
     ) -> IndexJobRepository.Coverage {
         IndexJobRepository.Coverage(
             total: total, complete: complete, queuedOrRunning: queuedOrRunning,
-            waiting: waiting, failed: failed,
+            waiting: waiting, failed: failed, retryableFailed: failed,
             waitingBreakdown: [:], mostRecentFailureError: nil)
     }
 

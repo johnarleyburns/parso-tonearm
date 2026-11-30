@@ -185,7 +185,9 @@ public actor IndexJobRepository {
     public func completeMusicalAnalysis(
         jobId: String,
         leaseToken: String,
-        state: DiscoveryStageState
+        state: DiscoveryStageState,
+        errorCode: String? = nil,
+        errorMessage: String? = nil
     ) throws {
         try writer.write { db in
             guard var job = try DiscoveryIndexJob.fetchOne(db, key: jobId),
@@ -194,9 +196,16 @@ public actor IndexJobRepository {
             job.musicalAnalysisStageState = state
             job.updatedAt = self.clock()
             switch state {
-            case .complete: job.state = .complete
-            case .failed: job.state = .failed
-            case .unsupported: job.state = .unsupported
+            case .complete:
+                job.state = .complete
+                job.errorCode = nil
+                job.errorMessage = nil
+            case .failed, .unsupported:
+                job.state = state == .failed ? .failed : .unsupported
+                if let errorCode {
+                    job.errorCode = errorCode
+                    job.errorMessage = errorMessage
+                }
             case .pending, .running: job.state = .running
             }
             job.leaseToken = nil
@@ -271,8 +280,42 @@ public actor IndexJobRepository {
         }
     }
 
-    /// Retry every `.failed` job for a pipeline version at once — the status
-    /// UI's "Retry failed" action. Completed jobs are never touched.
+    /// One-time repair for jobs marked `.unsupported` before terminal reasons
+    /// were persisted. Requeueing them once lets the current worker record the
+    /// concrete cause (or succeed if the read was actually transient). Jobs
+    /// that already carry a reason are left untouched, so this can never
+    /// recreate the endless-retry loop for a known-unsupported file.
+    @discardableResult
+    public func requeueUnsupportedWithoutReason(pipelineVersion: Int) throws -> Int {
+        try writer.write { db in
+            let jobs = try DiscoveryIndexJob.fetchAll(
+                db,
+                sql: """
+                    SELECT * FROM discovery_index_job
+                    WHERE pipelineVersion = ? AND state = 'unsupported'
+                      AND (errorCode IS NULL OR errorCode = '')
+                    """,
+                arguments: [pipelineVersion])
+            for var job in jobs {
+                job.state = .queued
+                job.musicalAnalysisStageState = .pending
+                job.attemptCount = 0
+                job.nextAttemptAt = nil
+                job.errorCode = nil
+                job.errorMessage = nil
+                job.leaseToken = nil
+                job.leaseExpiresAt = nil
+                job.updatedAt = clock()
+                try job.update(db)
+            }
+            return jobs.count
+        }
+    }
+
+    /// Retry every transiently `.failed` job for a pipeline version at once —
+    /// the status UI's "Retry failed" action. Terminal `.unsupported` files are
+    /// deliberately excluded: retrying unchanged, unanalyzable audio would loop
+    /// on the same specific failure forever. Completed jobs are never touched.
     @discardableResult
     public func retryAllFailed(pipelineVersion: Int) throws -> Int {
         try writer.write { db in
@@ -281,7 +324,7 @@ public actor IndexJobRepository {
                 sql: """
                     SELECT * FROM discovery_index_job
                     WHERE pipelineVersion = ?
-                      AND (state = 'failed' OR state = 'unsupported')
+                      AND state = 'failed'
                     """,
                 arguments: [pipelineVersion])
             for var job in failed {
@@ -364,7 +407,12 @@ public actor IndexJobRepository {
         public let complete: Int
         public let queuedOrRunning: Int
         public let waiting: Int
+        /// Display count: transient failures plus terminal unsupported files.
         public let failed: Int
+        /// The subset of `failed` that can actually be retried. Terminal
+        /// unsupported files are excluded, because retrying an unchanged
+        /// unsupported file repeats the same failure forever.
+        public let retryableFailed: Int
         /// Per-`DiscoveryJobState` counts within the `waiting` bucket above —
         /// "waiting" alone collapses genuinely distinct reasons (no reachable
         /// asset, offline, backed off after a transient failure, thermal/power)
@@ -394,7 +442,8 @@ public actor IndexJobRepository {
             ]
             let total = byState.values.reduce(0, +)
             let complete = byState["complete"] ?? 0
-            let failed = (byState["failed"] ?? 0) + (byState["unsupported"] ?? 0)
+            let retryableFailed = byState["failed"] ?? 0
+            let failed = retryableFailed + (byState["unsupported"] ?? 0)
             let queuedOrRunning = (byState["queued"] ?? 0) + (byState["running"] ?? 0)
             var waitingBreakdown: [DiscoveryJobState: Int] = [:]
             for state in waitingStates {
@@ -411,7 +460,7 @@ public actor IndexJobRepository {
                     LEFT JOIN track t ON t.id = j.trackId
                     LEFT JOIN artist a ON a.id = t.artistId
                     WHERE j.pipelineVersion = ?
-                        AND j.state IN ('retryScheduled', 'failed')
+                        AND j.state IN ('retryScheduled', 'failed', 'unsupported')
                         AND j.errorCode IS NOT NULL
                     ORDER BY j.updatedAt DESC LIMIT 1
                     """,
@@ -427,7 +476,7 @@ public actor IndexJobRepository {
 
             return Coverage(
                 total: total, complete: complete, queuedOrRunning: queuedOrRunning,
-                waiting: waiting, failed: failed,
+                waiting: waiting, failed: failed, retryableFailed: retryableFailed,
                 waitingBreakdown: waitingBreakdown, mostRecentFailureError: mostRecentFailureError)
         }
     }
@@ -479,7 +528,7 @@ public actor IndexJobRepository {
                 db,
                 sql: """
                     SELECT t.id AS trackId, t.title AS title, a.name AS artistName,
-                           j.errorMessage AS errorMessage
+                           j.errorCode AS errorCode, j.errorMessage AS errorMessage
                     FROM discovery_index_job j
                     JOIN track t ON t.id = j.trackId
                     LEFT JOIN artist a ON a.id = t.artistId
@@ -489,10 +538,18 @@ public actor IndexJobRepository {
                     """,
                 arguments: StatementArguments(args))
                 .map { row in
-                    TrackSummary(
+                    let code = row["errorCode"] as String?
+                    let message = row["errorMessage"] as String?
+                    let detail: String?
+                    if let message, !message.isEmpty {
+                        detail = code.map { "\(message) (\($0))" } ?? message
+                    } else {
+                        detail = code
+                    }
+                    return TrackSummary(
                         id: row["trackId"] as Int64, title: row["title"] as String,
                         artistName: row["artistName"] as String?,
-                        detail: row["errorMessage"] as String?)
+                        detail: detail)
                 }
         }
     }

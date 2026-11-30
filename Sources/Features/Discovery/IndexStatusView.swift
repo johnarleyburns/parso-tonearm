@@ -264,7 +264,7 @@ struct IndexStatusView: View {
                 actionButton(String(localized: "Pause indexing"), "pause.fill") { await model.setPaused(true) }
             }
             if p.canRetryFailed {
-                actionButton(String(localized: "Retry \(p.failedCount) failed"), "arrow.clockwise") {
+                actionButton(String(localized: "Retry \(p.retryableFailedCount) failed"), "arrow.clockwise") {
                     await model.retryFailed()
                 }
             }
@@ -415,8 +415,9 @@ private struct IndexTrackListSheet: View {
                                         .lineLimit(1)
                                 }
                                 if let detail = track.detail {
-                                    Text(detail).font(Typography.caption).foregroundStyle(Palette.inkTertiary)
-                                        .lineLimit(2)
+                                    Text(detail).font(Typography.caption)
+                                        .foregroundStyle(Palette.inkTertiary)
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
                             }
                             .padding(.vertical, 2)

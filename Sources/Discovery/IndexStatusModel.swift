@@ -102,6 +102,7 @@ public struct IndexStatusPresentation: Equatable, Sendable {
     public var canResume: Bool
     public var canRetryFailed: Bool
     public var failedCount: Int
+    public var retryableFailedCount: Int
     /// The individual track currently being worked on. Only populated while
     /// `phase == .indexing`; a single analysis unit has no honest fraction.
     public var currentTrackTitle: String?
@@ -124,7 +125,7 @@ public struct IndexStatusPresentation: Equatable, Sendable {
             headline = String(localized: "Sound index: \(number(done)) / \(number(total)) tracks", bundle: .module)
         }
 
-        let canRetry = c.failed > 0
+        let canRetry = c.retryableFailed > 0
         var phase: IndexStatusPhase = .idle
         var detail = ""
 
@@ -180,6 +181,7 @@ public struct IndexStatusPresentation: Equatable, Sendable {
             canResume: snapshot.isPaused,
             canRetryFailed: canRetry,
             failedCount: c.failed,
+            retryableFailedCount: c.retryableFailed,
             currentTrackTitle: currentTrack?.title,
             currentTrackArtist: currentTrack?.artistName,
             estimatedTimeRemainingText: eta)
@@ -252,7 +254,12 @@ public struct IndexStatusPresentation: Equatable, Sendable {
     /// track nor anything actionable. Quote the title, append the artist when
     /// known, then the error detail.
     private static func failureSummary(_ error: IndexJobRepository.JobErrorSample) -> String {
-        let detail = error.message ?? error.code
+        let detail: String
+        if let message = error.message, !message.isEmpty {
+            detail = message == error.code ? message : "\(message) (\(error.code))"
+        } else {
+            detail = error.code
+        }
         let title = error.trackTitle?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard !title.isEmpty else { return detail }
         let artist = error.artistName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""

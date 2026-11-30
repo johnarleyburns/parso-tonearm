@@ -20,6 +20,11 @@ import Testing
         #expect(listen.contains("TypewriterText(text: yourListeningText)"))
         #expect(listen.contains("SectionHeader(title: \"Your Listening\")"))
         #expect(listen.contains(".lineLimit(2)"))
+        #expect(listen.contains("showFullYourListening"))
+        #expect(listen.contains(".alert(\"Your Listening\", isPresented: $showFullYourListening)"))
+        #expect(!listen.contains("yourListeningText = fallback"),
+                "the fallback must not be shown and then replaced by the model result")
+        #expect(listen.contains("guard appState.didLoadLibraryOnce else { return }"))
 
         let typewriter = try source("Sources/Features/Listen/TypewriterText.swift")
         #expect(typewriter.contains("struct TypewriterText: View"))
@@ -57,7 +62,8 @@ import Testing
         #expect(store.contains("jamendo-top-40.json"))
 
         let api = try source("Sources/Remote/Providers/JamendoGenreProvider.swift")
-        #expect(api.contains("order\", value: \"popularity_month\""))
+        #expect(api.contains("appendingPathComponent(\"charts/track\")"))
+        #expect(api.contains("order\", value: \"trending\""))
         #expect(api.contains("limit\", value: String(pageLimit)"))
     }
 
@@ -84,13 +90,17 @@ import Testing
         let automation = try source("Sources/App/ScreenshotAutomation.swift")
         for flag in ["-PlatterheadScreenshotSeed", "-PlatterheadScreenshotInitialTab",
                      "-PlatterheadScreenshotSearch", "-PlatterheadScreenshotNowPlaying",
-                     "-PlatterheadScreenshotSettings"] {
+                     "-PlatterheadScreenshotSettings", "-PlatterheadScreenshotCreativeCommons"] {
             #expect(automation.contains(flag), "missing \(flag)")
         }
         let script = try source("scripts/generate-app-store-screenshots.sh")
         #expect(script.contains("--mode iphone|ipad"))
         #expect(script.contains("iphone"))
         #expect(script.contains("ipad"))
+        #expect(script.contains("tonearm-screenshots"),
+                "captures belong in the sister directory, outside the repository")
+        #expect(script.contains("\"$mode-*.png\""),
+                "each mode clears only its own previous captures")
         let workflow = try source(".github/workflows/app-store-screenshots.yml")
         #expect(workflow.contains("modes=[\"iphone\",\"ipad\"]"))
         #expect(workflow.contains("screenshots-${{ matrix.mode }}"))

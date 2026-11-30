@@ -1,0 +1,82 @@
+import Foundation
+import Testing
+
+@testable import TonearmCore
+
+@Suite struct CreativeCommonsFindTests {
+    private func track(title: String, artist: String, genres: [String]) -> JamendoTrack {
+        JamendoTrack(
+            id: title,
+            name: title,
+            duration: 180,
+            artistID: nil,
+            artistName: artist,
+            albumName: "Album",
+            albumID: nil,
+            licenseCcurl: nil,
+            audio: "https://example.test/\(title).mp3",
+            audiodownload: nil,
+            audiodownloadAllowed: true,
+            albumImage: nil,
+            musicinfo: .init(tags: .init(genres: genres)))
+    }
+
+    @Test func testChartTagMapsSupportedRootsIncludingSubgenres() {
+        let electronic = JamendoGenreNode(name: "Electronic", path: "electronic")
+        let techno = JamendoGenreNode(name: "Techno", path: "electronic/techno")
+        let soul = JamendoGenreNode(name: "Soul", path: "soul")
+
+        #expect(CreativeCommonsFindPolicy.chartTag(for: electronic) == "electronic")
+        #expect(CreativeCommonsFindPolicy.chartTag(for: techno) == "electronic")
+        #expect(CreativeCommonsFindPolicy.chartTag(for: soul) == nil)
+        #expect(CreativeCommonsFindPolicy.chartTag(for: nil) == nil)
+    }
+
+    @Test func testQueryAndSubgenreFiltering() {
+        let techno = JamendoGenreNode(name: "Techno", path: "electronic/techno")
+        let house = JamendoGenreNode(name: "House", path: "electronic/house")
+        let matching = track(title: "Night Drive", artist: "Nova", genres: ["techno", "electronic"])
+        let other = track(title: "Night Drive", artist: "Nova", genres: ["house"])
+        let untaggedTechno = track(title: "Late Set", artist: "Nova", genres: [])
+
+        #expect(CreativeCommonsFindPolicy.matches(matching, query: "night", genre: techno))
+        #expect(CreativeCommonsFindPolicy.matches(matching, query: "nova", genre: techno))
+        #expect(!CreativeCommonsFindPolicy.matches(other, query: "night", genre: techno))
+        #expect(CreativeCommonsFindPolicy.matches(other, query: "night", genre: house))
+        #expect(!CreativeCommonsFindPolicy.matches(matching, query: "missing", genre: nil))
+        #expect(CreativeCommonsFindPolicy.matches(
+            untaggedTechno, query: "", genre: techno, artistGenres: ["techno"]),
+            "artist-level tags cover chart detail rows without musicinfo")
+    }
+
+    @Test func testArtistTagsResolveChartRowsWithoutMusicinfo() {
+        let electronic = JamendoGenreNode(name: "Electronic", path: "electronic")
+        let untagged = track(title: "Night Drive", artist: "Nova", genres: [])
+        // Chart detail rows omit per-track musicinfo; the artist-level tags
+        // stand in for them.
+        #expect(CreativeCommonsFindPolicy.matches(
+            untagged, query: "", genre: electronic, artistGenres: ["electronic"]))
+        #expect(!CreativeCommonsFindPolicy.matches(
+            untagged, query: "", genre: electronic))
+    }
+
+    @Test func testFindHostsCreativeCommonsAfterAlbums() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let find = try String(contentsOf: root.appendingPathComponent("Sources/Features/Find/FindView.swift"),
+                              encoding: .utf8)
+        let albums = try #require(find.range(of: "ForEach(findScopeOptions)"))
+        let chip = try #require(find.range(of: "\"Creative Commons\""))
+        #expect(albums.lowerBound < chip.lowerBound, "Creative Commons comes after the Albums scope")
+        #expect(find.contains("CreativeCommonsFindView(query: appState.searchText)"))
+        #expect(find.contains("\"find.scope.creativecommons\""))
+
+        let browser = try String(
+            contentsOf: root.appendingPathComponent("Sources/Features/Find/CreativeCommonsFindView.swift"),
+            encoding: .utf8)
+        #expect(browser.contains("api.search(query:"))
+        #expect(browser.contains("api.chartTracks("))
+        #expect(browser.contains("api.recentTracks("))
+        #expect(browser.contains("CreativeCommonsFindPolicy.matching"))
+        #expect(browser.contains("find.creativeCommons.genre"))
+    }
+}

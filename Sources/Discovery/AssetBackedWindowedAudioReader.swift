@@ -20,6 +20,26 @@ public struct AssetBackedWindowedAudioReader: Sendable {
         self.targetSampleRate = targetSampleRate
     }
 
+    /// Keep the AVFoundation domain/code and underlying cause: otherwise a
+    /// remote read can persist only "The operation could not be completed."
+    /// and the failed-track list has nothing actionable to show.
+    private static func diagnosticDescription(for error: Error) -> String {
+        let nsError = error as NSError
+        var parts = [nsError.localizedDescription]
+        if let reason = nsError.localizedFailureReason,
+           !reason.isEmpty,
+           !parts.contains(reason) {
+            parts.append(reason)
+        }
+        if let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError {
+            let text = "\(underlying.localizedDescription) (\(underlying.domain) \(underlying.code))"
+            if !parts.contains(text) { parts.append(text) }
+        }
+        let code = "(\(nsError.domain) \(nsError.code))"
+        if !parts.contains(where: { $0.contains(code) }) { parts.append(code) }
+        return parts.joined(separator: " — ")
+    }
+
     /// The real duration from the asset's own metadata track — not a
     /// whole-file decode.
     public func duration(asset: AVURLAsset) async throws -> Double {
@@ -27,7 +47,8 @@ public struct AssetBackedWindowedAudioReader: Sendable {
         do {
             time = try await asset.load(.duration)
         } catch {
-            throw WindowedAudioReaderError(kind: .cannotOpenFile, detail: error.localizedDescription)
+            throw WindowedAudioReaderError(
+                kind: .cannotOpenFile, detail: Self.diagnosticDescription(for: error))
         }
         let seconds = CMTimeGetSeconds(time)
         guard seconds.isFinite, seconds > 0 else {
@@ -53,7 +74,8 @@ public struct AssetBackedWindowedAudioReader: Sendable {
         do {
             track = try await asset.loadTracks(withMediaType: .audio).first
         } catch {
-            throw WindowedAudioReaderError(kind: .cannotOpenFile, detail: error.localizedDescription)
+            throw WindowedAudioReaderError(
+                kind: .cannotOpenFile, detail: Self.diagnosticDescription(for: error))
         }
         guard let track else {
             throw WindowedAudioReaderError(kind: .unsupportedFormat, detail: "no audio track")
@@ -63,7 +85,8 @@ public struct AssetBackedWindowedAudioReader: Sendable {
         do {
             reader = try AVAssetReader(asset: asset)
         } catch {
-            throw WindowedAudioReaderError(kind: .cannotOpenFile, detail: error.localizedDescription)
+            throw WindowedAudioReaderError(
+                kind: .cannotOpenFile, detail: Self.diagnosticDescription(for: error))
         }
 
         let outputSettings: [String: Any] = [
@@ -87,7 +110,8 @@ public struct AssetBackedWindowedAudioReader: Sendable {
 
         guard reader.startReading() else {
             throw WindowedAudioReaderError(
-                kind: .readFailed, detail: reader.error?.localizedDescription ?? "startReading failed")
+                kind: .readFailed,
+                detail: reader.error.map { Self.diagnosticDescription(for: $0) } ?? "startReading failed")
         }
 
         var samples: [Float] = []
@@ -108,7 +132,7 @@ public struct AssetBackedWindowedAudioReader: Sendable {
         }
 
         let failed = reader.status == .failed
-        let failureDetail = reader.error?.localizedDescription
+        let failureDetail = reader.error.map { Self.diagnosticDescription(for: $0) }
         reader.cancelReading()
         if failed {
             throw WindowedAudioReaderError(kind: .readFailed, detail: failureDetail ?? "reader failed")

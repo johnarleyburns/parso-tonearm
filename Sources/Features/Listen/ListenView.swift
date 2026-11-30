@@ -15,6 +15,7 @@ struct ListenView: View {
     @State private var showSettings = false
     @State private var yourListeningText: String?
     @State private var lastYourListeningSignature: String?
+    @State private var showFullYourListening = false
     @State private var topTracks: [RemoteNode] = []
     @State private var topTracksState: TopTracksState = .idle
     @State private var topTracksAreStale = false
@@ -29,9 +30,6 @@ struct ListenView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                if support.isSupporter && showSupporterHeartOnListen {
-                    supporterRow
-                }
                 yourListening
                 if let presentation = player.continueListeningPresentation {
                     ContinueListeningCard(presentation: presentation) {
@@ -54,6 +52,11 @@ struct ListenView: View {
         .navigationTitle("Listen")
         .largeNavigationTitle()
         .toolbar {
+            if support.isSupporter && showSupporterHeartOnListen {
+                ToolbarItem(placement: .topBarLeading) {
+                    supporterBadge
+                }
+            }
             ToolbarItemGroup(placement: .primaryAction) {
                 librariesButton
                 settingsButton
@@ -86,16 +89,8 @@ struct ListenView: View {
         }
     }
 
-    /// Left-aligned with the "Listen" title. The badge is a content row, not a
-    /// toolbar item, so the page's own 16pt margin is the alignment authority.
-    private var supporterRow: some View {
-        HStack {
-            supporterBadge
-            Spacer(minLength: 0)
-        }
-        .padding(.bottom, 18)
-    }
-
+    /// Owner request: this belongs in the top-left toolbar, not in the
+    /// scrolling Listen content. Native toolbar glass draws the capsule.
     private var supporterBadge: some View {
         HStack(spacing: 4) {
             Image(systemName: "heart.fill")
@@ -104,8 +99,6 @@ struct ListenView: View {
         .font(Typography.caption)
         .foregroundStyle(Palette.accent)
         .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .glassSurface(cornerRadius: 14)
         .fixedSize()
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("listen.supporterBadge")
@@ -138,12 +131,18 @@ struct ListenView: View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Your Listening")
             if let yourListeningText {
-                TypewriterText(text: yourListeningText)
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.inkSecondary)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("listen.yourListening")
+                Button { showFullYourListening = true } label: {
+                    TypewriterText(text: yourListeningText)
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("listen.yourListening")
+                .accessibilityHint(Text("Shows the full summary"))
             } else {
                 Text("Listening to your week…")
                     .font(Typography.callout)
@@ -153,6 +152,11 @@ struct ListenView: View {
             }
         }
         .padding(.bottom, 22)
+        .alert("Your Listening", isPresented: $showFullYourListening) {
+            Button("Done", role: .cancel) {}
+        } message: {
+            Text(verbatim: yourListeningText ?? "")
+        }
     }
 
     private var yourListeningContext: YourListeningContext {
@@ -167,6 +171,7 @@ struct ListenView: View {
     }
 
     private func refreshYourListening() async {
+        guard appState.didLoadLibraryOnce else { return }
         let context = yourListeningContext
         let signature = [
             "\(context.playCount)",
@@ -176,15 +181,20 @@ struct ListenView: View {
             context.topTracks.joined(separator: "|"),
             "\(context.hasLibrary)",
         ].joined(separator: "::")
-        guard signature != lastYourListeningSignature else { return }
+        guard signature != lastYourListeningSignature || yourListeningText == nil else { return }
+
+        // Claim the signature before awaiting so overlapping triggers (initial
+        // task plus reload/onChange) can't generate concurrently and swap the
+        // text twice. Generate the final copy before revealing it: assigning
+        // the fallback first and then replacing it made the section visibly
+        // reload itself and restarted the typewriter.
         lastYourListeningSignature = signature
-        let fallback = YourListeningSummaryComposer.fallback(for: context)
-        yourListeningText = fallback
         let generated = await YourListeningGenerator.summary(for: context)
-        guard !Task.isCancelled else { return }
-        if generated != yourListeningText {
-            yourListeningText = generated
+        guard !Task.isCancelled else {
+            if lastYourListeningSignature == signature { lastYourListeningSignature = nil }
+            return
         }
+        yourListeningText = generated
     }
 
 

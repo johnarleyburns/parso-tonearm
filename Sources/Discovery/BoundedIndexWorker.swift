@@ -140,7 +140,8 @@ public actor BoundedIndexWorker: IndexJobExecuting {
             case .samples(let samples): pcm = samples
             case .waitingForAsset:
                 return .failure(.waiting(reason: .waitingForAsset, retryAfterSeconds: 300))
-            case .unsupported: return .failure(.musicalAnalysisStageFinished(.unsupported))
+            case .unsupported(let code, let message):
+                return .failure(.unsupported(code: code, message: message))
             case .transientFailure(let code, let message):
                 return .failure(.transientFailure(code: code, message: message))
             }
@@ -153,18 +154,22 @@ public actor BoundedIndexWorker: IndexJobExecuting {
                 }
                 session = opened
             } catch {
-                return .failure(
-                    mapLocalSessionError(error, terminal: .musicalAnalysisStageFinished(.unsupported)))
+                return .failure(mapLocalSessionError(error))
             }
             do {
                 pcm = try session.readWindow(startSeconds: startSeconds, windowSeconds: windowSeconds)
                 recordAssetState(assetId: selectedAssetId, revision: job.assetRevision ?? 1, url: session.url)
             } catch {
-                return .failure(
-                    mapLocalSessionError(error, terminal: .musicalAnalysisStageFinished(.unsupported)))
+                return .failure(mapLocalSessionError(error))
             }
         }
-        guard !pcm.isEmpty else { return .failure(.musicalAnalysisStageFinished(.unsupported)) }
+        guard !pcm.isEmpty else {
+            return .failure(.unsupported(
+                code: "noDecodableAudio",
+                message: String(
+                    localized: "No decodable audio was found in this track.",
+                    bundle: .module)))
+        }
         return .success(AnalysisAudio(sampleRate: sampleRate, channels: [pcm]))
     }
 
@@ -245,7 +250,6 @@ public actor BoundedIndexWorker: IndexJobExecuting {
     private func resolvedDuration(
         jobId: String, asset: Asset, track: Track?
     ) async throws -> Double {
-        let terminal: IndexWorkOutcome = .musicalAnalysisStageFinished(.unsupported)
         if let known = track?.durationSec, known.isFinite, known > 0 { return known }
 
         if asset.kind == .remote {
@@ -256,17 +260,40 @@ public actor BoundedIndexWorker: IndexJobExecuting {
             switch await remoteSession(jobId: jobId, asset: asset) {
             case .failure(.reAuthenticationFailed):
                 throw IndexWorkOutcome.waiting(reason: .waitingForAsset, retryAfterSeconds: 300)
-            case .failure(.unsupportedProvider), .failure(.rangesUnsupported):
-                throw terminal
+            case .failure(.unsupportedProvider):
+                throw IndexWorkOutcome.unsupported(
+                    code: "unsupportedProvider",
+                    message: String(
+                        localized: "This library type can't be sampled for indexing.",
+                        bundle: .module))
+            case .failure(.rangesUnsupported):
+                throw IndexWorkOutcome.unsupported(
+                    code: "rangesUnsupported",
+                    message: String(
+                        localized: "This server can't stream part of a file, so this track can't be sampled.",
+                        bundle: .module))
             case .success(let session):
                 do {
                     let measured = try await remoteReader.duration(asset: session.avAsset)
-                    guard measured.isFinite, measured > 0 else { throw terminal }
+                    guard measured.isFinite, measured > 0 else {
+                        throw IndexWorkOutcome.unsupported(
+                            code: "invalidDuration",
+                            message: String(
+                                localized: "This track reports an invalid duration.",
+                                bundle: .module))
+                    }
                     return measured
                 } catch let readerError as WindowedAudioReaderError {
                     switch readerError.kind {
-                    case .cannotOpenFile, .unsupportedFormat:
-                        throw terminal
+                    case .cannotOpenFile:
+                        // A remote open failure is usually the network or a
+                        // temporary server state, not a permanent property of
+                        // the file. Let the bounded retry ceiling handle it.
+                        throw IndexWorkOutcome.transientFailure(
+                            code: "remoteDurationReadFailed", message: readerError.detail)
+                    case .unsupportedFormat:
+                        throw IndexWorkOutcome.unsupported(
+                            code: "unsupportedFormat", message: readerError.detail)
                     case .converterCreationFailed, .readFailed:
                         throw IndexWorkOutcome.transientFailure(
                             code: "durationReadFailed", message: readerError.detail)
@@ -284,13 +311,21 @@ public actor BoundedIndexWorker: IndexJobExecuting {
                 throw IndexWorkOutcome.waiting(reason: .waitingForAsset, retryAfterSeconds: 300)
             }
             guard measured.isFinite, measured > 0 else {
-                throw terminal
+                throw IndexWorkOutcome.unsupported(
+                    code: "invalidDuration",
+                    message: String(
+                        localized: "This track reports an invalid duration.",
+                        bundle: .module))
             }
             return measured
         } catch let readerError as WindowedAudioReaderError {
             switch readerError.kind {
-            case .cannotOpenFile, .unsupportedFormat:
-                throw terminal
+            case .cannotOpenFile:
+                throw IndexWorkOutcome.unsupported(
+                    code: "cannotOpenFile", message: readerError.detail)
+            case .unsupportedFormat:
+                throw IndexWorkOutcome.unsupported(
+                    code: "unsupportedFormat", message: readerError.detail)
             case .converterCreationFailed, .readFailed:
                 throw IndexWorkOutcome.transientFailure(
                     code: "durationReadFailed", message: readerError.detail)
@@ -303,7 +338,7 @@ public actor BoundedIndexWorker: IndexJobExecuting {
     private enum RemoteWindowReadOutcome {
         case samples([Float])
         case waitingForAsset
-        case unsupported
+        case unsupported(code: String, message: String?)
         case transientFailure(code: String, message: String?)
     }
 
@@ -318,8 +353,18 @@ public actor BoundedIndexWorker: IndexJobExecuting {
         switch await remoteSession(jobId: jobId, asset: asset) {
         case .failure(.reAuthenticationFailed):
             return .waitingForAsset
-        case .failure(.unsupportedProvider), .failure(.rangesUnsupported):
-            return .unsupported
+        case .failure(.unsupportedProvider):
+            return .unsupported(
+                code: "unsupportedProvider",
+                message: String(
+                    localized: "This library type can't be sampled for indexing.",
+                    bundle: .module))
+        case .failure(.rangesUnsupported):
+            return .unsupported(
+                code: "rangesUnsupported",
+                message: String(
+                    localized: "This server can't stream part of a file, so this track can't be sampled.",
+                    bundle: .module))
         case .success(let session):
             do {
                 let samples = try await remoteReader.readWindow(
@@ -327,8 +372,11 @@ public actor BoundedIndexWorker: IndexJobExecuting {
                 return .samples(samples)
             } catch let readerError as WindowedAudioReaderError {
                 switch readerError.kind {
-                case .cannotOpenFile, .unsupportedFormat:
-                    return .unsupported
+                case .cannotOpenFile:
+                    return .transientFailure(
+                        code: "remoteWindowReadFailed", message: readerError.detail)
+                case .unsupportedFormat:
+                    return .unsupported(code: "unsupportedFormat", message: readerError.detail)
                 case .converterCreationFailed, .readFailed:
                     return .transientFailure(code: "windowReadFailed", message: readerError.detail)
                 }
@@ -402,13 +450,15 @@ public actor BoundedIndexWorker: IndexJobExecuting {
     /// Shared error mapping for both `localSession(jobId:asset:)` (opening the file) and a
     /// session's own `readWindow` (reading from it already open) — the same classification
     /// `WindowedAudioReaderError` always got at either call site before this session existed.
-    private func mapLocalSessionError(_ error: Error, terminal: IndexWorkOutcome) -> IndexWorkOutcome {
+    private func mapLocalSessionError(_ error: Error) -> IndexWorkOutcome {
         guard let readerError = error as? WindowedAudioReaderError else {
             return .transientFailure(code: "windowReadFailed", message: error.localizedDescription)
         }
         switch readerError.kind {
-        case .cannotOpenFile, .unsupportedFormat:
-            return terminal
+        case .cannotOpenFile:
+            return .unsupported(code: "cannotOpenFile", message: readerError.detail)
+        case .unsupportedFormat:
+            return .unsupported(code: "unsupportedFormat", message: readerError.detail)
         case .converterCreationFailed, .readFailed:
             return .transientFailure(code: "windowReadFailed", message: readerError.detail)
         }

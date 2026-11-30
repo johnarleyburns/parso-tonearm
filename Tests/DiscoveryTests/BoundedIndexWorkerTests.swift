@@ -282,12 +282,14 @@ import Testing
 
         let job = try #require(try await jobs.job(trackId: trackId, pipelineVersion: 1))
         #expect(job.musicalAnalysisStageState == .unsupported)
+        #expect(job.errorCode != nil, "the failed-track list needs a concrete reason")
         let analysis = try await queue.read { db in
             try DiscoveryTrackAnalysis.fetchOne(db, key: trackId)
         }
         #expect(analysis == nil, "no fabricated analysis for undecodable audio")
         let coverage = try await jobs.coverage(pipelineVersion: 1)
         #expect(coverage.failed == 1)
+        #expect(coverage.retryableFailed == 0, "terminal unsupported files must not offer endless retry")
     }
 
     /// A content replacement (`restart: true`) re-analyzes against the new

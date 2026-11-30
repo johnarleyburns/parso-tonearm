@@ -129,6 +129,12 @@ public actor DiscoveryAssembly {
         // — swept here so nothing from that path survives across launches.
         RemoteSparseAssetResolver.sweepStaleEphemeralDirectories()
         let staleLeases = try await jobs.recoverStaleLeasesAtLaunch()
+        // Existing installs can carry `.unsupported` jobs from before the
+        // worker persisted a concrete reason. Requeue just those once so the
+        // status screen names the real cause instead of leaving thirteen
+        // anonymous failures; their replacement outcomes are terminal.
+        _ = try await jobs.requeueUnsupportedWithoutReason(
+            pipelineVersion: DiscoveryPipelineVersion.pipeline)
         let interruptedImports = try await importJobs.recoverInterruptedAtLaunch()
         // Migrate pre-v22 remote assets before eligibility reconciliation. This
         // gives older/onboarded rows the provider node reference needed for

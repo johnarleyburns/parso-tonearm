@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DF28BC4C1C056FF2036DC4A0 /* CreativeCommonsFindView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EB55B21E6E15ABBE1C8FF0A /* CreativeCommonsFindView.swift */; };
 		04B1E7D9365EF6E14201CE13 /* YourListeningGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0648B3B8B1755848F798713F /* YourListeningGenerator.swift */; };
 		6238FFFAF743DFE31EA21155 /* TypewriterText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD71E1E3037E58727E474B8 /* TypewriterText.swift */; };
 		CC710D73CC4BFAA294AAE553 /* ScreenshotAutomation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F82D762C85D667C5E2274C65 /* ScreenshotAutomation.swift */; };
@@ -288,6 +289,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		1EB55B21E6E15ABBE1C8FF0A /* CreativeCommonsFindView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CreativeCommonsFindView.swift"; sourceTree = "<group>"; };
 		0648B3B8B1755848F798713F /* YourListeningGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "YourListeningGenerator.swift"; sourceTree = "<group>"; };
 		CDD71E1E3037E58727E474B8 /* TypewriterText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TypewriterText.swift"; sourceTree = "<group>"; };
 		F82D762C85D667C5E2274C65 /* ScreenshotAutomation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenshotAutomation.swift"; sourceTree = "<group>"; };
@@ -781,6 +783,7 @@
 			isa = PBXGroup;
 			children = (
 				3059B475C2603AC0B899E93E /* FindView.swift */,
+				1EB55B21E6E15ABBE1C8FF0A /* CreativeCommonsFindView.swift */,
 			);
 			path = Find;
 			sourceTree = "<group>";
@@ -1417,6 +1420,7 @@
 				F1FEBCEF7BC2546437362B1D /* EQView.swift in Sources */,
 				FBE3EA391AE32FF87C23FB82 /* EditTrackMetadataSheet.swift in Sources */,
 				5B3FF897157A16D4C27566AC /* FindView.swift in Sources */,
+				DF28BC4C1C056FF2036DC4A0 /* CreativeCommonsFindView.swift in Sources */,
 				3ED4633928E444FE7C0631FD /* GeneratedOAuthCredentials.swift in Sources */,
 				B38E5316DDFA37A958571C45 /* GenrePickerModel.swift in Sources */,
 				16EE30C7C328B4F0D6996243 /* GenrePickerView.swift in Sources */,

@@ -29,17 +29,71 @@ extension AppState {
         for row in builtIn.prefix(2) {
             await toggleFavorite(row)
         }
+
+        let jamendoIDs = await seedScreenshotJamendoTracks()
+        await reload()
+        let jamendoRows = allTracks.filter {
+            $0.track.id.map(jamendoIDs.contains) ?? false
+        }
+        for row in jamendoRows {
+            guard let id = row.track.id else { continue }
+            for _ in 0..<3 { try? await store.recordPlay(trackId: id) }
+        }
+        if let firstJamendo = jamendoRows.first {
+            await toggleFavorite(firstJamendo)
+        }
+
         if (try? await store.allPlaylists())?.isEmpty != false {
             _ = try? await store.createManualPlaylist(
                 title: "Ambient Collection",
                 trackIds: ids)
         }
+        if !jamendoIDs.isEmpty {
+            _ = try? await store.createManualPlaylist(
+                title: "Creative Commons Picks",
+                trackIds: jamendoIDs)
+        }
 
         await reload()
-        AudioPlayer.shared.play(tracks: builtIn, startAt: 0, source: .library)
+        let queue = jamendoRows + builtIn
+        AudioPlayer.shared.play(tracks: queue, startAt: 0, source: .library)
         try? await Task.sleep(for: .seconds(1))
         AudioPlayer.shared.pausePlayback()
         try? Data("seeded".utf8).write(to: marker)
+    }
+
+    /// Adds a handful of real current Jamendo chart tracks to the screenshot
+    /// library. This runs only in DEBUG screenshot mode and uses the same
+    /// chart endpoint as Listen's Creative Commons Top 40.
+    private func seedScreenshotJamendoTracks() async -> [Int64] {
+        let api = JamendoAPI(clientID: JamendoAppConfig.clientID)
+        guard !api.clientID.isEmpty else { return [] }
+        let chart = (try? await api.chartTracks(limit: 8)) ?? []
+        guard !chart.isEmpty else { return [] }
+        let nodes = JamendoGenreProvider.nodes(from: chart)
+        guard !nodes.isEmpty else { return [] }
+
+        let source: Source
+        if let existing = (try? await store.allSources())?.first(where: {
+            $0.kind == .jamendoGenre && $0.iaIdentifier == "screenshot-jamendo"
+        }) {
+            source = existing
+        } else {
+            guard let inserted = try? await store.insertSource(Source(
+                id: nil, kind: .jamendoGenre, iaIdentifier: "screenshot-jamendo",
+                originalURL: nil, title: "Jamendo — Creative Commons",
+                addedAt: Date(), lastResolvedAt: Date(), followUpdates: false,
+                licenseText: "Creative Commons", memberCapHit: false)) else { return [] }
+            source = inserted
+        }
+
+        let provider = JamendoGenreProvider(clientID: api.clientID)
+        let result = await RemotePlaylistIngest.persist(
+            nodes: nodes,
+            resolve: { try await provider.resolve(node: $0) },
+            source: source,
+            store: store)
+        return result.trackIDs
     }
 }
 #endif

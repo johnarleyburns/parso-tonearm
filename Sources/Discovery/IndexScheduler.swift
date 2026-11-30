@@ -79,6 +79,12 @@ public actor IndexScheduler {
             }
             return .idle
 
+        case .unsupported(let code, let message):
+            try await jobs.completeMusicalAnalysis(
+                jobId: job.id, leaseToken: token, state: .unsupported,
+                errorCode: code, errorMessage: message)
+            return .jobFailed(jobId: job.id)
+
         case .waiting(let reason, let retryAfter):
             try await jobs.markWaiting(
                 jobId: job.id, leaseToken: token, reason: reason, retryAfter: retryAfter)
