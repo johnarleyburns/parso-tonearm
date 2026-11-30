@@ -49,7 +49,10 @@ import Testing
         let s = try String(contentsOf: repo.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                            encoding: .utf8)
         #expect(s.contains("if mode == .all {"))
-        #expect(s.contains("if newMode == .mix { browseMode = .songs }"))
+        #expect(s.contains("if newMode == .mix {"))
+        #expect(s.contains("browseMode = .songs"))
+        #expect(s.contains("creativeCommonsActive = false"),
+                "switching to BPM/Key must also leave the Creative Commons scope")
     }
 
     /// Genres isn't a useful Find result type; My Music's own Genres browsing is untouched.
