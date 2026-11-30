@@ -759,6 +759,11 @@ public struct JamendoAPI: Sendable {
         return try await decodeTracksPage(components: components)
     }
 
+    /// Jamendo's id-list parameters accept roughly 50 ids per request; larger
+    /// lists answer a failed envelope. Chart pages can be 200, so details are
+    /// fetched in bounded batches and merged back into chart order.
+    private static let idBatchSize = 50
+
     /// Resolve chart ids through the working nested artist endpoint. The
     /// top-level `/tracks?id=` filter currently returns an empty success
     /// envelope for real keys; `/artists/tracks?track_id=` still works and
@@ -766,6 +771,23 @@ public struct JamendoAPI: Sendable {
     /// `JamendoTrack`'s flexible decoder).
     public func chartTrackDetails(ids: [String]) async throws -> [JamendoTrack] {
         guard !ids.isEmpty else { return [] }
+        var byID: [String: JamendoTrack] = [:]
+        var firstError: Error?
+        for start in stride(from: 0, to: ids.count, by: Self.idBatchSize) {
+            let batch = Array(ids[start..<min(start + Self.idBatchSize, ids.count)])
+            do {
+                for track in try await fetchChartTrackDetails(ids: batch) {
+                    byID[track.id] = track
+                }
+            } catch {
+                firstError = firstError ?? error
+            }
+        }
+        if byID.isEmpty, let firstError { throw firstError }
+        return ids.compactMap { byID[$0] }
+    }
+
+    private func fetchChartTrackDetails(ids: [String]) async throws -> [JamendoTrack] {
         var components = URLComponents(
             url: baseURL.appendingPathComponent("artists/tracks"),
             resolvingAgainstBaseURL: false)
@@ -791,14 +813,11 @@ public struct JamendoAPI: Sendable {
         guard envelope.headers.code == 0, envelope.headers.status == "success" else {
             throw JamendoGenreError.catalogue(envelope.headers.errorMessage)
         }
-        let byID = Dictionary(
-            envelope.results.flatMap { artist in
-                artist.tracks.map {
-                    ($0.id, $0.withArtist(inheritedID: artist.id, name: artist.name))
-                }
-            },
-            uniquingKeysWith: { first, _ in first })
-        return ids.compactMap { byID[$0] }
+        return envelope.results.flatMap { artist in
+            artist.tracks.map {
+                $0.withArtist(inheritedID: artist.id, name: artist.name)
+            }
+        }
     }
 
     /// Artist-level tags, used to make subgenre filtering work even though the
@@ -806,19 +825,34 @@ public struct JamendoAPI: Sendable {
     public func artistGenres(ids: [String]) async throws -> [String: Set<String>] {
         let unique = Array(Set(ids)).filter { !$0.isEmpty }
         guard !unique.isEmpty else { return [:] }
+        var result: [String: Set<String>] = [:]
+        var firstError: Error?
+        for start in stride(from: 0, to: unique.count, by: Self.idBatchSize) {
+            let batch = Array(unique[start..<min(start + Self.idBatchSize, unique.count)])
+            do {
+                result.merge(try await fetchArtistGenres(ids: batch)) { existing, _ in existing }
+            } catch {
+                firstError = firstError ?? error
+            }
+        }
+        if result.isEmpty, let firstError { throw firstError }
+        return result
+    }
+
+    private func fetchArtistGenres(ids: [String]) async throws -> [String: Set<String>] {
         var components = URLComponents(
             url: baseURL.appendingPathComponent("artists/musicinfo"),
             resolvingAgainstBaseURL: false)
         components?.queryItems = [
             URLQueryItem(name: "client_id", value: clientID),
             URLQueryItem(name: "format", value: "json"),
-            URLQueryItem(name: "limit", value: String(min(unique.count, Self.maxPageLimit))),
-            URLQueryItem(name: "id", value: unique.joined(separator: "+")),
+            URLQueryItem(name: "limit", value: String(min(ids.count, Self.maxPageLimit))),
+            URLQueryItem(name: "id", value: ids.joined(separator: "+")),
         ]
         guard let encoded = components?.percentEncodedQuery else { throw JamendoGenreError.transport }
         components?.percentEncodedQuery = encoded.replacingOccurrences(
-            of: "id=" + unique.joined(separator: "+"),
-            with: "id=" + unique.joined(separator: "%2B"))
+            of: "id=" + ids.joined(separator: "+"),
+            with: "id=" + ids.joined(separator: "%2B"))
         guard let url = components?.url else { throw JamendoGenreError.transport }
         let (data, response) = try await session.data(for: URLRequest(url: url))
         guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {

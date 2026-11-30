@@ -49,6 +49,13 @@ private func artistTracksEnvelope(_ ids: [String]) -> String {
     #"{"headers":{"status":"success","code":0,"error_message":"","results_count":1},"results":[{"id":"1","name":"Artist","tracks":[\#(ids.map(trackJSON).joined(separator: ","))]}]}"#
 }
 
+private func artistMusicInfoEnvelope(_ ids: [String]) -> String {
+    let results = ids.map {
+        #"{"id":"\#($0)","musicinfo":{"tags":["rock"]}}"#
+    }.joined(separator: ",")
+    return #"{"headers":{"status":"success","code":0,"error_message":"","results_count":\#(ids.count)},"results":[\#(results)]}"#
+}
+
 @MainActor
 /// Serialized because `URLProtocol` registration is process-wide and
 /// `JamendoStubProtocol` records each request in static storage shared by every
@@ -237,6 +244,33 @@ private func artistTracksEnvelope(_ ids: [String]) -> String {
         #expect(tracks.allSatisfy { $0.artistName == "Artist" })
         let query = try rawQuery()
         #expect(query.contains("track_id=1%2B2"), "\(query)")
+    }
+
+    @Test func testChartDetailsBatchPastTheServerIDLimit() async throws {
+        let api = makeAPI()
+        let ids = (0..<60).map(String.init)
+        JamendoStubProtocol.bodySequence = [
+            artistTracksEnvelope(Array(ids[0..<50])),
+            artistTracksEnvelope(Array(ids[50..<60])),
+        ]
+        let tracks = try await api.chartTrackDetails(ids: ids)
+        #expect(tracks.map(\.id) == ids)
+        #expect(JamendoStubProtocol.requests.count == 2,
+                "more than 50 ids must be split into bounded batches")
+    }
+
+    @Test func testArtistGenresBatchesPastTheServerIDLimit() async throws {
+        let api = makeAPI()
+        let ids = (0..<60).map(String.init)
+        JamendoStubProtocol.bodySequence = [
+            artistMusicInfoEnvelope(Array(ids[0..<50])),
+            artistMusicInfoEnvelope(Array(ids[50..<60])),
+        ]
+        let tags = try await api.artistGenres(ids: ids)
+        #expect(tags.count == 60)
+        #expect(tags.values.allSatisfy { $0 == ["rock"] })
+        #expect(JamendoStubProtocol.requests.count == 2,
+                "artist tag lookup must use the same bounded batches")
     }
 
     @Test func testArtistGenresRequestsAllIDsWithALimit() async throws {
