@@ -10,8 +10,14 @@ on:
         type: choice
         options:
           - all
-          - iphone
-          - ipad
+          - iphone-light
+          - iphone-dark
+          - ipad-light
+          - ipad-dark
+          - watch-light
+          - watch-dark
+          - carplay-light
+          - carplay-dark
   workflow_run:
     workflows: ["iOS Build & TestFlight"]
     types: [completed]
@@ -34,8 +40,9 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'all' }}
         run: |
           case "$MODE" in
-            all) echo 'modes=["iphone","ipad"]' >> "$GITHUB_OUTPUT" ;;
-            iphone|ipad) echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT" ;;
+            all) echo 'modes=["iphone-light","iphone-dark","ipad-light","ipad-dark","watch-light","watch-dark","carplay-light","carplay-dark"]' >> "$GITHUB_OUTPUT" ;;
+            iphone-light|iphone-dark|ipad-light|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark)
+              echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT" ;;
             *) echo "unknown screenshot mode: $MODE" >&2; exit 2 ;;
           esac
 

@@ -38,8 +38,8 @@ struct ContinueListeningCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(headline)
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.accent)
+                        .font(Typography.headline)
+                        .foregroundStyle(Palette.ink)
                     if let name = presentation.context.name {
                         Text(name)
                             .font(Typography.caption)

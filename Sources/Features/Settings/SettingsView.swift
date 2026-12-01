@@ -91,18 +91,6 @@ struct SettingsView: View {
             }
         }
         .task { await refresh() }
-        #if DEBUG
-        .task {
-            guard ScreenshotAutomation.supportPurchaseRequested,
-                  !SupportDevelopmentStore.shared.isSupporter
-            else { return }
-            let support = SupportDevelopmentStore.shared
-            await support.loadProduct()
-            if support.isPurchaseAvailable {
-                _ = await support.purchase()
-            }
-        }
-        #endif
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
             case .eq: EQView()

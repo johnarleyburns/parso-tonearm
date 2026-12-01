@@ -16,6 +16,10 @@ struct ListenView: View {
     @State private var yourListeningText: String?
     @State private var lastYourListeningSignature: String?
     @State private var showFullYourListening = false
+    @State private var showListeningStats = false
+    /// Four caption-sized rows. Reserving them before generation means the
+    /// section does not change height when the final text arrives.
+    @ScaledMetric(relativeTo: .caption) private var yourListeningTextHeight: CGFloat = 64
     @State private var topTracks: [RemoteNode] = []
     @State private var topTracksState: TopTracksState = .idle
     @State private var topTracksAreStale = false
@@ -30,7 +34,6 @@ struct ListenView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                yourListening
                 if let presentation = player.continueListeningPresentation {
                     ContinueListeningCard(presentation: presentation) {
                         player.resumePlayback()
@@ -38,6 +41,7 @@ struct ListenView: View {
                     }
                     .padding(.bottom, 20)
                 }
+                yourListening
                 shelves
                 statsCard(appState.listeningStats)
                     .redacted(reason: appState.didLoadLibraryOnce ? [] : .placeholder)
@@ -87,6 +91,9 @@ struct ListenView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
+        .sheet(isPresented: $showListeningStats) {
+            ListeningStatsDetailView(stats: appState.listeningStats)
+        }
     }
 
     /// Owner request: this belongs in the top-left toolbar, not in the
@@ -130,26 +137,29 @@ struct ListenView: View {
     private var yourListening: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Your Listening")
-            if let yourListeningText {
-                Button { showFullYourListening = true } label: {
-                    TypewriterText(text: yourListeningText)
+            Group {
+                if let yourListeningText {
+                    Button { showFullYourListening = true } label: {
+                        TypewriterText(text: yourListeningText)
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkSecondary)
+                            .lineLimit(4)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("listen.yourListening")
+                    .accessibilityHint(Text("Shows the full summary"))
+                } else {
+                    Text("Listening to your week…")
                         .font(Typography.caption)
-                        .foregroundStyle(Palette.inkSecondary)
-                        .lineLimit(4)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
+                        .foregroundStyle(Palette.inkTertiary)
+                        .lineLimit(1)
+                        .accessibilityIdentifier("listen.yourListening.loading")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("listen.yourListening")
-                .accessibilityHint(Text("Shows the full summary"))
-            } else {
-                Text("Listening to your week…")
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .lineLimit(1)
-                    .accessibilityIdentifier("listen.yourListening.loading")
             }
+            .frame(height: yourListeningTextHeight, alignment: .topLeading)
         }
         .padding(.bottom, 22)
         .sheet(isPresented: $showFullYourListening) {
@@ -300,18 +310,15 @@ struct ListenView: View {
 
     private func statsCard(_ stats: ListeningStats.Summary) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                SectionHeader(title: "Listening Stats")
-                Spacer()
-                if stats.totalPlayCount > 0 {
-                    ShareLink(item: stats.yearInReview.shareText) {
-                        Image(systemName: "square.and.arrow.up")
+            SectionHeader(title: "Listening Stats")
+                .overlay(alignment: .trailing) {
+                    if stats.totalPlayCount > 0 {
+                        Button("Show more…") { showListeningStats = true }
                             .font(Typography.callout)
                             .foregroundStyle(Palette.accent)
+                            .accessibilityIdentifier("listen.stats.more")
                     }
-                    .accessibilityLabel("Share")
                 }
-            }
 
             HStack(spacing: 10) {
                 statTile(title: "Plays", value: "\(stats.totalPlayCount)")
@@ -402,6 +409,13 @@ struct ListenView: View {
     private var creativeCommonsTop40: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Creative Commons Top 40")
+                .overlay(alignment: .trailing) {
+                    Button("More…") { appState.openFindCreativeCommons() }
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.accent)
+                        .accessibilityIdentifier("listen.top40.more")
+                        .accessibilityHint(Text("Opens the full Creative Commons Top 40 in Find"))
+                }
             if topTracksAreStale {
                 Text("Showing the last saved chart.")
                     .font(Typography.caption)
@@ -441,24 +455,6 @@ struct ListenView: View {
                         topTrackRow(node, index: index)
                         Divider().overlay(Palette.hairline)
                     }
-                    Button {
-                        appState.openFindCreativeCommons()
-                    } label: {
-                        HStack {
-                            Text("More…")
-                                .font(Typography.callout)
-                                .foregroundStyle(Palette.accent)
-                            Spacer()
-                            Text("Top 40")
-                                .font(Typography.caption)
-                                .foregroundStyle(Palette.inkTertiary)
-                        }
-                        .padding(.vertical, 10)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("listen.top40.more")
-                    .accessibilityHint(Text("Opens the full Creative Commons Top 40 in Find"))
                 }
             }
         }

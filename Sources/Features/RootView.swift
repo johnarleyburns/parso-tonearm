@@ -26,6 +26,19 @@ struct RootView: View {
     private var accessoryHeight: CGFloat { chrome.accessoryHeight }
 
     var body: some View {
+        #if DEBUG
+        if ScreenshotAutomation.carPlayRequested {
+            CarPlayScreenshotView()
+                .ignoresSafeArea()
+        } else {
+            shell
+        }
+        #else
+        shell
+        #endif
+    }
+
+    private var shell: some View {
         ZStack(alignment: .bottom) {
             backgroundLayer.ignoresSafeArea()
 

@@ -357,6 +357,30 @@ enum DiscoveryMigrations {
         try db.create(indexOn: "discovery_index_job", columns: ["nextAttemptAt"])
     }
 
+    /// One-time retry for jobs that were marked terminal by the old
+    /// `AVAudioFile` path with Core Audio's generic `wht?`/2003334207 (or a
+    /// closely related open/format failure). The new worker first falls back
+    /// to AVAssetReader, which can decode some files AVAudioFile refuses; this
+    /// gives an existing install the chance to recover those tracks once. The
+    /// migration never runs again, so a genuinely unsupported file returns to
+    /// `.unsupported` with its concrete reason and is not retried forever.
+    static func v56(_ db: Database) throws {
+        try db.execute(
+            sql: """
+                UPDATE discovery_index_job
+                SET state = 'queued', musicalAnalysisStageState = 'pending',
+                    attemptCount = 0, nextAttemptAt = NULL,
+                    leaseToken = NULL, leaseExpiresAt = NULL,
+                    errorCode = NULL, errorMessage = NULL, updatedAt = ?
+                WHERE state = 'unsupported'
+                  AND errorCode IN (
+                    'coreAudioUnsupported', 'cannotOpenFile', 'unsupportedFormat',
+                    'noDecodableAudio'
+                  )
+                """,
+            arguments: [Date()])
+    }
+
     /// Per-asset-revision TransitionProfile, tied to the embedding space it was derived
     /// under. Cascades only from `track`/`asset` deletion: audio-cache eviction removes
     /// bytes, never `asset` rows, so it cannot reach this table.

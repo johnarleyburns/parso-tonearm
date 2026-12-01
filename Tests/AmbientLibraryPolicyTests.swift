@@ -45,6 +45,16 @@ import Testing
         #expect(myMusic.contains("mymusic.content.ambient"))
         #expect(myMusic.contains("AmbientLibraryPolicy.visibleRows(appState.recentlyPlayed)"))
         #expect(myMusic.contains("AmbientLibraryPolicy.visibleRows(appState.favoriteRows)"))
+        #expect(myMusic.contains("AmbientPlaylistView(showsBackButton: false)"),
+                "the Ambient tab hosts the animated ambient surface")
+
+        let ambientView = try String(
+            contentsOf: root.appendingPathComponent("Sources/Features/Playlists/AmbientPlaylistView.swift"),
+            encoding: .utf8)
+        #expect(ambientView.contains("LoopingVideoView(url: videoURL, isPlaying: true)"),
+                "ambient tiles animate their bundled loops")
+        #expect(!ambientView.contains(".disabled(true)"))
+        #expect(ambientView.contains("player.playAmbient(channelId: ambient.channelId)"))
 
         let playlists = try String(
             contentsOf: root.appendingPathComponent("Sources/Features/Playlists/PlaylistsView.swift"),

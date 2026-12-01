@@ -54441,6 +54441,116 @@
         "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Abre o Top 40 completo do Creative Commons no Find" } },
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "在“查找”中打开完整的 Creative Commons 前 40 名" } }
       }
+    },
+    "Show more…" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Mehr anzeigen …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show more…" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrar más…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Afficher plus…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "もっと見る…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrar mais…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "显示更多…" } }
+      }
+    },
+    "Top Songs" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Top-Titel" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Top Songs" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Canciones principales" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Titres les plus écoutés" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "トップ曲" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Principais faixas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "热门歌曲" } }
+      }
+    },
+    "Top Albums" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Top-Alben" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Top Albums" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Álbumes principales" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Albums les plus écoutés" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "トップアルバム" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Principais álbuns" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "热门专辑" } }
+      }
+    },
+    "Top Artists" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Top-Künstler" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Top Artists" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Artistas principales" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Artistes les plus écoutés" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "トップアーティスト" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Principais artistas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "热门艺术家" } }
+      }
+    },
+    "Last 7 days" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Letzte 7 Tage" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last 7 days" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Últimos 7 días" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "7 derniers jours" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "過去7日間" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Últimos 7 dias" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "过去 7 天" } }
+      }
+    },
+    "Play %@" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "%@ abspielen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Play %@" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproducir %@" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lire %@" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "%@を再生" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduzir %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "播放 %@" } }
+      }
+    },
+    "Keep the Platterhead app open on your watch to speed up transfers." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Lass die Platterhead-App auf deiner Uhr geöffnet, um Übertragungen zu beschleunigen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep the Platterhead app open on your watch to speed up transfers." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Mantén la app Platterhead abierta en tu reloj para acelerar las transferencias." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Gardez l’app Platterhead ouverte sur votre montre pour accélérer les transferts." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "転送を速くするには、ウォッチで Platterhead アプリを開いたままにしてください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mantenha o app Platterhead aberto no relógio para acelerar as transferências." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "请保持手表上的 Platterhead App 打开以加快传输。" } }
+      }
+    },
+    "Recently played · Creative Commons" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zuletzt gehört · Creative Commons" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recently played · Creative Commons" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproducido recientemente · Creative Commons" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Écoutés récemment · Creative Commons" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最近再生した曲 · クリエイティブ・コモンズ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduzidos recentemente · Creative Commons" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "最近播放 · Creative Commons" } }
+      }
+    },
+    "Your library will appear here." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Deine Bibliothek erscheint hier." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your library will appear here." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Tu biblioteca aparecerá aquí." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Votre bibliothèque apparaîtra ici." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ライブラリがここに表示されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sua biblioteca aparecerá aqui." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "你的媒体库将显示在这里。" } }
+      }
+    },
+    "Support" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Unterstützen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Support" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Apoyo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Soutien" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サポート" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Apoio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "支持" } }
+      }
     }
   },
   "version" : "1.0"

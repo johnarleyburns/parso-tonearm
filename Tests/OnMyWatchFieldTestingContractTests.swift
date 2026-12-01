@@ -25,6 +25,9 @@ import Testing
     @Test func testDeleteIsASwipeActionWithConfirmation() throws {
         let music = try source("Sources/Features/MyMusic/MyMusicView.swift")
         #expect(music.contains(".swipeActions(edge: .trailing, allowsFullSwipe: false)"))
+        #expect(music.contains("mymusic.watch.play."),
+                "each downloaded watch item has a play button")
+        #expect(music.contains("Keep the Platterhead app open on your watch to speed up transfers."))
         #expect(music.contains("Button(role: .destructive) { removal = row }"))
         #expect(music.contains("Remove from Apple Watch?"),
                 "the existing confirmation dialog remains the destructive gate")

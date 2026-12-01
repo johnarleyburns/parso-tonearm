@@ -137,10 +137,8 @@ struct MyMusicView: View {
                             identifier: "mymusic.content.favorites",
                             showNeverRecommend: true)
                     case .ambient:
-                        MyMusicTrackCollection(
-                            rows: AmbientLibraryPolicy.ambientRows(appState.allTracks),
-                            emptyMessage: "The built-in ambient sounds will appear here.",
-                            identifier: "mymusic.content.ambient")
+                        AmbientPlaylistView(showsBackButton: false)
+                            .accessibilityIdentifier("mymusic.content.ambient")
                     case .unlabeled:
                         MyMusicTrackCollection(
                             rows: AmbientLibraryPolicy.visibleRows(
@@ -206,6 +204,11 @@ struct MyMusicView: View {
             // it is what brings My Music forward — keep what was typed.
             #if os(iOS)
             appState.searchText = ""
+            #endif
+            #if DEBUG
+            if ScreenshotAutomation.myMusicSongsRequested {
+                scope = .songs
+            }
             #endif
             consumePendingNavigation()
         }
@@ -350,6 +353,7 @@ struct MyMusicView: View {
 /// A mirror of watch-confirmed audio plus the phone's explicitly selected transfers.
 private struct OnMyWatchMusicView: View {
     @EnvironmentObject var appState: AppState
+    @EnvironmentObject var player: AudioPlayer
     @State private var removal: PhoneWatchManagementPresenter.WatchTrackRow?
     @State private var pendingRemovalIDs: Set<String> = []
     /// A dismissed failure badge stays dismissed for this batch. A new failure count (or a clean
@@ -363,6 +367,11 @@ private struct OnMyWatchMusicView: View {
                 .foregroundStyle(Palette.inkSecondary)
                 .listRowSeparator(.hidden)
                 .accessibilityIdentifier("mymusic.watch.offlineHint")
+            Text("Keep the Platterhead app open on your watch to speed up transfers.")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkSecondary)
+                .listRowSeparator(.hidden)
+                .accessibilityIdentifier("mymusic.watch.keepOpenHint")
 
             if let message = PhoneWatchManagementPresenter.failureBadgeMessage(failedCount: appState.watchFailedCount),
                dismissedFailureCount != appState.watchFailedCount {
@@ -420,6 +429,18 @@ private struct OnMyWatchMusicView: View {
                             }
                         }
                         Spacer()
+                        if row.isInstalled, let artworkRow = row.artworkRow {
+                            Button {
+                                Task { await play(artworkRow) }
+                            } label: {
+                                Image(systemName: "play.circle.fill")
+                                    .font(Typography.title)
+                                    .foregroundStyle(Palette.accent)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel("Play \(row.title)")
+                            .accessibilityIdentifier("mymusic.watch.play.\(row.id)")
+                        }
                     }
                     if pendingRemovalIDs.contains(row.id) {
                         Text("Removal requested; waiting for the watch report.").font(Typography.caption)
@@ -439,6 +460,12 @@ private struct OnMyWatchMusicView: View {
                     }
                 }
                 .padding(.vertical, 4)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    if row.isInstalled, let artworkRow = row.artworkRow {
+                        Task { await play(artworkRow) }
+                    }
+                }
                 .accessibilityIdentifier("mymusic.watch.track.\(row.id)")
                 // Swipe actions are not reliably reachable with VoiceOver;
                 // expose the same destructive flow as a named rotor action.
@@ -480,6 +507,11 @@ private struct OnMyWatchMusicView: View {
         } message: {
             Text("Cancel its pending transfer and remove it from every selected watch collection. Your iPhone copy is kept.")
         }
+    }
+
+    private func play(_ row: TrackRow) async {
+        let fresh = await appState.freshenedQueueStart([row], startAt: 0)
+        player.play(tracks: fresh, startAt: 0, source: .library)
     }
 }
 #endif
