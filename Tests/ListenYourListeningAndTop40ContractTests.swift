@@ -9,14 +9,17 @@ import Testing
         return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
     }
 
-    @Test func testYourListeningSitsAboveContinueAndUsesTheCopiedTypewriter() throws {
+    @Test func testContinueSitsAboveYourListeningAndUsesTheCopiedTypewriter() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
         let bodyStart = try #require(listen.range(of: "var body: some View {"))
         let body = listen[bodyStart.upperBound...]
         let listening = try #require(body.range(of: "yourListening"))
         let continueCard = try #require(body.range(of: "ContinueListeningCard("))
-        #expect(listening.lowerBound < continueCard.lowerBound,
-                "Your Listening must be above Continue your album/queue")
+        #expect(continueCard.lowerBound < listening.lowerBound,
+                "Continue your album/queue must sit above Your Listening")
+        #expect(listen.contains("yourListeningTextHeight"))
+        #expect(listen.contains(".frame(height: yourListeningTextHeight, alignment: .topLeading)"),
+                "the four-row block keeps a fixed height while the text types in")
         #expect(listen.contains("TypewriterText(text: yourListeningText)"))
         #expect(listen.contains("SectionHeader(title: \"Your Listening\")"))
         #expect(listen.contains(".font(Typography.caption)"))
@@ -62,6 +65,11 @@ import Testing
                 "Listen only previews five Top 40 rows")
         #expect(listen.contains("listen.top40.more"))
         #expect(listen.contains("appState.openFindCreativeCommons()"))
+        #expect(!listen.contains("Text(\"Top 40\")"),
+                "the trailer under the Top 40 list must be gone")
+        #expect(listen.contains("showListeningStats"))
+        #expect(listen.contains("listen.stats.more"))
+        #expect(listen.contains("ListeningStatsDetailView"))
         let appState = try source("Sources/App/AppState.swift")
         #expect(appState.contains("pendingFindCreativeCommons"))
         #expect(appState.contains("func openFindCreativeCommons()"))
@@ -106,16 +114,21 @@ import Testing
                      "-PlatterheadScreenshotSearch", "-PlatterheadScreenshotNowPlaying",
                      "-PlatterheadScreenshotSettings", "-PlatterheadScreenshotCreativeCommons",
                      "-PlatterheadScreenshotSupportPurchase", "-PlatterheadScreenshotSupporter",
-                     "-PlatterheadScreenshotResetSupporter", "-PlatterheadScreenshotSkipQueueRestore"] {
+                     "-PlatterheadScreenshotResetSupporter", "-PlatterheadScreenshotSkipQueueRestore",
+                     "-PlatterheadScreenshotMyMusicSongs", "-PlatterheadScreenshotStartPlayback",
+                     "-PlatterheadCarPlayScreenshot"] {
             #expect(automation.contains(flag), "missing \(flag)")
         }
         let script = try source("scripts/generate-app-store-screenshots.sh")
-        #expect(script.contains("--mode iphone|ipad"))
-        #expect(script.contains("iphone"))
-        #expect(script.contains("ipad"))
+        #expect(script.contains("--mode iphone"))
+        #expect(script.contains("iphone-dark"))
+        #expect(script.contains("ipad-dark"))
+        #expect(script.contains("watch-light"))
+        #expect(script.contains("carplay-dark"))
+        #expect(script.contains("simctl ui \"$udid\" appearance"))
         #expect(script.contains("tonearm-screenshots"),
                 "captures belong in the sister directory, outside the repository")
-        #expect(script.contains("\"$mode-*.png\""),
+        #expect(script.contains("\"$prefix-*.png\""),
                 "each mode clears only its own previous captures")
         #expect(script.contains("support-purchase"),
                 "the phone set needs an attempted-purchase screenshot")
@@ -127,8 +140,14 @@ import Testing
         let settings = try source("Sources/Features/Settings/SettingsView.swift")
         #expect(settings.contains("ScreenshotAutomation.supportPurchaseRequested"))
         #expect(settings.contains("support.purchase()"))
+        let stats = try source("Sources/Features/Listen/ListeningStatsDetailView.swift")
+        #expect(stats.contains("Top Songs"))
+        #expect(stats.contains("Top Albums"))
+        #expect(stats.contains("Top Artists"))
         let workflow = try source(".github/workflows/app-store-screenshots.yml")
-        #expect(workflow.contains("modes=[\"iphone\",\"ipad\"]"))
+        #expect(workflow.contains("watch-light"))
+        #expect(workflow.contains("carplay-dark"))
+        #expect(workflow.contains("modes=[\"iphone-light\",\"iphone-dark\""))
         #expect(workflow.contains("screenshots-${{ matrix.mode }}"))
     }
 }

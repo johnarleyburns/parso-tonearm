@@ -86,6 +86,12 @@ struct TonearmApp: App {
                         appState.searchText = query
                         appState.tab = .find
                     }
+                    if ScreenshotAutomation.startPlaybackRequested {
+                        let rows = AmbientLibraryPolicy.visibleRows(appState.allTracks)
+                        if !rows.isEmpty {
+                            AudioPlayer.shared.play(tracks: rows, startAt: 0, source: .library)
+                        }
+                    }
                     if ScreenshotAutomation.nowPlayingRequested {
                         appState.showNowPlaying = true
                     }

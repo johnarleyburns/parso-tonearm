@@ -91,7 +91,7 @@ extension AppState {
     private func seedScreenshotJamendoTracks() async -> [Int64] {
         let api = JamendoAPI(clientID: JamendoAppConfig.clientID)
         guard !api.clientID.isEmpty else { return [] }
-        let chart = (try? await api.chartTracks(limit: 8)) ?? []
+        let chart = (try? await api.chartTracks(limit: 20)) ?? []
         guard !chart.isEmpty else { return [] }
         let nodes = JamendoGenreProvider.nodes(from: chart)
         guard !nodes.isEmpty else { return [] }

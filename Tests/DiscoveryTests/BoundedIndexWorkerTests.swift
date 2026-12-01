@@ -283,6 +283,8 @@ import Testing
         let job = try #require(try await jobs.job(trackId: trackId, pipelineVersion: 1))
         #expect(job.musicalAnalysisStageState == .unsupported)
         #expect(job.errorCode != nil, "the failed-track list needs a concrete reason")
+        #expect(job.errorMessage?.isEmpty == false,
+                "the failed-track list needs a readable reason")
         let analysis = try await queue.read { db in
             try DiscoveryTrackAnalysis.fetchOne(db, key: trackId)
         }

@@ -28,6 +28,18 @@ enum ScreenshotAutomation {
         value(for: "-PlatterheadScreenshotSupportPurchase") != nil
     }
 
+    static var myMusicSongsRequested: Bool {
+        value(for: "-PlatterheadScreenshotMyMusicSongs") != nil
+    }
+
+    static var startPlaybackRequested: Bool {
+        value(for: "-PlatterheadScreenshotStartPlayback") != nil
+    }
+
+    static var carPlayRequested: Bool {
+        value(for: "-PlatterheadCarPlayScreenshot") != nil
+    }
+
     static var supporterRequested: Bool {
         value(for: "-PlatterheadScreenshotSupporter") != nil
     }

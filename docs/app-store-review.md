@@ -81,14 +81,16 @@ PR; owner/App Store Connect actions are listed separately.
 ## Screenshots
 
 `scripts/generate-app-store-screenshots.sh` (and the **App Store Screenshots**
-workflow) build a Debug app and capture deterministic iPhone and iPad sets:
-Listen, My Music, Find, Creative Commons, Now Playing, Settings and a phone-only attempted-contribution sheet. Locally the
-script writes to the sister directory `../tonearm-screenshots` (outside this
-repository), preserving both device families in one place. The workflow runs
-after a successful `iOS Build & TestFlight` run and uploads both the per-device
-and combined artifact bundles. Review the generated images for accidental
-explicit Jamendo chart titles/artwork before uploading them to App Store
-Connect.
+workflow) build a Debug app and capture deterministic iPhone and iPad sets in
+light and dark mode: Listen, My Music (Songs), Find, Creative Commons, Now
+Playing, Settings and a phone-only attempted-contribution sheet. Separate
+watchOS and CarPlay jobs capture both watch screens and a 1920×1080 CarPlay
+surface. Every mode runs on its own macOS runner. Locally the script writes to
+the sister directory `../tonearm-screenshots` (outside this repository). The
+workflow runs after a successful `iOS Build & TestFlight` run and uploads the
+per-mode and combined artifact bundles. Review the generated images for
+accidental explicit Jamendo chart titles/artwork before uploading them to App
+Store Connect.
 
 ## Owner actions before submission
 

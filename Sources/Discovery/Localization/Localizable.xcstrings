@@ -2879,6 +2879,17 @@
         "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhum áudio decodificável foi encontrado nesta faixa." } },
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此曲目中未找到可解码的音频。" } }
       }
+    },
+    "Core Audio couldn't read this file's audio (unspecified audio file error)." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio konnte die Audiodaten dieser Datei nicht lesen (unspezifischer Audiodateifehler)." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Core Audio couldn't read this file's audio (unspecified audio file error)." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio no pudo leer el audio de este archivo (error de archivo de audio no especificado)." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio n’a pas pu lire l’audio de ce fichier (erreur de fichier audio non spécifiée)." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio がこのファイルの音声を読み取れませんでした（不明なオーディオファイルエラー）。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O Core Audio não conseguiu ler o áudio deste arquivo (erro de arquivo de áudio não especificado)." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio 无法读取此文件的音频（未指定的音频文件错误）。" } }
+      }
     }
   },
   "version" : "1.0"

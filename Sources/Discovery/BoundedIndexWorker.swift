@@ -1,4 +1,5 @@
 #if !os(watchOS)
+import AVFoundation
 import Foundation
 import GRDB
 import os.log
@@ -130,8 +131,8 @@ public actor BoundedIndexWorker: IndexJobExecuting {
         job: DiscoveryIndexJob, asset: Asset, selectedAssetId: Int64, startSeconds: Double,
         windowSeconds: Double
     ) async -> Result<AnalysisAudio, IndexWorkOutcome> {
-        let pcm: [Float]
-        let sampleRate: Double
+        var pcm: [Float] = []
+        var sampleRate: Double = reader.targetSampleRate
         if asset.kind == .remote {
             sampleRate = remoteReader.targetSampleRate
             switch await readRemoteWindow(
@@ -146,7 +147,6 @@ public actor BoundedIndexWorker: IndexJobExecuting {
                 return .failure(.transientFailure(code: code, message: message))
             }
         } else {
-            sampleRate = reader.targetSampleRate
             let session: LocalAnalysisReaderSession
             do {
                 guard let opened = try localSession(jobId: job.id, asset: asset) else {
@@ -154,13 +154,39 @@ public actor BoundedIndexWorker: IndexJobExecuting {
                 }
                 session = opened
             } catch {
-                return .failure(mapLocalSessionError(error))
+                if let fallback = await readLocalViaAssetReader(
+                    asset: asset, startSeconds: startSeconds, windowSeconds: windowSeconds) {
+                    pcm = fallback.audio.channels.first ?? []
+                    sampleRate = fallback.audio.sampleRate
+                    recordAssetState(
+                        assetId: selectedAssetId, revision: job.assetRevision ?? 1,
+                        url: fallback.url)
+                } else {
+                    return .failure(mapLocalSessionError(error))
+                }
+                guard !pcm.isEmpty else {
+                    return .failure(.unsupported(
+                        code: "noDecodableAudio",
+                        message: String(
+                            localized: "No decodable audio was found in this track.",
+                            bundle: .module)))
+                }
+                return .success(AnalysisAudio(sampleRate: sampleRate, channels: [pcm]))
             }
             do {
                 pcm = try session.readWindow(startSeconds: startSeconds, windowSeconds: windowSeconds)
                 recordAssetState(assetId: selectedAssetId, revision: job.assetRevision ?? 1, url: session.url)
             } catch {
-                return .failure(mapLocalSessionError(error))
+                if let fallback = await readLocalViaAssetReader(
+                    asset: asset, startSeconds: startSeconds, windowSeconds: windowSeconds) {
+                    pcm = fallback.audio.channels.first ?? []
+                    sampleRate = fallback.audio.sampleRate
+                    recordAssetState(
+                        assetId: selectedAssetId, revision: job.assetRevision ?? 1,
+                        url: fallback.url)
+                } else {
+                    return .failure(mapLocalSessionError(error))
+                }
             }
         }
         guard !pcm.isEmpty else {
@@ -320,12 +346,14 @@ public actor BoundedIndexWorker: IndexJobExecuting {
             return measured
         } catch let readerError as WindowedAudioReaderError {
             switch readerError.kind {
-            case .cannotOpenFile:
+            case .cannotOpenFile, .unsupportedFormat:
+                if let measured = await localDurationViaAssetReader(asset: asset) {
+                    return measured
+                }
                 throw IndexWorkOutcome.unsupported(
-                    code: "cannotOpenFile", message: readerError.detail)
-            case .unsupportedFormat:
-                throw IndexWorkOutcome.unsupported(
-                    code: "unsupportedFormat", message: readerError.detail)
+                    code: readerError.detail.contains("2003334207")
+                        ? "coreAudioUnsupported" : "cannotOpenFile",
+                    message: localUnsupportedMessage(readerError.detail))
             case .converterCreationFailed, .readFailed:
                 throw IndexWorkOutcome.transientFailure(
                     code: "durationReadFailed", message: readerError.detail)
@@ -447,6 +475,48 @@ public actor BoundedIndexWorker: IndexJobExecuting {
         localSessions.removeValue(forKey: jobId)?.close()
     }
 
+    /// `AVAudioFile` (used by `WindowedAudioReader`) refuses some files that
+    /// AVAssetReader can still decode — the real `com.apple.coreaudio.avfaudio
+    /// 2003334207`/`wht?` report is Core Audio's generic "unspecified audio
+    /// file error". Try the same bounded AVAssetReader window path used for
+    /// remote sparse assets before declaring the local file terminal.
+    private func readLocalViaAssetReader(
+        asset: Asset, startSeconds: Double, windowSeconds: Double
+    ) async -> (audio: AnalysisAudio, url: URL)? {
+        guard let (url, release) = resolver.resolveAndHold(for: asset) else { return nil }
+        defer { release() }
+        do {
+            let samples = try await remoteReader.readWindow(
+                asset: AVURLAsset(url: url),
+                startSeconds: startSeconds,
+                windowSeconds: windowSeconds)
+            guard !samples.isEmpty else { return nil }
+            return (AnalysisAudio(sampleRate: remoteReader.targetSampleRate, channels: [samples]), url)
+        } catch {
+            return nil
+        }
+    }
+
+    private func localDurationViaAssetReader(asset: Asset) async -> Double? {
+        guard let (url, release) = resolver.resolveAndHold(for: asset) else { return nil }
+        defer { release() }
+        guard let measured = try? await remoteReader.duration(asset: AVURLAsset(url: url)),
+              measured.isFinite, measured > 0
+        else { return nil }
+        return measured
+    }
+
+    /// Core Audio's `wht?`/2003334207 is generic; give the failed-track list a
+    /// concrete, actionable explanation instead of an opaque framework code.
+    private func localUnsupportedMessage(_ detail: String) -> String {
+        if detail.contains("2003334207") || detail.localizedCaseInsensitiveContains("wht?") {
+            return String(
+                localized: "Core Audio couldn't read this file's audio (unspecified audio file error).",
+                bundle: .module)
+        }
+        return detail
+    }
+
     /// Shared error mapping for both `localSession(jobId:asset:)` (opening the file) and a
     /// session's own `readWindow` (reading from it already open) — the same classification
     /// `WindowedAudioReaderError` always got at either call site before this session existed.
@@ -456,9 +526,13 @@ public actor BoundedIndexWorker: IndexJobExecuting {
         }
         switch readerError.kind {
         case .cannotOpenFile:
-            return .unsupported(code: "cannotOpenFile", message: readerError.detail)
+            return .unsupported(
+                code: readerError.detail.contains("2003334207") ? "coreAudioUnsupported" : "cannotOpenFile",
+                message: localUnsupportedMessage(readerError.detail))
         case .unsupportedFormat:
-            return .unsupported(code: "unsupportedFormat", message: readerError.detail)
+            return .unsupported(
+                code: readerError.detail.contains("2003334207") ? "coreAudioUnsupported" : "unsupportedFormat",
+                message: localUnsupportedMessage(readerError.detail))
         case .converterCreationFailed, .readFailed:
             return .transientFailure(code: "windowReadFailed", message: readerError.detail)
         }

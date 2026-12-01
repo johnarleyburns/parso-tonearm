@@ -26,6 +26,8 @@ import Testing
         #expect(card.contains("\"Continue your playlist\""))
         #expect(card.contains("\"Continue your queue\""))
         #expect(card.contains("presentation.progressText"))
+        #expect(card.contains(".font(Typography.headline)"))
+        #expect(card.contains(".foregroundStyle(Palette.ink)"))
     }
 
     /// Owner layout request: drop the inset "section" card so the headline,

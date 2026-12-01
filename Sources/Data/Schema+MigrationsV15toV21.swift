@@ -699,5 +699,11 @@ extension Schema {
             }
         }
 
+        if shouldRegister("v56", upTo: target) {
+            migrator.registerMigration("v56") { db in
+                try DiscoveryMigrations.v56(db)
+            }
+        }
+
     }
 }

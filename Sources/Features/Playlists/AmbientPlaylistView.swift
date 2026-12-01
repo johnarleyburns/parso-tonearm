@@ -2,13 +2,14 @@ import SwiftUI
 import TonearmCore
 
 struct AmbientPlaylistView: View {
+    var showsBackButton = true
     @EnvironmentObject var player: AudioPlayer
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                navRow
+                if showsBackButton { navRow }
                 Text("Ambient")
                     .font(Typography.title)
                     .foregroundStyle(Palette.ink)
@@ -28,7 +29,7 @@ struct AmbientPlaylistView: View {
             .padding(.bottom, 160)
         }
         .background(Palette.sourcesBackground.ignoresSafeArea())
-        .navigationBarBackButtonHidden()
+        .navigationBarBackButtonHidden(showsBackButton)
     }
 
     private var navRow: some View {
@@ -51,8 +52,8 @@ struct AmbientPlaylistView: View {
             HStack(spacing: 12) {
                 ZStack {
                     if let videoURL = BuiltInContentProvider.bundledVideoURL(forChannelId: ambient.channelId) {
-                        LoopingVideoView(url: videoURL, isPlaying: false)
-                            .disabled(true)
+                        LoopingVideoView(url: videoURL, isPlaying: true)
+                            .allowsHitTesting(false)
                             .frame(width: 68, height: 68)
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     } else {

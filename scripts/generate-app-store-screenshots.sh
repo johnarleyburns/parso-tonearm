@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Generate reproducible iPhone/iPad App Store screenshots from a Debug build.
+# Generate reproducible App Store screenshots from a Debug build.
 #
 # The app accepts DEBUG-only launch arguments used here:
 #   -PlatterheadScreenshotSeed 1
@@ -12,29 +12,34 @@
 #   -PlatterheadScreenshotSupportPurchase 1
 #   -PlatterheadScreenshotSupporter 1
 #   -PlatterheadScreenshotResetSupporter 1
+#   -PlatterheadScreenshotMyMusicSongs 1
+#   -PlatterheadScreenshotStartPlayback 1
+#   -PlatterheadCarPlayScreenshot 1
 #
-# Each invocation runs ONE simulator only. Run iPhone and iPad as separate CI
-# jobs; running multiple simulators on one standard runner can crash the
-# simulator service.
+# Each invocation runs ONE simulator only. iPhone, iPad, Watch and CarPlay must
+# run on separate macOS runners; loading multiple simulator families on one
+# standard runner can crash the simulator service.
 #
 # Screenshots are written outside this repository by default, in the sister
 # directory `../tonearm-screenshots`; pass --output to override.
 #
 # Usage:
-#   scripts/generate-app-store-screenshots.sh --mode iphone|ipad [--output DIR]
+#   scripts/generate-app-store-screenshots.sh \
+#       --mode iphone-light|iphone-dark|ipad-light|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark \
+#       [--output DIR]
 #
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-mode="iphone"
+mode="iphone-light"
 output_dir="$(cd "$ROOT/.." && pwd)/tonearm-screenshots"
 search_query="a"
 derived_data="${TONEARM_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshot-build}"
 
 usage() {
-  sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ "$#" -gt 0 ]; do
@@ -48,15 +53,104 @@ while [ "$#" -gt 0 ]; do
 done
 
 case "$mode" in
-  iphone) preferred=$'iPhone 18 Pro Max\niPhone 17 Pro Max\niPhone 16 Pro Max\niPhone 17'; fallback="iPhone" ;;
-  ipad) preferred=$'iPad Pro 13-inch (M5)\niPad Pro 13-inch (M4)\niPad Pro 13-inch'; fallback="iPad Pro 13-inch" ;;
-  *) echo "--mode must be iphone or ipad" >&2; exit 2 ;;
+  iphone-light) base_mode="iphone"; appearance="light"; prefix="iphone-light" ;;
+  iphone-dark) base_mode="iphone"; appearance="dark"; prefix="iphone-dark" ;;
+  ipad-light) base_mode="ipad"; appearance="light"; prefix="ipad-light" ;;
+  ipad-dark) base_mode="ipad"; appearance="dark"; prefix="ipad-dark" ;;
+  watch-light) base_mode="watch"; appearance="light"; prefix="watch-light" ;;
+  watch-dark) base_mode="watch"; appearance="dark"; prefix="watch-dark" ;;
+  carplay-light) base_mode="carplay"; appearance="light"; prefix="carplay-light" ;;
+  carplay-dark) base_mode="carplay"; appearance="dark"; prefix="carplay-dark" ;;
+  *) echo "--mode must be iphone-light, iphone-dark, ipad-light, ipad-dark, watch-light, watch-dark, carplay-light or carplay-dark" >&2; exit 2 ;;
 esac
 
 mkdir -p "$output_dir"
-# Only clear this mode's previous captures; iPhone and iPad share the sister
-# output directory by default.
-find "$output_dir" -maxdepth 1 -name "$mode-*.png" -delete
+find "$output_dir" -maxdepth 1 -name "$prefix-*.png" -delete
+
+set_status_bar() {
+  xcrun simctl status_bar "$1" override \
+    --time "9:41" \
+    --batteryState charged \
+    --batteryLevel 100 \
+    --wifiBars 3 \
+    --cellularBars 4 2>/dev/null || true
+}
+
+boot() {
+  xcrun simctl boot "$1" 2>/dev/null || true
+  xcrun simctl bootstatus "$1" -b >/dev/null 2>&1 || true
+}
+
+install_app() {
+  local udid="$1" app="$2" bundle="$3"
+  test -d "$app"
+  xcrun simctl uninstall "$udid" "$bundle" >/dev/null 2>&1 || true
+  xcrun simctl install "$udid" "$app"
+}
+
+seed_ios() {
+  local udid="$1"
+  xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
+  xcrun simctl launch "$udid" guru.parso.tonearm \
+    -resetLibrary -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen \
+    -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
+  local container marker
+  container="$(xcrun simctl get_app_container "$udid" guru.parso.tonearm data)"
+  marker="$container/Documents/PlatterheadScreenshotsSeeded"
+  for _ in $(seq 1 240); do
+    [ -f "$marker" ] && return 0
+    sleep 1
+  done
+  echo "Screenshot seed did not finish on $udid" >&2
+  exit 1
+}
+
+capture_ios() {
+  local udid="$1" prefix="$2" name="$3" delay="$4"; shift 4
+  xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
+  xcrun simctl launch "$udid" guru.parso.tonearm "$@" -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
+  sleep "$delay"
+  xcrun simctl io "$udid" screenshot "$output_dir/$prefix-$name.png" >/dev/null
+  echo "Captured $output_dir/$prefix-$name.png"
+}
+
+if [ "$base_mode" = "watch" ]; then
+  watch_udid="$(xcrun simctl list devices available \
+    | grep 'Apple Watch' \
+    | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/' \
+    | head -1)"
+  if [ -z "$watch_udid" ]; then
+    echo "No Apple Watch simulator available." >&2
+    exit 1
+  fi
+  echo "Using watch simulator $watch_udid ($appearance appearance)"
+  boot "$watch_udid"
+  xcrun simctl ui "$watch_udid" appearance "$appearance" 2>/dev/null || true
+  echo "Building Platterhead watch app"
+  xcodebuild build \
+    -project Tonearm.xcodeproj \
+    -scheme TonearmWatch \
+    -destination "platform=watchOS Simulator,id=$watch_udid" \
+    -derivedDataPath "$derived_data" \
+    CODE_SIGNING_ALLOWED=NO
+  watch_app="$(find "$derived_data/Build/Products" -type d -name 'TonearmWatch.app' -path '*watchsimulator*' | head -1)"
+  install_app "$watch_udid" "$watch_app" guru.parso.tonearm.watchkitapp
+
+  xcrun simctl terminate "$watch_udid" guru.parso.tonearm.watchkitapp >/dev/null 2>&1 || true
+  xcrun simctl launch "$watch_udid" guru.parso.tonearm.watchkitapp SEED_WATCH_FIXTURES >/dev/null
+  sleep 8
+  xcrun simctl io "$watch_udid" screenshot "$output_dir/$prefix-home.png" >/dev/null
+  echo "Captured $output_dir/$prefix-home.png"
+
+  xcrun simctl terminate "$watch_udid" guru.parso.tonearm.watchkitapp >/dev/null 2>&1 || true
+  xcrun simctl launch "$watch_udid" guru.parso.tonearm.watchkitapp \
+    SEED_WATCH_FIXTURES WATCH_SCREENSHOT_NOW_PLAYING >/dev/null
+  sleep 8
+  xcrun simctl io "$watch_udid" screenshot "$output_dir/$prefix-player.png" >/dev/null
+  echo "Captured $output_dir/$prefix-player.png"
+  xcrun simctl terminate "$watch_udid" guru.parso.tonearm.watchkitapp >/dev/null 2>&1 || true
+  exit 0
+fi
 
 destinations="$(mktemp)"
 xcodebuild -project Tonearm.xcodeproj -scheme Tonearm -showdestinations \
@@ -80,6 +174,14 @@ pick_destination() {
   printf '%s' "$id"
 }
 
+if [ "$base_mode" = "iphone" ]; then
+  preferred=$'iPhone 18 Pro Max\niPhone 17 Pro Max\niPhone 16 Pro Max\niPhone 17'
+  fallback="iPhone"
+else
+  preferred=$'iPad Pro 13-inch (M5)\niPad Pro 13-inch (M4)\niPad Pro 13-inch'
+  fallback="iPad Pro 13-inch"
+fi
+
 udid=""
 while IFS= read -r name; do
   [ -z "$name" ] && continue
@@ -94,17 +196,11 @@ if [ -z "$udid" ]; then
   cat "$destinations" >&2
   exit 1
 fi
-echo "Using simulator $udid"
+echo "Using simulator $udid ($appearance appearance)"
 
-xcrun simctl boot "$udid" 2>/dev/null || true
-xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1 || true
-xcrun simctl ui "$udid" appearance light 2>/dev/null || true
-xcrun simctl status_bar "$udid" override \
-  --time "9:41" \
-  --batteryState charged \
-  --batteryLevel 100 \
-  --wifiBars 3 \
-  --cellularBars 4 2>/dev/null || true
+boot "$udid"
+xcrun simctl ui "$udid" appearance "$appearance" 2>/dev/null || true
+set_status_bar "$udid"
 
 echo "Building Platterhead for $mode"
 xcodebuild build \
@@ -113,72 +209,48 @@ xcodebuild build \
   -destination "platform=iOS Simulator,id=$udid" \
   -derivedDataPath "$derived_data" \
   CODE_SIGNING_ALLOWED=NO
-
 app="$derived_data/Build/Products/Debug-iphonesimulator/Tonearm.app"
-test -d "$app"
-xcrun simctl uninstall "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
-xcrun simctl install "$udid" "$app"
-
-launch() {
-  local delay="$1"; shift
-  xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
-  xcrun simctl launch "$udid" guru.parso.tonearm "$@" -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
-  sleep "$delay"
-}
-
-capture() {
-  local name="$1"
-  xcrun simctl io "$udid" screenshot "$output_dir/$mode-$name.png" >/dev/null
-  echo "Captured $output_dir/$mode-$name.png"
-}
+install_app "$udid" "$app" guru.parso.tonearm
 
 echo "Seeding deterministic library and listening history"
-launch 3 -resetLibrary -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen
-container="$(xcrun simctl get_app_container "$udid" guru.parso.tonearm data)"
-marker="$container/Documents/PlatterheadScreenshotsSeeded"
-for _ in $(seq 1 180); do
-  [ -f "$marker" ] && break
-  sleep 1
-done
-if [ ! -f "$marker" ]; then
-  echo "Screenshot seed did not finish" >&2
-  exit 1
-fi
+seed_ios "$udid"
 sleep 3
 
-launch 12 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSupporter 1
-capture "listen"
+launch() {
+  capture_ios "$udid" "$prefix" "$1" "${2:-8}" "${@:3}"
+}
 
-launch 12 -PlatterheadScreenshotInitialTab myMusic -PlatterheadScreenshotSupporter 1
-capture "my-music"
-
-launch 12 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query" -PlatterheadScreenshotSupporter 1
-capture "find"
-
-launch 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
-capture "find-creative-commons"
-
-launch 7 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotNowPlaying 1 -PlatterheadScreenshotSupporter 1
-capture "now-playing"
-
-launch 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotResetSupporter 1
-capture "settings"
-
-if [ "$mode" = "iphone" ]; then
-  # StoreKit test configuration is wired into the Debug scheme, so this opens
-  # the real purchase sheet for the one optional contribution.
-  launch 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1 -PlatterheadScreenshotResetSupporter 1
-  capture "support-purchase"
+if [ "$base_mode" = "carplay" ]; then
+  xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
+  xcrun simctl launch "$udid" guru.parso.tonearm \
+    -PlatterheadCarPlayScreenshot 1 -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
+  sleep 6
+  xcrun simctl io "$udid" screenshot "$output_dir/$prefix-carplay-full.png" >/dev/null
+  sips -c 1080 1920 "$output_dir/$prefix-carplay-full.png" \
+    --out "$output_dir/$prefix.png" >/dev/null
+  rm -f "$output_dir/$prefix-carplay-full.png"
+  echo "Captured $output_dir/$prefix.png (1920x1080)"
+else
+  launch "listen" 12 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSupporter 1
+  launch "my-music" 12 -PlatterheadScreenshotInitialTab myMusic -PlatterheadScreenshotSupporter 1 -PlatterheadScreenshotMyMusicSongs 1
+  launch "find" 12 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query" -PlatterheadScreenshotSupporter 1
+  launch "find-creative-commons" 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
+  launch "now-playing" 12 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotStartPlayback 1 -PlatterheadScreenshotNowPlaying 1 -PlatterheadScreenshotSupporter 1
+  launch "settings" 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotResetSupporter 1
+  if [ "$base_mode" = "iphone" ]; then
+    launch "support-purchase" 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1 -PlatterheadScreenshotResetSupporter 1
+  fi
 fi
 
 xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
 
-cat > "$output_dir/$mode-manifest.txt" <<EOF
+cat > "$output_dir/$prefix-manifest.txt" <<EOF
 mode=$mode
+appearance=$appearance
 search=$search_query
 generatedAt=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 EOF
 
 echo
-sips -g pixelWidth -g pixelHeight "$output_dir"/*.png
+sips -g pixelWidth -g pixelHeight "$output_dir"/$prefix-*.png
 echo "Screenshots written to $output_dir"
