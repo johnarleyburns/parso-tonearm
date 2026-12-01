@@ -194,8 +194,9 @@ struct ListenView: View {
             topArtistPlayCount: artists.first?.playCount ?? 0,
             topTrackPlayCount: tracks.first?.playCount ?? 0,
             currentStreakDays: appState.listeningStats.currentStreakDays,
-            languageName: Locale.current.localizedString(forIdentifier: Locale.current.identifier)
-                ?? "English")
+            languageName: Locale.current.localizedString(
+                forIdentifier: Bundle.main.preferredLocalizations.first
+                    ?? Locale.current.identifier) ?? "English")
     }
 
     private func refreshYourListening() async {
