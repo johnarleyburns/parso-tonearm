@@ -90,6 +90,12 @@ struct TonearmApp: App {
                         let rows = AmbientLibraryPolicy.visibleRows(appState.allTracks)
                         if !rows.isEmpty {
                             AudioPlayer.shared.play(tracks: rows, startAt: 0, source: .library)
+                            if !ScreenshotAutomation.nowPlayingRequested {
+                                // Listen's Continue card only exists while the
+                                // queue is paused; Now Playing stays running.
+                                try? await Task.sleep(for: .seconds(2))
+                                AudioPlayer.shared.pausePlayback()
+                            }
                         }
                     }
                     if ScreenshotAutomation.nowPlayingRequested {

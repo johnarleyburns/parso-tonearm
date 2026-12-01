@@ -130,6 +130,9 @@ import Testing
                 "Watch must pick a destination xcodebuild itself reports")
         #expect(script.contains("-PlatterheadScreenshotStartPlayback 1"),
                 "Listen captures a running queue so Continue is visible")
+        let app = try source("Sources/App/TonearmApp.swift")
+        #expect(app.contains("if !ScreenshotAutomation.nowPlayingRequested"),
+                "Listen's capture pauses its queue so the Continue card renders")
         #expect(script.contains("tonearm-screenshots"),
                 "captures belong in the sister directory, outside the repository")
         #expect(script.contains("\"$prefix-*.png\""),
