@@ -92,6 +92,12 @@ per-mode and combined artifact bundles. Review the generated images for
 accidental explicit Jamendo chart titles/artwork before uploading them to App
 Store Connect.
 
+The attempted-purchase capture must never start StoreKit. Like
+`../parso-voxglass`, the app first shows its own `PurchaseConfirmationSheet`
+(price, what it supports, Continue/Cancel); StoreKit's purchase sheet and the
+Apple Account prompt begin only after Continue. Capturing after a direct
+`purchase()` call is what previously produced an Apple sign-in screenshot.
+
 ## Owner actions before submission
 
 1. Confirm the Paid Apps Agreement, tax and banking information are active in
