@@ -144,3 +144,27 @@ Any background or automatic behavior (indexing, downloading a model, syncing, mi
 - Every such state must be inspectable from Settings (or the relevant status screen): what's running, why, and since when — not just a spinner.
 - The user must be able to stop, pause, retry, or undo the action from the same surface that reports it — a "magic" action nothing can interrupt or reverse is not acceptable, even if it usually finishes fine.
 - When adding a new automatic/background feature, design its status surface and its stop/retry control in the same change that adds the feature — not as a follow-up.
+
+
+## App Store submission packet (Guideline 2.1)
+
+Guideline 2.1 “Information Needed” rejections are usually a missing submission packet, not a code failure. Before submitting any build, complete every item below and put the answers in **App Review Information → Notes** (or attach the files):
+
+1. **Physical-device screen recording** on the latest OS. Start at app launch and show the typical user flow. If applicable, include account sign-up/login/deletion, user-generated content/reporting/blocking, and the paid-content/feature flow. A simulator recording is not a substitute for the requested physical-device recording.
+2. **Purpose and target audience**: the problem the app solves and the value it provides.
+3. **Setup and access instructions** for every main feature, including demo credentials, sample files, and any required pairing/import steps.
+4. **External services, tools, and platforms** used for core functionality: data providers, authentication, payments, AI/LLM services, etc.
+5. **Regional differences**, or an explicit confirmation that behavior is consistent in every region.
+6. **Authorization for protected third-party material** if the app uses licensed content or operates in a regulated industry.
+
+Also:
+- Submit every **In-App Purchase** in the same submission as the app. The first IAP must not be left in `READY_TO_SUBMIT`; confirm the IAP item is `READY_FOR_REVIEW` and the product is `WAITING_FOR_REVIEW` after resubmitting.
+- Screenshots must show the app in use (Guideline 2.3.3), not title art, a login page, or a splash screen.
+- Test the exact submitted build on every supported physical device before submitting.
+- Never leave a placeholder such as `[PASTE LINK HERE]` in the Notes field. Replace it with the real link/credentials before resubmitting.
+
+Platterhead specifics:
+- Local/remote music player; no account/login/UGC.
+- External services: archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Yandex.Disk, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex, SMB, and Apple StoreKit. No telemetry, ads, or third-party AI service.
+- Only IAP: optional one-time contribution; it unlocks nothing and only adds a Supporter badge. All features are free.
+- Jamendo licensing is cleared at the account level; retain source license metadata for attribution, never as an eligibility gate.
