@@ -45,7 +45,7 @@ struct PlatterheadWatchApp: App {
                         await WatchFixtureSeeder.seed(repository: repository, audioDirectory: audio)
                         await WatchAppAssembly.shared.model.refresh()
                         if ProcessInfo.processInfo.arguments.contains("WATCH_SCREENSHOT_NOW_PLAYING"),
-                           let tracks = try? repository.tracks(readyOnly: true),
+                           let tracks = try? await repository.tracks(readyOnly: true),
                            !tracks.isEmpty {
                             WatchPlayer.shared.play(tracks: tracks, startAt: 0)
                             WatchPlayer.shared.navigateToNowPlaying()
