@@ -83,7 +83,7 @@ PR; owner/App Store Connect actions are listed separately.
 `scripts/generate-app-store-screenshots.sh` (and the **App Store Screenshots**
 workflow) build a Debug app and capture deterministic iPhone and iPad sets in
 light and dark mode: Listen, My Music (Songs), Find, Creative Commons, Now
-Playing, Settings and a phone-only attempted-contribution sheet. Separate
+Playing, Settings and the attempted-contribution confirmation on both devices. Separate
 watchOS and CarPlay jobs capture both watch screens and a 1920×1080 CarPlay
 surface. Every mode runs on its own macOS runner. Locally the script writes to
 the sister directory `../tonearm-screenshots` (outside this repository). The

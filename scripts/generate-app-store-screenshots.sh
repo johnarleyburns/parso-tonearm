@@ -268,9 +268,8 @@ else
   launch "find-creative-commons" 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
   launch "now-playing" 12 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotStartPlayback 1 -PlatterheadScreenshotNowPlaying 1 -PlatterheadScreenshotSupporter 1
   launch "settings" 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotResetSupporter 1
-  if [ "$base_mode" = "iphone" ]; then
-    launch "support-purchase" 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1 -PlatterheadScreenshotResetSupporter 1
-  fi
+  # Like parso-voxglass, both device families show the app-owned confirmation.
+  launch "support-purchase" 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1 -PlatterheadScreenshotResetSupporter 1
 fi
 
 xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
