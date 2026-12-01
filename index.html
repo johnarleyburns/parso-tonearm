@@ -85,7 +85,7 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="subtitle">Platterhead (bundle id <code>guru.parso.tonearm</code>) &middot; Last updated November 30, 2026</p>
+  <p class="subtitle">Platterhead (bundle id <code>guru.parso.tonearm</code>) &middot; Last updated December 1, 2026</p>
 
   <p class="lede">Platterhead collects nothing. There is no Platterhead server, no account, no analytics, and no advertising of any kind.</p>
 
@@ -123,13 +123,29 @@
     <li><strong>Apple's Speech framework</strong> — only when you start CarPlay voice search,
     and only with an on-device recognition model. The microphone audio and transcript stay on
     your iPhone; Platterhead never stores them and never sends them to Apple.</li>
-    <li><strong>Any remote library provider you explicitly connect</strong>: Dropbox, Google
-    Drive, OneDrive, pCloud, Subsonic/Navidrome, WebDAV, Jellyfin, Plex, or an SMB share. Each
-    connection is made directly between your device and that provider — Platterhead is never an
-    intermediary, and your files are never routed through, or stored on, any Platterhead server.
-    OAuth-based providers (Dropbox, Google Drive, OneDrive, pCloud) use the standard OAuth
-    sign-in flow for that provider; Platterhead only ever requests read-only access.</li>
+    <li><strong>Any optional remote library you explicitly connect</strong> — see the full list
+    below. Each connection is made directly between your device and that provider; Platterhead is
+    never an intermediary, and your files are never routed through, or stored on, any Platterhead
+    server.</li>
   </ul>
+
+  <h2>Optional remote libraries</h2>
+  <p>Platterhead is fully usable without any remote library. If you choose to connect one, these
+  are the supported providers:</p>
+  <ul>
+    <li><strong>archive.org</strong> — public items, lists and collections, or private lists with
+    your archive.org username and password.</li>
+    <li><strong>Jamendo</strong> — the built-in Creative Commons mood-starter library and any
+    Jamendo genre library you add. No account or credentials required.</li>
+    <li><strong>Dropbox, Google Drive, OneDrive, pCloud, Box and Yandex.Disk</strong> — OAuth file
+    providers. Each uses that provider's standard OAuth sign-in flow, and Platterhead requests
+    read-only access. The resulting tokens are stored only in Keychain.</li>
+    <li><strong>Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB</strong> — your own
+    servers. You enter the server address and credentials directly; they are stored only in
+    Keychain.</li>
+  </ul>
+  <p>Each connection is made directly between your device and the provider you chose. Platterhead
+  never routes your files through, or stores them on, a Platterhead server.</p>
 
   <h2>No ads, no analytics, no tracking</h2>
   <p>Platterhead contains no advertising SDKs, no analytics SDKs, and no tracking of any kind —
