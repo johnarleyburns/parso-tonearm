@@ -180,7 +180,7 @@ hardware (MIDI), preparation and gig crates (the full `ProCapability` set, Appen
   `ProStore`/`ProEntitlement`/`ProPaywallView` (retired since M0, never wired to any touchpoint) is
   left in place untouched; it was already dead code before this round.
 - The only purchase left is **"Contribute to Development"** — a new StoreKit 2 **consumable**,
-  product id `guru.parso.tonearm.support.dev`, $9.99, purely optional and one-time. It never unlocks
+  product id `guru.parso.tonearm.support.dev`, $19.99, purely optional and one-time. It never unlocks
   anything. A new `SupportDevelopmentStore` (`Sources/Pro/SupportDevelopmentStore.swift`, the only other
   file besides `ProPaywallView` allowed to `import StoreKit` per the CI boundary guard) handles the
   purchase and persists a permanent `isSupporter` flag in `UserDefaults` (never reset). The purchase

@@ -53,10 +53,11 @@ Testers should install the exact build named in the issue's **TestFlight
 availability** comment, run its checklist, then record device, OS, build, and
 pass/fail on the issue. Only the human owner closes issues.
 
-## Roadmap
+## CarPlay
 
-- **CarPlay** — *planned, pending Apple's entitlement approval.* It is deliberately absent
-  from this list until it is real.
+CarPlay is included. The app ID has the CarPlay Playable Content capability enabled and the
+archive ships the `com.apple.developer.carplay-audio` entitlement. CarPlay is optional; the
+core player works without it.
 
 ## Remote library connectors
 
@@ -113,12 +114,19 @@ xcconfig variable the way the other three providers' client IDs are.
 Each provider's app-review form asks for a **Privacy Policy URL**:
 <https://johnarleyburns.github.io/parso-tonearm/> (published from this repo's `gh-pages` branch).
 
-**Before release:** each cloud-drive OAuth app (Dropbox, Google Drive, OneDrive, pCloud, Box,
-Yandex.Disk) starts
-in that provider's own "development"/"testing" tier, where only accounts the owner explicitly
-allowlists in that provider's developer console can sign in — everyone else is blocked. Each
-provider must be submitted for and pass that provider's production/verification app review
-before real users can connect that provider, independent of shipping the app itself.
+**OAuth production approval status (2026-12-01):** Platterhead is awaiting production
+approval for **Dropbox, Google Drive, OneDrive, pCloud, Box and Yandex.Disk**. Each cloud-drive
+OAuth app starts in that provider's development/testing tier, where only accounts explicitly
+allowlisted in the provider's developer console can sign in. This does not affect local files,
+archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex or SMB. The app remains
+fully usable without any cloud-drive connection, and the App Review notes disclose this status.
+See [`docs/app-store-submission-manual.md`](docs/app-store-submission-manual.md) for the
+per-provider pre-launch approval path.
+
+All remote-library providers are optional. The complete list is archive.org, Jamendo genre
+libraries, Dropbox, Google Drive, OneDrive, pCloud, Box, Yandex.Disk, Subsonic/Navidrome,
+WebDAV, Jellyfin, Emby, Plex and SMB. The same list is published in the privacy policy as
+optional remote libraries.
 
 Integration tests use a local fake server instead of real provider credentials:
 
