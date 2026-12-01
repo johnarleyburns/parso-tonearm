@@ -156,7 +156,7 @@ public actor BoundedIndexWorker: IndexJobExecuting {
             } catch {
                 if let fallback = await readLocalViaAssetReader(
                     asset: asset, startSeconds: startSeconds, windowSeconds: windowSeconds) {
-                    pcm = fallback.audio.channels.first ?? []
+                    pcm = fallback.audio.channels.first.map(Array.init) ?? []
                     sampleRate = fallback.audio.sampleRate
                     recordAssetState(
                         assetId: selectedAssetId, revision: job.assetRevision ?? 1,
@@ -179,7 +179,7 @@ public actor BoundedIndexWorker: IndexJobExecuting {
             } catch {
                 if let fallback = await readLocalViaAssetReader(
                     asset: asset, startSeconds: startSeconds, windowSeconds: windowSeconds) {
-                    pcm = fallback.audio.channels.first ?? []
+                    pcm = fallback.audio.channels.first.map(Array.init) ?? []
                     sampleRate = fallback.audio.sampleRate
                     recordAssetState(
                         assetId: selectedAssetId, revision: job.assetRevision ?? 1,
