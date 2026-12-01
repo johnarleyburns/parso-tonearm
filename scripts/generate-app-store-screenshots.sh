@@ -231,7 +231,7 @@ if [ "$base_mode" = "carplay" ]; then
   rm -f "$output_dir/$prefix-carplay-full.png"
   echo "Captured $output_dir/$prefix.png (1920x1080)"
 else
-  launch "listen" 12 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSupporter 1
+  launch "listen" 12 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotStartPlayback 1 -PlatterheadScreenshotSupporter 1
   launch "my-music" 12 -PlatterheadScreenshotInitialTab myMusic -PlatterheadScreenshotSupporter 1 -PlatterheadScreenshotMyMusicSongs 1
   launch "find" 12 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query" -PlatterheadScreenshotSupporter 1
   launch "find-creative-commons" 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
