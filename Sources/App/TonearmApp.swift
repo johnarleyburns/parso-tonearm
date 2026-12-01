@@ -87,12 +87,21 @@ struct TonearmApp: App {
                         appState.tab = .find
                     }
                     if ScreenshotAutomation.startPlaybackRequested {
-                        let rows = AmbientLibraryPolicy.visibleRows(appState.allTracks)
-                        if !rows.isEmpty {
-                            AudioPlayer.shared.play(tracks: rows, startAt: 0, source: .library)
-                            if !ScreenshotAutomation.nowPlayingRequested {
-                                // Listen's Continue card only exists while the
-                                // queue is paused; Now Playing stays running.
+                        if ScreenshotAutomation.nowPlayingRequested,
+                           let ambient = BuiltInContentProvider.tracks.first(
+                            where: { $0.channelId == "ambient-ocean" }) {
+                            // A remote Jamendo row can still be resolving when
+                            // the capture fires, leaving Now Playing at 0:00.
+                            // A bundled CC0 track guarantees real progress and
+                            // cached audio while the rest of the set stays a
+                            // live Jamendo library.
+                            AudioPlayer.shared.playAmbient(channelId: ambient.channelId)
+                        } else {
+                            let rows = AmbientLibraryPolicy.visibleRows(appState.allTracks)
+                            if !rows.isEmpty {
+                                AudioPlayer.shared.play(tracks: rows, startAt: 0, source: .library)
+                                // Listen's Continue card only exists while
+                                // the queue is paused.
                                 try? await Task.sleep(for: .seconds(2))
                                 AudioPlayer.shared.pausePlayback()
                             }

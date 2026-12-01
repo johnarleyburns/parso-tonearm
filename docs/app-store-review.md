@@ -97,6 +97,9 @@ The attempted-purchase capture must never start StoreKit. Like
 (price, what it supports, Continue/Cancel); StoreKit's purchase sheet and the
 Apple Account prompt begin only after Continue. Capturing after a direct
 `purchase()` call is what previously produced an Apple sign-in screenshot.
+The Now Playing capture plays the bundled CC0 ocean loop so its timer and
+progress are genuinely moving even when a live Jamendo stream is still
+resolving; every other screen keeps the live Creative Commons chart content.
 
 ## Owner actions before submission
 

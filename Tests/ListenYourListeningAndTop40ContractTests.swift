@@ -131,14 +131,21 @@ import Testing
         #expect(script.contains("-PlatterheadScreenshotStartPlayback 1"),
                 "Listen captures a running queue so Continue is visible")
         let app = try source("Sources/App/TonearmApp.swift")
-        #expect(app.contains("if !ScreenshotAutomation.nowPlayingRequested"),
+        #expect(app.contains("AudioPlayer.shared.pausePlayback()"),
                 "Listen's capture pauses its queue so the Continue card renders")
+        #expect(app.contains("playAmbient(channelId: ambient.channelId)"),
+                "Now Playing must capture a genuinely playing bundled track")
+        let myMusic = try source("Sources/Features/MyMusic/MyMusicView.swift")
+        #expect(myMusic.contains("ScrollViewReader"),
+                "the scope bar must reveal a programmatically selected scope")
+        #expect(myMusic.contains("proxy.scrollTo(scope, anchor: .center)"))
+        #expect(myMusic.contains("proxy.scrollTo(newScope, anchor: .center)"))
         #expect(script.contains("tonearm-screenshots"),
                 "captures belong in the sister directory, outside the repository")
         #expect(script.contains("\"$prefix-*.png\""),
                 "each mode clears only its own previous captures")
         #expect(script.contains("support-purchase"),
-                "the phone set needs an attempted-purchase screenshot")
+                "both device sets need an attempted-purchase screenshot")
         #expect(script.contains("-PlatterheadScreenshotSupporter 1"))
         #expect(script.contains("-PlatterheadScreenshotResetSupporter 1"))
         #expect(script.contains("-PlatterheadScreenshotSkipQueueRestore 1"))
