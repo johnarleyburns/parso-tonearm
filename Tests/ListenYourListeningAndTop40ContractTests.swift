@@ -57,7 +57,7 @@ import Testing
         #expect(generator.contains("supportsLocale"))
 
         let composer = try source("Sources/Domain/YourListeningSummary.swift")
-        #expect(composer.contains("Libraries button above"))
+        #expect(composer.contains("Add your own music with Libraries above"))
         #expect(composer.contains("Creative Commons Top 40 below"))
         #expect(composer.contains("at most 18 words"))
         #expect(composer.contains("at most 14 words"))
