@@ -209,6 +209,8 @@ struct ListenView: View {
             context.topArtists.joined(separator: "|"),
             context.topTracks.joined(separator: "|"),
             "\(context.hasLibrary)",
+            "\(context.currentStreakDays)",
+            context.languageName,
         ].joined(separator: "::")
         guard signature != lastYourListeningSignature || yourListeningText == nil else { return }
 
