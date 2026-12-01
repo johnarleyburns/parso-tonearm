@@ -324,24 +324,36 @@ struct MyMusicView: View {
     /// scope list is past where `UISegmentedControl` fits comfortably at
     /// phone width without shrinking or truncating text.
     private var scopePicker: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(Scope.allCases) { candidate in
-                    let selected = candidate == scope
-                    Button { scope = candidate } label: {
-                        Text(candidate.title)
-                            .font(Typography.callout)
-                            .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 8)
-                            .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
-                                        in: Capsule())
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(Scope.allCases) { candidate in
+                        let selected = candidate == scope
+                        Button { scope = candidate } label: {
+                            Text(candidate.title)
+                                .font(Typography.callout)
+                                .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 8)
+                                .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
+                                            in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .id(candidate)
+                        .accessibilityIdentifier("mymusic.scope.\(candidate.rawValue.lowercased().replacingOccurrences(of: " ", with: ""))")
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("mymusic.scope.\(candidate.rawValue.lowercased().replacingOccurrences(of: " ", with: ""))")
+                }
+                .padding(.horizontal, 16)
+            }
+            // A programmatic route (deep link, screenshot, or reopening My
+            // Music on a saved scope) must bring its chip into view; the
+            // horizontal bar otherwise stays pinned to Playlists.
+            .onAppear { proxy.scrollTo(scope, anchor: .center) }
+            .onChange(of: scope) { _, newScope in
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    proxy.scrollTo(newScope, anchor: .center)
                 }
             }
-            .padding(.horizontal, 16)
         }
         .padding(.top, 8)
         .padding(.bottom, 4)
