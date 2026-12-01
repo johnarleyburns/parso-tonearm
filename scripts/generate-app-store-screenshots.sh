@@ -115,12 +115,43 @@ capture_ios() {
 }
 
 if [ "$base_mode" = "watch" ]; then
-  watch_udid="$(xcrun simctl list devices available \
-    | grep 'Apple Watch' \
-    | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/' \
-    | head -1)"
+  # Select from what xcodebuild itself can target. `simctl list` can show
+  # watch devices from a runtime this Xcode has no destination for (the real
+  # watch-light failure), which then fails the build with "Unable to find a
+  # device matching the provided destination specifier".
+  watch_destinations="$(mktemp)"
+  xcodebuild -project Tonearm.xcodeproj -scheme TonearmWatch -showdestinations \
+    > "$watch_destinations" 2> "$watch_destinations.err" || {
+      cat "$watch_destinations.err" >&2
+      exit 1
+    }
+  pick_watch_destination() {
+    local needle="$1" matches id
+    matches="$(grep "platform:watchOS Simulator" "$watch_destinations" \
+      | grep "name:$needle" \
+      | grep 'arch:arm64' || true)"
+    if [ -z "$matches" ]; then
+      matches="$(grep "platform:watchOS Simulator" "$watch_destinations" \
+        | grep "name:$needle" || true)"
+    fi
+    id="$(printf '%s\n' "$matches" \
+      | sort -t: -k5,5V \
+      | tail -1 \
+      | sed -E 's/.*id:([0-9A-F-]+).*/\1/' || true)"
+    printf '%s' "$id"
+  }
+  watch_udid=""
+  while IFS= read -r name; do
+    [ -z "$name" ] && continue
+    watch_udid="$(pick_watch_destination "$name")"
+    [ -n "$watch_udid" ] && break
+  done <<< $'Apple Watch Series 12 (46mm)\nApple Watch Series 11 (46mm)\nApple Watch Series 10 (46mm)'
   if [ -z "$watch_udid" ]; then
-    echo "No Apple Watch simulator available." >&2
+    watch_udid="$(pick_watch_destination "Apple Watch")"
+  fi
+  if [ -z "$watch_udid" ]; then
+    echo "No Apple Watch simulator available. Available destinations:" >&2
+    cat "$watch_destinations" >&2
     exit 1
   fi
   echo "Using watch simulator $watch_udid ($appearance appearance)"

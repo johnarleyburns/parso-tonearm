@@ -126,6 +126,10 @@ import Testing
         #expect(script.contains("watch-light"))
         #expect(script.contains("carplay-dark"))
         #expect(script.contains("simctl ui \"$udid\" appearance"))
+        #expect(script.contains("-scheme TonearmWatch -showdestinations"),
+                "Watch must pick a destination xcodebuild itself reports")
+        #expect(script.contains("-PlatterheadScreenshotStartPlayback 1"),
+                "Listen captures a running queue so Continue is visible")
         #expect(script.contains("tonearm-screenshots"),
                 "captures belong in the sister directory, outside the repository")
         #expect(script.contains("\"$prefix-*.png\""),
