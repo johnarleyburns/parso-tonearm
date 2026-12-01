@@ -149,10 +149,10 @@ sleep 3
 launch 12 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSupporter 1
 capture "listen"
 
-launch 6 -PlatterheadScreenshotInitialTab myMusic -PlatterheadScreenshotSupporter 1
+launch 12 -PlatterheadScreenshotInitialTab myMusic -PlatterheadScreenshotSupporter 1
 capture "my-music"
 
-launch 6 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query" -PlatterheadScreenshotSupporter 1
+launch 12 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query" -PlatterheadScreenshotSupporter 1
 capture "find"
 
 launch 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
@@ -161,13 +161,13 @@ capture "find-creative-commons"
 launch 7 -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotNowPlaying 1 -PlatterheadScreenshotSupporter 1
 capture "now-playing"
 
-launch 6 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotResetSupporter 1
+launch 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotResetSupporter 1
 capture "settings"
 
 if [ "$mode" = "iphone" ]; then
   # StoreKit test configuration is wired into the Debug scheme, so this opens
   # the real purchase sheet for the one optional contribution.
-  launch 8 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1 -PlatterheadScreenshotResetSupporter 1
+  launch 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1 -PlatterheadScreenshotResetSupporter 1
   capture "support-purchase"
 fi
 
