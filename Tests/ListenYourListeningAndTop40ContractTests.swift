@@ -41,16 +41,35 @@ import Testing
     @Test func testWeeklySummaryUsesAppleFoundationModelsWithFallback() throws {
         let generator = try source("Sources/Features/Listen/YourListeningGenerator.swift")
         #expect(generator.contains("import FoundationModels"))
-        #expect(generator.contains("SystemLanguageModel.default.availability"))
+        #expect(generator.contains("SystemLanguageModel.default"))
+        #expect(generator.contains("model.availability"))
         #expect(generator.contains("LanguageModelSession"))
         #expect(generator.contains("YourListeningSummaryComposer.fallback"))
+        #expect(generator.contains("@Generable"))
+        #expect(generator.contains("@Guide"))
+        #expect(generator.contains("generating: ListeningBlurb.self"))
+        #expect(generator.contains("GenerationOptions"))
+        #expect(generator.contains("maximumResponseTokens"))
+        #expect(generator.contains("contextSize"))
+        #expect(generator.contains("tokenCount"))
+        #expect(generator.contains("YourListeningPromptBudget.fits"))
+        #expect(generator.contains("contextSizeExceeded"))
+        #expect(generator.contains("supportsLocale"))
 
         let composer = try source("Sources/Domain/YourListeningSummary.swift")
-        #expect(composer.contains("Libraries button above"))
+        #expect(composer.contains("Add your own music with Libraries above"))
         #expect(composer.contains("Creative Commons Top 40 below"))
-        #expect(composer.contains("at most four short sentences"))
+        #expect(composer.contains("at most 18 words"))
+        #expect(composer.contains("at most 14 words"))
+        #expect(composer.contains("Only the leading artist and track"))
         let appState = try source("Sources/App/AppState.swift")
         #expect(appState.contains("weeklyListening = derived.1"))
+
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        #expect(listen.contains("topArtistPlayCount:"))
+        #expect(listen.contains("topTrackPlayCount:"))
+        #expect(listen.contains("currentStreakDays:"))
+        #expect(listen.contains("languageName:"))
     }
 
     @Test func testCreativeCommonsTop40IsBelowStatsAndDailyCached() throws {
