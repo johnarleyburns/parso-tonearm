@@ -61,9 +61,16 @@ extension AudioPlayer {
 
     func loadBuiltInAsset(_ asset: Asset, row: TrackRow, autoplay: Bool) {
         guard let relPath = asset.relPath else { return }
-        let name = (relPath as NSString).deletingPathExtension
-        let ext = (relPath as NSString).pathExtension
-        guard let url = Bundle.main.url(forResource: name, withExtension: ext) else { return }
+        // A persisted `.builtIn` asset stores the channel id (`ambient-ocean`)
+        // in `relPath`; a synthesized row stores the resource filename
+        // (`ambient-ocean.wav`). Resolve both through the same provider the
+        // rest of the app uses instead of asking Bundle for an empty extension.
+        let stem = (relPath as NSString).deletingPathExtension
+        let url = BuiltInContentProvider.bundledAudioURL(forChannelId: stem)
+            ?? BuiltInContentProvider.bundledAudioURL(forChannelId: relPath)
+            ?? Bundle.main.url(
+                forResource: stem, withExtension: (relPath as NSString).pathExtension)
+        guard let url else { return }
 
         let item = AVPlayerItem(url: url)
         item.preferredForwardBufferDuration = 120
