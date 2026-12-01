@@ -8,14 +8,12 @@ import TonearmCore
 /// script crops like `parso-voxglass` does.
 struct CarPlayScreenshotView: View {
     @EnvironmentObject private var appState: AppState
-    @Environment(\.colorScheme) private var colorScheme
 
-    private var dark: Bool { colorScheme == .dark }
-    private var background: Color { dark ? Color(white: 0.055) : Color(white: 0.95) }
-    private var surface: Color { dark ? Color(white: 0.12) : .white }
-    private var ink: Color { dark ? .white : .black }
-    private var secondary: Color { dark ? Color(white: 0.68) : Color(white: 0.35) }
-    private var accent = Color(red: 0.72, green: 0.50, blue: 0.20)
+    private var background: Color { Palette.background }
+    private var surface: Color { Palette.surface }
+    private var ink: Color { Palette.ink }
+    private var secondary: Color { Palette.inkSecondary }
+    private var accent: Color { Palette.accent }
 
     private var rows: [TrackRow] {
         let visible = AmbientLibraryPolicy.visibleRows(appState.allTracks)
@@ -26,7 +24,7 @@ struct CarPlayScreenshotView: View {
         GeometryReader { proxy in
             let scale = min(proxy.size.width / 1920, proxy.size.height / 1080, 0.5)
             ZStack {
-                Color.black.ignoresSafeArea()
+                Palette.background.ignoresSafeArea()
                 HStack(spacing: 0) {
                     sidebar
                     Rectangle().fill(ink.opacity(0.12)).frame(width: 1)
@@ -46,16 +44,16 @@ struct CarPlayScreenshotView: View {
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 22) {
             Text("Platterhead")
-                .font(.system(size: 34, weight: .heavy))
+                .font(Typography.titleStrong)
                 .foregroundStyle(ink)
                 .padding(.bottom, 20)
             ForEach(Array(tabs.enumerated()), id: \.offset) { _, tab in
                 HStack(spacing: 16) {
                     Image(systemName: tab.1)
-                        .font(.system(size: 28, weight: .semibold))
+                        .font(Typography.title)
                         .frame(width: 34)
                     Text(tab.0)
-                        .font(.system(size: 27, weight: tab.0 == "Listen" ? .bold : .regular))
+                        .font(tab.0 == "Listen" ? Typography.headline : Typography.body)
                     Spacer()
                 }
                 .foregroundStyle(tab.0 == "Listen" ? accent : secondary)
@@ -70,7 +68,7 @@ struct CarPlayScreenshotView: View {
                 Image(systemName: "wifi")
                 Text(verbatim: "9:41")
             }
-            .font(.system(size: 20, weight: .semibold))
+            .font(Typography.captionStrong)
             .foregroundStyle(secondary)
         }
         .padding(.horizontal, 38)
@@ -83,22 +81,22 @@ struct CarPlayScreenshotView: View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Listen")
-                        .font(.system(size: 54, weight: .heavy))
+                        .font(Typography.display)
                         .foregroundStyle(ink)
                     Text("Recently played · Creative Commons")
-                        .font(.system(size: 23))
+                        .font(Typography.callout)
                         .foregroundStyle(secondary)
                 }
                 Spacer()
                 Image(systemName: "magnifyingglass")
-                    .font(.system(size: 30, weight: .semibold))
+                    .font(Typography.title)
                     .foregroundStyle(secondary)
             }
             .padding(.bottom, 6)
 
             if rows.isEmpty {
                 Text("Your library will appear here.")
-                    .font(.system(size: 28))
+                    .font(Typography.title)
                     .foregroundStyle(secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -113,18 +111,18 @@ struct CarPlayScreenshotView: View {
                                 .frame(width: 74, height: 74)
                             VStack(alignment: .leading, spacing: 5) {
                                 Text(row.track.title)
-                                    .font(.system(size: 25, weight: .semibold))
+                                    .font(Typography.headline)
                                     .foregroundStyle(ink)
                                     .lineLimit(1)
                                 Text(TrackArtistDisplayPolicy.artistName(for: row)
                                      ?? String(localized: "Unknown Artist"))
-                                    .font(.system(size: 19))
+                                    .font(Typography.callout)
                                     .foregroundStyle(secondary)
                                     .lineLimit(1)
                             }
                             Spacer()
                             Image(systemName: "ellipsis")
-                                .font(.system(size: 24, weight: .semibold))
+                                .font(Typography.title)
                                 .foregroundStyle(secondary)
                         }
                         .padding(.horizontal, 16)

@@ -54540,6 +54540,17 @@
         "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sua biblioteca aparecerá aqui." } },
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "你的媒体库将显示在这里。" } }
       }
+    },
+    "Support" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Unterstützen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Support" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Apoyo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Soutien" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サポート" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Apoio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "支持" } }
+      }
     }
   },
   "version" : "1.0"
