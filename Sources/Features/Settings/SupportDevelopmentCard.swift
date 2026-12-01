@@ -56,11 +56,19 @@ struct SupportDevelopmentCard: View {
         .sheet(isPresented: $showPurchaseConfirmation) {
             PurchaseConfirmationSheet(
                 isPurchasing: store.purchasing,
-                displayPrice: store.displayPrice
+                displayPrice: confirmationPrice
             ) {
                 await purchase()
             }
         }
+    }
+
+    /// The local StoreKit configuration supplies the real product price. If
+    /// the product cannot load at all (offline capture), show the configured
+    /// price instead of the store's em-dash placeholder.
+    private var confirmationPrice: String {
+        let price = store.displayPrice
+        return price == "—" ? "$9.99" : price
     }
 
     private var titleKey: LocalizedStringKey {
