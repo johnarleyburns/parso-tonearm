@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import TonearmCore
 
@@ -17,6 +18,20 @@ import Testing
             let url = BuiltInContentProvider.bundledAudioURL(forChannelId: ambient.channelId)
             #expect(url != nil, "Missing bundled audio for \(ambient.channelId)")
         }
+    }
+
+    /// Persisted `.builtIn` assets carry the channel id in `relPath`, while
+    /// synthesized rows carry the filename. Playback must resolve both through
+    /// `BuiltInContentProvider`, not a Bundle lookup that assumes an extension.
+    @Test func testBuiltInAssetPlaybackUsesTheBundledAudioResolver() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let source = try String(
+            contentsOf: root.appendingPathComponent("Sources/Audio/AudioPlayer+Ambient.swift"),
+            encoding: .utf8)
+        #expect(source.contains("BuiltInContentProvider.bundledAudioURL(forChannelId: stem)"))
+        #expect(source.contains("BuiltInContentProvider.bundledAudioURL(forChannelId: relPath)"))
     }
 
     @Test func testBundledVideoExists() {
