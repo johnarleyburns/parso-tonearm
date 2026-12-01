@@ -182,17 +182,20 @@ struct ListenView: View {
 
     private var yourListeningContext: YourListeningContext {
         let weekly = appState.weeklyListening
+        let artists = weekly.topArtists.filter { !ambientArtistNames.contains($0.name) }
+        let tracks = weekly.topTracks.filter { !AmbientLibraryPolicy.isAmbient($0.row) }
         return YourListeningContext(
             playCount: weekly.playCount,
             listeningTime: weekly.listeningTime,
             activeDays: weekly.activeDays,
-            topArtists: weekly.topArtists
-                .filter { !ambientArtistNames.contains($0.name) }
-                .map(\.name),
-            topTracks: weekly.topTracks
-                .filter { !AmbientLibraryPolicy.isAmbient($0.row) }
-                .map { $0.row.track.title },
-            hasLibrary: !AmbientLibraryPolicy.visibleRows(appState.allTracks).isEmpty)
+            topArtists: artists.map(\.name),
+            topTracks: tracks.map { $0.row.track.title },
+            hasLibrary: !AmbientLibraryPolicy.visibleRows(appState.allTracks).isEmpty,
+            topArtistPlayCount: artists.first?.playCount ?? 0,
+            topTrackPlayCount: tracks.first?.playCount ?? 0,
+            currentStreakDays: appState.listeningStats.currentStreakDays,
+            languageName: Locale.current.localizedString(forIdentifier: Locale.current.identifier)
+                ?? "English")
     }
 
     private func refreshYourListening() async {
