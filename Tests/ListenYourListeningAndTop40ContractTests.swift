@@ -133,7 +133,7 @@ import Testing
         let app = try source("Sources/App/TonearmApp.swift")
         #expect(app.contains("AudioPlayer.shared.pausePlayback()"),
                 "Listen's capture pauses its queue so the Continue card renders")
-        #expect(app.contains("playAmbient(channelId: ambient.channelId)"),
+        #expect(app.contains("tracks: [bundled] + visible, startAt: 0"),
                 "Now Playing must capture a genuinely playing bundled track")
         let myMusic = try source("Sources/Features/MyMusic/MyMusicView.swift")
         #expect(myMusic.contains("ScrollViewReader"),

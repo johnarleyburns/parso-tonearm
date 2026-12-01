@@ -87,24 +87,23 @@ struct TonearmApp: App {
                         appState.tab = .find
                     }
                     if ScreenshotAutomation.startPlaybackRequested {
+                        let visible = AmbientLibraryPolicy.visibleRows(appState.allTracks)
                         if ScreenshotAutomation.nowPlayingRequested,
-                           let ambient = BuiltInContentProvider.tracks.first(
-                            where: { $0.channelId == "ambient-ocean" }) {
+                           let bundled = appState.allTracks.first(
+                               where: { $0.asset?.kind == .builtIn }) {
                             // A remote Jamendo row can still be resolving when
                             // the capture fires, leaving Now Playing at 0:00.
-                            // A bundled CC0 track guarantees real progress and
-                            // cached audio while the rest of the set stays a
-                            // live Jamendo library.
-                            AudioPlayer.shared.playAmbient(channelId: ambient.channelId)
-                        } else {
-                            let rows = AmbientLibraryPolicy.visibleRows(appState.allTracks)
-                            if !rows.isEmpty {
-                                AudioPlayer.shared.play(tracks: rows, startAt: 0, source: .library)
-                                // Listen's Continue card only exists while
-                                // the queue is paused.
-                                try? await Task.sleep(for: .seconds(2))
-                                AudioPlayer.shared.pausePlayback()
-                            }
+                            // A bundled CC0 track supplies real elapsed time,
+                            // duration and cached state; the rest of the queue
+                            // keeps the live Jamendo content.
+                            AudioPlayer.shared.play(
+                                tracks: [bundled] + visible, startAt: 0, source: .library)
+                        } else if !visible.isEmpty {
+                            AudioPlayer.shared.play(tracks: visible, startAt: 0, source: .library)
+                            // Listen's Continue card only exists while the
+                            // queue is paused.
+                            try? await Task.sleep(for: .seconds(2))
+                            AudioPlayer.shared.pausePlayback()
                         }
                     }
                     if ScreenshotAutomation.nowPlayingRequested {
