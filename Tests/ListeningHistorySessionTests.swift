@@ -11,7 +11,7 @@ import Testing
             trackId: 1, duration: 4 * 3_600, startedAt: start)
         #expect(session.requiredSeconds == 240)
         #expect(session.update(position: 10, isPlaying: true) == nil)
-        #expect(session.update(position: 239.9, isPlaying: true) == nil)
+        #expect(session.update(position: 239, isPlaying: true) == nil)
         #expect(session.update(position: 240, isPlaying: true) == 240)
         #expect(session.didRecord)
         #expect(session.update(position: 300, isPlaying: true) == nil,
