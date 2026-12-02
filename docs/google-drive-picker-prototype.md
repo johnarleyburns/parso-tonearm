@@ -8,22 +8,23 @@ keeps folder browsing.
 
 ## Google Cloud setup
 
-Use the same OAuth client ID and reversed-client-ID redirect as the existing
-Google Drive connector, unless you are testing in a disposable project.
+Use a separate OAuth client from the existing Google Drive connector. The app
+reads it from `TONEARM_GOOGLE_DRIVE_PICKER_CLIENT_ID`; the old
+`TONEARM_GOOGLE_DRIVE_CLIENT_ID` remains untouched for the readonly connector.
 
 1. Enable the **Google Drive API** and **Google Picker API**
    (`picker.googleapis.com`) in the project.
-2. In **Google Auth Platform → Data Access**, add:
+2. In **Google Auth Platform → Data Access**, add only:
 
    `https://www.googleapis.com/auth/drive.file`
 
-   Keep `drive.readonly` only if the existing Google Drive connector must keep
-   working in the same build. A production app that offers only the Picker
-   connector should remove `drive.readonly`; otherwise the project still has a
-   restricted scope and is still subject to restricted-scope review/CASA.
+   Do not add `drive.readonly` to this project. That is the point of the
+   prototype: verify the Picker flow on a project with no restricted scope.
 3. Confirm the OAuth client is the iOS client with bundle ID
-   `guru.parso.tonearm`. The redirect is the existing reversed-client-ID scheme.
-4. Add test users while the consent screen is in **Testing**.
+   `guru.parso.tonearm` and the Apple Team ID `3264Y8YUGV`.
+4. The reversed redirect scheme is
+   `com.googleusercontent.apps.723924666588-gnff0cec7i2vkqr01jheppjhi2mmkbnl`.
+5. Add test users while the consent screen is in **Testing**.
 
 The app requests `access_type=offline`, `prompt=consent`,
 `trigger_onepick=true`, `allow_multiple=true`, and audio MIME filtering.
@@ -50,10 +51,10 @@ Drive API. It does not list folders.
   `ASWebAuthenticationSession`. Some integrations report that `trigger_onepick`
   needs a Web-application OAuth client with an HTTPS redirect. Validate the
   actual redirect on a physical device before relying on it.
-- Because the existing Google Drive connector remains in the same build, the
-  app still requests `drive.readonly` when that connector is used. The Picker
-  prototype alone removes the restricted-scope/CASA requirement; the combined
-  app does not.
+- The existing Google Drive connector remains in the same build and still uses
+  the old client ID plus `drive.readonly`. The Picker connector uses the new
+  client ID and requests only `drive.file`. For this test, choose the Picker
+  connector; the old readonly connector is untouched.
 
 ## Test checklist
 

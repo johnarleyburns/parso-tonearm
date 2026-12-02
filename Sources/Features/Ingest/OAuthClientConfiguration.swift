@@ -11,6 +11,11 @@ enum OAuthClientConfiguration {
     /// ever re-created, update both this constant and project.yml's literal together.
     private static let googleDriveReversedClientID = "com.googleusercontent.apps.335073009979-oqjttmqu57crphg658tfjps7mq189t8f"
 
+    /// Prototype-only Picker client (`drive.file`). This is a separate Google
+    /// Cloud project/client from the existing readonly Google Drive connector,
+    /// so it must keep its own client ID and reversed callback scheme.
+    private static let googleDrivePickerReversedClientID = "com.googleusercontent.apps.723924666588-gnff0cec7i2vkqr01jheppjhi2mmkbnl"
+
     /// Compiled in as real Swift string literals (`GeneratedOAuthCredentials`, written by
     /// scripts/generate-project.sh from Config/Secrets.xcconfig on every `make project`), not
     /// read from Info.plist. Four separate fix attempts at threading these through Info.plist's
@@ -65,9 +70,11 @@ enum OAuthClientConfiguration {
     /// folder-wide access; the Picker returns `picked_file_ids` and the app can
     /// only read those files.
     static func googleDrivePickerConfig() throws -> OAuthProviderConfig {
-        let clientID = clientID(for: .googleDrive)
+        let clientID = GeneratedOAuthCredentials.googleDrivePickerClientID
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !clientID.isEmpty else {
+        guard !clientID.isEmpty,
+              let redirectURI = URL(string: "\(googleDrivePickerReversedClientID):/oauth2redirect")
+        else {
             throw OAuthError.invalidClientConfiguration(SourceKind.googleDrivePicker.rawValue)
         }
         return OAuthProviderConfig(
@@ -75,7 +82,7 @@ enum OAuthClientConfiguration {
             clientID: clientID,
             authorizationEndpoint: URL(string: "https://accounts.google.com/o/oauth2/v2/auth")!,
             tokenEndpoint: URL(string: "https://oauth2.googleapis.com/token")!,
-            redirectURI: try redirectURI(for: .googleDrive),
+            redirectURI: redirectURI,
             scopes: ["https://www.googleapis.com/auth/drive.file"],
             apiEnvironment: .production(provider: .googleDrive),
             additionalAuthorizationParameters: [
