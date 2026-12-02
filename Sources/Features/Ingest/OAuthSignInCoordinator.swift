@@ -14,6 +14,17 @@ final class OAuthSignInCoordinator: NSObject, ObservableObject, ASWebAuthenticat
         return try await tokenClient.exchange(session: authSession, callbackURL: callbackURL)
     }
 
+    /// Prototype Google Picker flow: the same OAuth callback also carries the
+    /// file IDs the user selected. The token is exchanged normally; the IDs are
+    /// returned alongside it so the caller can persist the selection.
+    func signInWithPicker(config: OAuthProviderConfig) async throws -> (OAuthToken, [String]) {
+        let authSession = try OAuthAuthorizationSession(config: config)
+        let callbackURL = try await callbackURL(for: authSession)
+        let pickedFileIDs = try authSession.pickedFileIDs(from: callbackURL)
+        let token = try await tokenClient.exchange(session: authSession, callbackURL: callbackURL)
+        return (token, pickedFileIDs)
+    }
+
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         if let key = scenes.flatMap(\.windows).first(where: \.isKeyWindow) { return key }

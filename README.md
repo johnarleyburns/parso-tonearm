@@ -33,7 +33,8 @@ Shortcuts, share extension · listening stats · scrobbling · lyrics · paramet
 crossfeed · convolution ·
 bit-perfect output · smart playlists · tag editor · bulk edits · duplicate detection ·
 **all 14 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
-Yandex.Disk, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex, SMB and Jamendo genre libraries)** ·
+Yandex.Disk, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex, SMB and Jamendo genre libraries),
+plus a Google Drive Picker prototype (`drive.file`)** ·
 auto-generated playlists · analysis stages 1–2 (BPM, key, energy) ·
 **Mixes** — build an explainable order from your own music with phrase-aware transitions · zero telemetry, no account.
 
@@ -71,6 +72,7 @@ routes your music through a Platterhead server.
 | archive.org (private lists) | Guided | URL + username/password | Enter the private list URL and archive.org credentials. |
 | Dropbox | Guided | OAuth + PKCE | Sign in, approve read-only file access, browse folders. |
 | Google Drive | Guided | OAuth + PKCE | Sign in with Drive readonly access, browse folders. |
+| Google Drive (selected files, prototype) | Guided | OAuth + Google Picker | Requests only `drive.file`; the user picks the exact audio files Platterhead may read. No folder-wide access and no CASA restricted-scope review. |
 | OneDrive | Guided | OAuth + PKCE | Sign in with Microsoft `Files.Read`, browse folders. |
 | pCloud | Guided | OAuth | Sign in, then Platterhead uses the correct pCloud API host. |
 | Box | Guided | OAuth | Sign in, approve read-only file access, browse folders. |
@@ -111,6 +113,15 @@ sync. Xcode's Info.plist `$(VAR)` build-setting substitution silently collapses 
 confirmed against real archived TestFlight builds (#808/#809) — so it can't be sourced from an
 xcconfig variable the way the other three providers' client IDs are.
 
+**Google Drive Picker prototype:** the `Google Drive (selected files, prototype)`
+connector uses the same Google client ID and redirect scheme, but requests only
+`https://www.googleapis.com/auth/drive.file` plus Google Picker
+(`trigger_onepick=true`). Enable the **Google Drive API** and **Google Picker API**
+in the project and add `drive.file` to Data Access. The user must select files,
+not a folder: `drive.file` does not grant a selected folder's children. See
+`docs/google-drive-picker-prototype.md` for the console checklist and the
+iOS redirect caveat.
+
 Each provider's app-review form asks for a **Privacy Policy URL**:
 <https://johnarleyburns.github.io/parso-tonearm/privacy.html> (published from this repo's
 `gh-pages` branch). The app homepage is
@@ -127,8 +138,8 @@ See [`docs/app-store-submission-manual.md`](docs/app-store-submission-manual.md)
 per-provider pre-launch approval path.
 
 All remote-library providers are optional. The complete list is archive.org, Jamendo genre
-libraries, Dropbox, Google Drive, OneDrive, pCloud, Box, Yandex.Disk, Subsonic/Navidrome,
-WebDAV, Jellyfin, Emby, Plex and SMB. The same list is published in the privacy policy as
+libraries, Dropbox, Google Drive, Google Drive (selected files, prototype), OneDrive, pCloud,
+Box, Yandex.Disk, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB. The same list is published in the privacy policy as
 optional remote libraries.
 
 Integration tests use a local fake server instead of real provider credentials:

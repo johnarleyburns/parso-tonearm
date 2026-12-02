@@ -258,6 +258,24 @@ public struct OAuthAuthorizationSession: Equatable, Sendable {
         }
         return code
     }
+
+    /// Google Picker's desktop/mobile OAuth flow appends `picked_file_ids` to
+    /// the redirect callback. The IDs are only meaningful for the `drive.file`
+    /// Picker prototype; ordinary OAuth providers return an empty array.
+    public func pickedFileIDs(from callbackURL: URL) throws -> [String] {
+        guard let components = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false) else {
+            throw OAuthError.invalidRedirect
+        }
+        let items = components.queryItems ?? []
+        guard items.first(where: { $0.name == "state" })?.value == state else {
+            throw OAuthError.stateMismatch
+        }
+        let raw = items.first(where: { $0.name == "picked_file_ids" })?.value ?? ""
+        return raw
+            .split(separator: ",")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+    }
 }
 
 public struct OAuthToken: Equatable, Codable, Sendable {

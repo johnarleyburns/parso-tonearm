@@ -34,6 +34,8 @@ public enum RemoteLibraryProviderFactory {
             return try PlexProvider.from(source: source, credentialStore: credentialStore)
         case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
             return try CloudDriveProvider.from(source: source, credentialStore: credentialStore)
+        case .googleDrivePicker:
+            return try GoogleDrivePickerProvider.from(source: source, credentialStore: credentialStore)
         case .jamendoGenre:
             return JamendoGenreProvider(clientID: JamendoAppConfig.clientID,
                                         sourcePath: source.iaIdentifier)
@@ -70,6 +72,8 @@ public enum RemoteLibraryProviderFactory {
         case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
             guard let provider = CloudDriveAPI.Provider(sourceKind: kind) else { return [] }
             return [CloudDriveServerPolicy.credentialAccount(sourceID: sourceID, provider: provider)]
+        case .googleDrivePicker:
+            return [GoogleDrivePickerServerPolicy.credentialAccount(sourceID: sourceID)]
         case .iaItem, .iaList, .iaCollection, .iaFavorites:
             // Real bug found auditing the IA provider fix: a private IA
             // list's password (`AppState.addIASource`, account

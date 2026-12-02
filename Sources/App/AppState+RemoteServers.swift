@@ -32,6 +32,18 @@ extension AppState {
             try requireSameAccount(oauthToken.accountLabel)
             credential = try JSONEncoder().encode(oauthToken)
             provider = cloudProvider
+        case .googleDrivePicker:
+            guard var oauthToken, oauthToken.provider == .googleDrive else { throw OAuthError.refreshRequired }
+            let picker = GoogleDrivePickerProvider(
+                fileIDs: GoogleDrivePickerServerPolicy.fileIDs(from: source.originalURL),
+                accessProvider: OAuthCloudDriveAccessProvider(token: oauthToken, sourceID: source.id)
+            )
+            if oauthToken.accountLabel == nil {
+                oauthToken.accountLabel = try? await picker.accountLabel()
+            }
+            try requireSameAccount(oauthToken.accountLabel)
+            credential = try JSONEncoder().encode(oauthToken)
+            provider = picker
         case .smb:
             guard let folderBookmark else { throw IngestError.failedToCreateBookmark }
             credential = folderBookmark
@@ -237,6 +249,96 @@ extension AppState {
                 CloudDriveServerPolicy.credentialAccount(sourceID: sourceID, provider: cloudProvider)
             }
         )
+    }
+
+    /// Prototype: persist a Google Picker selection (`drive.file`). Each add
+    /// merges the newly picked file IDs into the matching source so the same
+    /// account does not accumulate duplicate source rows.
+    func addGoogleDrivePicker(oauthToken token: OAuthToken, fileIDs: [String]) async throws {
+        let ids = Array(Set(fileIDs.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }))
+        guard !ids.isEmpty else { throw URLError(.badURL) }
+
+        var oauthToken = token
+        let picker = GoogleDrivePickerProvider(
+            fileIDs: ids,
+            accessProvider: OAuthCloudDriveAccessProvider(token: oauthToken)
+        )
+        try await picker.refresh()
+        if oauthToken.accountLabel == nil {
+            oauthToken.accountLabel = try? await picker.accountLabel()
+        }
+
+        let existing = (try? await store.allSources())?.first {
+            $0.kind == .googleDrivePicker && $0.iaIdentifier == oauthToken.accountLabel
+        }
+        if let existing, let sourceID = existing.id {
+            let merged = Array(Set(GoogleDrivePickerServerPolicy.fileIDs(from: existing.originalURL))
+                .union(ids))
+            try await store.updateSourceOriginalURL(
+                id: sourceID,
+                originalURL: GoogleDrivePickerServerPolicy.selection(merged)
+            )
+            try CredentialStore().save(
+                try JSONEncoder().encode(oauthToken),
+                account: GoogleDrivePickerServerPolicy.credentialAccount(sourceID: sourceID)
+            )
+            await reload()
+            tab = .myMusic
+            return
+        }
+
+        try await insertRemoteSource(
+            kind: .googleDrivePicker,
+            title: GoogleDrivePickerServerPolicy.displayName(),
+            originalURL: GoogleDrivePickerServerPolicy.selection(ids),
+            iaIdentifier: oauthToken.accountLabel,
+            credential: try JSONEncoder().encode(oauthToken),
+            credentialAccount: { sourceID in
+                GoogleDrivePickerServerPolicy.credentialAccount(sourceID: sourceID)
+            }
+        )
+    }
+
+    /// Reconnect the Picker source and optionally merge a fresh selection into
+    /// it. The old source row, tracks and playlists stay intact.
+    func reconnectGoogleDrivePicker(_ source: Source,
+                                    oauthToken token: OAuthToken,
+                                    fileIDs: [String]) async throws {
+        guard source.kind == .googleDrivePicker, let sourceID = source.id,
+              token.provider == .googleDrive else { throw OAuthError.refreshRequired }
+        var oauthToken = token
+        let picked = fileIDs.isEmpty
+            ? GoogleDrivePickerServerPolicy.fileIDs(from: source.originalURL)
+            : fileIDs
+        let merged = Array(Set(GoogleDrivePickerServerPolicy.fileIDs(from: source.originalURL))
+            .union(picked))
+        guard !merged.isEmpty else { throw URLError(.badURL) }
+
+        let picker = GoogleDrivePickerProvider(
+            fileIDs: merged,
+            accessProvider: OAuthCloudDriveAccessProvider(token: oauthToken, sourceID: sourceID)
+        )
+        if oauthToken.accountLabel == nil {
+            oauthToken.accountLabel = try? await picker.accountLabel()
+        }
+        if let original = source.iaIdentifier, !original.isEmpty,
+           oauthToken.accountLabel != original {
+            throw NSError(domain: "LibraryReconnect", code: 1, userInfo: [
+                NSLocalizedDescriptionKey: String(localized: "Sign in to the same account to reconnect this library. Add a separate library to use another account.")
+            ])
+        }
+        try await picker.refresh()
+        try await store.updateSourceOriginalURL(
+            id: sourceID,
+            originalURL: GoogleDrivePickerServerPolicy.selection(merged)
+        )
+        try CredentialStore().save(
+            try JSONEncoder().encode(oauthToken),
+            account: GoogleDrivePickerServerPolicy.credentialAccount(sourceID: sourceID)
+        )
+        await reload()
+        tab = .myMusic
     }
 
     func addSMBFolder(_ folderURL: URL, bookmark folderBookmark: Data?) async throws {

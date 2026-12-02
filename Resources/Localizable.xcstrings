@@ -54195,6 +54195,9 @@
     "Google Drive" : {
       "shouldTranslate" : false
     },
+    "Google Drive (Picker)" : {
+      "shouldTranslate" : false
+    },
     "Jellyfin" : {
       "shouldTranslate" : false
     },

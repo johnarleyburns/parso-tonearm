@@ -197,7 +197,7 @@ extension SourceDetailView {
     }
 
     private var isCloudSource: Bool {
-        CloudDriveAPI.Provider(sourceKind: source.kind) != nil
+        CloudDriveAPI.Provider(sourceKind: source.kind) != nil || source.kind == .googleDrivePicker
     }
 
     var remoteProviderName: String {

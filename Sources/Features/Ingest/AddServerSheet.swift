@@ -366,7 +366,7 @@ struct AddServerSheet: View {
             return EmbyServerPolicy.canSubmit(url: urlText, username: username, password: password)
         case .plex:
             return PlexServerPolicy.canSubmit(url: urlText, token: token)
-        case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
+        case .dropbox, .googleDrive, .googleDrivePicker, .oneDrive, .pCloud, .box, .yandexDisk:
             return true
         case .smb:
             return true
@@ -390,6 +390,8 @@ struct AddServerSheet: View {
             return String(localized: "Folder access is stored as a security-scoped bookmark. Files are not copied.")
         case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
             return "OAuth tokens are stored locally in Apple Keychain. Platterhead lists audio files and resolves streams only on demand."
+        case .googleDrivePicker:
+            return "Prototype: Platterhead asks Google for drive.file and opens Google Picker. It can read only the audio files you select — not your whole Drive. Tokens stay in Keychain."
         default:
             return String(localized: "Credentials are stored locally in Apple Keychain. Platterhead requests a stream URL only when you play.")
         }
@@ -427,6 +429,15 @@ struct AddServerSheet: View {
         let existingIDs = Set(appState.sources.compactMap(\.id))
         do {
             if let source = reconnectingSource {
+                if source.kind == .googleDrivePicker {
+                    let (oauthToken, fileIDs) = try await oauthCoordinator.signInWithPicker(
+                        config: OAuthClientConfiguration.googleDrivePickerConfig()
+                    )
+                    try await appState.reconnectGoogleDrivePicker(source, oauthToken: oauthToken, fileIDs: fileIDs)
+                    onConnected?(source)
+                    dismiss()
+                    return
+                }
                 var oauthToken: OAuthToken?
                 if let provider = CloudDriveAPI.Provider(sourceKind: source.kind) {
                     oauthToken = try await oauthCoordinator.signIn(config: OAuthClientConfiguration.config(for: provider))
@@ -457,6 +468,11 @@ struct AddServerSheet: View {
                         let oauthToken = try await oauthCoordinator.signIn(config: config)
                         try await appState.addCloudDrive(provider: cloudProvider, oauthToken: oauthToken)
                     }
+                case .googleDrivePicker:
+                    let (oauthToken, fileIDs) = try await oauthCoordinator.signInWithPicker(
+                        config: OAuthClientConfiguration.googleDrivePickerConfig()
+                    )
+                    try await appState.addGoogleDrivePicker(oauthToken: oauthToken, fileIDs: fileIDs)
                 case .smb:
                     return
                 default:
