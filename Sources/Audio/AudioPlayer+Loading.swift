@@ -108,6 +108,9 @@ extension AudioPlayer {
     }
 
     func loadCurrent(autoplay: Bool) {
+        // Credit the outgoing track's last tick before its session is
+        // replaced by the incoming one.
+        flushListeningHistory()
         guard let row = currentTrack else {
             loadingLog.error("loadCurrent: no current track at index \(self.index, privacy: .public) of \(self.queue.count, privacy: .public)")
             return
@@ -452,6 +455,7 @@ extension AudioPlayer {
         item.automaticallyPreservesTimeOffsetFromLive = false
 
         replaceItem(item, autoplay: autoplay)
+        beginListeningHistory(for: row)
         applyEQ(to: item, row: row)
         protectCacheKeys(for: asset)
         if autoplay {
@@ -462,9 +466,6 @@ extension AudioPlayer {
         updateNowPlaying()
         prefetchNext()
         preloadNextItem()
-        if autoplay, let trackId = row.track.id {
-            Task { try? await LibraryStore.shared.recordPlay(trackId: trackId) }
-        }
         maybeExtendKeepPlayingQueue()
     }
 

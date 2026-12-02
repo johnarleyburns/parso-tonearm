@@ -39,14 +39,24 @@ extension AppState {
         if jamendoRows.isEmpty {
             // Offline fallback only: still give the screenshot some real
             // history rather than an empty Listen page. Online runs always
-            // prefer the live Creative Commons tracks.
+            // prefer the live Creative Commons tracks. These are simulated
+            // full listens, so credit the track duration rather than a
+            // zero-second legacy play.
+            let durations = builtIn.compactMap { row -> (Int64, TimeInterval)? in
+                guard let id = row.track.id else { return nil }
+                return (id, max(0, row.track.durationSec ?? 0))
+            }
             for index in 0..<10 {
-                try? await store.recordPlay(trackId: ids[index % ids.count])
+                let (id, duration) = durations[index % durations.count]
+                try? await store.recordPlay(trackId: id, listenedSeconds: duration)
             }
         } else {
             for row in jamendoRows {
                 guard let id = row.track.id else { continue }
-                for _ in 0..<5 { try? await store.recordPlay(trackId: id) }
+                let duration = max(0, row.track.durationSec ?? 0)
+                for _ in 0..<5 {
+                    try? await store.recordPlay(trackId: id, listenedSeconds: duration)
+                }
             }
             for row in jamendoRows.prefix(2) {
                 await toggleFavorite(row)

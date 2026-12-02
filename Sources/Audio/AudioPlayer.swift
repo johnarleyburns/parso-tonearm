@@ -82,6 +82,9 @@ public final class AudioPlayer: ObservableObject {
     /// "just-played track" it must never repeat.
     var keepPlayingHistory: [Int64] = []
     var keepPlayingExtensionInFlight = false
+    /// Credits only elapsed playback, not the track's full duration, and
+    /// records a play once the session has been heard long enough.
+    var listeningHistorySession: ListeningHistorySession?
     /// Real report: "Keep Playing is on, but after a queue's matches finish,
     /// I get dead air — nothing in the queue." Root cause: `next()`
     /// below permanently pauses when the queue is exhausted, with no path
@@ -539,6 +542,7 @@ public final class AudioPlayer: ObservableObject {
             updateNowPlaying()
             return
         }
+        pauseListeningHistory(at: currentTime)
         if isAmbient {
             loopPlayer?.pause()
             isPlaying = false
@@ -640,6 +644,7 @@ public final class AudioPlayer: ObservableObject {
         let time = CMTime(seconds: clamped, preferredTimescale: 600)
         player.seek(to: time)
         currentTime = clamped
+        seekListeningHistory(to: clamped)
         updateNowPlayingTime()
         persist(reason: .userSeek)
         bridge.publishSnapshot(self)

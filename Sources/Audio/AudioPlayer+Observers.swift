@@ -52,8 +52,16 @@ extension AudioPlayer {
                     }
                     // While pending, report target for persistence purposes
                     self.currentTime = target
+                    // Restoring to a saved position is not listening to the
+                    // skipped section; move the credit anchor with the seek.
+                    self.seekListeningHistory(to: target)
                 }
 
+                if self.pendingRestoreSeek == nil {
+                    self.updateListeningHistory(position: self.currentTime, isPlaying: self.isPlaying)
+                } else {
+                    self.seekListeningHistory(to: self.currentTime)
+                }
                 self.persistTick()
             }
         }

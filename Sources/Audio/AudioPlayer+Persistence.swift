@@ -77,6 +77,7 @@ extension AudioPlayer {
         if item.currentTime().seconds >= knownDuration - 0.1 {
             player.seek(to: .zero)
             currentTime = 0
+            seekListeningHistory(to: 0)
         }
     }
 

@@ -418,6 +418,9 @@ public struct PlayEvent: Identifiable, Equatable, Codable, Sendable {
     public var id: Int64?
     public var trackId: Int64
     public var playedAt: Date
+    /// Seconds actually heard before the play was credited. Legacy rows are
+    /// backfilled by migration v57; never the track's full duration.
+    public var listenedSeconds: TimeInterval = 0
     public var syncID: String? = nil
 }
 
