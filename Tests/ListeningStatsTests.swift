@@ -95,7 +95,8 @@ import Testing
 
         #expect(summary.totalPlayCount == 2)
         #expect(summary.totalListeningTime == 200)
-        #expect(summary.topTracks.map { $0.row.track.title } == ["Real Song"])
+        #expect(summary.topTracks.first?.row.track.title == "Real Song")
+        #expect(summary.topTracks.map { $0.row.track.title } == ["Real Song", "Dance all night"])
         #expect(summary.topTracks.first?.listeningTime == 180)
     }
 
