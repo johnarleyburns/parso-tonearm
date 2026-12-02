@@ -40,6 +40,20 @@ import Testing
         #expect(mediaQuery["alt"] == "media")
     }
 
+    @Test func testGoogleDrivePickerMetadataRequest() throws {
+        let metadata = try CloudDriveAPI.request(
+            provider: .googleDrive,
+            endpoint: .metadataFile(id: "picked 1"),
+            accessToken: "token"
+        )
+        let url = try #require(metadata.url)
+        let components = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
+        let query = Dictionary(uniqueKeysWithValues: (components.queryItems ?? []).map { ($0.name, $0.value ?? "") })
+        #expect(components.percentEncodedPath == "/drive/v3/files/picked%201")
+        #expect(query["fields"] == "id,name,mimeType,size,modifiedTime")
+        #expect(metadata.value(forHTTPHeaderField: "Authorization") == "Bearer token")
+    }
+
     @Test func testOneDriveRequestsUseGraphChildrenAndContent() throws {
         let root = try CloudDriveAPI.request(provider: .oneDrive, endpoint: .list(containerID: nil), accessToken: "token")
         let child = try CloudDriveAPI.request(provider: .oneDrive, endpoint: .list(containerID: "folder 1"), accessToken: "token")

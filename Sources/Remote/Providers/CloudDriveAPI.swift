@@ -62,6 +62,9 @@ public enum CloudDriveAPI {
     public enum Endpoint: Equatable {
         case list(containerID: String?)
         case resolveFile(id: String, path: String?)
+        /// Metadata for one file. Used by the Google Drive Picker prototype,
+        /// where the app has file IDs rather than a folder to list.
+        case metadataFile(id: String)
     }
 
     public enum Error: Swift.Error, Equatable {
@@ -127,6 +130,20 @@ public enum CloudDriveAPI {
                 .appendingPathComponent(id), resolvingAgainstBaseURL: false)!
             components.queryItems = [
                 URLQueryItem(name: "alt", value: "media"),
+                URLQueryItem(name: "supportsAllDrives", value: "true"),
+            ]
+            var request = URLRequest(url: components.url!)
+            request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+            return request
+
+        case (.googleDrive, .metadataFile(let id)):
+            var components = URLComponents(url: environment.baseURL
+                .appendingPathComponent("drive", isDirectory: true)
+                .appendingPathComponent("v3", isDirectory: true)
+                .appendingPathComponent("files", isDirectory: true)
+                .appendingPathComponent(id), resolvingAgainstBaseURL: false)!
+            components.queryItems = [
+                URLQueryItem(name: "fields", value: "id,name,mimeType,size,modifiedTime"),
                 URLQueryItem(name: "supportsAllDrives", value: "true"),
             ]
             var request = URLRequest(url: components.url!)
@@ -238,6 +255,9 @@ public enum CloudDriveAPI {
             var request = URLRequest(url: components.url!)
             request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
             return request
+
+        case (_, .metadataFile):
+            throw Error.unsupportedProvider
         }
     }
 

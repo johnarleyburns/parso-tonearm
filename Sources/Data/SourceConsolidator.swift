@@ -48,7 +48,7 @@ enum SourceConsolidator {
     /// different accounts with a few shared files stay separate.
     static func runNodeOverlap(db: Database) throws -> Report {
         let cloudKinds: Set<SourceKind> = [
-            .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk,
+            .dropbox, .googleDrive, .googleDrivePicker, .oneDrive, .pCloud, .box, .yandexDisk,
         ]
         let candidates = try Source.fetchAll(db).filter {
             cloudKinds.contains($0.kind) && RemoteSourceIdentity.canonicalKey(for: $0) == nil

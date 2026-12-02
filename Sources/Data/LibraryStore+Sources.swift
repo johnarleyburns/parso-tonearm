@@ -232,6 +232,15 @@ extension LibraryStore {
         }
     }
 
+    /// Used by the Google Drive Picker prototype to merge newly picked file
+    /// IDs into the existing source's selection.
+    public func updateSourceOriginalURL(id: Int64, originalURL: String?) throws {
+        try dbQueue.write { db in
+            try db.execute(sql: "UPDATE source SET originalURL = ? WHERE id = ?",
+                           arguments: [originalURL, id])
+        }
+    }
+
     /// Persists which track's embedded artwork represents a source, so the
     /// chosen cover is remembered across launches.
     public func setSourceArtworkTrack(id: Int64, trackId: Int64?) throws {

@@ -12,7 +12,7 @@ extension SourceDetailView {
     var reconnectConnector: RemoteConnector? {
         switch source.kind {
         case .subsonic, .webDAV, .jellyfin, .emby, .plex, .smb,
-             .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
+             .dropbox, .googleDrive, .googleDrivePicker, .oneDrive, .pCloud, .box, .yandexDisk:
             return RemoteConnectorCatalog.connector(for: source.kind)
         default: return nil
         }
@@ -25,7 +25,7 @@ extension SourceDetailView {
                     managementRow(label: "Provider", value: remoteProviderName)
                     Divider().overlay(Palette.hairline)
 
-                    if let url = source.originalURL {
+                    if let url = source.originalURL, source.kind != .googleDrivePicker {
                         managementRow(label: "URL", value: url)
                         Divider().overlay(Palette.hairline)
                     }

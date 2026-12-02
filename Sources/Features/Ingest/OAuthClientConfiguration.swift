@@ -60,6 +60,34 @@ enum OAuthClientConfiguration {
         )
     }
 
+    /// Prototype-only Google Drive configuration: `drive.file` plus Google
+    /// Picker. Unlike the existing `.googleDrive` connector this asks for no
+    /// folder-wide access; the Picker returns `picked_file_ids` and the app can
+    /// only read those files.
+    static func googleDrivePickerConfig() throws -> OAuthProviderConfig {
+        let clientID = clientID(for: .googleDrive)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clientID.isEmpty else {
+            throw OAuthError.invalidClientConfiguration(SourceKind.googleDrivePicker.rawValue)
+        }
+        return OAuthProviderConfig(
+            provider: .googleDrive,
+            clientID: clientID,
+            authorizationEndpoint: URL(string: "https://accounts.google.com/o/oauth2/v2/auth")!,
+            tokenEndpoint: URL(string: "https://oauth2.googleapis.com/token")!,
+            redirectURI: try redirectURI(for: .googleDrive),
+            scopes: ["https://www.googleapis.com/auth/drive.file"],
+            apiEnvironment: .production(provider: .googleDrive),
+            additionalAuthorizationParameters: [
+                "access_type": "offline",
+                "prompt": "consent",
+                "trigger_onepick": "true",
+                "allow_multiple": "true",
+                "mimetypes": "audio/mpeg,audio/flac,audio/x-flac,audio/mp4,audio/x-m4a,audio/ogg,audio/opus,audio/wav,audio/x-wav,audio/aiff",
+            ]
+        )
+    }
+
     /// Google's native-app OAuth redirect must be the reversed-client-ID custom scheme
     /// (`com.googleusercontent.apps.<id>`), not the generic `tonearm://oauth/<provider>` scheme
     /// the other three cloud providers use. Google's "iOS" OAuth client type has no free-text

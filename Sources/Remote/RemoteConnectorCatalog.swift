@@ -202,6 +202,23 @@ public enum RemoteConnectorCatalog {
             guide: cloudGuide("Google Drive", permission: "Drive readonly access")
         ),
         RemoteConnector(
+            sourceKinds: [.googleDrivePicker],
+            connectorID: "googleDrivePicker",
+            title: "Google Drive (Picker)",
+            proDisplayName: "Google Drive (selected files, prototype)",
+            subtitle: "Choose exact files — drive.file",
+            tier: .guided,
+            authKind: .oauth,
+            icon: "checklist",
+            guide: guide(
+                "Connect Google Drive Picker",
+                prerequisites: "A Google Drive account with audio files. This prototype uses the narrow drive.file scope and Google Picker; it can only read the files you explicitly select.",
+                steps: "Tap Sign In, approve access, then choose one or more audio files in Google Picker. Platterhead remembers those file IDs and streams only those files.",
+                troubleshooting: "If Google Picker does not appear, the Picker API or the OAuth trigger_onepick redirect is not configured. If the Pickers list is empty, select files rather than a folder — drive.file does not grant a folder’s children. Reconnect to choose more files.",
+                privacy: "Only the files you select are shared with Platterhead. Tokens stay in Keychain; no folder-wide Drive access is requested."
+            )
+        ),
+        RemoteConnector(
             sourceKinds: [.oneDrive],
             connectorID: "oneDrive",
             title: "OneDrive",
