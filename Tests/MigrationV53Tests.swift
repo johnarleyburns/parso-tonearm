@@ -4,7 +4,7 @@ import Testing
 @testable import TonearmCore
 
 /// v53: content fingerprint column, duplicate-source consolidation and the
-/// one-time local/remote track cleanup. Reattaching Google Drive (or any
+/// one-time local/remote track cleanup. Reattaching Dropbox (or any
 /// account/endpoint provider) used to create a second Source; remote identity is
 /// namespaced by source id, so every file re-ingested as a new track.
 @Suite struct MigrationV53Tests {
@@ -38,7 +38,7 @@ import Testing
                 try db.execute(sql: """
                     INSERT INTO source (kind, iaIdentifier, title, addedAt,
                                         followUpdates, memberCapHit, localIsFolder)
-                    VALUES ('googleDrive', 'user@example.com', 'Drive', ?, 0, 0, 0)
+                    VALUES ('dropbox', 'user@example.com', 'Drive', ?, 0, 0, 0)
                     """, arguments: [Date(timeIntervalSince1970: Double(sourceID))])
             }
             try db.execute(sql: "INSERT INTO album (sourceId, title) VALUES (1, 'Album')")
@@ -84,7 +84,7 @@ import Testing
                 WHERE sourceId = ? AND identity = 'v1:id:drive-file-1'
                 """, arguments: [canonicalID])
             let auditCount = try Int.fetchOne(
-                db, sql: "SELECT COUNT(*) FROM merged_source WHERE oldSourceId = 1 AND canonicalSourceId = 2 AND kind = 'googleDrive'")
+                db, sql: "SELECT COUNT(*) FROM merged_source WHERE oldSourceId = 1 AND canonicalSourceId = 2 AND kind = 'dropbox'")
             let ftsCount = try Int.fetchOne(
                 db, sql: "SELECT COUNT(*) FROM track_fts WHERE rowid = ?", arguments: [survivor])
             let fkViolations = try Row.fetchAll(db, sql: "PRAGMA foreign_key_check")

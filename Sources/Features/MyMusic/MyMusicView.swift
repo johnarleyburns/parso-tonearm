@@ -218,6 +218,9 @@ struct MyMusicView: View {
         .onChange(of: appState.pendingAlbumFilter) { _, _ in
             consumePendingNavigation()
         }
+        .onChange(of: appState.pendingSourceToOpen) { _, _ in
+            consumePendingNavigation()
+        }
         .onChange(of: appState.tab) { _, tab in
             if tab == .myMusic { consumePendingNavigation() }
         }
@@ -292,6 +295,11 @@ struct MyMusicView: View {
     /// artist/album entry. A missing match degrades to the right scope rather
     /// than doing nothing.
     private func consumePendingNavigation() {
+        if let source = appState.pendingSourceToOpen {
+            appState.pendingSourceToOpen = nil
+            navigationPath.append(source)
+        }
+
         if let route = appState.pendingMyMusicRoute {
             appState.pendingMyMusicRoute = nil
             switch route {

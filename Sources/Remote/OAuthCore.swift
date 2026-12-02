@@ -112,9 +112,15 @@ public struct OAuthProviderConfig: Equatable, Codable, Sendable {
                 authorizationEndpoint: URL(string: "https://accounts.google.com/o/oauth2/v2/auth")!,
                 tokenEndpoint: URL(string: "https://oauth2.googleapis.com/token")!,
                 redirectURI: redirectURI,
-                scopes: ["https://www.googleapis.com/auth/drive.readonly"],
+                scopes: ["https://www.googleapis.com/auth/drive.file"],
                 apiEnvironment: .production(provider: provider),
-                additionalAuthorizationParameters: ["access_type": "offline", "prompt": "consent"]
+                additionalAuthorizationParameters: [
+                    "access_type": "offline",
+                    "prompt": "consent",
+                    "trigger_onepick": "true",
+                    "allow_multiple": "true",
+                    "mimetypes": "audio/mpeg,audio/flac,audio/x-flac,audio/mp4,audio/x-m4a,audio/ogg,audio/opus,audio/wav,audio/x-wav,audio/aiff",
+                ]
             )
         case .oneDrive:
             return OAuthProviderConfig(
@@ -261,7 +267,7 @@ public struct OAuthAuthorizationSession: Equatable, Sendable {
 
     /// Google Picker's desktop/mobile OAuth flow appends `picked_file_ids` to
     /// the redirect callback. The IDs are only meaningful for the `drive.file`
-    /// Picker prototype; ordinary OAuth providers return an empty array.
+    /// Picker flow; ordinary OAuth providers return an empty array.
     public func pickedFileIDs(from callbackURL: URL) throws -> [String] {
         guard let components = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false) else {
             throw OAuthError.invalidRedirect

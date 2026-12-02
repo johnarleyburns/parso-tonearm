@@ -91,6 +91,22 @@ extension LibraryStore {
         }
     }
 
+    /// Remove pre-Picker Google Drive libraries. New Google Drive sources store
+    /// their selected file IDs in `originalURL`; legacy readonly sources (and
+    /// the short-lived Picker prototype) do not. Delete with normal foreign-key
+    /// enforcement so source/album/track/asset/playlist cascades stay intact.
+    @discardableResult
+    public func purgeLegacyGoogleDriveSources() throws -> Int {
+        try dbQueue.write { db in
+            try db.execute(sql: """
+                DELETE FROM source
+                WHERE kind = 'googleDrive'
+                  AND (originalURL IS NULL OR originalURL = '')
+                """)
+            return db.changesCount
+        }
+    }
+
     // MARK: - Custom Artwork
 
     public func customArtworkId(for trackId: Int64) throws -> String? {
@@ -232,7 +248,7 @@ extension LibraryStore {
         }
     }
 
-    /// Used by the Google Drive Picker prototype to merge newly picked file
+    /// Used by Google Drive Picker to merge newly picked file
     /// IDs into the existing source's selection.
     public func updateSourceOriginalURL(id: Int64, originalURL: String?) throws {
         try dbQueue.write { db in

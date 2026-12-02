@@ -98,14 +98,17 @@ After step 5 passes:
 
 ## 7. OAuth provider production approval
 
-All six cloud-drive integrations are optional. Until a provider approves the
-app, only accounts explicitly allowlisted in that provider's developer console
-can sign in. The app remains fully usable with local files, bundled CC0 tracks,
+The cloud-drive integrations are optional. Google Drive now uses the
+non-sensitive `drive.file` scope with Google Picker and does not need
+restricted-scope verification or CASA. Until another provider approves the app,
+only accounts explicitly allowlisted in that provider's developer console can
+sign in. The app remains fully usable with local files, bundled CC0 tracks,
 archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB.
 
-**Short answer:** you can pursue production approval before launch for Google
-Drive, Dropbox (with an early-review request), Microsoft OneDrive, pCloud and
-Box. None of those require the app to be live on the App Store. Yandex.Disk is
+**Short answer:** Google Drive's `drive.file` Picker flow can be published
+without restricted-scope review or CASA. You can pursue production approval
+before launch for Dropbox (with an early-review request), Microsoft OneDrive,
+pCloud and Box. None of those require the app to be live on the App Store. Yandex.Disk is
 the only provider whose iOS registration form asks for an App Store URL; confirm
 with Yandex support whether a pre-release URL is accepted, but its documentation
 does not say the app must already be live.
@@ -114,7 +117,7 @@ does not say the app must already be live.
 
 | Provider | Before App Store release? | App Store URL required? | What to do |
 | --- | --- | --- | --- |
-| Google Drive | **Yes** | No | Publish the OAuth app to production, then submit for verification with the demo video, homepage, privacy policy and scope justification. |
+| Google Drive | **Yes** | No | Publish the OAuth app to production. `drive.file` is non-sensitive, so no restricted-scope verification or CASA is required. Add the Picker API, select files rather than folders, and test the published consent screen. |
 | Dropbox | **Yes, with early review** | No | Apply for production in the App Console and use the **Request early review** field. Standard review otherwise waits for 50 linked users. |
 | Microsoft OneDrive | **Yes** | No | No review for delegated `Files.Read`; publisher verification is optional and needs an MPN ID. |
 | pCloud | **Yes** | No | Register the app in My Apps; pCloud does not document a separate production-review gate. Confirm limits with pCloud support. |
@@ -142,14 +145,20 @@ but confirm that with Yandex support.
    Do not use a `github.com` URL on the consent screen. You cannot verify
    ownership of `github.com`, so Google will refuse to save the page with
    “Missing domain: github.com.”
-3. Add the Drive read-only scope used by the app
-   (`https://www.googleapis.com/auth/drive.readonly`).
-4. Publish the app to production, then click **Prepare for Verification**.
-5. Provide the scope justification and a demo video showing the OAuth flow.
-6. Because `drive.readonly` is a restricted scope, complete Google's annual
-   CASA security assessment when the OAuth review team asks for it.
-7. Submit. Reference: <https://support.google.com/cloud/answer/13461325> and
-   <https://support.google.com/cloud/answer/13465431>.
+3. Enable both the **Google Drive API** and **Google Picker API**
+   (`picker.googleapis.com`).
+4. Add only the non-sensitive Picker scope used by the app
+   (`https://www.googleapis.com/auth/drive.file`). Do not add
+   `drive.readonly`; Platterhead no longer asks for folder-wide Drive access.
+5. Confirm the iOS OAuth client uses bundle ID `guru.parso.tonearm` and team ID
+   `3264Y8YUGV`, and that the reversed redirect scheme matches
+   `com.googleusercontent.apps.723924666588-gnff0cec7i2vkqr01jheppjhi2mmkbnl`.
+6. Publish the app to production, then click **Prepare for Verification**.
+7. Provide the scope justification and a demo video showing the Google Picker
+   file selection and playback flow.
+8. Because `drive.file` is non-sensitive, no restricted-scope review or CASA
+   assessment is required. Submit. Reference:
+   <https://support.google.com/cloud/answer/13461325>.
 
 **Dropbox**
 

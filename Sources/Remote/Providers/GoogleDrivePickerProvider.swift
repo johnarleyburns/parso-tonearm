@@ -1,15 +1,14 @@
 import Foundation
 
-/// Credential/identity policy for the Google Drive Picker prototype. Kept
-/// separate from `CloudDriveServerPolicy` because this source is a distinct
-/// `SourceKind`, even though it speaks the same Google Drive REST API.
+/// Credential/identity policy for Google Drive. It uses the same credential
+/// account namespace as the Drive API so deleting the source removes its token.
 public struct GoogleDrivePickerServerPolicy {
     public static func credentialAccount(sourceID: Int64) -> String {
-        "googleDrivePicker:\(sourceID)"
+        CloudDriveServerPolicy.credentialAccount(sourceID: sourceID, provider: .googleDrive)
     }
 
     public static func displayName() -> String {
-        "Google Drive (Picker)"
+        "Google Drive"
     }
 
     public static func fileIDs(from raw: String?) -> [String] {
@@ -24,7 +23,7 @@ public struct GoogleDrivePickerServerPolicy {
     }
 }
 
-/// Prototype provider for Google Drive's `drive.file` scope.
+/// Google Drive provider for the `drive.file` scope.
 ///
 /// Google Picker returns the IDs of the files the user explicitly selected.
 /// This provider persists those IDs in `Source.originalURL` (one per line) and
@@ -32,7 +31,7 @@ public struct GoogleDrivePickerServerPolicy {
 /// lists a folder, because `drive.file` does not grant access to a picked
 /// folder's children.
 public struct GoogleDrivePickerProvider: RemoteLibraryProvider {
-    public var sourceKind: SourceKind { .googleDrivePicker }
+    public var sourceKind: SourceKind { .googleDrive }
 
     private let fileIDs: [String]
     private let accessProvider: any CloudDriveAccessProviding

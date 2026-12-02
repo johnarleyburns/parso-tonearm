@@ -127,6 +127,10 @@ final class AppState: ObservableObject {
     @Published var pendingAlbumFilter: Int64?
     /// Scope to land on after a Listen shelf's "More…"; consumed by MyMusicView.
     @Published var pendingMyMusicRoute: MyMusicRoute?
+    /// One-shot source to push after a global Add Remote Library flow. The
+    /// sheet has no navigation stack of its own, so My Music consumes this
+    /// when the tab becomes visible.
+    @Published var pendingSourceToOpen: Source?
     /// One-shot route from Listen's Top 40 "More…" into Find's Creative
     /// Commons scope, always reset to All genres and an empty query.
     @Published var pendingFindCreativeCommons = false
@@ -370,6 +374,10 @@ final class AppState: ObservableObject {
 
     func reload() async {
         do {
+            // v58 normalizes legacy Google Drive rows; this launch-time cleanup
+            // removes them with foreign keys enabled so all dependent tracks,
+            // assets, playlist items and artwork rows cascade correctly.
+            try await store.purgeLegacyGoogleDriveSources()
             let loadedSources = try await store.allSources()
             let loadedPlaylists = try await store.allPlaylists()
             let loadedTracks = try await store.allTrackRows()

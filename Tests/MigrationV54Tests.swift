@@ -121,7 +121,7 @@ import Testing
     @Test func testDifferentProvidersNeverMergeOnSharedNodes() throws {
         let queue = try makeQueue()
         try queue.write { db in
-            let first = try insertCloudSource(db, kind: "googleDrive")
+            let first = try insertCloudSource(db, kind: "dropbox")
             _ = try insertTracks(db, sourceID: first, nodes: (1...5).map { "same-\($0)" })
             let second = try insertCloudSource(db, kind: "oneDrive")
             _ = try insertTracks(db, sourceID: second, nodes: (1...5).map { "same-\($0)" })

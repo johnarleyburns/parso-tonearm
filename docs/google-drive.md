@@ -1,16 +1,14 @@
-# Google Drive Picker prototype (`drive.file`)
+# Google Drive (`drive.file` + Google Picker)
 
-This is the test path for a Google Drive connector that uses only the
-non-sensitive `drive.file` scope and lets the user select the exact audio files
-Platterhead may read. It is intentionally separate from the existing
-`Google Drive` connector, which uses the restricted `drive.readonly` scope and
-keeps folder browsing.
+Google Drive uses only the non-sensitive `drive.file` scope and Google Picker.
+The user selects the exact audio files Platterhead may read; the app never asks
+for folder-wide Drive access.
 
 ## Google Cloud setup
 
-Use a separate OAuth client from the existing Google Drive connector. The app
-reads it from `TONEARM_GOOGLE_DRIVE_PICKER_CLIENT_ID`; the old
-`TONEARM_GOOGLE_DRIVE_CLIENT_ID` remains untouched for the readonly connector.
+The app reads the Google Drive client from
+`TONEARM_GOOGLE_DRIVE_PICKER_CLIENT_ID`. There is no separate readonly Google
+Drive client anymore.
 
 1. Enable the **Google Drive API** and **Google Picker API**
    (`picker.googleapis.com`) in the project.
@@ -18,8 +16,7 @@ reads it from `TONEARM_GOOGLE_DRIVE_PICKER_CLIENT_ID`; the old
 
    `https://www.googleapis.com/auth/drive.file`
 
-   Do not add `drive.readonly` to this project. That is the point of the
-   prototype: verify the Picker flow on a project with no restricted scope.
+   Do not add `drive.readonly` to this project.
 3. Confirm the OAuth client is the iOS client with bundle ID
    `guru.parso.tonearm` and the Apple Team ID `3264Y8YUGV`.
 4. The reversed redirect scheme is
@@ -47,18 +44,25 @@ Drive API. It does not list folders.
 - There is no automatic “new files in this folder” sync. The user reopens the
   Picker to add more files.
 - The desktop/mobile Picker is an OAuth redirect flow, not a native iOS picker.
-  Google documents it as opening in the system browser; this prototype uses
+  Google documents it as opening in the system browser; the app uses
   `ASWebAuthenticationSession`. Some integrations report that `trigger_onepick`
   needs a Web-application OAuth client with an HTTPS redirect. Validate the
   actual redirect on a physical device before relying on it.
-- The existing Google Drive connector remains in the same build and still uses
-  the old client ID plus `drive.readonly`. The Picker connector uses the new
-  client ID and requests only `drive.file`. For this test, choose the Picker
-  connector; the old readonly connector is untouched.
+- The Google Drive connector is now this Picker flow. It requests only
+  `drive.file`; there is no readonly Google Drive connector in the app.
+
+## Upgrade behavior
+
+Schema migration v58 removes legacy readonly Google Drive sources and tracks,
+plus any short-lived Picker-prototype sources. Those libraries cannot be used
+with `drive.file` because their files were never selected through the Picker.
+Deletion goes through the existing source → album/track/asset/playlist-item
+cascades, so no orphan rows are left behind. Re-add Google Drive and select the
+files again.
 
 ## Test checklist
 
-1. Add **Google Drive (Picker)** from Add Remote Library.
+1. Add **Google Drive** from Add Remote Library.
 2. Confirm the Google consent screen shows only `drive.file`.
 3. Select multiple audio files in Google Picker.
 4. Confirm only those files appear in the new source.

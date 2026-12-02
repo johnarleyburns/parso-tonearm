@@ -13,11 +13,6 @@ public enum SourceKind: String, Codable, CaseIterable, Sendable {
     case plex
     case dropbox
     case googleDrive
-    /// Prototype: Google Drive `drive.file` access to only the files the user
-    /// explicitly selected in Google Picker. Kept separate from `.googleDrive`
-    /// so the existing `drive.readonly` connector remains untouched while the
-    /// Picker flow is evaluated.
-    case googleDrivePicker
     case oneDrive
     case pCloud
     case box
@@ -130,7 +125,7 @@ public struct Source: Identifiable, Equatable, Codable, Hashable, Sendable {
             return "music.note"
         case .subsonic, .jellyfin, .plex, .emby:
             return "server.rack"
-        case .webDAV, .smb, .dropbox, .googleDrive, .googleDrivePicker, .oneDrive, .pCloud, .box, .yandexDisk:
+        case .webDAV, .smb, .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
             return "externaldrive.connected.to.line.below"
         case .jamendoGenre:
             return "music.note.list"

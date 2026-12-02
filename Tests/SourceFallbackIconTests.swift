@@ -44,7 +44,6 @@ import Testing
         #expect(makeSource(kind: .smb).fallbackIcon == icon)
         #expect(makeSource(kind: .dropbox).fallbackIcon == icon)
         #expect(makeSource(kind: .googleDrive).fallbackIcon == icon)
-        #expect(makeSource(kind: .googleDrivePicker).fallbackIcon == icon)
         #expect(makeSource(kind: .oneDrive).fallbackIcon == icon)
         #expect(makeSource(kind: .pCloud).fallbackIcon == icon)
         #expect(makeSource(kind: .box).fallbackIcon == icon)
