@@ -53,7 +53,6 @@ import Testing
         #expect(SourceKind.allCases.contains(.plex))
         #expect(SourceKind.allCases.contains(.dropbox))
         #expect(SourceKind.allCases.contains(.googleDrive))
-        #expect(SourceKind.allCases.contains(.googleDrivePicker))
         #expect(SourceKind.allCases.contains(.oneDrive))
         #expect(SourceKind.allCases.contains(.pCloud))
         #expect(SourceKind.allCases.contains(.box))

@@ -15,7 +15,6 @@ import Testing
             .plex,
             .dropbox,
             .googleDrive,
-            .googleDrivePicker,
             .oneDrive,
             .pCloud,
             .box,
@@ -61,7 +60,7 @@ import Testing
         let guided = Set(RemoteConnectorCatalog.all.filter { $0.tier == .guided }.flatMap(\.sourceKinds))
         let advanced = Set(RemoteConnectorCatalog.all.filter { $0.tier == .advanced }.flatMap(\.sourceKinds))
 
-        #expect(guided == Set([.dropbox, .googleDrive, .googleDrivePicker, .oneDrive, .pCloud, .box, .yandexDisk, .subsonic, .webDAV, .jellyfin, .emby, .iaItem, .iaList, .iaCollection, .iaFavorites]))
+        #expect(guided == Set([.dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk, .subsonic, .webDAV, .jellyfin, .emby, .iaItem, .iaList, .iaCollection, .iaFavorites]))
         #expect(advanced == Set([.plex, .smb]))
     }
 

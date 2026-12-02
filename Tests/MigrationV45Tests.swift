@@ -15,7 +15,7 @@ import Testing
         try queue.write { db in
             try db.execute(sql: """
                 INSERT INTO source (kind, title, addedAt, followUpdates, memberCapHit, syncID)
-                VALUES ('googleDrive', 'My Drive', ?, 0, 0, ?)
+                VALUES ('dropbox', 'My Drive', ?, 0, 0, ?)
                 """, arguments: [Date(), UUID().uuidString])
             sourceId = db.lastInsertedRowID
         }
@@ -41,7 +41,7 @@ import Testing
     @Test func testSetSourceLastBrowsedPathRoundTripsAndCanBeClearedToRoot() async throws {
         let store = try LibraryStore(inMemory: true)
         let source = try await store.insertSource(
-            Source(id: nil, kind: .googleDrive, iaIdentifier: nil, originalURL: nil,
+            Source(id: nil, kind: .dropbox, iaIdentifier: nil, originalURL: nil,
                    title: "My Drive", addedAt: Date(), lastResolvedAt: nil,
                    followUpdates: false, licenseText: nil, memberCapHit: false))
         let sourceId = try #require(source.id)

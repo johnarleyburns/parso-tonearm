@@ -9,12 +9,7 @@ enum OAuthClientConfiguration {
     /// this can't be read from Info.plist via `$(TONEARM_GOOGLE_DRIVE_REVERSED_CLIENT_ID)`
     /// either — it's hardcoded here too, for the same reason. If the Google Drive OAuth app is
     /// ever re-created, update both this constant and project.yml's literal together.
-    private static let googleDriveReversedClientID = "com.googleusercontent.apps.335073009979-oqjttmqu57crphg658tfjps7mq189t8f"
-
-    /// Prototype-only Picker client (`drive.file`). This is a separate Google
-    /// Cloud project/client from the existing readonly Google Drive connector,
-    /// so it must keep its own client ID and reversed callback scheme.
-    private static let googleDrivePickerReversedClientID = "com.googleusercontent.apps.723924666588-gnff0cec7i2vkqr01jheppjhi2mmkbnl"
+    private static let googleDriveReversedClientID = "com.googleusercontent.apps.723924666588-gnff0cec7i2vkqr01jheppjhi2mmkbnl"
 
     /// Compiled in as real Swift string literals (`GeneratedOAuthCredentials`, written by
     /// scripts/generate-project.sh from Config/Secrets.xcconfig on every `make project`), not
@@ -29,7 +24,7 @@ enum OAuthClientConfiguration {
     private static func clientID(for provider: CloudDriveAPI.Provider) -> String {
         switch provider {
         case .dropbox: return GeneratedOAuthCredentials.dropboxClientID
-        case .googleDrive: return GeneratedOAuthCredentials.googleDriveClientID
+        case .googleDrive: return GeneratedOAuthCredentials.googleDrivePickerClientID
         case .oneDrive: return GeneratedOAuthCredentials.oneDriveClientID
         case .pCloud: return GeneratedOAuthCredentials.pCloudClientID
         case .box: return GeneratedOAuthCredentials.boxClientID
@@ -62,36 +57,6 @@ enum OAuthClientConfiguration {
             clientID: clientID,
             clientSecret: clientSecret.isEmpty ? nil : clientSecret,
             redirectURI: redirectURI
-        )
-    }
-
-    /// Prototype-only Google Drive configuration: `drive.file` plus Google
-    /// Picker. Unlike the existing `.googleDrive` connector this asks for no
-    /// folder-wide access; the Picker returns `picked_file_ids` and the app can
-    /// only read those files.
-    static func googleDrivePickerConfig() throws -> OAuthProviderConfig {
-        let clientID = GeneratedOAuthCredentials.googleDrivePickerClientID
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !clientID.isEmpty,
-              let redirectURI = URL(string: "\(googleDrivePickerReversedClientID):/oauth2redirect")
-        else {
-            throw OAuthError.invalidClientConfiguration(SourceKind.googleDrivePicker.rawValue)
-        }
-        return OAuthProviderConfig(
-            provider: .googleDrive,
-            clientID: clientID,
-            authorizationEndpoint: URL(string: "https://accounts.google.com/o/oauth2/v2/auth")!,
-            tokenEndpoint: URL(string: "https://oauth2.googleapis.com/token")!,
-            redirectURI: redirectURI,
-            scopes: ["https://www.googleapis.com/auth/drive.file"],
-            apiEnvironment: .production(provider: .googleDrive),
-            additionalAuthorizationParameters: [
-                "access_type": "offline",
-                "prompt": "consent",
-                "trigger_onepick": "true",
-                "allow_multiple": "true",
-                "mimetypes": "audio/mpeg,audio/flac,audio/x-flac,audio/mp4,audio/x-m4a,audio/ogg,audio/opus,audio/wav,audio/x-wav,audio/aiff",
-            ]
         )
     }
 

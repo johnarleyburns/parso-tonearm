@@ -21,7 +21,7 @@ extension AppState {
             }
         }
         switch source.kind {
-        case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
+        case .dropbox, .oneDrive, .pCloud, .box, .yandexDisk:
             guard let cloud = CloudDriveAPI.Provider(sourceKind: source.kind),
                   var oauthToken, oauthToken.provider == cloud else { throw OAuthError.refreshRequired }
             let cloudProvider = CloudDriveProvider(
@@ -32,7 +32,7 @@ extension AppState {
             try requireSameAccount(oauthToken.accountLabel)
             credential = try JSONEncoder().encode(oauthToken)
             provider = cloudProvider
-        case .googleDrivePicker:
+        case .googleDrive:
             guard var oauthToken, oauthToken.provider == .googleDrive else { throw OAuthError.refreshRequired }
             let picker = GoogleDrivePickerProvider(
                 fileIDs: GoogleDrivePickerServerPolicy.fileIDs(from: source.originalURL),
@@ -251,7 +251,7 @@ extension AppState {
         )
     }
 
-    /// Prototype: persist a Google Picker selection (`drive.file`). Each add
+    /// Persist a Google Picker selection (`drive.file`). Each add
     /// merges the newly picked file IDs into the matching source so the same
     /// account does not accumulate duplicate source rows.
     func addGoogleDrivePicker(oauthToken token: OAuthToken, fileIDs: [String]) async throws {
@@ -270,7 +270,7 @@ extension AppState {
         }
 
         let existing = (try? await store.allSources())?.first {
-            $0.kind == .googleDrivePicker && $0.iaIdentifier == oauthToken.accountLabel
+            $0.kind == .googleDrive && $0.iaIdentifier == oauthToken.accountLabel
         }
         if let existing, let sourceID = existing.id {
             let merged = Array(Set(GoogleDrivePickerServerPolicy.fileIDs(from: existing.originalURL))
@@ -289,7 +289,7 @@ extension AppState {
         }
 
         try await insertRemoteSource(
-            kind: .googleDrivePicker,
+            kind: .googleDrive,
             title: GoogleDrivePickerServerPolicy.displayName(),
             originalURL: GoogleDrivePickerServerPolicy.selection(ids),
             iaIdentifier: oauthToken.accountLabel,
@@ -305,7 +305,7 @@ extension AppState {
     func reconnectGoogleDrivePicker(_ source: Source,
                                     oauthToken token: OAuthToken,
                                     fileIDs: [String]) async throws {
-        guard source.kind == .googleDrivePicker, let sourceID = source.id,
+        guard source.kind == .googleDrive, let sourceID = source.id,
               token.provider == .googleDrive else { throw OAuthError.refreshRequired }
         var oauthToken = token
         let picked = fileIDs.isEmpty

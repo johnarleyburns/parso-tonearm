@@ -41,7 +41,7 @@ public enum RemoteSourceIdentity {
             // discriminator so two servers sharing a username never merge.
             guard let url else { return nil }
             return "\(kind.rawValue)|url:\(url)|acct:\(account ?? "")"
-        case .dropbox, .googleDrive, .googleDrivePicker, .oneDrive, .pCloud, .box, .yandexDisk:
+        case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
             // OAuth drives have no endpoint; the account label is the key.
             if let account { return "\(kind.rawValue)|acct:\(account)" }
             if let url { return "\(kind.rawValue)|url:\(url)|acct:" }

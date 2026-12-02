@@ -109,7 +109,7 @@ import Testing
     @Test func testCloudProviderScopesAreReadOnlyForDropboxGoogleDriveAndOneDrive() throws {
         let providers: [(CloudDriveAPI.Provider, [String])] = [
             (.dropbox, ["files.metadata.read", "files.content.read", "account_info.read"]),
-            (.googleDrive, ["https://www.googleapis.com/auth/drive.readonly"]),
+            (.googleDrive, ["https://www.googleapis.com/auth/drive.file"]),
             (.oneDrive, ["offline_access", "Files.Read", "User.Read"]),
         ]
         for (provider, expectedScopes) in providers {

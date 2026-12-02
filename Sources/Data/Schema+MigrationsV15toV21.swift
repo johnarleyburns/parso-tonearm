@@ -729,5 +729,23 @@ extension Schema {
             }
         }
 
+        if shouldRegister("v58", upTo: target) {
+            migrator.registerMigration("v58") { db in
+                // Google Drive moved from the restricted drive.readonly
+                // connector to drive.file + Google Picker. Normalize the
+                // short-lived Picker-prototype kind and mark all pre-Picker
+                // Google Drive rows as legacy (no selected file IDs). The
+                // app's launch cleanup deletes those rows with foreign keys
+                // enabled, so the source -> album/track/asset/playlist-item
+                // cascades run normally instead of inside a migrator
+                // transaction that disables foreign-key enforcement.
+                try db.execute(sql: """
+                    UPDATE source
+                    SET kind = 'googleDrive', originalURL = NULL
+                    WHERE kind IN ('googleDrive', 'googleDrivePicker')
+                    """)
+            }
+        }
+
     }
 }

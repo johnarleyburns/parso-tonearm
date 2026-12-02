@@ -62,7 +62,7 @@ public enum CloudDriveAPI {
     public enum Endpoint: Equatable {
         case list(containerID: String?)
         case resolveFile(id: String, path: String?)
-        /// Metadata for one file. Used by the Google Drive Picker prototype,
+        /// Metadata for one file. Used by Google Drive Picker,
         /// where the app has file IDs rather than a folder to list.
         case metadataFile(id: String)
     }
@@ -498,8 +498,8 @@ public enum CloudDriveAPI {
 
     /// Provider-native "who is this account" request, used to persist an OAuth
     /// account label so detach/reattach can reuse the same library Source.
-    /// OneDrive requires the `User.Read` delegated scope; Google's Drive
-    /// `about` works with `drive.readonly`; Dropbox requires
+    /// OneDrive requires the `User.Read` delegated scope; Google Drive's
+    /// `about` endpoint is best-effort under `drive.file`; Dropbox requires
     /// `account_info.read`.
     public static func accountRequest(provider: Provider, accessToken: String,
                                       environment: Environment? = nil) -> URLRequest? {

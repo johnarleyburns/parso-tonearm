@@ -366,7 +366,7 @@ struct AddServerSheet: View {
             return EmbyServerPolicy.canSubmit(url: urlText, username: username, password: password)
         case .plex:
             return PlexServerPolicy.canSubmit(url: urlText, token: token)
-        case .dropbox, .googleDrive, .googleDrivePicker, .oneDrive, .pCloud, .box, .yandexDisk:
+        case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
             return true
         case .smb:
             return true
@@ -388,10 +388,10 @@ struct AddServerSheet: View {
         switch connectorKind {
         case .smb:
             return String(localized: "Folder access is stored as a security-scoped bookmark. Files are not copied.")
-        case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
+        case .dropbox, .oneDrive, .pCloud, .box, .yandexDisk:
             return "OAuth tokens are stored locally in Apple Keychain. Platterhead lists audio files and resolves streams only on demand."
-        case .googleDrivePicker:
-            return "Prototype: Platterhead asks Google for drive.file and opens Google Picker. It can read only the audio files you select — not your whole Drive. Tokens stay in Keychain."
+        case .googleDrive:
+            return "Platterhead asks Google for drive.file and opens Google Picker. It can read only the audio files you select — not your whole Drive. Tokens stay in Keychain."
         default:
             return String(localized: "Credentials are stored locally in Apple Keychain. Platterhead requests a stream URL only when you play.")
         }
@@ -429,9 +429,9 @@ struct AddServerSheet: View {
         let existingIDs = Set(appState.sources.compactMap(\.id))
         do {
             if let source = reconnectingSource {
-                if source.kind == .googleDrivePicker {
+                if source.kind == .googleDrive {
                     let (oauthToken, fileIDs) = try await oauthCoordinator.signInWithPicker(
-                        config: OAuthClientConfiguration.googleDrivePickerConfig()
+                        config: OAuthClientConfiguration.config(for: .googleDrive)
                     )
                     try await appState.reconnectGoogleDrivePicker(source, oauthToken: oauthToken, fileIDs: fileIDs)
                     onConnected?(source)
@@ -462,15 +462,15 @@ struct AddServerSheet: View {
                     try await appState.addEmbyServer(url: urlText, username: username, password: password)
                 case .plex:
                     try await appState.addPlexServer(url: urlText, token: token)
-                case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
+                case .dropbox, .oneDrive, .pCloud, .box, .yandexDisk:
                     if let cloudProvider = CloudDriveAPI.Provider(sourceKind: connectorKind) {
                         let config = try OAuthClientConfiguration.config(for: cloudProvider)
                         let oauthToken = try await oauthCoordinator.signIn(config: config)
                         try await appState.addCloudDrive(provider: cloudProvider, oauthToken: oauthToken)
                     }
-                case .googleDrivePicker:
+                case .googleDrive:
                     let (oauthToken, fileIDs) = try await oauthCoordinator.signInWithPicker(
-                        config: OAuthClientConfiguration.googleDrivePickerConfig()
+                        config: OAuthClientConfiguration.config(for: .googleDrive)
                     )
                     try await appState.addGoogleDrivePicker(oauthToken: oauthToken, fileIDs: fileIDs)
                 case .smb:
@@ -494,11 +494,17 @@ struct AddServerSheet: View {
     /// there so the push is actually visible. Identifies the new source by diffing IDs rather
     /// than assuming "last in the array" — reload() order isn't a contract worth depending on.
     private func notifyConnected(newSinceIDs existingIDs: Set<Int64>) {
-        guard let onConnected,
-              let newSource = appState.sources.first(where: { $0.id.map { !existingIDs.contains($0) } ?? false })
+        guard let newSource = appState.sources.first(where: { $0.id.map { !existingIDs.contains($0) } ?? false })
         else { return }
         appState.tab = .myMusic
-        onConnected(newSource)
+        if let onConnected {
+            onConnected(newSource)
+        } else {
+            // The global "+" flow has no navigation stack to push onto. Hand
+            // the new source to My Music so its own stack opens the new
+            // library instead of dropping the user back on the Libraries list.
+            appState.pendingSourceToOpen = newSource
+        }
     }
 
     private func connectSMB(_ url: URL) async {
