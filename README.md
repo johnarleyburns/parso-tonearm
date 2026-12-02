@@ -112,7 +112,10 @@ confirmed against real archived TestFlight builds (#808/#809) — so it can't be
 xcconfig variable the way the other three providers' client IDs are.
 
 Each provider's app-review form asks for a **Privacy Policy URL**:
-<https://johnarleyburns.github.io/parso-tonearm/> (published from this repo's `gh-pages` branch).
+<https://johnarleyburns.github.io/parso-tonearm/privacy.html> (published from this repo's
+`gh-pages` branch). The app homepage is
+<https://johnarleyburns.github.io/parso-tonearm/> and the Terms of Service are at
+<https://johnarleyburns.github.io/parso-tonearm/terms.html>.
 
 **OAuth production approval status (2026-12-01):** Platterhead is awaiting production
 approval for **Dropbox, Google Drive, OneDrive, pCloud, Box and Yandex.Disk**. Each cloud-drive

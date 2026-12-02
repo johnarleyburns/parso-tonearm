@@ -22,7 +22,9 @@ PR; owner/App Store Connect actions are listed separately.
   Microphone and Speech Recognition. CarPlay voice search runs only with an
   on-device Speech model; without one it reports unavailable rather than sending
   audio to Apple. The Privacy Policy states this.
-- Public privacy policy: <https://johnarleyburns.github.io/parso-tonearm/>.
+- Public privacy policy: <https://johnarleyburns.github.io/parso-tonearm/privacy.html>.
+  The app homepage is <https://johnarleyburns.github.io/parso-tonearm/> and the
+  Terms of Service are at <https://johnarleyburns.github.io/parso-tonearm/terms.html>.
   The same policy is reachable in-app at Settings → About → Privacy Policy.
 - OAuth connections are for the user's own file providers, not a Platterhead
   account, so Guideline 4.8 does not apply as a primary-account login. State
@@ -151,7 +153,7 @@ current state:
 >
 > In-app purchase: The only IAP is the optional **Contribute to Development** consumable tip (**$19.99**). It unlocks nothing; every feature is free. No restore is needed because nothing is gated by it. It is submitted with this version.
 >
-> Privacy: **Data Not Collected**. There is no Platterhead server, account, analytics, advertising or tracking. Privacy Policy: https://johnarleyburns.github.io/parso-tonearm/ · Support: https://github.com/johnarleyburns/parso-tonearm/issues . Privacy manifests ship in the app, Watch app, widgets and extensions.
+> Privacy: **Data Not Collected**. There is no Platterhead server, account, analytics, advertising or tracking. Privacy Policy: https://johnarleyburns.github.io/parso-tonearm/privacy.html · Support: https://github.com/johnarleyburns/parso-tonearm/issues . Privacy manifests ship in the app, Watch app, widgets and extensions.
 >
 > Content rights: Bundled ambient loops are CC0/Freesound; background videos are Mixkit Free License; Jamendo content is covered by the owner's account agreement; archive.org libraries are public-domain/Creative Commons items; imported local files and remote-library files remain the user's own. There is no social feed, public profile or user-generated content shared between users.
 >

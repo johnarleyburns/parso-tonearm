@@ -29,7 +29,7 @@ cannot be completed through the App Store Connect API. It complements
 3. Set **Tracking** to **No**.
 4. Publish/confirm. The app's privacy manifests already declare no tracking and
    no collected data types.
-5. The policy is live at <https://johnarleyburns.github.io/parso-tonearm/>.
+5. The policy is live at <https://johnarleyburns.github.io/parso-tonearm/privacy.html>.
 
 ## 2. Agreements, tax and banking
 
@@ -133,13 +133,23 @@ but confirm that with Yandex support.
 
 1. Google Cloud Console → APIs & Services → OAuth consent screen.
 2. User type **External**; fill app name, support email, app homepage, privacy
-   policy and authorized domains. Use
-   <https://github.com/johnarleyburns/parso-tonearm> and
-   <https://johnarleyburns.github.io/parso-tonearm/>.
-3. Add the Drive read-only scope used by the app.
+   policy and authorized domains. Use only `johnarleyburns.github.io` URLs:
+   - Home page: <https://johnarleyburns.github.io/parso-tonearm/>
+   - Privacy policy: <https://johnarleyburns.github.io/parso-tonearm/privacy.html>
+   - Terms of service: <https://johnarleyburns.github.io/parso-tonearm/terms.html>
+   - Authorized domain: `johnarleyburns.github.io`
+
+   Do not use a `github.com` URL on the consent screen. You cannot verify
+   ownership of `github.com`, so Google will refuse to save the page with
+   “Missing domain: github.com.”
+3. Add the Drive read-only scope used by the app
+   (`https://www.googleapis.com/auth/drive.readonly`).
 4. Publish the app to production, then click **Prepare for Verification**.
 5. Provide the scope justification and a demo video showing the OAuth flow.
-6. Submit. Reference: <https://support.google.com/cloud/answer/13461325>.
+6. Because `drive.readonly` is a restricted scope, complete Google's annual
+   CASA security assessment when the OAuth review team asks for it.
+7. Submit. Reference: <https://support.google.com/cloud/answer/13461325> and
+   <https://support.google.com/cloud/answer/13465431>.
 
 **Dropbox**
 
