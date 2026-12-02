@@ -19,7 +19,7 @@ import Testing
         let row = track(id: 1, title: "Song", artist: "Artist", album: "Album", duration: 180)
         let date = Date(timeIntervalSince1970: 10_000)
         let summary = ListeningStats.summarize(
-            events: [event(trackId: 1, at: date)],
+            events: [event(trackId: 1, at: date, listenedSeconds: 180)],
             tracks: [row],
             now: date)
 
@@ -75,6 +75,31 @@ import Testing
         #expect(summary.topTracks.map { $0.row.track.title } == ["Alpha", "Beta"])
     }
 
+    /// Real report: "This week: 11 plays, 4 h, led by TheFrenZ. Top song:
+    /// Dance all night." A four-hour track that was auto-advanced and skipped
+    /// used to count as a full play and win the top-song tie-break purely on
+    /// its duration. Only credited listening time may influence the ranking.
+    @Test func testBriefListenToALongTrackDoesNotDominateStats() {
+        let longMix = track(id: 1, title: "Dance all night", artist: "TheFrenZ",
+                            duration: 4 * 3_600)
+        let shortSong = track(id: 2, title: "Real Song", artist: "Artist",
+                              duration: 180)
+        let day = Date(timeIntervalSince1970: 30_000)
+        let summary = ListeningStats.summarize(
+            events: [
+                event(trackId: 1, at: day, listenedSeconds: 20),
+                event(trackId: 2, at: day, listenedSeconds: 180),
+            ],
+            tracks: [longMix, shortSong],
+            now: day)
+
+        #expect(summary.totalPlayCount == 2)
+        #expect(summary.totalListeningTime == 200)
+        #expect(summary.topTracks.first?.row.track.title == "Real Song")
+        #expect(summary.topTracks.map { $0.row.track.title } == ["Real Song", "Dance all night"])
+        #expect(summary.topTracks.first?.listeningTime == 180)
+    }
+
     @Test func testDSTBoundaryKeepsConsecutiveDayStreaks() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "America/Chicago")!
@@ -120,8 +145,8 @@ import Testing
         let day = Date(timeIntervalSince1970: 20_000)
         let summary = ListeningStats.summarize(
             events: [
-                event(trackId: 1, at: day),
-                event(trackId: 999, at: day.addingTimeInterval(60)),
+                event(trackId: 1, at: day, listenedSeconds: 90),
+                event(trackId: 999, at: day.addingTimeInterval(60), listenedSeconds: 60),
             ],
             tracks: [row],
             now: day)
@@ -154,9 +179,9 @@ import Testing
         let old = track(id: 2, title: "Old", artist: "Artist B", duration: 600)
         let snapshot = ListeningStats.lastSevenDays(
             events: [
-                event(trackId: 1, at: now.addingTimeInterval(-60)),
-                event(trackId: 1, at: now.addingTimeInterval(-2 * 86_400)),
-                event(trackId: 2, at: now.addingTimeInterval(-8 * 86_400)),
+                event(trackId: 1, at: now.addingTimeInterval(-60), listenedSeconds: 120),
+                event(trackId: 1, at: now.addingTimeInterval(-2 * 86_400), listenedSeconds: 120),
+                event(trackId: 2, at: now.addingTimeInterval(-8 * 86_400), listenedSeconds: 600),
             ],
             tracks: [recent, old],
             calendar: Calendar(identifier: .gregorian),
@@ -191,8 +216,17 @@ import Testing
             artist: artistRow)
     }
 
-    private func event(trackId: Int64, at date: Date) -> PlayEvent {
-        PlayEvent(id: nil, trackId: trackId, playedAt: date, syncID: nil)
+    private func event(
+        trackId: Int64,
+        at date: Date,
+        listenedSeconds: TimeInterval = 0
+    ) -> PlayEvent {
+        PlayEvent(
+            id: nil,
+            trackId: trackId,
+            playedAt: date,
+            listenedSeconds: listenedSeconds,
+            syncID: nil)
     }
 
     private func date(

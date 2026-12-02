@@ -7,9 +7,19 @@ extension LibraryStore {
 
     // MARK: - Listening history (TF7)
 
-    public func recordPlay(trackId: Int64) throws {
+    public func recordPlay(
+        trackId: Int64,
+        listenedSeconds: TimeInterval = 0,
+        playedAt: Date = Date()
+    ) throws {
+        let listened = listenedSeconds.isFinite ? max(0, listenedSeconds) : 0
         try dbQueue.write { db in
-            var event = PlayEvent(id: nil, trackId: trackId, playedAt: Date())
+            var event = PlayEvent(
+                id: nil,
+                trackId: trackId,
+                playedAt: playedAt,
+                listenedSeconds: listened,
+                syncID: nil)
             try event.insert(db)
         }
     }

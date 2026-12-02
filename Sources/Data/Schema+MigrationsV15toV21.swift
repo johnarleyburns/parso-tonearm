@@ -705,5 +705,29 @@ extension Schema {
             }
         }
 
+        if shouldRegister("v57", upTo: target) {
+            migrator.registerMigration("v57") { db in
+                // Old play_history rows only stored that a play happened. Give
+                // them a conservative 30-second credit instead of continuing
+                // to treat every play as the track's full duration; otherwise
+                // a four-hour mix that was skipped after a few seconds keeps
+                // dominating listening time forever.
+                try db.alter(table: "play_history") { t in
+                    t.add(column: "listenedSeconds", .double)
+                        .notNull()
+                        .defaults(to: 0)
+                }
+                try db.execute(sql: """
+                    UPDATE play_history
+                    SET listenedSeconds = MAX(
+                        0,
+                        MIN(30.0, COALESCE(
+                            (SELECT durationSec FROM track WHERE track.id = play_history.trackId),
+                            30.0)))
+                    WHERE listenedSeconds = 0
+                    """)
+            }
+        }
+
     }
 }

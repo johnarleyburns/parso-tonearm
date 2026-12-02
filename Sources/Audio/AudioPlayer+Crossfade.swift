@@ -168,6 +168,9 @@ extension AudioPlayer {
         transitionTicker?.cancel()
         transitionTicker = nil
         transitionLateStartPosition = nil
+        // Finish crediting the outgoing track before the promoted player
+        // replaces its item.
+        flushListeningHistory()
 
         let oldPlayer = player
         let oldLoaders = loaders
@@ -189,6 +192,7 @@ extension AudioPlayer {
 
         player = nextPlayer
         player.volume = outputLevel
+        beginListeningHistory(for: row)
         observePromotedItemFailure(player.currentItem)
         // Architecture-review finding (I6): every item installed as current must get the same
         // observer set an ordinary load's `replaceItem` installs — a promoted crossfade item
@@ -229,9 +233,6 @@ extension AudioPlayer {
         updateNowPlaying()
         prefetchNext()
         preloadNextItem()
-        if let trackId = row.track.id {
-            Task { try? await LibraryStore.shared.recordPlay(trackId: trackId) }
-        }
     }
 
     /// Explicit Next shares the natural-boundary handoff: when a prepared incoming item exists for

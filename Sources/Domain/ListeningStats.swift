@@ -96,15 +96,15 @@ public enum ListeningStats {
 
         for event in events {
             guard let row = rowsByID[event.trackId] else { continue }
-            let duration = max(0, row.track.durationSec ?? 0)
-            totalListeningTime += duration
+            let listened = listenedSeconds(for: event, row: row)
+            totalListeningTime += listened
 
             trackBuckets[event.trackId, default: TrackBucket(row: row)]
-                .addPlay(duration: duration)
+                .addPlay(listenedSeconds: listened)
             artistBuckets[artistName(for: row), default: NameBucket(name: artistName(for: row), artworkRow: row)]
-                .addPlay(duration: duration)
+                .addPlay(listenedSeconds: listened)
             albumBuckets[albumName(for: row), default: NameBucket(name: albumName(for: row), artworkRow: row)]
-                .addPlay(duration: duration)
+                .addPlay(listenedSeconds: listened)
         }
 
         let topTracks = rankedTracks(Array(trackBuckets.values), limit: rankLimit)
@@ -157,13 +157,14 @@ public enum ListeningStats {
         var activeDays: Set<Date> = []
         for event in recent {
             guard let row = rowsByID[event.trackId] else { continue }
-            let duration = max(0, row.track.durationSec ?? 0)
-            totalListeningTime += duration
+            let listened = listenedSeconds(for: event, row: row)
+            totalListeningTime += listened
             activeDays.insert(calendar.startOfDay(for: event.playedAt))
-            trackBuckets[event.trackId, default: TrackBucket(row: row)].addPlay(duration: duration)
+            trackBuckets[event.trackId, default: TrackBucket(row: row)]
+                .addPlay(listenedSeconds: listened)
             let artist = artistName(for: row)
             artistBuckets[artist, default: NameBucket(name: artist, artworkRow: row)]
-                .addPlay(duration: duration)
+                .addPlay(listenedSeconds: listened)
         }
 
         return WeeklySnapshot(
@@ -186,9 +187,9 @@ public enum ListeningStats {
         var playCount = 0
         var listeningTime: TimeInterval = 0
 
-        mutating func addPlay(duration: TimeInterval) {
+        mutating func addPlay(listenedSeconds: TimeInterval) {
             playCount += 1
-            listeningTime += duration
+            listeningTime += listenedSeconds
         }
     }
 
@@ -198,9 +199,9 @@ public enum ListeningStats {
         var playCount = 0
         var listeningTime: TimeInterval = 0
 
-        mutating func addPlay(duration: TimeInterval) {
+        mutating func addPlay(listenedSeconds: TimeInterval) {
             playCount += 1
-            listeningTime += duration
+            listeningTime += listenedSeconds
         }
     }
 
@@ -240,10 +241,12 @@ public enum ListeningStats {
         var buckets: [Date: PeriodRollup] = [:]
         for event in events {
             let start = periodStart(for: event.playedAt, period: period, calendar: calendar)
-            let duration = rowsByID[event.trackId].map { max(0, $0.track.durationSec ?? 0) } ?? 0
+            let listened = rowsByID[event.trackId].map {
+                listenedSeconds(for: event, row: $0)
+            } ?? 0
             var rollup = buckets[start] ?? PeriodRollup(start: start, playCount: 0, listeningTime: 0)
             rollup.playCount += 1
-            rollup.listeningTime += duration
+            rollup.listeningTime += listened
             buckets[start] = rollup
         }
         return buckets.values.sorted { $0.start < $1.start }
@@ -316,11 +319,12 @@ public enum ListeningStats {
 
         for event in events {
             guard let row = rowsByID[event.trackId] else { continue }
-            let duration = max(0, row.track.durationSec ?? 0)
-            total += duration
-            trackBuckets[event.trackId, default: TrackBucket(row: row)].addPlay(duration: duration)
+            let listened = listenedSeconds(for: event, row: row)
+            total += listened
+            trackBuckets[event.trackId, default: TrackBucket(row: row)]
+                .addPlay(listenedSeconds: listened)
             artistBuckets[artistName(for: row), default: NameBucket(name: artistName(for: row))]
-                .addPlay(duration: duration)
+                .addPlay(listenedSeconds: listened)
         }
 
         return (
@@ -359,6 +363,14 @@ public enum ListeningStats {
             lines.append(String(localized: "Top track: \(topTrack)", bundle: .module))
         }
         return lines.joined(separator: "\n")
+    }
+
+    /// The play row stores the seconds actually heard. Clamp it to the track
+    /// duration so a corrupt/legacy value can never exceed the real length.
+    private static func listenedSeconds(for event: PlayEvent, row: TrackRow) -> TimeInterval {
+        let duration = max(0, row.track.durationSec ?? 0)
+        let listened = event.listenedSeconds.isFinite ? max(0, event.listenedSeconds) : 0
+        return duration > 0 ? min(listened, duration) : listened
     }
 
     private static func artistName(for row: TrackRow) -> String {
