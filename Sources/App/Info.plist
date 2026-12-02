@@ -40,6 +40,14 @@
 				<string>com.googleusercontent.apps.335073009979-oqjttmqu57crphg658tfjps7mq189t8f</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>guru.parso.tonearm.google-picker-oauth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.723924666588-gnff0cec7i2vkqr01jheppjhi2mmkbnl</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>

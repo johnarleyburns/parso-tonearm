@@ -90,6 +90,7 @@ before using the production sign-in buttons:
 
 - `TONEARM_DROPBOX_CLIENT_ID`
 - `TONEARM_GOOGLE_DRIVE_CLIENT_ID`
+- `TONEARM_GOOGLE_DRIVE_PICKER_CLIENT_ID` — prototype-only client for the `drive.file` Picker connector; keep this separate from the readonly client above.
 - `TONEARM_ONEDRIVE_CLIENT_ID`
 - `TONEARM_PCLOUD_CLIENT_ID`
 - `TONEARM_PCLOUD_CLIENT_SECRET` when your pCloud app requires it
@@ -114,11 +115,12 @@ confirmed against real archived TestFlight builds (#808/#809) — so it can't be
 xcconfig variable the way the other three providers' client IDs are.
 
 **Google Drive Picker prototype:** the `Google Drive (selected files, prototype)`
-connector uses the same Google client ID and redirect scheme, but requests only
+connector uses its own OAuth client and reversed redirect scheme
+(`TONEARM_GOOGLE_DRIVE_PICKER_CLIENT_ID`) and requests only
 `https://www.googleapis.com/auth/drive.file` plus Google Picker
 (`trigger_onepick=true`). Enable the **Google Drive API** and **Google Picker API**
-in the project and add `drive.file` to Data Access. The user must select files,
-not a folder: `drive.file` does not grant a selected folder's children. See
+in that project and add only `drive.file` to Data Access. The user must select
+files, not a folder: `drive.file` does not grant a selected folder's children. See
 `docs/google-drive-picker-prototype.md` for the console checklist and the
 iOS redirect caveat.
 

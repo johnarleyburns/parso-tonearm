@@ -136,6 +136,7 @@ def swift_literal(value):
 fields = [
     ("dropboxClientID", "TONEARM_DROPBOX_CLIENT_ID"),
     ("googleDriveClientID", "TONEARM_GOOGLE_DRIVE_CLIENT_ID"),
+    ("googleDrivePickerClientID", "TONEARM_GOOGLE_DRIVE_PICKER_CLIENT_ID"),
     ("oneDriveClientID", "TONEARM_ONEDRIVE_CLIENT_ID"),
     ("pCloudClientID", "TONEARM_PCLOUD_CLIENT_ID"),
     ("pCloudClientSecret", "TONEARM_PCLOUD_CLIENT_SECRET"),
