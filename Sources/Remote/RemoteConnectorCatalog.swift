@@ -215,7 +215,7 @@ public enum RemoteConnectorCatalog {
                 prerequisites: "A Google Drive account with audio files. This prototype uses the narrow drive.file scope and Google Picker; it can only read the files you explicitly select.",
                 steps: "Tap Sign In, approve access, then choose one or more audio files in Google Picker. Platterhead remembers those file IDs and streams only those files.",
                 troubleshooting: "If Google Picker does not appear, the Picker API or the OAuth trigger_onepick redirect is not configured. If the Pickers list is empty, select files rather than a folder — drive.file does not grant a folder’s children. Reconnect to choose more files.",
-                privacy: "Only the files you select are shared with Platterhead. Tokens stay in Keychain; no folder-wide Drive access is requested."
+                privacy: "Only the files you select are shared with Platterhead. Tokens are stored locally in Apple Keychain; no folder-wide Drive access is requested."
             )
         ),
         RemoteConnector(
