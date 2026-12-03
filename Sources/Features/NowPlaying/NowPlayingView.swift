@@ -82,15 +82,22 @@ struct NowPlayingView: View {
             }
         }
         .presentationDragIndicator(.hidden)
-        // Real report: Now Playing showed both a "<" back button and the zoom transition's own
-        // swipe-down-to-collapse-into-the-mini-player gesture — two ways to do the same thing.
-        // The swipe gesture is the only one asked for; it's unaffected by hiding the back button
-        // (RootTabChrome's pop-sync already reacts to the navigation path's depth changing, not
-        // specifically to a tap on "<", so a swipe-triggered pop still syncs `showNowPlaying`
-        // exactly as before).
-        .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .tabBar)
         .toolbar {
+            // Owner report: Back belongs where every other dismissable screen
+            // puts it — a "<" in the upper-left — not buried in the overflow
+            // menu. The zoom transition's swipe-down gesture still works too.
+            ToolbarItem(placement: .topBarLeading) {
+                Button { dismiss() } label: {
+                    Image(systemName: "chevron.left")
+                        .font(Typography.body)
+                        .foregroundStyle(Palette.ink)
+                        .frame(width: 40, height: 40)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Back")
+                .accessibilityIdentifier("np.back")
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 NowPlayingActionsMenu(
                     isAmbient: player.isAmbient,
@@ -107,7 +114,6 @@ struct NowPlayingView: View {
                     hasSleepTimer: player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack,
                     hasArtwork: npArtwork != nil,
                     shareURL: player.currentTrack.flatMap { shareURL(for: $0) },
-                    dismiss: { dismiss() },
                     showAddToPlaylist: { showAddToPlaylist = true },
                     showAirPlayPicker: { showAirPlayPicker = true },
                     requestPhoneDownload: requestPhoneDownload,
@@ -133,9 +139,9 @@ struct NowPlayingView: View {
             npArtwork = await ArtworkService.shared.artwork(forTrackRow: row)
             ArtworkInvalidation.shared.invalidate()
         }
-        .sheet(isPresented: $showEQ) { EQView() }
+        .sheet(isPresented: $showEQ) { EQView().sheetDismissChrome() }
         .sheet(isPresented: $showAirPlayPicker) {
-            airPlayPickerSheet
+            airPlayPickerSheet.sheetDismissChrome()
         }
         .confirmationDialog(phoneDownloadIsRemoval ? "Remove downloaded audio?" : "Download this track?",
                             isPresented: $showPhoneDownloadConfirmation, titleVisibility: .visible) {
@@ -179,6 +185,7 @@ struct NowPlayingView: View {
                 }
                 if let playlist { await appState.addToPlaylist(row, playlist: playlist) }
             }
+            .sheetDismissChrome()
         }
         .alert("Remove Artwork", isPresented: $showArtworkDeleteAlert) {
             Button("Cancel", role: .cancel) {}
@@ -520,7 +527,6 @@ private struct NowPlayingActionsMenu: View {
     let hasSleepTimer: Bool
     let hasArtwork: Bool
     let shareURL: URL?
-    let dismiss: () -> Void
     let showAddToPlaylist: () -> Void
     let showAirPlayPicker: () -> Void
     let requestPhoneDownload: () -> Void
@@ -531,10 +537,6 @@ private struct NowPlayingActionsMenu: View {
 
     var body: some View {
         Menu {
-            Button { dismiss() } label: { Label("Back", systemImage: "chevron.down") }
-                .accessibilityIdentifier("np.back")
-            Divider()
-
             if !isAmbient {
                 Button { AudioPlayer.shared.cycleRepeatMode() } label: {
                     Label(repeatTitle, systemImage: repeatIcon)

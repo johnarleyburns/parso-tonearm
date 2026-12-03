@@ -108,7 +108,7 @@ extension SettingsView {
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.watch")
         .sheet(isPresented: $showWatchSettings) {
-            WatchSettingsView()
+            WatchSettingsView().sheetDismissChrome()
         }
     }
 

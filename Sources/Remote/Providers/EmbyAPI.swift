@@ -168,8 +168,15 @@ public enum EmbyAPI {
 
     private static func queryItems(for endpoint: Endpoint) -> [URLQueryItem]? {
         switch endpoint {
-        case .authenticate, .stream:
+        case .authenticate:
             return nil
+        case .stream:
+            // Field-testing against a live Emby server: without static=true
+            // Emby hands AVPlayer through its transcode pipeline, which can
+            // fail with a 500 ("Error starting ffmpeg") even for plain WAV/
+            // M4A. Platterhead only needs the original bytes plus Range
+            // support; ask Emby to direct-stream them.
+            return [URLQueryItem(name: "static", value: "true")]
         case .albumArtists(let userID):
             return [
                 URLQueryItem(name: "userId", value: userID),

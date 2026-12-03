@@ -66,9 +66,11 @@ struct SourceDetailView: View {
         }
         .sheet(isPresented: $showAddToPlaylist) {
             AddRemoteTracksSheet(source: source, nodes: audioNodesInScope, scopeTitle: scopeTitle)
+                .sheetDismissChrome()
         }
         .sheet(isPresented: $showAddFolderToLibrary) {
             AddFolderToLibrarySheet(source: source, path: remotePath, scopeTitle: scopeTitle)
+                .sheetDismissChrome()
         }
         // Real report: Library Settings used to render inline at the bottom of the folder/
         // track list — confusing clutter on a long remote listing. Now a separate sheet,
@@ -79,10 +81,11 @@ struct SourceDetailView: View {
                     source = updated
                     Task { await load(); await loadStats() }
                 }
+                .sheetDismissChrome()
             }
         }
         .sheet(isPresented: $showLibrarySettings) {
-            librarySettingsSheet
+            librarySettingsSheet.sheetDismissChrome()
         }
     }
 

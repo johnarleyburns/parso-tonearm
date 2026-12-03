@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct RemoteReconnectTests {
     @Test func testReconnectReplacesCredentialsAtExistingAccountForEveryAuthenticatedProvider() async throws {
-        let kinds: [SourceKind] = [.subsonic, .webDAV, .jellyfin, .emby, .plex, .smb,
+        let kinds: [SourceKind] = [.subsonic, .webDAV, .jellyfin, .emby, .plex,
                                    .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk]
         let store = CredentialStore(service: "reconnect.tests.\(UUID().uuidString)")
         for kind in kinds {

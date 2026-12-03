@@ -109,48 +109,46 @@ struct MyMusicView: View {
             VStack(spacing: 0) {
                 scopePicker
 
-                if !appState.didLoadLibraryOnce {
-                    ProgressView("Loading your music…")
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .accessibilityIdentifier("mymusic.loading")
-                } else {
-                    switch scope {
-                    #if os(iOS)
-                    case .onMyWatch:
-                        OnMyWatchMusicView()
-                            .accessibilityIdentifier("mymusic.content.watch")
-                    #endif
-                    case .playlists:
-                        PlaylistsView(ownsNavigationStack: false)
-                            .accessibilityIdentifier("mymusic.content.playlists")
-                    case .jumpBackIn:
-                        MyMusicTrackCollection(
-                            rows: AmbientLibraryPolicy.visibleRows(appState.recentlyPlayed),
-                            emptyMessage: "Your recently played music will appear here.",
-                            identifier: "mymusic.content.jumpBackIn",
-                            clearAction: { showClearRecentConfirm = true },
-                            showRemoveFromJumpBackIn: true)
-                    case .favorites:
-                        MyMusicTrackCollection(
-                            rows: AmbientLibraryPolicy.visibleRows(appState.favoriteRows),
-                            emptyMessage: "Your favorite music will appear here.",
-                            identifier: "mymusic.content.favorites",
-                            showNeverRecommend: true)
-                    case .ambient:
-                        AmbientPlaylistView(showsBackButton: false)
-                            .accessibilityIdentifier("mymusic.content.ambient")
-                    case .unlabeled:
-                        MyMusicTrackCollection(
-                            rows: AmbientLibraryPolicy.visibleRows(
-                                UnlabeledTrackPolicy.rows(from: appState.allTracks)),
-                            emptyMessage: "Tracks missing an artist or album will appear here. Long-press one to edit it.",
-                            identifier: "mymusic.content.unlabeled")
-                    case .artists, .albums, .songs, .genres:
-                        LibraryView(ownsNavigationStack: false, externalMode: libraryModeBinding,
-                                    filter: .init(), searchRows: nil, searchRowsRevision: 0,
-                                    showsSearchField: false, showsHeader: false)
-                            .accessibilityIdentifier("mymusic.content.music")
-                    }
+                switch scope {
+                #if os(iOS)
+                case .onMyWatch:
+                    OnMyWatchMusicView()
+                        .accessibilityIdentifier("mymusic.content.watch")
+                #endif
+                case .playlists:
+                    PlaylistsView(ownsNavigationStack: false)
+                        .accessibilityIdentifier("mymusic.content.playlists")
+                case .jumpBackIn:
+                    MyMusicTrackCollection(
+                        rows: AmbientLibraryPolicy.visibleRows(appState.recentlyPlayed),
+                        emptyMessage: "Your recently played music will appear here.",
+                        identifier: "mymusic.content.jumpBackIn",
+                        clearAction: { showClearRecentConfirm = true },
+                        showRemoveFromJumpBackIn: true)
+                case .favorites:
+                    MyMusicTrackCollection(
+                        rows: AmbientLibraryPolicy.visibleRows(appState.favoriteRows),
+                        emptyMessage: "Your favorite music will appear here.",
+                        identifier: "mymusic.content.favorites",
+                        showNeverRecommend: true)
+                case .ambient:
+                    AmbientPlaylistView(showsBackButton: false)
+                        .accessibilityIdentifier("mymusic.content.ambient")
+                case .unlabeled:
+                    MyMusicTrackCollection(
+                        rows: AmbientLibraryPolicy.visibleRows(
+                            UnlabeledTrackPolicy.rows(from: appState.allTracks)),
+                        emptyMessage: "Tracks missing an artist or album will appear here. Long-press one to edit it.",
+                        identifier: "mymusic.content.unlabeled")
+                case .artists, .albums, .songs, .genres:
+                    // LibraryView owns its own core-loading state; the old
+                    // whole-screen gate here made every My Music scope wait
+                    // for the entire launch pipeline (queue restore, stats,
+                    // widgets) before drawing anything.
+                    LibraryView(ownsNavigationStack: false, externalMode: libraryModeBinding,
+                                filter: .init(), searchRows: nil, searchRowsRevision: 0,
+                                showsSearchField: false, showsHeader: false)
+                        .accessibilityIdentifier("mymusic.content.music")
                 }
             }
             .background(Palette.libraryBackground.ignoresSafeArea())
@@ -238,12 +236,13 @@ struct MyMusicView: View {
         }
         .onDisappear { indexStatusModel.stopPolling() }
         .sheet(isPresented: $showIndexStatus) {
-            IndexStatusView(model: indexStatusModel)
+            IndexStatusView(model: indexStatusModel).sheetDismissChrome()
         }
         #if os(iOS)
         .sheet(isPresented: $showWatchMusicPicker) {
             WatchAddMusicView()
                 .environmentObject(appState)
+                .sheetDismissChrome()
         }
         #endif
         .confirmationDialog("Clear Jump Back In?", isPresented: $showClearRecentConfirm,
@@ -320,18 +319,33 @@ struct MyMusicView: View {
         if let artistName = appState.pendingArtistFilter {
             appState.pendingArtistFilter = nil
             scope = .artists
-            let entries = LibraryBrowse.sections(for: .artists, rows: appState.allTracks).flatMap(\.entries)
-            if let match = entries.first(where: { $0.title == artistName }) {
-                navigationPath.append(match)
+            let rows = appState.allTracks
+            // Grouping a 2,000+ track catalog into artist sections is
+            // non-UI work; keep it off the main actor so navigation stays
+            // responsive.
+            Task {
+                let entries = await Task.detached(priority: .userInitiated) {
+                    LibraryBrowse.sections(for: .artists, rows: rows).flatMap(\.entries)
+                }.value
+                guard !Task.isCancelled else { return }
+                if let match = entries.first(where: { $0.title == artistName }) {
+                    navigationPath.append(match)
+                }
             }
         }
 
         if let albumID = appState.pendingAlbumFilter {
             appState.pendingAlbumFilter = nil
             scope = .albums
-            let entries = LibraryBrowse.sections(for: .albums, rows: appState.allTracks).flatMap(\.entries)
-            if let match = entries.first(where: { $0.rows.first?.album?.id == albumID }) {
-                navigationPath.append(match)
+            let rows = appState.allTracks
+            Task {
+                let entries = await Task.detached(priority: .userInitiated) {
+                    LibraryBrowse.sections(for: .albums, rows: rows).flatMap(\.entries)
+                }.value
+                guard !Task.isCancelled else { return }
+                if let match = entries.first(where: { $0.rows.first?.album?.id == albumID }) {
+                    navigationPath.append(match)
+                }
             }
         }
     }

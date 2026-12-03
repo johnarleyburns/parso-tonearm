@@ -1,17 +1,21 @@
 import Foundation
 import Testing
 
-/// Real report: Now Playing showed both a "<" back button and the zoom transition's own
-/// swipe-down-to-collapse-into-the-mini-player gesture — two ways to dismiss the same screen.
-/// The nav-bar back button stays hidden; "Back" now lives as an explicit item in the
-/// top-right actions menu.
+/// Owner report: Now Playing put "Back" in the top-right overflow menu, where
+/// it was easy to miss. Every dismissable screen should expose the same "<"
+/// affordance in the upper-left; Now Playing is a pushed destination, so it
+/// uses a top-bar leading item rather than a modal sheet close button.
 @Suite struct NowPlayingBackButtonTests {
-    @Test func testNavBarBackButtonStaysHiddenAndBackLivesInActionsMenu() throws {
+    @Test func testBackLivesInTopLeadingToolbar() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let source = try String(
             contentsOf: root.appendingPathComponent("Sources/Features/NowPlaying/NowPlayingView.swift"),
             encoding: .utf8)
-        #expect(source.contains(".navigationBarBackButtonHidden(true)"))
-        #expect(source.contains("\"np.back\""))
+        #expect(source.contains("ToolbarItem(placement: .topBarLeading)"))
+        #expect(source.contains("accessibilityIdentifier(\"np.back\")"))
+        #expect(source.contains("Image(systemName: \"chevron.left\")"))
+        #expect(!source.contains(".navigationBarBackButtonHidden(true)"))
+        // The old overflow-menu Back item must not remain as a duplicate.
+        #expect(!source.contains("Label(\"Back\", systemImage: \"chevron.down\")"))
     }
 }

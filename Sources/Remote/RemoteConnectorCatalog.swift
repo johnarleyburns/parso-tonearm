@@ -16,7 +16,6 @@ public enum RemoteConnectorAuthKind: String, Codable, Equatable, Sendable {
     case oauth
     case usernamePassword
     case token
-    case folderPicker
     case urlOnly
 }
 
@@ -134,22 +133,6 @@ public enum RemoteConnectorCatalog {
                 steps: "Enter the WebDAV endpoint, username, and password. Platterhead lists folders with PROPFIND and streams audio files in place.",
                 troubleshooting: "Use an app password when your provider has two-factor authentication. Check that the URL points at the actual WebDAV root.",
                 privacy: "Credentials are stored locally in Apple Keychain. Files are listed and streamed only from the server you add."
-            )
-        ),
-        RemoteConnector(
-            sourceKinds: [.smb],
-            connectorID: "smb",
-            title: "SMB",
-            subtitle: "Folder shared through Files",
-            tier: .advanced,
-            authKind: .folderPicker,
-            icon: "externaldrive.connected.to.line.below",
-            guide: guide(
-                "Connect SMB",
-                prerequisites: "An SMB share already added in the iOS Files app.",
-                steps: "Connect the server in Files first, then choose the shared music folder in Platterhead. Platterhead stores folder access as a security-scoped bookmark.",
-                troubleshooting: "If the folder is unavailable, reopen Files and confirm the share is mounted before returning to Platterhead.",
-                privacy: "Platterhead does not store SMB passwords. Access is mediated by Files and the bookmark granted by iOS."
             )
         ),
         RemoteConnector(

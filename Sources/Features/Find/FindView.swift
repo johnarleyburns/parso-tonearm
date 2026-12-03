@@ -108,10 +108,6 @@ struct FindView: View {
             queryFocused = false
             appState.findQueryFocused = false
         }
-        .task(id: appState.didLoadLibraryOnce) {
-            guard appState.didLoadLibraryOnce else { return }
-            await appState.reload()
-        }
         .task(id: appState.pendingFindCreativeCommons) {
             guard appState.pendingFindCreativeCommons else { return }
             mode = .all

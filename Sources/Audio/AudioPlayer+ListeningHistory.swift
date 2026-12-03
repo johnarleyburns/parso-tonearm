@@ -1,6 +1,12 @@
 #if !os(watchOS)
 import Foundation
 
+public extension Notification.Name {
+    /// Posted by the audio layer after a play is actually written to
+    /// play_history. AppState observes it to update Jump Back In immediately.
+    static let tonearmPlayHistoryDidChange = Notification.Name("tonearm.playHistoryDidChange")
+}
+
 extension AudioPlayer {
     /// Starts a fresh listening-history session for the track that just
     /// became current. The session credits elapsed playback and only records
@@ -25,10 +31,18 @@ extension AudioPlayer {
         let trackId = session.trackId
         let playedAt = session.startedAt
         Task {
-            try? await LibraryStore.shared.recordPlay(
-                trackId: trackId,
-                listenedSeconds: credited,
-                playedAt: playedAt)
+            do {
+                try await LibraryStore.shared.recordPlay(
+                    trackId: trackId,
+                    listenedSeconds: credited,
+                    playedAt: playedAt)
+                // Jump Back In reads play_history; tell AppState a row exists
+                // now instead of waiting for an unrelated catalog reload.
+                NotificationCenter.default.post(name: .tonearmPlayHistoryDidChange, object: nil)
+            } catch {
+                // A failed history write is not a playback failure; leave the
+                // current session intact. The next credited tick retries.
+            }
         }
     }
 

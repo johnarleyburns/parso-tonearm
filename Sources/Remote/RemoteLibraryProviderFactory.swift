@@ -25,7 +25,10 @@ public enum RemoteLibraryProviderFactory {
         case .webDAV:
             return try WebDAVProvider.from(source: source, credentialStore: credentialStore)
         case .smb:
-            return try SMBProvider.from(source: source, credentialStore: credentialStore)
+            // SMB is retained only so legacy database rows still decode; it is
+            // no longer offered or playable. Users should reconnect the folder
+            // through WebDAV or another supported connector.
+            throw URLError(.unsupportedURL)
         case .jellyfin:
             return try JellyfinProvider.from(source: source, credentialStore: credentialStore)
         case .emby:
@@ -62,7 +65,8 @@ public enum RemoteLibraryProviderFactory {
         case .webDAV:
             return [WebDAVServerPolicy.credentialAccount(sourceID: sourceID)]
         case .smb:
-            return [SMBFolderPolicy.credentialAccount(sourceID: sourceID)]
+            // Legacy Keychain cleanup only. No SMB provider is offered.
+            return ["smb:\(sourceID)"]
         case .jellyfin:
             return [JellyfinServerPolicy.credentialAccount(sourceID: sourceID)]
         case .emby:

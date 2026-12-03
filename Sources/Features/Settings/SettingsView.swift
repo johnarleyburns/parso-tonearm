@@ -92,11 +92,14 @@ struct SettingsView: View {
         }
         .task { await refresh() }
         .sheet(item: $activeSheet) { sheet in
-            switch sheet {
-            case .eq: EQView()
-            case .jamendoKey: JamendoCredentialView()
-            case .cacheManagement: cacheManagementSheet
+            Group {
+                switch sheet {
+                case .eq: EQView()
+                case .jamendoKey: JamendoCredentialView()
+                case .cacheManagement: cacheManagementSheet
+                }
             }
+            .sheetDismissChrome()
         }
         .confirmationDialog("Clear \(TimeFmt.megabytes(cacheUsed)) of cached audio?",
                             isPresented: $showClearConfirm, titleVisibility: .visible) {

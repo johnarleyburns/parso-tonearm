@@ -32,7 +32,6 @@ struct AddServerSheet: View {
     @State private var token = ""
     @State private var error: String?
     @State private var isConnecting = false
-    @State private var showSMBPicker = false
     @State private var showGuide = false
     @State private var showGenrePicker = false
 
@@ -76,10 +75,6 @@ struct AddServerSheet: View {
                 Button { showGenrePicker = true } label: {
                     actionLabel(title: "Choose Genres", icon: "music.note.list")
                 }
-            } else if connectorKind == .smb {
-                Button { showSMBPicker = true } label: {
-                    actionLabel(title: "Choose Folder", icon: "folder.badge.plus")
-                }
             } else {
                 Button {
                     Task { await connect() }
@@ -115,16 +110,13 @@ struct AddServerSheet: View {
             }
         }
         .sheet(isPresented: $showGuide) {
-            RemoteConnectorGuideView(guide: connector.guide)
+            RemoteConnectorGuideView(guide: connector.guide).sheetDismissChrome()
         }
         .sheet(isPresented: $showGenrePicker) {
             GenrePickerSheet(context: .addSource) { genre in
                 try await appState.addGenreLibrary(path: genre.path, name: genre.name)
             }
-        }
-        .fileImporter(isPresented: $showSMBPicker, allowedContentTypes: [.folder]) { result in
-            guard case .success(let url) = result else { return }
-            Task { await connectSMB(url) }
+            .sheetDismissChrome()
         }
     }
 
@@ -274,22 +266,6 @@ struct AddServerSheet: View {
                 .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
                 .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
             }
-            if connectorKind == .smb {
-                HStack(spacing: 10) {
-                    Image(systemName: "folder")
-                        .font(Typography.body).foregroundStyle(Palette.accent)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Choose a shared music folder")
-                            .font(Typography.callout)
-                        Text("Platterhead saves folder access and streams files in place.")
-                            .font(Typography.caption).foregroundStyle(Palette.inkTertiary)
-                    }
-                    Spacer()
-                }
-                .padding(.horizontal, 14).padding(.vertical, 12)
-                .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
-            }
         }
     }
 
@@ -369,8 +345,6 @@ struct AddServerSheet: View {
             return PlexServerPolicy.canSubmit(url: urlText, token: token)
         case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
             return true
-        case .smb:
-            return true
         default:
             return false
         }
@@ -387,8 +361,6 @@ struct AddServerSheet: View {
             return String(localized: "Credentials are stored locally in Apple Keychain. Platterhead uses them only to access your private list.")
         }
         switch connectorKind {
-        case .smb:
-            return String(localized: "Folder access is stored as a security-scoped bookmark. Files are not copied.")
         case .dropbox, .oneDrive, .pCloud, .box, .yandexDisk:
             return "OAuth tokens are stored locally in Apple Keychain. Platterhead lists audio files and resolves streams only on demand."
         case .googleDrive:
@@ -480,8 +452,6 @@ struct AddServerSheet: View {
                     notifyConnected(source: source, newSinceIDs: existingIDs)
                     dismiss()
                     return
-                case .smb:
-                    return
                 default:
                     return
                 }
@@ -519,34 +489,6 @@ struct AddServerSheet: View {
         }
     }
 
-    private func connectSMB(_ url: URL) async {
-        error = nil
-        isConnecting = true
-        defer { isConnecting = false }
-        let existingIDs = Set(appState.sources.compactMap(\.id))
-        let accessed = url.startAccessingSecurityScopedResource()
-        let bookmark = BookmarkVault.makeBookmark(for: url)
-        if accessed { url.stopAccessingSecurityScopedResource() }
-        do {
-            if let source = reconnectingSource {
-                guard let original = source.originalURL.flatMap(URL.init(string:)),
-                      original.standardizedFileURL.path == url.standardizedFileURL.path else {
-                    throw NSError(domain: "LibraryReconnect", code: 2, userInfo: [
-                        NSLocalizedDescriptionKey: String(localized: "Choose the same folder to renew access to this library.")
-                    ])
-                }
-                try await appState.reconnectRemoteSource(source, folderBookmark: bookmark)
-                onConnected?(source)
-                dismiss()
-                return
-            }
-            try await appState.addSMBFolder(url, bookmark: bookmark)
-            notifyConnected(newSinceIDs: existingIDs)
-            dismiss()
-        } catch {
-            self.error = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-        }
-    }
 }
 
 // This `UITextField` wrapper exists because a plain SwiftUI `TextField`

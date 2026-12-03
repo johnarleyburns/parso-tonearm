@@ -162,9 +162,10 @@ struct SourcesView: View {
             }
             .sheet(item: $connectingConnector) { connector in
                 AddServerSheet(fixedConnector: connector, onConnected: handleConnectedSource)
+                    .sheetDismissChrome()
             }
             .sheet(isPresented: $showJamendoCredential) {
-                JamendoCredentialView()
+                JamendoCredentialView().sheetDismissChrome()
             }
             .hiddenNavigationBar()
             // Real report: "Settings -> Libraries -> '+' does nothing." Root
@@ -180,7 +181,7 @@ struct SourcesView: View {
             .sheet(isPresented: Binding(
                 get: { appState.showAddMenu },
                 set: { appState.showAddMenu = $0 })) {
-                AddMenuSheet()
+                AddMenuSheet().sheetDismissChrome()
             }
             // Same nested-sheet issue as above, one step further down the
             // flow: AddMenuSheet's own choices (RootView.swift) set these
@@ -193,17 +194,18 @@ struct SourcesView: View {
             .sheet(isPresented: Binding(
                 get: { appState.showAddSource },
                 set: { appState.showAddSource = $0 })) {
-                AddSourceSheet()
+                AddSourceSheet().sheetDismissChrome()
             }
             .sheet(isPresented: Binding(
                 get: { appState.showAddRemoteLibrary },
                 set: { appState.showAddRemoteLibrary = $0 })) {
-                AddServerSheet()
+                AddServerSheet().sheetDismissChrome()
             }
             .sheet(item: Binding(
                 get: { appState.pickedFolder },
                 set: { appState.pickedFolder = $0 })) { url in
                 AddFolderSheet(folderURL: url, folderBookmark: appState.pickedFolderBookmark)
+                    .sheetDismissChrome()
             }
             .fileImporter(
                 isPresented: Binding(get: { appState.pendingImport != nil },
@@ -220,15 +222,9 @@ struct SourcesView: View {
                     let didScope = url.startAccessingSecurityScopedResource()
                     let bookmark = BookmarkVault.makeBookmark(for: url)
                     if didScope { url.stopAccessingSecurityScopedResource() }
-                    if appState.pendingImport == .smbFolder {
-                        Task {
-                            try? await appState.addSMBFolder(url, bookmark: bookmark)
-                        }
-                    } else {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
-                            appState.pickedFolder = url
-                            appState.pickedFolderBookmark = bookmark
-                        }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
+                        appState.pickedFolder = url
+                        appState.pickedFolderBookmark = bookmark
                     }
                 case .files(let urls):
                     Task {

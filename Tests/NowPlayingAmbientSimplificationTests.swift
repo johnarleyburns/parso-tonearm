@@ -34,11 +34,15 @@ import Testing
     @Test func testActionsMenuContainsEveryRequestedAction() throws {
         let block = try actionsMenuBlock(try source())
         for identifier in [
-            "np.back", "np.repeat", "np.shuffle", "np.favorite", "np.addToPlaylist",
+            "np.repeat", "np.shuffle", "np.favorite", "np.addToPlaylist",
             "np.airplay", "np.download", "np.watchDownload", "np.sleep"
         ] {
             #expect(block.contains("\"\(identifier)\""), "missing \(identifier) in the actions menu")
         }
+        let text = try source()
+        #expect(text.contains("ToolbarItem(placement: .topBarLeading)"),
+                "Back belongs in the top-left toolbar, not the actions menu")
+        #expect(text.contains("\"np.back\""))
         #expect(block.contains("Label(\"AirPlay\", systemImage: \"airplayaudio\")"))
     }
 

@@ -1,6 +1,38 @@
 import SwiftUI
 import TonearmCore
 
+/// Owner request: every dismissable sheet should expose the same "<" in the
+/// upper-left instead of hiding dismissal in a top-right "Done"/"Cancel" or
+/// relying on the drag gesture alone. Applied at the sheet's presentation
+/// site so each surface gets one consistent control without duplicating it in
+/// every view body.
+struct SheetDismissChrome: ViewModifier {
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .topLeading) {
+            Button { dismiss() } label: {
+                Image(systemName: "chevron.left")
+                    .font(Typography.body)
+                    .foregroundStyle(Palette.ink)
+                    .frame(width: 36, height: 36)
+                    .background(.ultraThinMaterial, in: Circle())
+            }
+            .buttonStyle(.plain)
+            .padding(.leading, 12)
+            .padding(.top, 8)
+            .accessibilityLabel("Back")
+            .accessibilityIdentifier("sheet.dismiss")
+        }
+    }
+}
+
+extension View {
+    func sheetDismissChrome() -> some View {
+        modifier(SheetDismissChrome())
+    }
+}
+
 struct ScreenHeader: View {
     let title: LocalizedStringKey
     var showAdd = true

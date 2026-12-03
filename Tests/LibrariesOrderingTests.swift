@@ -45,7 +45,7 @@ import Testing
         #expect(titles == [
             "archive.org", "archive.org (Private List)", "Box", "Dropbox", "Emby",
             "Google Drive", "Jamendo", "Jellyfin", "OneDrive", "pCloud", "Plex",
-            "SMB", "Subsonic", "WebDAV",
+            "Subsonic", "WebDAV",
         ])
     }
 }
