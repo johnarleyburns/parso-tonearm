@@ -157,6 +157,14 @@ struct MyMusicView: View {
             .navigationTitle("My Music")
             .largeNavigationTitle()
             .rootTabChrome(.myMusic)
+            // A remote library added from the global Add Library flow is pushed
+            // onto this root stack by `pendingSourceToOpen`. Register the
+            // destination here as well as inside SourcesView: without it the
+            // append has no matching destination and the user is left on the
+            // Libraries screen.
+            .navigationDestination(for: Source.self) { source in
+                SourceDetailView(source: source)
+            }
             .toolbar {
                 if scope == .playlists {
                     ToolbarItem(placement: .topBarLeading) {
