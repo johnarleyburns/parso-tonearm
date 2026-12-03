@@ -15,8 +15,8 @@ import Testing
         let history = try source("Sources/Audio/AudioPlayer+ListeningHistory.swift")
         #expect(history.contains("tonearmPlayHistoryDidChange"))
         #expect(history.contains("recordPlay("))
-        let record = try #require(history.range(of: "recordPlay("))
-        let post = try #require(history.range(of: "tonearmPlayHistoryDidChange"))
+        let record = try #require(history.range(of: "try await LibraryStore.shared.recordPlay("))
+        let post = try #require(history.range(of: "NotificationCenter.default.post(name: .tonearmPlayHistoryDidChange"))
         #expect(record.lowerBound < post.lowerBound, "post only after the history write succeeds")
     }
 
