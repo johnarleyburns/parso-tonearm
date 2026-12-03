@@ -127,7 +127,7 @@ import GRDB
             contentsOf: root.appendingPathComponent("Sources/Features/Sources/SourceDetailView+Remote.swift"),
             encoding: .utf8)
         let persist = try #require(source.range(of: "await appState.persistRemoteTrack(rows[startIndex], prefetchBytes: false)"))
-        let play = try #require(source.range(of: "player.play(tracks: rows, startAt: startIndex"))
+        let play = try #require(source.range(of: "AudioPlayer.shared.play(tracks: rows, startAt: startIndex"))
         #expect(persist.lowerBound < play.lowerBound,
             "the starting track must be persisted before playback begins, so its play history/favorite can be recorded")
     }
