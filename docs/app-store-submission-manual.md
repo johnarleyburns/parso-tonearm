@@ -103,7 +103,7 @@ non-sensitive `drive.file` scope with Google Picker and does not need
 restricted-scope verification or CASA. Until another provider approves the app,
 only accounts explicitly allowlisted in that provider's developer console can
 sign in. The app remains fully usable with local files, bundled CC0 tracks,
-archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB.
+archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby and Plex.
 
 **Short answer:** Google Drive's `drive.file` Picker flow can be published
 without restricted-scope review or CASA. You can pursue production approval

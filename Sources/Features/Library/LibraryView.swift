@@ -8,7 +8,6 @@ import UIKit
 struct LibraryView: View {
     static let contentAreaMinHeight: CGFloat = 320
     @EnvironmentObject var appState: AppState
-    @EnvironmentObject var player: AudioPlayer
     @State private var internalMode: LibraryBrowseMode = .artists
     /// The DJ entry route already owns a NavigationStack. Embedding another
     /// stack there makes the first push unstable on iPhone (and can crash when
@@ -71,7 +70,6 @@ struct LibraryView: View {
             query: appState.searchText,
             libraryRevision: appState.libraryRevision,
             searchRowsRevision: searchRowsRevision,
-            musicalInfoRevision: appState.musicalInfoRevision,
             filter: filter)
     }
 
@@ -211,16 +209,16 @@ struct LibraryView: View {
             await appState.runSearch()
         }
         .task(id: renderToken) {
-            let source = AmbientLibraryPolicy.visibleRows(
-                searchRows ?? (appState.searchText.isEmpty ? appState.allTracks : appState.searchResults))
+            let source = searchRows ?? (appState.searchText.isEmpty ? appState.allTracks : appState.searchResults)
             let info = appState.musicalInfo
             let selectedMode = mode
             let selectedFilter = filter
             isRendering = true
             let result = await Task.detached(priority: .userInitiated) {
+                let visible = AmbientLibraryPolicy.visibleRows(source)
                 let filtered = selectedFilter.isEmpty
-                    ? source
-                    : source.filter { selectedFilter.matches(info[$0.id] ?? DJLoadTrackInfo()) }
+                    ? visible
+                    : visible.filter { selectedFilter.matches(info[$0.id] ?? DJLoadTrackInfo()) }
                 var sections = LibraryBrowse.sections(for: selectedMode, rows: filtered)
                 if selectedMode == .albums {
                     sections = sections.map { section in
@@ -251,7 +249,7 @@ struct LibraryView: View {
             let rows = renderedPlaybackRows
             Task {
                 let fresh = await appState.freshenedQueueStart(rows, startAt: 0)
-                player.play(tracks: fresh, startAt: 0, source: .library)
+                AudioPlayer.shared.play(tracks: fresh, startAt: 0, source: .library)
             }
         } label: {
             Label("Play All", systemImage: "play.fill")
@@ -272,7 +270,7 @@ struct LibraryView: View {
                 if let idx = playbackRows.firstIndex(where: { $0.id == row.id }) {
                     Task {
                         let fresh = await appState.freshenedQueueStart(playbackRows, startAt: idx)
-                        player.playLibraryResult(fresh, startAt: idx) { text in
+                        AudioPlayer.shared.playLibraryResult(fresh, startAt: idx) { text in
                             ToastCenter.shared.info(text, tag: AudioPlayer.queueReplacedToastTag)
                         }
                     }
@@ -319,7 +317,6 @@ private struct LibraryRenderToken: Equatable {
     let query: String
     let libraryRevision: Int
     let searchRowsRevision: Int
-    let musicalInfoRevision: Int
     let filter: MyMusicFilter
 }
 

@@ -24,7 +24,7 @@ enum AppTab: Int, CaseIterable {
 }
 
 enum PendingImport: Equatable {
-    case folder, files, smbFolder
+    case folder, files
 }
 
 /// Cross-tab intent from Listen's "More…" shelves: land on one of My Music's
@@ -193,6 +193,7 @@ final class AppState: ObservableObject {
     #endif
 
     private var musicalInfoObserver: NSObjectProtocol?
+    private var playHistoryObserver: NSObjectProtocol?
 
     init(store: LibraryStore = .shared) {
         self.store = store
@@ -215,6 +216,15 @@ final class AppState: ObservableObject {
                 await self?.refreshMusicalInfo()
             }
         }
+        playHistoryObserver = NotificationCenter.default.addObserver(
+            forName: .tonearmPlayHistoryDidChange,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                await self?.refreshRecentlyPlayed()
+            }
+        }
     }
 
     func bootstrap() async {
@@ -234,16 +244,20 @@ final class AppState: ObservableObject {
         await seedBuiltInLibraryContentIfNeeded()
         await ArtworkService.shared.migrateCacheIfNeeded()
         applySettingsToPlayer()
+
+        // Draw My Music from the catalog snapshot first. Queue restore, stats,
+        // widget publishing, artwork warm-up and cache cleanup are useful but
+        // must not hold the first screen behind a 2,000-track restore.
+        await reload()
         #if DEBUG
         if !ScreenshotAutomation.skipQueueRestoreRequested {
-            await AudioPlayer.shared.restorePersistedQueue()
+            Task { await AudioPlayer.shared.restorePersistedQueue() }
         }
         #else
-        await AudioPlayer.shared.restorePersistedQueue()
+        Task { await AudioPlayer.shared.restorePersistedQueue() }
         #endif
-        await reload()
         Task { [weak self] in await self?.backfillLocalContentFingerprintsOnce() }
-        await AudioCache.shared.garbageCollectStalePartials()
+        Task { await AudioCache.shared.garbageCollectStalePartials() }
         Task { await warmLocalSourceArtwork() }
         #if os(iOS)
         watchRuntime.onChange = { [weak self] in self?.refreshWatchStateFromRuntime() }
@@ -372,44 +386,100 @@ final class AppState: ObservableObject {
         Task { await ArtworkService.shared.setArtworkLookupEnabled(lookup) }
     }
 
+    /// The catalog snapshot the UI needs to draw My Music. Kept separate from
+    /// listening statistics and per-track BPM/key metadata so a large library's
+    /// first usable screen is not held behind derived work.
+    private struct LibraryCoreSnapshot: Sendable {
+        var sources: [Source]
+        var playlists: [Playlist]
+        var tracks: [TrackRow]
+        var recentlyPlayed: [TrackRow]
+        var recentlyAdded: [TrackRow]
+        var favoriteRows: [TrackRow]
+        var favoriteIds: Set<Int64>
+    }
+
+    nonisolated private static func loadCoreSnapshot(
+        store: LibraryStore
+    ) async throws -> LibraryCoreSnapshot {
+        // v58 normalizes legacy Google Drive rows; this launch-time cleanup
+        // removes them with foreign keys enabled so all dependent tracks,
+        // assets, playlist items and artwork rows cascade correctly.
+        try await store.purgeLegacyGoogleDriveSources()
+
+        async let sources = store.allSources()
+        async let playlists = store.allPlaylists()
+        async let tracks = store.allTrackRows()
+        async let recentlyPlayed = store.recentlyPlayedRows()
+        async let recentlyAdded = store.recentlyAddedRows()
+        async let favoriteRows = store.favoriteRows()
+        async let favoriteIds = store.favoriteTrackIds()
+
+        return try await LibraryCoreSnapshot(
+            sources: sources,
+            playlists: playlists,
+            tracks: tracks,
+            recentlyPlayed: recentlyPlayed,
+            recentlyAdded: recentlyAdded,
+            favoriteRows: favoriteRows,
+            favoriteIds: favoriteIds)
+    }
+
     func reload() async {
         do {
-            // v58 normalizes legacy Google Drive rows; this launch-time cleanup
-            // removes them with foreign keys enabled so all dependent tracks,
-            // assets, playlist items and artwork rows cascade correctly.
-            try await store.purgeLegacyGoogleDriveSources()
-            let loadedSources = try await store.allSources()
-            let loadedPlaylists = try await store.allPlaylists()
-            let loadedTracks = try await store.allTrackRows()
-            let loadedRecentlyPlayed = try await store.recentlyPlayedRows()
-            let loadedRecentlyAdded = try await store.recentlyAddedRows()
-            let loadedFavoriteRows = try await store.favoriteRows()
-            let loadedFavoriteIds = try await store.favoriteTrackIds()
-            let playEvents = try await store.allPlayEvents()
-
-            sources = loadedSources
-            playlists = loadedPlaylists
-            allTracks = loadedTracks
+            let core = try await Self.loadCoreSnapshot(store: store)
+            sources = core.sources
+            playlists = core.playlists
+            allTracks = core.tracks
             libraryRevision &+= 1
-            musicalInfo = (try? await store.djLoadTrackInfo(trackIds: loadedTracks.map(\.id))) ?? [:]
-            musicalInfoRevision &+= 1
-            recentlyPlayed = loadedRecentlyPlayed
-            recentlyAdded = loadedRecentlyAdded
-            favoriteRows = loadedFavoriteRows
-            favoriteIds = loadedFavoriteIds
-            let derived = await Task.detached(priority: .utility) {
-                (
-                    ListeningStats.summarize(events: playEvents, tracks: loadedTracks, rankLimit: 20),
-                    ListeningStats.lastSevenDays(events: playEvents, tracks: loadedTracks)
-                )
-            }.value
-            listeningStats = derived.0
-            weeklyListening = derived.1
+            recentlyPlayed = core.recentlyPlayed
+            recentlyAdded = core.recentlyAdded
+            favoriteRows = core.favoriteRows
+            favoriteIds = core.favoriteIds
+            // The catalog is usable now. Derived metadata below must not hold
+            // My Music behind a full-screen Loading state on large libraries.
+            didLoadLibraryOnce = true
             WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
+            await loadDerivedData(for: core.tracks)
         } catch {
             AppLogger.app.error("Reload failed: \(error.localizedDescription, privacy: .public)")
+            didLoadLibraryOnce = true
         }
-        didLoadLibraryOnce = true
+    }
+
+    /// Listening history and DJ metadata are independent of the catalog's
+    /// first paint. Build them off-main, then publish once.
+    private func loadDerivedData(for tracks: [TrackRow]) async {
+        let ids = tracks.map(\.id)
+        let (info, events) = await Self.loadDerivedSnapshot(store: store, trackIds: ids)
+        musicalInfo = info
+        musicalInfoRevision &+= 1
+
+        let derived = await Task.detached(priority: .utility) {
+            (
+                ListeningStats.summarize(events: events, tracks: tracks, rankLimit: 20),
+                ListeningStats.lastSevenDays(events: events, tracks: tracks)
+            )
+        }.value
+        listeningStats = derived.0
+        weeklyListening = derived.1
+        WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
+    }
+
+    nonisolated private static func loadDerivedSnapshot(
+        store: LibraryStore,
+        trackIds: [Int64]
+    ) async -> ([Int64: DJLoadTrackInfo], [PlayEvent]) {
+        async let info = (try? await store.djLoadTrackInfo(trackIds: trackIds)) ?? [:]
+        async let events = (try? await store.allPlayEvents()) ?? []
+        return await (info, events)
+    }
+
+    /// Jump Back In is a projection of play_history. Refresh it as soon as a
+    /// play is credited, rather than waiting for the next full catalog reload.
+    func refreshRecentlyPlayed() async {
+        recentlyPlayed = (try? await store.recentlyPlayedRows()) ?? recentlyPlayed
+        WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
     }
 
     /// Refresh only the derived BPM/key projection after the discovery worker

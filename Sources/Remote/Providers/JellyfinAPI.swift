@@ -159,8 +159,13 @@ public enum JellyfinAPI {
 
     private static func queryItems(for endpoint: Endpoint) -> [URLQueryItem]? {
         switch endpoint {
-        case .authenticate, .stream:
+        case .authenticate:
             return nil
+        case .stream:
+            // Same direct-play requirement as Emby: Jellyfin should send the
+            // original file with Range support rather than choosing a
+            // transcode for an AVPlayer request that did not ask for one.
+            return [URLQueryItem(name: "static", value: "true")]
         case .albumArtists(let userID):
             return [
                 URLQueryItem(name: "userId", value: userID),

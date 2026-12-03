@@ -5,7 +5,7 @@ import Testing
 @Suite struct RemoteLibraryCopyTests {
     @Test func testCredentialCopyUsesLocalAppleKeychainLanguage() {
         for connector in RemoteConnectorCatalog.all
-            where connector.authKind != .folderPicker && connector.authKind != .urlOnly {
+            where connector.authKind != .urlOnly {
             let privacy = connector.guide.sections
                 .first { $0.title == "Privacy" }?
                 .body ?? ""
@@ -15,10 +15,7 @@ import Testing
             )
         }
 
-        let smbPrivacy = RemoteConnectorCatalog.connector(for: .smb)?
-            .guide.sections.first { $0.title == "Privacy" }?
-            .body ?? ""
-        #expect(smbPrivacy.contains("does not store SMB passwords"))
+        #expect(RemoteConnectorCatalog.connector(for: .smb) == nil)
     }
 
     @Test func testTerminologyUsesMusicAndLibrariesForVisibleCoreLabels() {

@@ -8,8 +8,7 @@ extension AppState {
     /// Validate replacement credentials before overwriting the existing Keychain item.
     /// The source ID, indexed tracks, playlists, artwork and browse location stay intact.
     func reconnectRemoteSource(_ source: Source, username: String = "", password: String = "",
-                               token: String = "", oauthToken: OAuthToken? = nil,
-                               folderBookmark: Data? = nil) async throws {
+                               token: String = "", oauthToken: OAuthToken? = nil) async throws {
         let credential: Data
         let provider: any RemoteLibraryProvider
         let user = username.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -44,10 +43,6 @@ extension AppState {
             try requireSameAccount(oauthToken.accountLabel)
             credential = try JSONEncoder().encode(oauthToken)
             provider = picker
-        case .smb:
-            guard let folderBookmark else { throw IngestError.failedToCreateBookmark }
-            credential = folderBookmark
-            provider = SMBProvider(rootBookmark: folderBookmark)
         case .subsonic, .webDAV, .jellyfin, .emby, .plex:
             guard let rawURL = source.originalURL, let baseURL = URL(string: rawURL) else { throw URLError(.badURL) }
             switch source.kind {
@@ -355,20 +350,6 @@ extension AppState {
         updated.originalURL = selection
         updated.iaIdentifier = oauthToken.accountLabel ?? source.iaIdentifier
         return updated
-    }
-
-    func addSMBFolder(_ folderURL: URL, bookmark folderBookmark: Data?) async throws {
-        let bookmark = folderBookmark ?? BookmarkVault.makeBookmark(for: folderURL)
-        guard let bookmark else { throw IngestError.failedToCreateBookmark }
-
-        try await insertRemoteSource(
-            kind: .smb,
-            title: SMBFolderPolicy.displayName(rootURL: folderURL),
-            originalURL: folderURL.absoluteString,
-            iaIdentifier: nil,
-            credential: bookmark,
-            credentialAccount: SMBFolderPolicy.credentialAccount
-        )
     }
 
     func addIASource(url rawURL: String, username: String?, password: String?) async throws {

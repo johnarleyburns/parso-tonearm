@@ -60,7 +60,7 @@ import Testing
         let components = try #require(URLComponents(url: requestURL, resolvingAgainstBaseURL: false))
 
         #expect(components.percentEncodedPath == "/Audio/song%201/stream")
-        #expect(URLComponents(url: try #require(request.url), resolvingAgainstBaseURL: false)?.query == nil)
+        #expect(components.queryItems == [URLQueryItem(name: "static", value: "true")])
         #expect(request.value(forHTTPHeaderField: "X-Emby-Token") == "token-1")
     }
 

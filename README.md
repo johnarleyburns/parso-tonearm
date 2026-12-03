@@ -32,8 +32,8 @@ browse by artist, album and genre · queue and playlist editing · local import 
 Shortcuts, share extension · listening stats · scrobbling · lyrics · parametric EQ ·
 crossfeed · convolution ·
 bit-perfect output · smart playlists · tag editor · bulk edits · duplicate detection ·
-**all 13 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
-Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex, SMB and Jamendo genre libraries)** ·
+**all 12 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
+Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and Jamendo genre libraries)** ·
 auto-generated playlists · analysis stages 1–2 (BPM, key, energy) ·
 **Mixes** — build an explainable order from your own music with phrase-aware transitions · zero telemetry, no account.
 
@@ -80,7 +80,6 @@ routes your music through a Platterhead server.
 | Emby | Guided | URL + username/password | Enter the Emby URL and an account with music-library access. |
 | Jamendo genre libraries | Guided | none | Pick a genre (free, Creative-Commons music); each becomes its own library. Requires a Jamendo application `client_id` in `TONEARM_JAMENDO_CLIENT_ID`. |
 | Plex | Advanced | URL + Plex token | Enter the direct Plex server URL and account token. |
-| SMB | Advanced | iOS Files folder grant | Connect SMB in Files first, then choose the shared folder in Platterhead. |
 
 Cloud OAuth requires provider client IDs in app builds. Configure these Xcode build settings
 before using the production sign-in buttons:
@@ -130,14 +129,14 @@ restricted-scope verification or CASA. Platterhead is still awaiting production
 approval for **Dropbox, OneDrive, pCloud and Box**. Each of those
 cloud-drive OAuth apps starts in that provider's development/testing tier, where
 only accounts explicitly allowlisted in the provider's developer console can sign in. This does not affect local files,
-archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex or SMB. The app remains
+archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby or Plex. The app remains
 fully usable without any cloud-drive connection, and the App Review notes disclose this status.
 See [`docs/app-store-submission-manual.md`](docs/app-store-submission-manual.md) for the
 per-provider pre-launch approval path.
 
 All remote-library providers are optional. The complete list is archive.org, Jamendo genre
 libraries, Dropbox, Google Drive, OneDrive, pCloud,
-Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB. The same list is published in the privacy policy as
+Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby and Plex. The same list is published in the privacy policy as
 optional remote libraries.
 
 Integration tests use a local fake server instead of real provider credentials:

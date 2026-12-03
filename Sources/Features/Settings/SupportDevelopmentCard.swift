@@ -60,6 +60,7 @@ struct SupportDevelopmentCard: View {
             ) {
                 await purchase()
             }
+            .sheetDismissChrome()
         }
     }
 

@@ -13,23 +13,25 @@ struct AppPresentations: ViewModifier {
         content
             .sheet(isPresented: $appState.showAddMenu) {
                 AddMenuSheet()
+                    .sheetDismissChrome()
                     .presentationDetents([.height(365)])
                     .presentationBackground(.clear)
             }
             .sheet(isPresented: $appState.showCreatePlaylist) {
-                CreatePlaylistSheet()
+                CreatePlaylistSheet().sheetDismissChrome()
             }
             .sheet(isPresented: $appState.showWatchSettings) {
-                WatchSettingsView()
+                WatchSettingsView().sheetDismissChrome()
             }
             .sheet(isPresented: $appState.showAddSource) {
-                AddSourceSheet()
+                AddSourceSheet().sheetDismissChrome()
             }
             .sheet(isPresented: $appState.showAddRemoteLibrary) {
-                AddServerSheet()
+                AddServerSheet().sheetDismissChrome()
             }
             .sheet(item: $appState.pickedFolder) { url in
                 AddFolderSheet(folderURL: url, folderBookmark: appState.pickedFolderBookmark)
+                    .sheetDismissChrome()
             }
             .onChange(of: player.networkSkipMessage) { _, message in
                 guard message != nil else { return }
@@ -48,7 +50,7 @@ struct AppPresentations: ViewModifier {
                     appState.pendingImport = nil
                     return
                 }
-                AppImport.route(urls, asSMB: appState.pendingImport == .smbFolder, appState: appState)
+                AppImport.route(urls, appState: appState)
                 appState.pendingImport = nil
             }
             // On its own (background) view: two importers on one view do not both present.
@@ -63,7 +65,7 @@ struct AppPresentations: ViewModifier {
                 }
             }
             .sheet(item: $appState.metadataEditTrackRow) { row in
-                EditTrackMetadataSheet(row: row)
+                EditTrackMetadataSheet(row: row).sheetDismissChrome()
             }
     }
 }
@@ -73,19 +75,13 @@ struct AppPresentations: ViewModifier {
 /// into the library.
 @MainActor
 enum AppImport {
-    static func route(_ urls: [URL], asSMB: Bool, appState: AppState) {
+    static func route(_ urls: [URL], appState: AppState) {
         switch ImportRouter.route(urls) {
         case .folder(let url):
             let bookmark = BookmarkVault.makeBookmark(for: url)
-            if asSMB {
-                Task {
-                    try? await appState.addSMBFolder(url, bookmark: bookmark)
-                }
-            } else {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
-                    appState.pickedFolder = url
-                    appState.pickedFolderBookmark = bookmark
-                }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
+                appState.pickedFolder = url
+                appState.pickedFolderBookmark = bookmark
             }
         case .files(let urls):
             Task {

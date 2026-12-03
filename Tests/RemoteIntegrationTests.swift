@@ -197,25 +197,6 @@ import Testing
         try await assertArtworkRequest(plexAsset.metadata?.artwork)
     }
 
-    @Test func testSMBFixtureBrowseAndResolveWithoutNetwork() async throws {
-        _ = try integrationBaseURL()
-        let root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("tonearm-smb-\(UUID().uuidString)", isDirectory: true)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: root) }
-        let trackURL = root.appendingPathComponent("Track.flac")
-        try Data("audio".utf8).write(to: trackURL)
-
-        let bookmark = try #require(BookmarkVault.makeBookmark(for: root))
-        let smb = SMBProvider(rootBookmark: bookmark)
-        let nodes = try await smb.browse(path: "")
-        let track = try #require(nodes.first { $0.kind == .audio })
-        let resolved = try await smb.resolve(node: track)
-
-        #expect(resolved.url.lastPathComponent == "Track.flac")
-        #expect(!resolved.supportsByteRanges)
-    }
-
     @Test func testCloudOAuthReconnectRequiredOnInvalidRefreshToken() async throws {
         let baseURL = try integrationBaseURL()
         let provider = CloudDriveAPI.Provider.dropbox

@@ -68,9 +68,6 @@ struct ListenView: View {
         }
         .foregroundStyle(Palette.ink)
         .task {
-            if appState.didLoadLibraryOnce {
-                await appState.reload()
-            }
             await refreshYourListening()
             await loadTopTracks()
         }
@@ -89,10 +86,10 @@ struct ListenView: View {
         #endif
         .trackDetailSheet(for: $selectedTrackForDetail)
         .sheet(isPresented: $showSettings) {
-            SettingsView()
+            SettingsView().sheetDismissChrome()
         }
         .sheet(isPresented: $showListeningStats) {
-            ListeningStatsDetailView(stats: appState.listeningStats)
+            ListeningStatsDetailView(stats: appState.listeningStats).sheetDismissChrome()
         }
     }
 
@@ -164,6 +161,7 @@ struct ListenView: View {
         .padding(.bottom, 22)
         .sheet(isPresented: $showFullYourListening) {
             YourListeningFullTextSheet(text: yourListeningText ?? "")
+                .sheetDismissChrome()
                 .presentationDetents([.medium, .large])
         }
     }

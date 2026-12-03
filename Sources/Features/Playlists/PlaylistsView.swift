@@ -298,6 +298,7 @@ struct PlaylistDetailView: View {
         }
         .sheet(isPresented: $showAddTracks) {
             AddTracksToPlaylistSheet(playlist: currentPlaylist) { await loadTracks() }
+                .sheetDismissChrome()
         }
         .renamePlaylistAlert(
             playlist: $playlistToRename,

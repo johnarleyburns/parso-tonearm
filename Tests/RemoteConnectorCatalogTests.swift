@@ -9,7 +9,6 @@ import Testing
         #expect(RemoteConnectorCatalog.productSourceKinds == [
             .subsonic,
             .webDAV,
-            .smb,
             .jellyfin,
             .emby,
             .plex,
@@ -54,12 +53,23 @@ import Testing
         // `.yandexDisk` is also retained only for legacy databases: the
         // field-tested account could never authorize, so its catalog
         // connector was removed (see `testYandexDiskIsNoLongerOfferedAsALibrary`).
-        for kind in SourceKind.allCases where kind != .local && kind != .jamendoGenre && kind != .yandexDisk {
+        for kind in SourceKind.allCases
+            where kind != .local && kind != .jamendoGenre && kind != .yandexDisk && kind != .smb {
             #expect(
                 !RemoteConnectorCatalog.connectors(for: kind).isEmpty,
                 "Missing connector for \(kind.rawValue)"
             )
         }
+    }
+
+    /// SMB was removed from the product because it depends on iOS Files'
+    /// insecure share handling. The source kind stays decodable for legacy
+    /// databases, but it must never appear as an addable/connector option.
+    @Test func testSMBIsNoLongerOfferedAsALibrary() {
+        #expect(RemoteConnectorCatalog.all.allSatisfy { !$0.sourceKinds.contains(.smb) })
+        #expect(RemoteConnectorCatalog.connector(for: .smb) == nil)
+        #expect(!RemoteConnectorCatalog.proDisplayList.contains("SMB"))
+        #expect(!RemoteLibraryAccessPolicy.productSourceKinds.contains(.smb))
     }
 
     @Test func testPublicArchiveConnectorServesEveryArchiveSourceKind() {
@@ -74,7 +84,7 @@ import Testing
         let advanced = Set(RemoteConnectorCatalog.all.filter { $0.tier == .advanced }.flatMap(\.sourceKinds))
 
         #expect(guided == Set([.dropbox, .googleDrive, .oneDrive, .pCloud, .box, .subsonic, .webDAV, .jellyfin, .emby, .iaItem, .iaList, .iaCollection, .iaFavorites]))
-        #expect(advanced == Set([.plex, .smb]))
+        #expect(advanced == Set([.plex]))
     }
 
     @Test func testEveryConnectorHasGuideContent() {
