@@ -59,22 +59,12 @@ struct NowPlayingView: View {
                     }
                 }
                 .contentShape(RoundedRectangle(cornerRadius: 16))
-                .contextMenu {
-                    if !player.isAmbient, player.currentTrack != nil {
-                        Button {
-                            showPhotoPicker = true
-                        } label: {
-                            Label("Change Artwork", systemImage: "photo.badge.plus")
-                        }
-                        if npArtwork != nil {
-                            Button(role: .destructive) {
-                                showArtworkDeleteAlert = true
-                            } label: {
-                                Label("Remove Artwork", systemImage: "trash")
-                            }
-                        }
-                    }
-                }
+                .modifier(NowPlayingArtworkContextMenu(
+                    canEdit: !player.isAmbient && player.currentTrack != nil,
+                    hasArtwork: npArtwork != nil,
+                    showPhotoPicker: { showPhotoPicker = true },
+                    showRemoveArtworkAlert: { showArtworkDeleteAlert = true }
+                ))
 
                 meta.padding(.top, 22)
                 if !player.isAmbient {
@@ -102,7 +92,32 @@ struct NowPlayingView: View {
         .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                actionsMenu
+                NowPlayingActionsMenu(
+                    isAmbient: player.isAmbient,
+                    repeatTitle: repeatTitle,
+                    repeatIcon: repeatIcon,
+                    isShuffleOn: player.shuffle,
+                    isFavorite: isFavorite,
+                    hasCurrentTrack: player.currentTrack != nil,
+                    phoneDownloadTitle: phoneDownloadTitle,
+                    phoneDownloadIcon: phoneDownloadIcon,
+                    watchTitle: watchTitle,
+                    sleepTitle: sleepTitle,
+                    sleepIcon: sleepIcon,
+                    hasSleepTimer: player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack,
+                    hasArtwork: npArtwork != nil,
+                    shareURL: player.currentTrack.flatMap { shareURL(for: $0) },
+                    dismiss: { dismiss() },
+                    showAddToPlaylist: { showAddToPlaylist = true },
+                    showAirPlayPicker: { showAirPlayPicker = true },
+                    requestPhoneDownload: requestPhoneDownload,
+                    requestWatchTransfer: requestWatchTransfer,
+                    showPhotoPicker: { showPhotoPicker = true },
+                    showArtworkDeleteAlert: { showArtworkDeleteAlert = true },
+                    showEQ: { showEQ = true }
+                )
+                .equatable()
+                .sensoryFeedback(.success, trigger: appState.favoriteIds)
             }
         }
         .onAppear { LocalPlaybackDiagnostics.shared.record(.nowPlayingAppear, loadID: 0) }
@@ -418,103 +433,6 @@ struct NowPlayingView: View {
         player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack ? "moon.zzz.fill" : "moon.zzz"
     }
 
-    /// One discoverable place for every secondary action (icons + text), in the
-    /// top-right toolbar. Playback's primary transport stays on the sheet.
-    private var actionsMenu: some View {
-        Menu {
-            Button { dismiss() } label: { Label("Back", systemImage: "chevron.down") }
-                .accessibilityIdentifier("np.back")
-            Divider()
-
-            if !player.isAmbient {
-                Button { player.cycleRepeatMode() } label: {
-                    Label(repeatTitle, systemImage: repeatIcon)
-                }
-                .accessibilityIdentifier("np.repeat")
-
-                Button { player.shuffle.toggle() } label: {
-                    Label(player.shuffle ? String(localized: "Shuffle On") : String(localized: "Shuffle"),
-                          systemImage: "shuffle")
-                }
-                .accessibilityIdentifier("np.shuffle")
-
-                Button { toggleFavorite() } label: {
-                    Label(isFavorite ? String(localized: "Remove from Favorites") : String(localized: "Favorite"),
-                          systemImage: isFavorite ? "heart.fill" : "heart")
-                }
-                .disabled(player.currentTrack == nil)
-                .accessibilityIdentifier("np.favorite")
-
-                Button { showAddToPlaylist = true } label: {
-                    Label("Add to Playlist", systemImage: "text.badge.plus")
-                }
-                .disabled(player.currentTrack == nil)
-                .accessibilityIdentifier("np.addToPlaylist")
-            }
-
-            Button { showAirPlayPicker = true } label: {
-                Label("AirPlay", systemImage: "airplayaudio")
-            }
-            .accessibilityIdentifier("np.airplay")
-
-            if !player.isAmbient {
-                Button { requestPhoneDownload() } label: {
-                    Label(phoneDownloadTitle, systemImage: phoneDownloadIcon)
-                }
-                .disabled(player.currentTrack == nil)
-                .accessibilityIdentifier("np.download")
-
-                Button { requestWatchTransfer() } label: {
-                    Label(watchTitle, systemImage: "applewatch")
-                }
-                .disabled(player.currentTrack == nil)
-                .accessibilityIdentifier("np.watchDownload")
-            }
-
-            Menu {
-                Button("15 minutes") { startSleepTimer(minutes: 15) }
-                Button("30 minutes") { startSleepTimer(minutes: 30) }
-                Button("45 minutes") { startSleepTimer(minutes: 45) }
-                Button("1 hour") { startSleepTimer(minutes: 60) }
-                Button("End of track") { setSleepAtEndOfTrack(true) }
-                if player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack {
-                    Divider()
-                    Button("Cancel Timer", role: .destructive) { cancelSleep() }
-                }
-            } label: {
-                Label(sleepTitle, systemImage: sleepIcon)
-            }
-            .accessibilityIdentifier("np.sleep")
-
-            if !player.isAmbient, player.currentTrack != nil {
-                Divider()
-                Button { showPhotoPicker = true } label: {
-                    Label("Change Artwork", systemImage: "photo.badge.plus")
-                }
-                if npArtwork != nil {
-                    Button(role: .destructive) { showArtworkDeleteAlert = true } label: {
-                        Label("Remove Artwork", systemImage: "trash")
-                    }
-                }
-                Button { showEQ = true } label: {
-                    Label("Equalizer", systemImage: "slider.vertical.3")
-                }
-            }
-            if !player.isAmbient, let row = player.currentTrack, let url = shareURL(for: row) {
-                ShareLink(item: url) { Label("Share Artwork", systemImage: "square.and.arrow.up") }
-            }
-        } label: {
-            Image(systemName: "ellipsis.circle")
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink)
-                .frame(width: 40, height: 40)
-                .contentShape(Circle())
-        }
-        .accessibilityLabel("Now Playing Actions")
-        .accessibilityIdentifier("np.actions")
-        .sensoryFeedback(.success, trigger: appState.favoriteIds)
-    }
-
     private var airPlayPickerSheet: some View {
         VStack(spacing: 16) {
             Text("AirPlay")
@@ -532,11 +450,6 @@ struct NowPlayingView: View {
         .padding(24)
         .presentationDetents([.height(220)])
         .accessibilityIdentifier("np.airplayPicker")
-    }
-
-    private func toggleFavorite() {
-        guard let row = player.currentTrack else { return }
-        Task { await appState.toggleFavorite(row) }
     }
 
     private func requestPhoneDownload() {
@@ -587,18 +500,172 @@ struct NowPlayingView: View {
         }
         return nil
     }
+}
 
-    // MARK: - Sleep timer
+/// Extracted out of `NowPlayingView.body`: the sheet itself observes `AudioPlayer.currentTime`
+/// (twice a second while playing), which rebuilt the open toolbar menu and its sleep submenu.
+/// This view has no environment-object subscription; actions read the stable shared singletons.
+private struct NowPlayingActionsMenu: View, Equatable {
+    let isAmbient: Bool
+    let repeatTitle: String
+    let repeatIcon: String
+    let isShuffleOn: Bool
+    let isFavorite: Bool
+    let hasCurrentTrack: Bool
+    let phoneDownloadTitle: String
+    let phoneDownloadIcon: String
+    let watchTitle: String
+    let sleepTitle: String
+    let sleepIcon: String
+    let hasSleepTimer: Bool
+    let hasArtwork: Bool
+    let shareURL: URL?
+    let dismiss: () -> Void
+    let showAddToPlaylist: () -> Void
+    let showAirPlayPicker: () -> Void
+    let requestPhoneDownload: () -> Void
+    let requestWatchTransfer: () -> Void
+    let showPhotoPicker: () -> Void
+    let showArtworkDeleteAlert: () -> Void
+    let showEQ: () -> Void
 
-    private func startSleepTimer(minutes: Int) {
-        player.applySleepTimer(.minutes(minutes))
+    static func == (lhs: NowPlayingActionsMenu, rhs: NowPlayingActionsMenu) -> Bool {
+        lhs.isAmbient == rhs.isAmbient &&
+        lhs.repeatTitle == rhs.repeatTitle &&
+        lhs.repeatIcon == rhs.repeatIcon &&
+        lhs.isShuffleOn == rhs.isShuffleOn &&
+        lhs.isFavorite == rhs.isFavorite &&
+        lhs.hasCurrentTrack == rhs.hasCurrentTrack &&
+        lhs.phoneDownloadTitle == rhs.phoneDownloadTitle &&
+        lhs.phoneDownloadIcon == rhs.phoneDownloadIcon &&
+        lhs.watchTitle == rhs.watchTitle &&
+        lhs.sleepTitle == rhs.sleepTitle &&
+        lhs.sleepIcon == rhs.sleepIcon &&
+        lhs.hasSleepTimer == rhs.hasSleepTimer &&
+        lhs.hasArtwork == rhs.hasArtwork &&
+        lhs.shareURL == rhs.shareURL
     }
 
-    private func setSleepAtEndOfTrack(_ on: Bool) {
-        player.applySleepTimer(on ? .endOfTrack : .cancel)
-    }
+    var body: some View {
+        Menu {
+            Button { dismiss() } label: { Label("Back", systemImage: "chevron.down") }
+                .accessibilityIdentifier("np.back")
+            Divider()
 
-    private func cancelSleep() {
-        player.applySleepTimer(.cancel)
+            if !isAmbient {
+                Button { AudioPlayer.shared.cycleRepeatMode() } label: {
+                    Label(repeatTitle, systemImage: repeatIcon)
+                }
+                .accessibilityIdentifier("np.repeat")
+
+                Button { AudioPlayer.shared.shuffle.toggle() } label: {
+                    Label(isShuffleOn ? String(localized: "Shuffle On") : String(localized: "Shuffle"),
+                          systemImage: "shuffle")
+                }
+                .accessibilityIdentifier("np.shuffle")
+
+                Button {
+                    guard let row = AudioPlayer.shared.currentTrack else { return }
+                    Task { await AppState.shared?.toggleFavorite(row) }
+                } label: {
+                    Label(isFavorite ? String(localized: "Remove from Favorites") : String(localized: "Favorite"),
+                          systemImage: isFavorite ? "heart.fill" : "heart")
+                }
+                .disabled(!hasCurrentTrack)
+                .accessibilityIdentifier("np.favorite")
+
+                Button { showAddToPlaylist() } label: {
+                    Label("Add to Playlist", systemImage: "text.badge.plus")
+                }
+                .disabled(!hasCurrentTrack)
+                .accessibilityIdentifier("np.addToPlaylist")
+            }
+
+            Button { showAirPlayPicker() } label: {
+                Label("AirPlay", systemImage: "airplayaudio")
+            }
+            .accessibilityIdentifier("np.airplay")
+
+            if !isAmbient {
+                Button { requestPhoneDownload() } label: {
+                    Label(phoneDownloadTitle, systemImage: phoneDownloadIcon)
+                }
+                .disabled(!hasCurrentTrack)
+                .accessibilityIdentifier("np.download")
+
+                Button { requestWatchTransfer() } label: {
+                    Label(watchTitle, systemImage: "applewatch")
+                }
+                .disabled(!hasCurrentTrack)
+                .accessibilityIdentifier("np.watchDownload")
+            }
+
+            Menu {
+                Button("15 minutes") { AudioPlayer.shared.applySleepTimer(.minutes(15)) }
+                Button("30 minutes") { AudioPlayer.shared.applySleepTimer(.minutes(30)) }
+                Button("45 minutes") { AudioPlayer.shared.applySleepTimer(.minutes(45)) }
+                Button("1 hour") { AudioPlayer.shared.applySleepTimer(.minutes(60)) }
+                Button("End of track") { AudioPlayer.shared.applySleepTimer(.endOfTrack) }
+                if hasSleepTimer {
+                    Divider()
+                    Button("Cancel Timer", role: .destructive) {
+                        AudioPlayer.shared.applySleepTimer(.cancel)
+                    }
+                }
+            } label: {
+                Label(sleepTitle, systemImage: sleepIcon)
+            }
+            .accessibilityIdentifier("np.sleep")
+
+            if !isAmbient, hasCurrentTrack {
+                Divider()
+                Button { showPhotoPicker() } label: {
+                    Label("Change Artwork", systemImage: "photo.badge.plus")
+                }
+                if hasArtwork {
+                    Button(role: .destructive) { showArtworkDeleteAlert() } label: {
+                        Label("Remove Artwork", systemImage: "trash")
+                    }
+                }
+                Button { showEQ() } label: {
+                    Label("Equalizer", systemImage: "slider.vertical.3")
+                }
+            }
+            if !isAmbient, let shareURL {
+                ShareLink(item: shareURL) { Label("Share Artwork", systemImage: "square.and.arrow.up") }
+            }
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.body)
+                .foregroundStyle(Palette.ink)
+                .frame(width: 40, height: 40)
+                .contentShape(Circle())
+        }
+        .accessibilityLabel("Now Playing Actions")
+        .accessibilityIdentifier("np.actions")
+    }
+}
+
+/// The artwork long-press menu used to live inside `NowPlayingView.body`. Keeping its actions in a
+/// non-observing modifier means playback ticks cannot rebuild it while it is open.
+private struct NowPlayingArtworkContextMenu: ViewModifier {
+    let canEdit: Bool
+    let hasArtwork: Bool
+    let showPhotoPicker: () -> Void
+    let showRemoveArtworkAlert: () -> Void
+
+    func body(content: Content) -> some View {
+        content.contextMenu {
+            if canEdit {
+                Button { showPhotoPicker() } label: {
+                    Label("Change Artwork", systemImage: "photo.badge.plus")
+                }
+                if hasArtwork {
+                    Button(role: .destructive) { showRemoveArtworkAlert() } label: {
+                        Label("Remove Artwork", systemImage: "trash")
+                    }
+                }
+            }
+        }
     }
 }

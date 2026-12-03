@@ -15,16 +15,18 @@ import Testing
     }
 
     private func actionsMenuBlock(_ text: String) throws -> Substring {
-        let start = try #require(text.range(of: "private var actionsMenu: some View"))
-        let end = try #require(text.range(of: "private var airPlayPickerSheet",
+        let start = try #require(text.range(of: "private struct NowPlayingActionsMenu: View"))
+        let end = try #require(text.range(of: "private struct NowPlayingArtworkContextMenu: ViewModifier",
                                             range: start.upperBound..<text.endIndex))
         return text[start.lowerBound..<end.lowerBound]
     }
 
     @Test func testActionsMenuLivesInTheRightToolbarNotTheBody() throws {
         let text = try source()
-        #expect(text.contains(".toolbar {\n            ToolbarItem(placement: .topBarTrailing) {\n                actionsMenu"),
+        #expect(text.contains("NowPlayingActionsMenu("),
                 "the actions must sit in a right-side toolbar item")
+        #expect(text.contains(".equatable()"),
+                "the toolbar menu must not rebuild on playback ticks")
         #expect(!text.contains("toolbar.padding(.top, 16)"),
                 "the old inline action row must be gone")
     }
@@ -44,9 +46,9 @@ import Testing
     /// the sleep submenu do not.
     @Test func testAmbientHidesTrackActionsButKeepsAirPlayAndSleep() throws {
         let block = try actionsMenuBlock(try source())
-        let firstGuard = try #require(block.range(of: "if !player.isAmbient {"))
+        let firstGuard = try #require(block.range(of: "if !isAmbient {"))
         let firstGuardClose = try #require(block.range(
-            of: "\n            }\n\n            Button { showAirPlayPicker = true }",
+            of: "\n            }\n\n            Button { showAirPlayPicker() }",
             range: firstGuard.upperBound..<block.endIndex))
         let firstGuarded = block[firstGuard.lowerBound..<firstGuardClose.lowerBound]
         for identifier in ["np.repeat", "np.shuffle", "np.favorite", "np.addToPlaylist"] {
@@ -55,7 +57,7 @@ import Testing
         }
 
         let secondGuard = try #require(block.range(
-            of: "if !player.isAmbient {",
+            of: "if !isAmbient {",
             range: firstGuardClose.upperBound..<block.endIndex))
         let secondGuardClose = try #require(block.range(
             of: "\n            }\n\n            Menu {",

@@ -247,11 +247,7 @@ struct UpNextView: View {
             // See also NowPlayingView.swift's TransitionCard removal.
         }
         .padding(.vertical, 4)
-        .contextMenu {
-            Button(role: .destructive) { player.removeFromQueue(at: offset) } label: {
-                Label("Remove", systemImage: "trash")
-            }
-        }
+        .modifier(QueueRowContextMenu(queueIndex: offset))
         .accessibilityAction(named: QueueAccessibility.removeActionName) {
             player.removeFromQueue(at: offset)
         }
@@ -299,6 +295,20 @@ private extension Array {
     subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
 }
 
+private struct QueueRowContextMenu: ViewModifier {
+    let queueIndex: Int
+
+    func body(content: Content) -> some View {
+        content.contextMenu {
+            Button(role: .destructive) {
+                AudioPlayer.shared.removeFromQueue(at: queueIndex)
+            } label: {
+                Label("Remove", systemImage: "trash")
+            }
+        }
+    }
+}
+
 private struct QueueRow: View {
     let row: TrackRow
     /// Non-nil only for Keep Playing entries; other rows gain no subtitle or action.
@@ -308,7 +318,6 @@ private struct QueueRow: View {
     let isCurrent: Bool
     var isUpNext = false
     let queueIndex: Int
-    @EnvironmentObject var player: AudioPlayer
 
     var body: some View {
         HStack(spacing: 10) {
@@ -363,7 +372,7 @@ private struct QueueRow: View {
             .strokeBorder(isCurrent ? Palette.accent : Palette.hairline, lineWidth: isCurrent ? 2 : 1))
         .contentShape(Rectangle())
         .onTapGesture {
-            player.skipToIndex(queueIndex)
+            AudioPlayer.shared.skipToIndex(queueIndex)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(QueueAccessibility.rowLabel(
@@ -374,7 +383,7 @@ private struct QueueRow: View {
                                                         duration: row.track.durationSec))
         .accessibilityHint(QueueAccessibility.rowHint(isCurrent: isCurrent))
         .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : .isButton)
-        .accessibilityAction { player.skipToIndex(queueIndex) }
+        .accessibilityAction { AudioPlayer.shared.skipToIndex(queueIndex) }
         .modifier(WhyThisTrackModifier(provenance: provenance, isPresented: $showWhy))
     }
 }

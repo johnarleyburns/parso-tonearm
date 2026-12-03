@@ -69,27 +69,13 @@ struct PlaylistsView: View {
                             PlaylistNavigationRow(playlist: playlist, isPinned: pinnedIds.contains(playlist.id ?? -1))
                         }
                             .accessibilityElement(children: .combine)
-                            .contextMenu {
-                                Button {
-                                    togglePin(playlist)
-                                } label: {
-                                    if pinnedIds.contains(playlist.id ?? -1) {
-                                        Label("Unpin", systemImage: "pin.slash")
-                                    } else {
-                                        Label("Pin", systemImage: "pin")
-                                    }
-                                }
-                                Button {
-                                    beginRename(playlist)
-                                } label: {
-                                    Label("Rename", systemImage: "pencil")
-                                }
-                                Button(role: .destructive) {
-                                    playlistToDelete = playlist
-                                } label: {
-                                    Label("Delete", systemImage: "trash")
-                                }
-                            }
+                            .modifier(PlaylistRowContextMenu(
+                                playlist: playlist,
+                                isPinned: pinnedIds.contains(playlist.id ?? -1),
+                                togglePin: { togglePin(playlist) },
+                                rename: { beginRename(playlist) },
+                                delete: { playlistToDelete = playlist }
+                            ))
                             .swipeActions(edge: .trailing) {
                                 Button(role: .destructive) {
                                     playlistToDelete = playlist
@@ -160,7 +146,6 @@ struct PlaylistsView: View {
 struct PlaylistDetailView: View {
     let playlist: Playlist
     @EnvironmentObject var appState: AppState
-    @EnvironmentObject var player: AudioPlayer
     @Environment(\.dismiss) private var dismiss
     #if os(iOS)
     @Environment(\.editMode) private var editMode
@@ -244,58 +229,30 @@ struct PlaylistDetailView: View {
                 }
                 .accessibilityLabel("Add tracks")
                 .accessibilityIdentifier("playlist.add")
-                Menu {
-                    Button {
+                PlaylistOverflowMenu(
+                    isPinned: pinnedIds.contains(currentPlaylist.id ?? -1),
+                    hasAnalyzedBPM: hasAnalyzedBPM,
+                    togglePin: {
                         pinnedIds = PinnedPlaylistsStore.togglePin(currentPlaylist.id)
-                    } label: {
-                        if pinnedIds.contains(currentPlaylist.id ?? -1) {
-                            Label("Unpin", systemImage: "pin.slash")
-                        } else {
-                            Label("Pin", systemImage: "pin")
-                        }
-                    }
-                    Button {
-                        beginRename(currentPlaylist)
-                    } label: {
-                        Label("Rename", systemImage: "pencil")
-                    }
-                    Button {
+                    },
+                    rename: { beginRename(currentPlaylist) },
+                    sortByBPM: {
                         Task {
                             await appState.sortPlaylistByBPM(currentPlaylist)
                             await loadTracks()
                         }
-                    } label: {
-                        Label("Sort by BPM order", systemImage: "arrow.up.arrow.down")
-                    }
-                    .disabled(!hasAnalyzedBPM)
-                    Button {
+                    },
+                    downloadAll: {
                         Task { await appState.download(rows: trackRows) }
-                    } label: {
-                        Label("Download All", systemImage: "arrow.down.circle")
+                    },
+                    downloadAllToWatch: {
+                        Task { await appState.downloadAllToWatch(playlistId: currentPlaylist.id ?? -1) }
+                    },
+                    removeAllFromWatch: {
+                        Task { await appState.removeAllFromWatch() }
                     }
-                    #if os(iOS)
-                    Menu {
-                        Button {
-                            Task { await appState.downloadAllToWatch(playlistId: currentPlaylist.id ?? -1) }
-                        } label: {
-                            Label("Download All to Apple Watch", systemImage: "applewatch")
-                        }
-                        Button {
-                            Task { await appState.removeAllFromWatch() }
-                        } label: {
-                            Label("Remove All from Apple Watch", systemImage: "applewatch.slash")
-                        }
-                    } label: {
-                        Label("Apple Watch", systemImage: "applewatch")
-                    }
-                    #endif
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                        .font(Typography.callout).foregroundStyle(Palette.accent)
-                        .frame(width: 44, height: 44).glassSurface(cornerRadius: 22)
-                }
-                .accessibilityLabel("More")
-                .accessibilityIdentifier("playlist.overflow")
+                )
+                .equatable()
             }
             .padding(.top, 8)
             .padding(.horizontal, 18)
@@ -352,12 +309,12 @@ struct PlaylistDetailView: View {
 
     private func play(_ item: PlaylistTrackRow) {
         guard let index = tracks.firstIndex(where: { $0.id == item.id }) else { return }
-        player.play(tracks: tracks.map(\.row), startAt: index, source: .playlist(currentPlaylist))
+        AudioPlayer.shared.play(tracks: tracks.map(\.row), startAt: index, source: .playlist(currentPlaylist))
     }
 
     private func playAll() {
         guard !tracks.isEmpty else { return }
-        player.play(tracks: trackRows, startAt: 0, source: .playlist(currentPlaylist))
+        AudioPlayer.shared.play(tracks: trackRows, startAt: 0, source: .playlist(currentPlaylist))
     }
 
     private func moveTracks(from source: IndexSet, to destination: Int) {
@@ -420,6 +377,93 @@ private extension View {
     }
 }
 
+/// Playlist-detail overflow menu, extracted so `AudioPlayer`/`AppState` ticks cannot rebuild it
+/// while open. Actions stay closures because pin/rename/sort all update the presenting screen.
+private struct PlaylistOverflowMenu: View {
+    let isPinned: Bool
+    let hasAnalyzedBPM: Bool
+    let togglePin: () -> Void
+    let rename: () -> Void
+    let sortByBPM: () -> Void
+    let downloadAll: () -> Void
+    let downloadAllToWatch: () -> Void
+    let removeAllFromWatch: () -> Void
+
+    var body: some View {
+        Menu {
+            Button { togglePin() } label: {
+                if isPinned {
+                    Label("Unpin", systemImage: "pin.slash")
+                } else {
+                    Label("Pin", systemImage: "pin")
+                }
+            }
+            Button { rename() } label: {
+                Label("Rename", systemImage: "pencil")
+            }
+            Button { sortByBPM() } label: {
+                Label("Sort by BPM order", systemImage: "arrow.up.arrow.down")
+            }
+            .disabled(!hasAnalyzedBPM)
+            Button { downloadAll() } label: {
+                Label("Download All", systemImage: "arrow.down.circle")
+            }
+            #if os(iOS)
+            Menu {
+                Button { downloadAllToWatch() } label: {
+                    Label("Download All to Apple Watch", systemImage: "applewatch")
+                }
+                Button { removeAllFromWatch() } label: {
+                    Label("Remove All from Apple Watch", systemImage: "applewatch.slash")
+                }
+            } label: {
+                Label("Apple Watch", systemImage: "applewatch")
+            }
+            #endif
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.callout).foregroundStyle(Palette.accent)
+                .frame(width: 44, height: 44).glassSurface(cornerRadius: 22)
+        }
+        .accessibilityLabel("More")
+        .accessibilityIdentifier("playlist.overflow")
+    }
+}
+
+extension PlaylistOverflowMenu: Equatable {
+    static func == (lhs: PlaylistOverflowMenu, rhs: PlaylistOverflowMenu) -> Bool {
+        lhs.isPinned == rhs.isPinned && lhs.hasAnalyzedBPM == rhs.hasAnalyzedBPM
+    }
+}
+
+/// Playlist-list context menu, kept non-observing so the app's watch/library ticks cannot rebuild
+/// an open menu.
+private struct PlaylistRowContextMenu: ViewModifier {
+    let playlist: Playlist
+    let isPinned: Bool
+    let togglePin: () -> Void
+    let rename: () -> Void
+    let delete: () -> Void
+
+    func body(content: Content) -> some View {
+        content.contextMenu {
+            Button { togglePin() } label: {
+                if isPinned {
+                    Label("Unpin", systemImage: "pin.slash")
+                } else {
+                    Label("Pin", systemImage: "pin")
+                }
+            }
+            Button { rename() } label: {
+                Label("Rename", systemImage: "pencil")
+            }
+            Button(role: .destructive) { delete() } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+    }
+}
+
 /// A playlist row that shows real artwork from its first track (real request: "I want each
 /// playlist to have artwork from its underlying tracks") instead of one generic icon shared by
 /// every playlist. Its own tiny view so it can hold the fetched track in `@State` without
@@ -428,7 +472,6 @@ private extension View {
 private struct PlaylistNavigationRow: View {
     let playlist: Playlist
     var isPinned: Bool = false
-    @EnvironmentObject var appState: AppState
     @State private var firstTrack: TrackRow?
 
     var body: some View {
@@ -439,7 +482,7 @@ private struct PlaylistNavigationRow: View {
             leadingArtwork: firstTrack,
             isPinned: isPinned)
             .task(id: playlist.id) {
-                guard let id = playlist.id else { return }
+                guard let id = playlist.id, let appState = AppState.shared else { return }
                 firstTrack = (try? await appState.store.playlistItems(playlistId: id))?.first
             }
     }

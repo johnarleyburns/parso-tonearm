@@ -10,7 +10,6 @@ import TonearmCore
 /// satisfy `RemoteTrackRowFactory`'s signature, matching how the rest of the
 /// remote-library pipeline already shapes a played row.
 struct JamendoBrowseView: View {
-    @EnvironmentObject var player: AudioPlayer
     @EnvironmentObject var appState: AppState
     @Environment(\.dismiss) private var dismiss
 
@@ -281,7 +280,7 @@ struct JamendoBrowseView: View {
             let continuation = JamendoQueueSource(provider: provider, source: source,
                                                   query: activeQuery, genre: selectedGenre,
                                                   nextOffset: index + 1)
-            player.play(tracks: [row], startAt: 0, source: .continuation(continuation))
+            AudioPlayer.shared.play(tracks: [row], startAt: 0, source: .continuation(continuation))
         } catch {
             errorText = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
         }
@@ -295,14 +294,10 @@ struct JamendoBrowseView: View {
                     JamendoTrackRow(node: node)
                 }
                 .buttonStyle(.plain)
-                #if os(iOS)
-                .contextMenu {
-                    Button {
-                        watchDownloadNode = node
-                        confirmWatchDownload = true
-                    } label: { Label("Download to Apple Watch", systemImage: "applewatch") }
-                }
-                #endif
+                .modifier(JamendoTrackContextMenu {
+                    watchDownloadNode = node
+                    confirmWatchDownload = true
+                })
                 Button { Task { await importNode(node) } } label: {
                     Image(systemName: importedIDs.contains(node.id) ? "checkmark.circle.fill" : "plus.circle")
                         .font(Typography.headline)
@@ -346,6 +341,24 @@ struct JamendoBrowseView: View {
         }
     }
     #endif
+}
+
+/// Jamendo result-row context menu, kept separate from the app-state-observing browse screen so
+/// watch/library ticks cannot rebuild an open menu.
+private struct JamendoTrackContextMenu: ViewModifier {
+    let downloadToWatch: () -> Void
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        content.contextMenu {
+            Button { downloadToWatch() } label: {
+                Label("Download to Apple Watch", systemImage: "applewatch")
+            }
+        }
+        #else
+        content
+        #endif
+    }
 }
 
 /// Browsing a parent does not select it or reload the music behind the picker. Navigation and

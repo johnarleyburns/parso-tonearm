@@ -206,6 +206,7 @@ struct SourceDetailView: View {
                     }
                 }
             )
+            .equatable()
         }
         .padding(.top, 8)
         .artworkImagePicker(isPresented: $showArtworkPicker) { data in
@@ -423,5 +424,14 @@ private struct SourceOverflowMenu: View {
         }
         .accessibilityLabel("More")
         .accessibilityIdentifier("source.overflow")
+    }
+}
+
+extension SourceOverflowMenu: Equatable {
+    static func == (lhs: SourceOverflowMenu, rhs: SourceOverflowMenu) -> Bool {
+        lhs.isRemoteLibrary == rhs.isRemoteLibrary &&
+        lhs.canReconnect == rhs.canReconnect &&
+        lhs.canAddCurrentFolder == rhs.canAddCurrentFolder &&
+        lhs.rows.map(\.id) == rhs.rows.map(\.id)
     }
 }

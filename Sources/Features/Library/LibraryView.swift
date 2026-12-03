@@ -383,9 +383,39 @@ private struct LibraryBrowseEntryRow: View {
 
 }
 
+/// Album-detail overflow menu. Kept separate and non-observing so the parent screen's playback
+/// and library updates cannot rebuild it while it is open.
+private struct LibraryAlbumActionsMenu: View {
+    let showArtworkPicker: () -> Void
+    let showRemoveArtworkAlert: () -> Void
+
+    var body: some View {
+        Menu {
+            Button { showArtworkPicker() } label: {
+                Label("Change Artwork", systemImage: "photo.badge.plus")
+            }
+            Button(role: .destructive) { showRemoveArtworkAlert() } label: {
+                Label("Remove Artwork", systemImage: "trash")
+            }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(Typography.body)
+                .foregroundStyle(Palette.accent)
+                .frame(width: 33, height: 33)
+                .glassSurface(cornerRadius: 16.5)
+        }
+        .accessibilityLabel("Album actions")
+    }
+}
+
+extension LibraryAlbumActionsMenu: Equatable {
+    static func == (lhs: LibraryAlbumActionsMenu, rhs: LibraryAlbumActionsMenu) -> Bool {
+        true
+    }
+}
+
 private struct LibraryGroupDetailView: View {
     @State private var entry: LibraryBrowse.Entry
-    @EnvironmentObject var player: AudioPlayer
     @EnvironmentObject var appState: AppState
     @Environment(\.dismiss) private var dismiss
     @State private var showArtworkPicker = false
@@ -488,7 +518,7 @@ private struct LibraryGroupDetailView: View {
         Button {
             Task {
                 let fresh = await appState.freshenedQueueStart(entry.rows, startAt: index)
-                player.play(tracks: fresh, startAt: index, source: .library)
+                AudioPlayer.shared.play(tracks: fresh, startAt: index, source: .library)
             }
         } label: {
             TrackRowView(row: row, showArtwork: true)
@@ -517,25 +547,11 @@ private struct LibraryGroupDetailView: View {
             .accessibilityLabel("Back")
             Spacer()
             if let albumId {
-                Menu {
-                    Button {
-                        showArtworkPicker = true
-                    } label: {
-                        Label("Change Artwork", systemImage: "photo.badge.plus")
-                    }
-                    Button(role: .destructive) {
-                        showRemoveArtworkAlert = true
-                    } label: {
-                        Label("Remove Artwork", systemImage: "trash")
-                    }
-                } label: {
-                    Image(systemName: "ellipsis")
-                        .font(Typography.body)
-                        .foregroundStyle(Palette.accent)
-                        .frame(width: 33, height: 33)
-                        .glassSurface(cornerRadius: 16.5)
-                }
-                .accessibilityLabel("Album actions")
+                LibraryAlbumActionsMenu(
+                    showArtworkPicker: { showArtworkPicker = true },
+                    showRemoveArtworkAlert: { showRemoveArtworkAlert = true }
+                )
+                .equatable()
                 .artworkImagePicker(isPresented: $showArtworkPicker) { data in
                     guard await appState.assignCustomArtwork(albumId: albumId, data: data) else { return }
                     ArtworkInvalidation.shared.invalidate()
@@ -561,17 +577,17 @@ private struct LibraryGroupDetailView: View {
             Button {
                 Task {
                     let fresh = await appState.freshenedQueueStart(entry.rows, startAt: 0)
-                    player.play(tracks: fresh, startAt: 0, source: .library)
+                    AudioPlayer.shared.play(tracks: fresh, startAt: 0, source: .library)
                 }
             } label: {
                 ctaLabel(icon: "play.fill", title: "Play")
             }
             Button {
-                player.shuffle = true
+                AudioPlayer.shared.shuffle = true
                 let shuffled = entry.rows.shuffled()
                 Task {
                     let fresh = await appState.freshenedQueueStart(shuffled, startAt: 0)
-                    player.play(tracks: fresh, startAt: 0, source: .library)
+                    AudioPlayer.shared.play(tracks: fresh, startAt: 0, source: .library)
                 }
             } label: {
                 ctaLabel(icon: "shuffle", title: "Shuffle")
