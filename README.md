@@ -32,8 +32,8 @@ browse by artist, album and genre · queue and playlist editing · local import 
 Shortcuts, share extension · listening stats · scrobbling · lyrics · parametric EQ ·
 crossfeed · convolution ·
 bit-perfect output · smart playlists · tag editor · bulk edits · duplicate detection ·
-**all 14 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
-Yandex.Disk, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex, SMB and Jamendo genre libraries)** ·
+**all 13 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
+Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex, SMB and Jamendo genre libraries)** ·
 auto-generated playlists · analysis stages 1–2 (BPM, key, energy) ·
 **Mixes** — build an explainable order from your own music with phrase-aware transitions · zero telemetry, no account.
 
@@ -74,7 +74,6 @@ routes your music through a Platterhead server.
 | OneDrive | Guided | OAuth + PKCE | Sign in with Microsoft `Files.Read`, browse folders. |
 | pCloud | Guided | OAuth | Sign in, then Platterhead uses the correct pCloud API host. |
 | Box | Guided | OAuth | Sign in, approve read-only file access, browse folders. |
-| Yandex.Disk | Guided | OAuth + PKCE | Sign in with read-only Disk access, browse folders. |
 | Subsonic/Navidrome | Guided | URL + username/password | Enter your server URL and account credentials. Also reaches Ampache (use its API key as the password) and Funkwhale (use its separate Subsonic password) through the same Subsonic-compatible API. |
 | WebDAV | Guided | URL + username/password | Use a WebDAV endpoint for Nextcloud, ownCloud, rclone, or a NAS. |
 | Jellyfin | Guided | URL + username/password | Enter the Jellyfin URL and an account with music-library access. |
@@ -92,11 +91,10 @@ before using the production sign-in buttons:
 - `TONEARM_PCLOUD_CLIENT_ID`
 - `TONEARM_PCLOUD_CLIENT_SECRET` when your pCloud app requires it
 - `TONEARM_BOX_CLIENT_ID` and `TONEARM_BOX_CLIENT_SECRET` — Box's OAuth token endpoint has no PKCE support, so a client secret is required (confidential client), same as pCloud.
-- `TONEARM_YANDEX_CLIENT_ID` and, if your Yandex ID app registers as a confidential client rather than a public/PKCE one, `TONEARM_YANDEX_CLIENT_SECRET`.
 - `TONEARM_JAMENDO_CLIENT_ID` — the Jamendo application credential (register at devportal.jamendo.com); it is an application key, not a user login.
 
-Register the `tonearm://oauth/<provider>` redirect for Dropbox, OneDrive, pCloud, Box, and
-Yandex.Disk (where `<provider>` is `dropbox`, `oneDrive`, `pCloud`, `box`, or `yandexDisk`).
+Register the `tonearm://oauth/<provider>` redirect for Dropbox, OneDrive, pCloud, and Box
+(where `<provider>` is `dropbox`, `oneDrive`, `pCloud`, or `box`).
 **Google Drive is a special case**: Google's
 "iOS" OAuth client type has no free-text redirect-URI field — it ties the redirect to a
 reversed-client-ID custom scheme instead. Create the credential as type **iOS** with Bundle ID
@@ -129,7 +127,7 @@ Each provider's app-review form asks for a **Privacy Policy URL**:
 **OAuth production approval status (2026-12-02):** Google Drive uses the
 non-sensitive `drive.file` scope with Google Picker, so it does not require
 restricted-scope verification or CASA. Platterhead is still awaiting production
-approval for **Dropbox, OneDrive, pCloud, Box and Yandex.Disk**. Each of those
+approval for **Dropbox, OneDrive, pCloud and Box**. Each of those
 cloud-drive OAuth apps starts in that provider's development/testing tier, where
 only accounts explicitly allowlisted in the provider's developer console can sign in. This does not affect local files,
 archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex or SMB. The app remains
@@ -139,7 +137,7 @@ per-provider pre-launch approval path.
 
 All remote-library providers are optional. The complete list is archive.org, Jamendo genre
 libraries, Dropbox, Google Drive, OneDrive, pCloud,
-Box, Yandex.Disk, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB. The same list is published in the privacy policy as
+Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB. The same list is published in the privacy policy as
 optional remote libraries.
 
 Integration tests use a local fake server instead of real provider credentials:

@@ -133,8 +133,8 @@ current state:
 7. Publish the accessibility nutrition declarations after that device QA
    (drafts exist for iPhone, iPad and Apple Watch).
 8. Publish the Google Drive OAuth app and test its `drive.file` Picker flow
-   (no restricted-scope review or CASA). Submit Dropbox, OneDrive, pCloud, Box
-   and Yandex.Disk for production approval; until then only allowlisted
+   (no restricted-scope review or CASA). Submit Dropbox, OneDrive, pCloud and Box
+   for production approval; until then only allowlisted
    accounts can connect those providers. The pre-launch approval path is documented in
    the manual checklist.
 9. Verify the Support URL and Privacy Policy URL in App Store Connect; both are
@@ -148,9 +148,9 @@ current state:
 >
 > Main features: local file import; playback of FLAC, Opus, ALAC, MP3, AAC, WAV and AIFF; queue and playlists; EQ; Find; My Music; Apple Watch sync and playback; widgets; Siri; CarPlay (optional); and optional remote libraries.
 >
-> Optional remote libraries: archive.org; Jamendo genre libraries; Dropbox; Google Drive; OneDrive; pCloud; Box; Yandex.Disk; Subsonic/Navidrome; WebDAV; Jellyfin; Emby; Plex; and SMB. Each connection is made directly between the device and the provider; files never pass through a Platterhead server. Credentials and tokens are stored in Keychain.
+> Optional remote libraries: archive.org; Jamendo genre libraries; Dropbox; Google Drive; OneDrive; pCloud; Box; Subsonic/Navidrome; WebDAV; Jellyfin; Emby; Plex; and SMB. Each connection is made directly between the device and the provider; files never pass through a Platterhead server. Credentials and tokens are stored in Keychain.
 >
-> **OAuth production approval:** Google Drive uses the non-sensitive `drive.file` scope with Google Picker; no restricted-scope approval or CASA is required. We are awaiting production approval for Dropbox, OneDrive, pCloud, Box and Yandex.Disk. Until each of those providers approves the app, only Apple Accounts explicitly allowlisted in that provider's developer console can complete that provider's sign-in. This does not affect local files, bundled tracks, archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex or SMB. Reviewers can use the demo servers and bundled content.
+> **OAuth production approval:** Google Drive uses the non-sensitive `drive.file` scope with Google Picker; no restricted-scope approval or CASA is required. We are awaiting production approval for Dropbox, OneDrive, pCloud and Box. Until each of those providers approves the app, only Apple Accounts explicitly allowlisted in that provider's developer console can complete that provider's sign-in. This does not affect local files, bundled tracks, archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex or SMB. Reviewers can use the demo servers and bundled content.
 >
 > In-app purchase: The only IAP is the optional **Contribute to Development** consumable tip (**$19.99**). It unlocks nothing; every feature is free. No restore is needed because nothing is gated by it. It is submitted with this version.
 >
@@ -172,9 +172,7 @@ current state:
   binary. Review notes name the demos and make clear the bundled content works
   without them.
 - Google, Dropbox (with an early-review request), Microsoft, pCloud and Box can
-  be approved before App Store release. Yandex.Disk's iOS OAuth form asks for an
-  App Store URL; confirm with Yandex support whether a pre-release app URL is
-  accepted. See `app-store-submission-manual.md`.
+  be approved before App Store release. See `app-store-submission-manual.md`.
 - CarPlay and Siri require the app's approved entitlements; they are not needed
   to evaluate the core player. The app ID's CarPlay Playable Content capability
   is enabled.

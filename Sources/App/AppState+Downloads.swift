@@ -324,12 +324,13 @@ extension AppState {
         return true
     }
 
+    @discardableResult
     func insertRemoteSource(kind: SourceKind,
                                     title: String,
                                     originalURL: String?,
                                     iaIdentifier: String?,
                                     credential: Data,
-                                    credentialAccount: (Int64) -> String) async throws {
+                                    credentialAccount: (Int64) -> String) async throws -> Source {
         let candidate = Source(
             id: nil,
             kind: kind,
@@ -358,7 +359,7 @@ extension AppState {
             source = try await store.insertSource(candidate)
             isNew = true
         }
-        guard let sourceID = source.id else { return }
+        guard let sourceID = source.id else { throw URLError(.badURL) }
         do {
             try CredentialStore().save(credential, account: credentialAccount(sourceID))
         } catch {
@@ -367,6 +368,7 @@ extension AppState {
         }
         await reload()
         tab = .myMusic
+        return source
     }
 
     func remoteProvider(for source: Source) throws -> any RemoteLibraryProvider {

@@ -9,9 +9,10 @@ import TonearmCore
 /// computed properties/methods are used from those other files, so they are
 /// `internal` (not `private`) here — Swift's `private` is scoped to this file.
 struct SourceDetailView: View {
-    let source: Source
+    /// Mutable so a reconnect/Picker merge can refresh the selected file IDs in place instead of
+    /// leaving the pushed detail view browsing the source value captured at push time.
+    @State var source: Source
     @EnvironmentObject var appState: AppState
-    @EnvironmentObject var player: AudioPlayer
     @Environment(\.dismiss) private var dismiss
     @State var tracks: [TrackRow] = []
     @State var heroArtworkId: String?
@@ -32,6 +33,10 @@ struct SourceDetailView: View {
     @State private var showRemoveArtworkAlert = false
     @State var showLibrarySettings = false
     @State private var showAddFolderToLibrary = false
+
+    init(source: Source) {
+        _source = State(initialValue: source)
+    }
 
     var body: some View {
         ScrollView {
@@ -70,7 +75,8 @@ struct SourceDetailView: View {
         // reached from navRow's "…" menu (SourceDetailView+ManagementSection.swift).
         .sheet(isPresented: $showReconnect) {
             if let connector = reconnectConnector {
-                AddServerSheet(fixedConnector: connector, reconnectingSource: source) { _ in
+                AddServerSheet(fixedConnector: connector, reconnectingSource: source) { updated in
+                    source = updated
                     Task { await load(); await loadStats() }
                 }
             }
@@ -86,7 +92,7 @@ struct SourceDetailView: View {
             remoteBrowser
         } else {
             localTrackList
-                Text("Streams from archive.org · played tracks stay in the cache\nand work offline until space is needed")
+                Text("Streams from archive.org · played tracks stay in the cache and work offline until space is needed")
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .multilineTextAlignment(.center)
@@ -97,7 +103,7 @@ struct SourceDetailView: View {
     private var localTrackList: some View {
         ForEach(Array(tracks.enumerated()), id: \.element.id) { idx, row in
             Button {
-                player.play(tracks: tracks, startAt: idx, source: .source(source))
+                AudioPlayer.shared.play(tracks: tracks, startAt: idx, source: .source(source))
             } label: {
                 TrackRowView(row: row)
             }
@@ -156,7 +162,7 @@ struct SourceDetailView: View {
                 }
             }
 
-            Text("Streams from your server · played tracks stay in the cache\nand work offline until space is needed")
+            Text("Streams from your server · played tracks stay in the cache and work offline until space is needed")
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .multilineTextAlignment(.center)
@@ -183,71 +189,23 @@ struct SourceDetailView: View {
                 .accessibilityLabel("Add tracks to playlist")
                 .accessibilityIdentifier("source.addToPlaylist")
             }
-            Menu {
-                if reconnectConnector != nil {
-                    Button("Reconnect Library", systemImage: "arrow.triangle.2.circlepath") {
-                        showReconnect = true
+            SourceOverflowMenu(
+                isRemoteLibrary: isRemoteLibrary,
+                canReconnect: reconnectConnector != nil,
+                canAddCurrentFolder: isBrowseableServer && !remotePath.isEmpty,
+                rows: tracks,
+                showReconnect: { showReconnect = true },
+                showLibrarySettings: { showLibrarySettings = true },
+                showAddFolderToLibrary: { showAddFolderToLibrary = true },
+                showArtworkPicker: { showArtworkPicker = true },
+                showRemoveArtworkAlert: { showRemoveArtworkAlert = true },
+                removeLibrary: {
+                    Task {
+                        await appState.deleteSource(source)
+                        dismiss()
                     }
                 }
-                if isRemoteLibrary {
-                    Button {
-                        showLibrarySettings = true
-                    } label: {
-                        Label("Library Settings", systemImage: "gearshape")
-                    }
-                    .accessibilityIdentifier("source.librarySettings")
-                    // Only offered while browsing into an actual folder, not at the account
-                    // root — scoping to a folder is exactly what keeps this from pulling in
-                    // audio from unrelated folders elsewhere in the same remote account.
-                    if isBrowseableServer, !remotePath.isEmpty {
-                        Button {
-                            showAddFolderToLibrary = true
-                        } label: {
-                            Label("Add This Folder to My Music", systemImage: "folder.badge.plus")
-                        }
-                        .accessibilityIdentifier("source.addFolderToLibrary")
-                    }
-                    Divider()
-                }
-                Button {
-                    Task { await appState.download(rows: tracks) }
-                } label: {
-                    Label("Download All", systemImage: "arrow.down.circle")
-                }
-                #if os(iOS)
-                Button {
-                    Task { await appState.downloadToWatch(rows: tracks) }
-                } label: {
-                    Label("Download All to Apple Watch", systemImage: "applewatch")
-                }
-                Button {
-                    Task { await appState.removeFromWatch(rows: tracks) }
-                } label: {
-                    Label("Remove All from Apple Watch", systemImage: "applewatch.slash")
-                }
-                #endif
-                Divider()
-                Button {
-                    showArtworkPicker = true
-                } label: {
-                    Label("Change Artwork", systemImage: "photo.badge.plus")
-                }
-                Button(role: .destructive) {
-                    showRemoveArtworkAlert = true
-                } label: {
-                    Label("Remove Artwork", systemImage: "trash")
-                }
-                Divider()
-                Button("Remove Library", role: .destructive) {
-                    Task { await appState.deleteSource(source); dismiss() }
-                }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .font(Typography.body).foregroundStyle(Palette.accent)
-                    .frame(width: 33, height: 33).glassSurface(cornerRadius: 16.5)
-            }
-            .accessibilityLabel("More")
-            .accessibilityIdentifier("source.overflow")
+            )
         }
         .padding(.top, 8)
         .artworkImagePicker(isPresented: $showArtworkPicker) { data in
@@ -351,12 +309,12 @@ struct SourceDetailView: View {
             }
         } else {
             HStack(spacing: 10) {
-                Button { player.play(tracks: tracks, startAt: 0, source: .source(source)) } label: {
+                Button { AudioPlayer.shared.play(tracks: tracks, startAt: 0, source: .source(source)) } label: {
                     ctaLabel(icon: "play.fill", title: "Play")
                 }
                 Button {
-                    player.shuffle = true
-                    player.play(tracks: tracks.shuffled(), startAt: 0, source: .source(source))
+                    AudioPlayer.shared.shuffle = true
+                    AudioPlayer.shared.play(tracks: tracks.shuffled(), startAt: 0, source: .source(source))
                 } label: {
                     ctaLabel(icon: "shuffle", title: "Shuffle")
                 }
@@ -373,5 +331,97 @@ struct SourceDetailView: View {
         .foregroundStyle(Palette.accent)
         .frame(maxWidth: .infinity).frame(height: 42)
         .glassSurface(cornerRadius: 21)
+    }
+}
+
+/// The detail screen's overflow menu used to live inline in `SourceDetailView.body` while that
+/// view observed `AudioPlayer` and `AppState`. `AudioPlayer.currentTime` publishes twice a second
+/// during playback, so the open Liquid Glass menu flashed/redrew at that same cadence. This
+/// standalone view subscribes to neither object; its actions read the stable shared singletons
+/// (the same pattern as `TrackContextMenu` / `FindModeMenu`).
+private struct SourceOverflowMenu: View {
+    let isRemoteLibrary: Bool
+    let canReconnect: Bool
+    let canAddCurrentFolder: Bool
+    let rows: [TrackRow]
+    let showReconnect: () -> Void
+    let showLibrarySettings: () -> Void
+    let showAddFolderToLibrary: () -> Void
+    let showArtworkPicker: () -> Void
+    let showRemoveArtworkAlert: () -> Void
+    let removeLibrary: () -> Void
+
+    var body: some View {
+        Menu {
+            if canReconnect {
+                Button("Reconnect Library", systemImage: "arrow.triangle.2.circlepath") {
+                    showReconnect()
+                }
+            }
+            if isRemoteLibrary {
+                Button {
+                    showLibrarySettings()
+                } label: {
+                    Label("Library Settings", systemImage: "gearshape")
+                }
+                .accessibilityIdentifier("source.librarySettings")
+                // Only offered while browsing into an actual folder, not at the account
+                // root — scoping to a folder is exactly what keeps this from pulling in
+                // audio from unrelated folders elsewhere in the same remote account.
+                if canAddCurrentFolder {
+                    Button {
+                        showAddFolderToLibrary()
+                    } label: {
+                        Label("Add This Folder to My Music", systemImage: "folder.badge.plus")
+                    }
+                    .accessibilityIdentifier("source.addFolderToLibrary")
+                }
+                Divider()
+            }
+            Button {
+                Task { await AppState.shared?.download(rows: rows) }
+            } label: {
+                Label("Download All", systemImage: "arrow.down.circle")
+            }
+            #if os(iOS)
+            Button {
+                Task { await AppState.shared?.downloadToWatch(rows: rows) }
+            } label: {
+                Label("Download All to Apple Watch", systemImage: "applewatch")
+            }
+            Button {
+                Task { await AppState.shared?.removeFromWatch(rows: rows) }
+            } label: {
+                Label("Remove All from Apple Watch", systemImage: "applewatch.slash")
+            }
+            #endif
+            Divider()
+            Button {
+                showArtworkPicker()
+            } label: {
+                Label("Change Artwork", systemImage: "photo.badge.plus")
+            }
+            Button(role: .destructive) {
+                showRemoveArtworkAlert()
+            } label: {
+                Label("Remove Artwork", systemImage: "trash")
+            }
+            Divider()
+            if isRemoteLibrary {
+                Button("Disconnect Library", role: .destructive) {
+                    removeLibrary()
+                }
+            } else {
+                Button("Remove Library", role: .destructive) {
+                    removeLibrary()
+                }
+            }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(Typography.body).foregroundStyle(Palette.accent)
+                .frame(width: 33, height: 33).glassSurface(cornerRadius: 16.5)
+        }
+        .accessibilityLabel("More")
+        .accessibilityIdentifier("source.overflow")
     }
 }

@@ -253,8 +253,10 @@ extension AppState {
 
     /// Persist a Google Picker selection (`drive.file`). Each add
     /// merges the newly picked file IDs into the matching source so the same
-    /// account does not accumulate duplicate source rows.
-    func addGoogleDrivePicker(oauthToken token: OAuthToken, fileIDs: [String]) async throws {
+    /// account does not accumulate duplicate source rows. Returns the source to
+    /// open — including when the new files were merged into an existing library.
+    @discardableResult
+    func addGoogleDrivePicker(oauthToken token: OAuthToken, fileIDs: [String]) async throws -> Source {
         let ids = Array(Set(fileIDs.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }))
         guard !ids.isEmpty else { throw URLError(.badURL) }
@@ -275,9 +277,10 @@ extension AppState {
         if let existing, let sourceID = existing.id {
             let merged = Array(Set(GoogleDrivePickerServerPolicy.fileIDs(from: existing.originalURL))
                 .union(ids))
+            let selection = GoogleDrivePickerServerPolicy.selection(merged)
             try await store.updateSourceOriginalURL(
                 id: sourceID,
-                originalURL: GoogleDrivePickerServerPolicy.selection(merged)
+                originalURL: selection
             )
             try CredentialStore().save(
                 try JSONEncoder().encode(oauthToken),
@@ -285,10 +288,15 @@ extension AppState {
             )
             await reload()
             tab = .myMusic
-            return
+            // Return the freshly merged selection, not the caller's stale pre-pick value: the
+            // detail screen browses from these IDs to show the files just inserted.
+            var updated = existing
+            updated.originalURL = selection
+            updated.iaIdentifier = oauthToken.accountLabel ?? existing.iaIdentifier
+            return updated
         }
 
-        try await insertRemoteSource(
+        return try await insertRemoteSource(
             kind: .googleDrive,
             title: GoogleDrivePickerServerPolicy.displayName(),
             originalURL: GoogleDrivePickerServerPolicy.selection(ids),
@@ -301,10 +309,13 @@ extension AppState {
     }
 
     /// Reconnect the Picker source and optionally merge a fresh selection into
-    /// it. The old source row, tracks and playlists stay intact.
+    /// it. The old source row, tracks and playlists stay intact. Returns the
+    /// source with the merged file IDs so the open detail view can browse them
+    /// immediately.
+    @discardableResult
     func reconnectGoogleDrivePicker(_ source: Source,
                                     oauthToken token: OAuthToken,
-                                    fileIDs: [String]) async throws {
+                                    fileIDs: [String]) async throws -> Source {
         guard source.kind == .googleDrive, let sourceID = source.id,
               token.provider == .googleDrive else { throw OAuthError.refreshRequired }
         var oauthToken = token
@@ -329,9 +340,10 @@ extension AppState {
             ])
         }
         try await picker.refresh()
+        let selection = GoogleDrivePickerServerPolicy.selection(merged)
         try await store.updateSourceOriginalURL(
             id: sourceID,
-            originalURL: GoogleDrivePickerServerPolicy.selection(merged)
+            originalURL: selection
         )
         try CredentialStore().save(
             try JSONEncoder().encode(oauthToken),
@@ -339,6 +351,10 @@ extension AppState {
         )
         await reload()
         tab = .myMusic
+        var updated = source
+        updated.originalURL = selection
+        updated.iaIdentifier = oauthToken.accountLabel ?? source.iaIdentifier
+        return updated
     }
 
     func addSMBFolder(_ folderURL: URL, bookmark folderBookmark: Data?) async throws {

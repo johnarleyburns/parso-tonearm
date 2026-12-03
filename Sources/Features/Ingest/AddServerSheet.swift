@@ -14,11 +14,12 @@ struct AddServerSheet: View {
     /// that particular remote library," never the combined multi-provider picker this same sheet
     /// still serves when opened from the + menu with `fixedConnector` left nil.
     let fixedConnector: RemoteConnector?
-    /// Called with the newly-created `Source` right before this sheet dismisses on a
-    /// successful connect — lets the presenting view (SourcesView/ProviderInstancesView) push
-    /// straight into that source's browse view instead of leaving the user back at the
-    /// connector list. Real report: connecting Dropbox left the user back at Libraries instead
-    /// of inside the new Dropbox library. `nil` (the default) preserves the old dismiss-only
+    /// Called with the connected `Source` right before this sheet dismisses on a successful
+    /// connect — lets the presenting view (SourcesView/ProviderInstancesView) push straight into
+    /// that source's browse view instead of leaving the user back at the connector list. Real
+    /// report: connecting Dropbox left the user back at Libraries instead of inside the new
+    /// Dropbox library. For Google Drive this can be an existing source with newly merged Picker
+    /// file IDs, not only a brand-new row. `nil` (the default) preserves the old dismiss-only
     /// behavior for the global "+" menu flow, which has no single navigation stack to push onto.
     var onConnected: ((Source) -> Void)? = nil
 
@@ -433,8 +434,9 @@ struct AddServerSheet: View {
                     let (oauthToken, fileIDs) = try await oauthCoordinator.signInWithPicker(
                         config: OAuthClientConfiguration.config(for: .googleDrive)
                     )
-                    try await appState.reconnectGoogleDrivePicker(source, oauthToken: oauthToken, fileIDs: fileIDs)
-                    onConnected?(source)
+                    let updated = try await appState.reconnectGoogleDrivePicker(
+                        source, oauthToken: oauthToken, fileIDs: fileIDs)
+                    onConnected?(updated)
                     dismiss()
                     return
                 }
@@ -472,7 +474,12 @@ struct AddServerSheet: View {
                     let (oauthToken, fileIDs) = try await oauthCoordinator.signInWithPicker(
                         config: OAuthClientConfiguration.config(for: .googleDrive)
                     )
-                    try await appState.addGoogleDrivePicker(oauthToken: oauthToken, fileIDs: fileIDs)
+                    let source = try await appState.addGoogleDrivePicker(
+                        oauthToken: oauthToken, fileIDs: fileIDs)
+                    appState.showAddRemoteLibrary = false
+                    notifyConnected(source: source, newSinceIDs: existingIDs)
+                    dismiss()
+                    return
                 case .smb:
                     return
                 default:
@@ -491,11 +498,16 @@ struct AddServerSheet: View {
     /// correct for the global "+" menu flow (`onConnected` is nil there, no stack to push onto).
     /// This path (`onConnected` set) pushes a new source onto whatever stack presented this
     /// sheet, which since Libraries folded into My Music is always My Music's own stack — stay
-    /// there so the push is actually visible. Identifies the new source by diffing IDs rather
-    /// than assuming "last in the array" — reload() order isn't a contract worth depending on.
-    private func notifyConnected(newSinceIDs existingIDs: Set<Int64>) {
-        guard let newSource = appState.sources.first(where: { $0.id.map { !existingIDs.contains($0) } ?? false })
-        else { return }
+    /// there so the push is actually visible. Prefer the exact source returned by the connect
+    /// call (Google Picker can merge files into an existing row, so an ID diff would find
+    /// nothing); otherwise identify the new source by diffing IDs rather than assuming "last in
+    /// the array" — reload() order isn't a contract worth depending on.
+    private func notifyConnected(source explicitSource: Source? = nil,
+                                 newSinceIDs existingIDs: Set<Int64>) {
+        let newSource = explicitSource ?? appState.sources.first(where: {
+            $0.id.map { !existingIDs.contains($0) } ?? false
+        })
+        guard let newSource else { return }
         appState.tab = .myMusic
         if let onConnected {
             onConnected(newSource)

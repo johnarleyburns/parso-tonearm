@@ -30,9 +30,22 @@ import Testing
 
     @Test func testConfiguredRemoteProviderPushesItsInstanceList() throws {
         let text = try sourcesView()
-        #expect(text.contains("ProviderInstancesView(connector: connector, navigationPath: $navigationPath)"),
+        #expect(text.contains("ProviderInstancesView(connector: connector, onConnected: handleConnectedSource)"),
             "the enabled provider row must push ProviderInstancesView directly")
         #expect(text.contains("JamendoBrowseView()"),
             "the enabled Jamendo row must push JamendoBrowseView directly")
+    }
+
+    /// Field report: connecting Google Drive from Libraries (or inserting more Picker files into
+    /// an existing Drive library) dismissed back to the Libraries list. When this screen is pushed
+    /// inside My Music's stack, its own `navigationPath` is not the live stack — hand the source
+    /// to My Music's `pendingSourceToOpen` route instead so the new Drive view actually appears.
+    @Test func testNestedLibrariesSendsConnectedSourceToMyMusicStack() throws {
+        let text = try sourcesView()
+        #expect(text.contains("appState.pendingSourceToOpen = source"),
+            "a connected source from the nested Libraries screen must route through My Music's stack")
+        #expect(text.contains("appState.tab = .myMusic"))
+        #expect(text.contains("onConnected: handleConnectedSource"),
+            "both the catalog sheet and the provider instance sheet must use the same connect handler")
     }
 }

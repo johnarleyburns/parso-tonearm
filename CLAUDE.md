@@ -165,6 +165,6 @@ Also:
 
 Platterhead specifics:
 - Local/remote music player; no account/login/UGC.
-- External services: archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Yandex.Disk, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex, SMB, and Apple StoreKit. No telemetry, ads, or third-party AI service.
+- External services: archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex, SMB, and Apple StoreKit. No telemetry, ads, or third-party AI service.
 - Only IAP: optional one-time contribution; it unlocks nothing and only adds a Supporter badge. All features are free.
 - Jamendo licensing is cleared at the account level; retain source license metadata for attribution, never as an eligibility gate.

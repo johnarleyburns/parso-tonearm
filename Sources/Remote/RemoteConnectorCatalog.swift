@@ -82,6 +82,25 @@ public struct RemoteConnector: Identifiable, Equatable, Codable, Sendable {
     }
 }
 
+public enum LibraryCatalogOrder {
+    /// Case-insensitive user-visible title order, with a deterministic raw-string tie-break so
+    /// two otherwise-equal titles never reorder between renders. Used by Libraries for both
+    /// sections (local folders and remote services) instead of insertion/catalog order.
+    public static func titlePrecedes(_ lhs: String, _ rhs: String) -> Bool {
+        let comparison = lhs.localizedCaseInsensitiveCompare(rhs)
+        if comparison == .orderedSame { return lhs < rhs }
+        return comparison == .orderedAscending
+    }
+
+    public static func sortedSources(_ sources: [Source]) -> [Source] {
+        sources.sorted { titlePrecedes($0.title, $1.title) }
+    }
+
+    public static func sortedConnectors(_ connectors: [RemoteConnector]) -> [RemoteConnector] {
+        connectors.sorted { titlePrecedes($0.title, $1.title) }
+    }
+}
+
 public enum RemoteConnectorCatalog {
     public static let all: [RemoteConnector] = [
         RemoteConnector(
@@ -236,16 +255,6 @@ public enum RemoteConnectorCatalog {
             authKind: .oauth,
             icon: "externaldrive.connected.to.line.below",
             guide: cloudGuide("Box", permission: "Box file listing and download access")
-        ),
-        RemoteConnector(
-            sourceKinds: [.yandexDisk],
-            connectorID: "yandexDisk",
-            title: "Yandex.Disk",
-            subtitle: "Sign in with Yandex.Disk",
-            tier: .guided,
-            authKind: .oauth,
-            icon: "externaldrive.connected.to.line.below",
-            guide: cloudGuide("Yandex.Disk", permission: "Yandex.Disk read-only access")
         ),
         // "Jamendo genres" connector removed from Add Library/onboarding
         // per the user's request — Jamendo's real API has no personal/

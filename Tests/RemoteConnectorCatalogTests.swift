@@ -18,12 +18,21 @@ import Testing
             .oneDrive,
             .pCloud,
             .box,
-            .yandexDisk,
             .iaItem,
             .iaList,
             .iaCollection,
             .iaFavorites,
         ])
+    }
+
+    /// Field report: Yandex.Disk could never complete authorization, so it should no longer be
+    /// offered as a library. The `SourceKind` case and provider stay for legacy databases, but
+    /// there must be no catalog connector, no row in Libraries, and no add-menu/privacy listing.
+    @Test func testYandexDiskIsNoLongerOfferedAsALibrary() {
+        #expect(RemoteConnectorCatalog.all.allSatisfy { !$0.sourceKinds.contains(.yandexDisk) })
+        #expect(RemoteConnectorCatalog.connector(for: .yandexDisk) == nil)
+        #expect(!RemoteConnectorCatalog.proDisplayList.contains("Yandex"))
+        #expect(!RemoteLibraryAccessPolicy.productSourceKinds.contains(.yandexDisk))
     }
 
     @Test func testArchiveConnectorsAreLastInAddRemoteLibraryPickerOrder() {
@@ -41,7 +50,11 @@ import Testing
         // connector for one public CC catalog wasn't judged worth the
         // onboarding real estate). The underlying provider/source kind is
         // left in place, unreachable, for any library that already has one.
-        for kind in SourceKind.allCases where kind != .local && kind != .jamendoGenre {
+        //
+        // `.yandexDisk` is also retained only for legacy databases: the
+        // field-tested account could never authorize, so its catalog
+        // connector was removed (see `testYandexDiskIsNoLongerOfferedAsALibrary`).
+        for kind in SourceKind.allCases where kind != .local && kind != .jamendoGenre && kind != .yandexDisk {
             #expect(
                 !RemoteConnectorCatalog.connectors(for: kind).isEmpty,
                 "Missing connector for \(kind.rawValue)"
@@ -60,7 +73,7 @@ import Testing
         let guided = Set(RemoteConnectorCatalog.all.filter { $0.tier == .guided }.flatMap(\.sourceKinds))
         let advanced = Set(RemoteConnectorCatalog.all.filter { $0.tier == .advanced }.flatMap(\.sourceKinds))
 
-        #expect(guided == Set([.dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk, .subsonic, .webDAV, .jellyfin, .emby, .iaItem, .iaList, .iaCollection, .iaFavorites]))
+        #expect(guided == Set([.dropbox, .googleDrive, .oneDrive, .pCloud, .box, .subsonic, .webDAV, .jellyfin, .emby, .iaItem, .iaList, .iaCollection, .iaFavorites]))
         #expect(advanced == Set([.plex, .smb]))
     }
 
