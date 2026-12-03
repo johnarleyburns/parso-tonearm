@@ -529,24 +529,6 @@ private struct NowPlayingActionsMenu: View {
     let showArtworkDeleteAlert: () -> Void
     let showEQ: () -> Void
 
-extension NowPlayingActionsMenu: @MainActor Equatable {
-    static func == (lhs: NowPlayingActionsMenu, rhs: NowPlayingActionsMenu) -> Bool {
-        lhs.isAmbient == rhs.isAmbient &&
-        lhs.repeatTitle == rhs.repeatTitle &&
-        lhs.repeatIcon == rhs.repeatIcon &&
-        lhs.isShuffleOn == rhs.isShuffleOn &&
-        lhs.isFavorite == rhs.isFavorite &&
-        lhs.hasCurrentTrack == rhs.hasCurrentTrack &&
-        lhs.phoneDownloadTitle == rhs.phoneDownloadTitle &&
-        lhs.phoneDownloadIcon == rhs.phoneDownloadIcon &&
-        lhs.watchTitle == rhs.watchTitle &&
-        lhs.sleepTitle == rhs.sleepTitle &&
-        lhs.sleepIcon == rhs.sleepIcon &&
-        lhs.hasSleepTimer == rhs.hasSleepTimer &&
-        lhs.hasArtwork == rhs.hasArtwork &&
-        lhs.shareURL == rhs.shareURL
-    }
-
     var body: some View {
         Menu {
             Button { dismiss() } label: { Label("Back", systemImage: "chevron.down") }
@@ -644,6 +626,25 @@ extension NowPlayingActionsMenu: @MainActor Equatable {
         }
         .accessibilityLabel("Now Playing Actions")
         .accessibilityIdentifier("np.actions")
+    }
+}
+
+extension NowPlayingActionsMenu: @MainActor Equatable {
+    static func == (lhs: NowPlayingActionsMenu, rhs: NowPlayingActionsMenu) -> Bool {
+        lhs.isAmbient == rhs.isAmbient &&
+        lhs.repeatTitle == rhs.repeatTitle &&
+        lhs.repeatIcon == rhs.repeatIcon &&
+        lhs.isShuffleOn == rhs.isShuffleOn &&
+        lhs.isFavorite == rhs.isFavorite &&
+        lhs.hasCurrentTrack == rhs.hasCurrentTrack &&
+        lhs.phoneDownloadTitle == rhs.phoneDownloadTitle &&
+        lhs.phoneDownloadIcon == rhs.phoneDownloadIcon &&
+        lhs.watchTitle == rhs.watchTitle &&
+        lhs.sleepTitle == rhs.sleepTitle &&
+        lhs.sleepIcon == rhs.sleepIcon &&
+        lhs.hasSleepTimer == rhs.hasSleepTimer &&
+        lhs.hasArtwork == rhs.hasArtwork &&
+        lhs.shareURL == rhs.shareURL
     }
 }
 
