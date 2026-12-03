@@ -129,12 +129,7 @@ struct SourcesView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("Source \(source.title)")
-                            .contextMenu {
-                                Button("Play") { Task { await appState.playSource(source) } }
-                                Button("Remove", role: .destructive) {
-                                    Task { await appState.deleteSource(source) }
-                                }
-                            }
+                            .modifier(SourceRowContextMenu(source: source, disconnectsLibrary: false))
                             Divider().overlay(Palette.hairline)
                         }
                     }
@@ -412,12 +407,7 @@ struct ProviderInstancesView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("Source \(source.title)")
-                    .contextMenu {
-                        Button("Play") { Task { await appState.playSource(source) } }
-                        Button("Disconnect Library", role: .destructive) {
-                            Task { await appState.deleteSource(source) }
-                        }
-                    }
+                    .modifier(SourceRowContextMenu(source: source, disconnectsLibrary: true))
                     Divider().overlay(Palette.hairline)
                 }
                 Button { connectingConnector = connector } label: {
@@ -440,6 +430,31 @@ struct ProviderInstancesView: View {
         .navigationTitle(connector.title)
         .sheet(item: $connectingConnector) { connector in
             AddServerSheet(fixedConnector: connector, onConnected: onConnected)
+        }
+    }
+}
+
+/// Source-row context menu. The presenting Libraries screen observes `AppState` for its source
+/// list; keeping the menu itself non-observing prevents the watch/library ticks from rebuilding an
+/// open menu.
+private struct SourceRowContextMenu: ViewModifier {
+    let source: Source
+    let disconnectsLibrary: Bool
+
+    func body(content: Content) -> some View {
+        content.contextMenu {
+            Button("Play") {
+                Task { await AppState.shared?.playSource(source) }
+            }
+            if disconnectsLibrary {
+                Button("Disconnect Library", role: .destructive) {
+                    Task { await AppState.shared?.deleteSource(source) }
+                }
+            } else {
+                Button("Remove", role: .destructive) {
+                    Task { await AppState.shared?.deleteSource(source) }
+                }
+            }
         }
     }
 }
