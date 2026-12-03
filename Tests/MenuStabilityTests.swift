@@ -116,7 +116,7 @@ import Testing
 
     @Test func testSourceOverflowMenuStaysStableAcrossAppStateTicks() throws {
         let text = try source("Sources/Features/Sources/SourceDetailView.swift")
-        #expect(text.contains("extension SourceOverflowMenu: Equatable"),
+        #expect(text.contains("extension SourceOverflowMenu: @MainActor Equatable"),
                 "the extracted menu must ignore parent view rebuilds when its own inputs are unchanged")
         #expect(text.contains("SourceOverflowMenu(") && text.contains(".equatable()"))
     }

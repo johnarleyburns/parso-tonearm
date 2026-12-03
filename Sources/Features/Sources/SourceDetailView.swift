@@ -427,7 +427,7 @@ private struct SourceOverflowMenu: View {
     }
 }
 
-extension SourceOverflowMenu: Equatable {
+extension SourceOverflowMenu: @MainActor Equatable {
     static func == (lhs: SourceOverflowMenu, rhs: SourceOverflowMenu) -> Bool {
         lhs.isRemoteLibrary == rhs.isRemoteLibrary &&
         lhs.canReconnect == rhs.canReconnect &&

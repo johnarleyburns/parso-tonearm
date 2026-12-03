@@ -408,7 +408,7 @@ private struct LibraryAlbumActionsMenu: View {
     }
 }
 
-extension LibraryAlbumActionsMenu: Equatable {
+extension LibraryAlbumActionsMenu: @MainActor Equatable {
     static func == (lhs: LibraryAlbumActionsMenu, rhs: LibraryAlbumActionsMenu) -> Bool {
         true
     }

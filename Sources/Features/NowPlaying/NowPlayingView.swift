@@ -505,7 +505,7 @@ struct NowPlayingView: View {
 /// Extracted out of `NowPlayingView.body`: the sheet itself observes `AudioPlayer.currentTime`
 /// (twice a second while playing), which rebuilt the open toolbar menu and its sleep submenu.
 /// This view has no environment-object subscription; actions read the stable shared singletons.
-private struct NowPlayingActionsMenu: View, Equatable {
+private struct NowPlayingActionsMenu: View {
     let isAmbient: Bool
     let repeatTitle: String
     let repeatIcon: String
@@ -529,6 +529,7 @@ private struct NowPlayingActionsMenu: View, Equatable {
     let showArtworkDeleteAlert: () -> Void
     let showEQ: () -> Void
 
+extension NowPlayingActionsMenu: @MainActor Equatable {
     static func == (lhs: NowPlayingActionsMenu, rhs: NowPlayingActionsMenu) -> Bool {
         lhs.isAmbient == rhs.isAmbient &&
         lhs.repeatTitle == rhs.repeatTitle &&

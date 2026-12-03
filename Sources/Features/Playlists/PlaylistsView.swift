@@ -430,7 +430,7 @@ private struct PlaylistOverflowMenu: View {
     }
 }
 
-extension PlaylistOverflowMenu: Equatable {
+extension PlaylistOverflowMenu: @MainActor Equatable {
     static func == (lhs: PlaylistOverflowMenu, rhs: PlaylistOverflowMenu) -> Bool {
         lhs.isPinned == rhs.isPinned && lhs.hasAnalyzedBPM == rhs.hasAnalyzedBPM
     }
