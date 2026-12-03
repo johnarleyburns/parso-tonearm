@@ -109,7 +109,8 @@ extension SourceDetailView {
         }
         .sheet(isPresented: $showCredentialEdit) {
             if let connector = reconnectConnector {
-                AddServerSheet(fixedConnector: connector, reconnectingSource: source) { _ in
+                AddServerSheet(fixedConnector: connector, reconnectingSource: source) { updated in
+                    source = updated
                     Task { await load(); await loadStats() }
                 }
             }

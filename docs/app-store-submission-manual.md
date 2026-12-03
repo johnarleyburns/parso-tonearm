@@ -108,10 +108,7 @@ archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB.
 **Short answer:** Google Drive's `drive.file` Picker flow can be published
 without restricted-scope review or CASA. You can pursue production approval
 before launch for Dropbox (with an early-review request), Microsoft OneDrive,
-pCloud and Box. None of those require the app to be live on the App Store. Yandex.Disk is
-the only provider whose iOS registration form asks for an App Store URL; confirm
-with Yandex support whether a pre-release URL is accepted, but its documentation
-does not say the app must already be live.
+pCloud and Box. None of those require the app to be live on the App Store.
 
 ### Can approval happen before the App Store release?
 
@@ -122,13 +119,10 @@ does not say the app must already be live.
 | Microsoft OneDrive | **Yes** | No | No review for delegated `Files.Read`; publisher verification is optional and needs an MPN ID. |
 | pCloud | **Yes** | No | Register the app in My Apps; pCloud does not document a separate production-review gate. Confirm limits with pCloud support. |
 | Box | **Yes** | No | Free developer OAuth apps are authorized automatically; enterprise admins may need to enable the app. Listing in Box Integrations is optional. |
-| Yandex.Disk | **Likely, with caveat** | Its iOS form asks for one | The iOS app registration form asks for an App Store URL. Use the app's listing URL if accepted, or register as a web service if the custom redirect is allowed. Confirm with Yandex support before relying on it. |
 
 **Bottom line:** Apple App Store release is not an official prerequisite for
 Google, Dropbox, Microsoft, pCloud or Box. You can pursue production approval
-before launch. Yandex.Disk is the only provider whose iOS registration form
-asks for an App Store URL; it does not explicitly require the app to be live,
-but confirm that with Yandex support.
+before launch.
 
 ### Exact console steps and links
 
@@ -200,16 +194,6 @@ but confirm that with Yandex support.
    want a public Box listing.
 4. Reference:
    <https://developer.box.com/guides/authorization/platform-app-approval>.
-
-**Yandex.Disk**
-
-1. Yandex OAuth → the Platterhead app.
-2. Select the iOS platform. The form asks for the iOS App ID
-   (`3264Y8YUGV.guru.parso.tonearm`) and an App Store URL.
-3. If a pre-release App Store URL is rejected, try the web-service platform with
-   the `tonearm://oauth/yandexDisk` redirect, or contact Yandex support and ask
-   whether the app can be approved before release.
-4. Reference: <https://yandex.com/dev/id/doc/en/register-auth>.
 
 ## 8. Final submission order
 

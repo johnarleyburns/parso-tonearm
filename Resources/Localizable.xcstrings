@@ -35731,6 +35731,53 @@
         }
       }
     },
+    "Disconnect Library" : {
+      "comment" : "UI text shown in: Source Detail (Sources/Features/Sources/SourceDetailView.swift)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bibliothek trennen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnect Library"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desconectar biblioteca"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déconnecter la bibliothèque"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ライブラリを切断"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desconectar biblioteca"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "断开音乐库"
+          }
+        }
+      }
+    },
     "Remove Library" : {
       "comment" : "UI text shown in: Source Detail (Sources/Features/Sources/SourceDetailView.swift)",
       "localizations" : {
@@ -42716,96 +42763,96 @@
         }
       }
     },
-    "Streams from archive.org · played tracks stay in the cache\nand work offline until space is needed" : {
+    "Streams from archive.org · played tracks stay in the cache and work offline until space is needed" : {
       "comment" : "UI text shown in: Source Detail (Sources/Features/Sources/SourceDetailView.swift)",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Streams von archive.org · gespielte Titel bleiben im Cache\nund funktionieren offline, bis Platz benötigt wird"
+            "value" : "Streams von archive.org · gespielte Titel bleiben im Cache und funktionieren offline, bis Platz benötigt wird"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streams from archive.org · played tracks stay in the cache\nand work offline until space is needed"
+            "value" : "Streams from archive.org · played tracks stay in the cache and work offline until space is needed"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Transmite desde archive.org · las pistas reproducidas se quedan en caché\ny funcionan sin conexión hasta que haga falta espacio"
+            "value" : "Transmite desde archive.org · las pistas reproducidas se quedan en caché y funcionan sin conexión hasta que haga falta espacio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diffusé depuis archive.org · les morceaux écoutés restent en cache\net fonctionnent hors ligne jusqu’à ce que l’espace soit nécessaire"
+            "value" : "Diffusé depuis archive.org · les morceaux écoutés restent en cache et fonctionnent hors ligne jusqu’à ce que l’espace soit nécessaire"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "archive.orgからストリーミング · 再生した曲はキャッシュに残り、\n容量が必要になるまでオフラインで再生できます"
+            "value" : "archive.orgからストリーミング · 再生した曲はキャッシュに残り、 容量が必要になるまでオフラインで再生できます"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Transmite do archive.org · as faixas tocadas ficam no cache\ne funcionam offline até o espaço ser necessário"
+            "value" : "Transmite do archive.org · as faixas tocadas ficam no cache e funcionam offline até o espaço ser necessário"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "从 archive.org 串流 · 播放过的曲目会保留在缓存中，\n在需要空间之前可离线播放"
+            "value" : "从 archive.org 串流 · 播放过的曲目会保留在缓存中， 在需要空间之前可离线播放"
           }
         }
       }
     },
-    "Streams from your server · played tracks stay in the cache\nand work offline until space is needed" : {
+    "Streams from your server · played tracks stay in the cache and work offline until space is needed" : {
       "comment" : "UI text shown in: Source Detail (Sources/Features/Sources/SourceDetailView.swift)",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Streams von deinem Server · gespielte Titel bleiben im Cache\nund funktionieren offline, bis Platz benötigt wird"
+            "value" : "Streams von deinem Server · gespielte Titel bleiben im Cache und funktionieren offline, bis Platz benötigt wird"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streams from your server · played tracks stay in the cache\nand work offline until space is needed"
+            "value" : "Streams from your server · played tracks stay in the cache and work offline until space is needed"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Transmite desde tu servidor · las pistas reproducidas se quedan en caché\ny funcionan sin conexión hasta que haga falta espacio"
+            "value" : "Transmite desde tu servidor · las pistas reproducidas se quedan en caché y funcionan sin conexión hasta que haga falta espacio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diffusé depuis votre serveur · les morceaux écoutés restent en cache\net fonctionnent hors ligne jusqu’à ce que l’espace soit nécessaire"
+            "value" : "Diffusé depuis votre serveur · les morceaux écoutés restent en cache et fonctionnent hors ligne jusqu’à ce que l’espace soit nécessaire"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "あなたのサーバからストリーミング · 再生した曲はキャッシュに残り、\n容量が必要になるまでオフラインで再生できます"
+            "value" : "あなたのサーバからストリーミング · 再生した曲はキャッシュに残り、 容量が必要になるまでオフラインで再生できます"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Transmite do seu servidor · as faixas tocadas ficam no cache\ne funcionam offline até o espaço ser necessário"
+            "value" : "Transmite do seu servidor · as faixas tocadas ficam no cache e funcionam offline até o espaço ser necessário"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "从你的服务器串流 · 播放过的曲目会保留在缓存中，\n在需要空间之前可离线播放"
+            "value" : "从你的服务器串流 · 播放过的曲目会保留在缓存中， 在需要空间之前可离线播放"
           }
         }
       }

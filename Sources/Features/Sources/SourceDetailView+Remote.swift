@@ -12,7 +12,17 @@ import TonearmCore
 /// `isCloudSource`, `durationString`) are used only within this file and stay
 /// `private`.
 extension SourceDetailView {
+    /// Reconnects (especially a Google Drive Picker merge) update the persisted source while this
+    /// view is already on screen. Always browse the newest row so a newly picked file appears
+    /// immediately instead of only after backing out and re-entering the library.
+    func latestSourceFromLibrary() -> Source {
+        guard let id = source.id,
+              let latest = appState.sources.first(where: { $0.id == id }) else { return source }
+        return latest
+    }
+
     func load() async {
+        source = latestSourceFromLibrary()
         if isBrowseableServer {
             // Real report: reopening a remote source always restarted at the root, even for a
             // drive with the real library several folders deep. Returns to wherever the user
@@ -90,7 +100,7 @@ extension SourceDetailView {
         do {
             var rows = try await appState.remoteTrackRows(source: source, nodes: nodes)
             if shuffled {
-                player.shuffle = true
+                AudioPlayer.shared.shuffle = true
                 rows.shuffle()
             }
             let startIndex = min(startAt, max(rows.count - 1, 0))
@@ -109,7 +119,7 @@ extension SourceDetailView {
                let persisted = await appState.persistRemoteTrack(rows[startIndex], prefetchBytes: false) {
                 rows[startIndex] = persisted
             }
-            player.play(tracks: rows, startAt: startIndex, source: .source(source))
+            AudioPlayer.shared.play(tracks: rows, startAt: startIndex, source: .source(source))
         } catch {
             remoteError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
         }

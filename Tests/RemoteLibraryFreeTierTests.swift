@@ -12,7 +12,9 @@ import Testing
         // `.jamendoGenre` deliberately opted out of the catalog (see
         // RemoteConnectorCatalogTests.testEveryRemoteSourceKindResolvesToAConnector
         // for why) — it's no longer a reachable remote-library connector.
-        for kind in SourceKind.allCases where kind != .jamendoGenre {
+        // `.yandexDisk` is retained only for legacy databases; its catalog
+        // connector was removed after repeated authorization failures.
+        for kind in SourceKind.allCases where kind != .jamendoGenre && kind != .yandexDisk {
             #expect(
                 RemoteLibraryAccessPolicy.isRemoteLibrary(kind) ==
                 (kind != .local),
@@ -21,9 +23,10 @@ import Testing
         }
     }
 
-    @Test func testAllTenProvidersAreReachableRemoteLibraryKinds() {
+    @Test func testEveryCatalogProviderIsAReachableRemoteLibraryKind() {
         let catalogKinds = Set(RemoteLibraryAccessPolicy.productSourceKinds)
-        for kind in SourceKind.allCases where kind != .local && kind != .jamendoGenre {
+        for kind in SourceKind.allCases
+            where kind != .local && kind != .jamendoGenre && kind != .yandexDisk {
             #expect(catalogKinds.contains(kind),
                           "\(kind) must resolve to a remote-library connector")
         }

@@ -33,11 +33,10 @@ struct SourcesView: View {
     @State private var showJamendoCredential = false
     /// Owned here (not just a plain `NavigationStack {}`) so a successful connect can push
     /// straight into the new source's browse view — real report: connecting Dropbox left the
-    /// user back at this connector list instead of inside the new Dropbox library. Shared with
-    /// `ProviderInstancesView` (passed down as a binding) so "Connect Another" from there pushes
-    /// onto this same stack too. Only meaningful when `ownsNavigationStack` is true; the
-    /// Settings-nested case has no stack of its own to push onto and falls back to the old
-    /// dismiss-only behavior, unchanged from before.
+    /// user back at this connector list instead of inside the new Dropbox library. Shared through
+    /// `handleConnectedSource` with `ProviderInstancesView` so "Connect Another" from there pushes
+    /// onto the live stack too. Only meaningful when `ownsNavigationStack` is true; the nested
+    /// My Music/Listen case routes through My Music's own `pendingSourceToOpen` navigation.
     @State private var navigationPath = NavigationPath()
 
     init(ownsNavigationStack: Bool = true, showsBackButton: Bool = false) {
@@ -60,7 +59,36 @@ struct SourcesView: View {
     private static let hiddenLocalSourceTitles: Set<String> = ["Built-in Sounds"]
 
     private var localSources: [Source] {
-        appState.sources.filter { $0.kind == .local && !Self.hiddenLocalSourceTitles.contains($0.title) }
+        LibraryCatalogOrder.sortedSources(
+            appState.sources.filter { $0.kind == .local && !Self.hiddenLocalSourceTitles.contains($0.title) }
+        )
+    }
+
+    /// Jamendo is a catalog service row without a `RemoteConnector`, but it belongs in the same
+    /// alphabetical Remote list as every persisted provider rather than pinned above them.
+    private enum RemoteSectionEntry: Identifiable {
+        case jamendo
+        case connector(RemoteConnector)
+
+        var id: String {
+            switch self {
+            case .jamendo: "jamendo"
+            case .connector(let connector): connector.id
+            }
+        }
+
+        var title: String {
+            switch self {
+            case .jamendo: LibraryService.jamendo.title
+            case .connector(let connector): connector.title
+            }
+        }
+    }
+
+    private var remoteSectionEntries: [RemoteSectionEntry] {
+        var entries = RemoteConnectorCatalog.all.map(RemoteSectionEntry.connector)
+        entries.append(.jamendo)
+        return entries.sorted { LibraryCatalogOrder.titlePrecedes($0.title, $1.title) }
     }
 
     private func instances(of connector: RemoteConnector) -> [Source] {
@@ -114,10 +142,13 @@ struct SourcesView: View {
                     SectionHeader(title: "Remote")
                         .padding(.top, 18)
 
-                    jamendoRow
-                    Divider().overlay(Palette.hairline)
-                    ForEach(RemoteConnectorCatalog.all) { connector in
-                        remoteCatalogRow(connector)
+                    ForEach(remoteSectionEntries) { entry in
+                        switch entry {
+                        case .jamendo:
+                            jamendoRow
+                        case .connector(let connector):
+                            remoteCatalogRow(connector)
+                        }
                         Divider().overlay(Palette.hairline)
                     }
                 }
@@ -135,9 +166,7 @@ struct SourcesView: View {
                 SourceDetailView(source: source)
             }
             .sheet(item: $connectingConnector) { connector in
-                AddServerSheet(fixedConnector: connector) { source in
-                    navigationPath.append(source)
-                }
+                AddServerSheet(fixedConnector: connector, onConnected: handleConnectedSource)
             }
             .sheet(isPresented: $showJamendoCredential) {
                 JamendoCredentialView()
@@ -222,6 +251,20 @@ struct SourcesView: View {
             }
     }
 
+    /// When this screen owns its stack, append normally. When My Music/Listen pushes it as a
+    /// child, `navigationPath` belongs only to this view and is not the live stack (the field
+    /// report: connecting Google Drive dismissed back to Libraries instead of opening it), so
+    /// hand the source to My Music's one-shot route, whose registered `Source` destination is on
+    /// the actual root stack.
+    private func handleConnectedSource(_ source: Source) {
+        if ownsNavigationStack {
+            navigationPath.append(source)
+        } else {
+            appState.pendingSourceToOpen = source
+            appState.tab = .myMusic
+        }
+    }
+
     @ViewBuilder
     private var jamendoRow: some View {
         if jamendoEnabled {
@@ -255,7 +298,7 @@ struct SourcesView: View {
             // registered inside this pushed child, so tapping a connected
             // provider flashed its instance list and immediately popped back.
             NavigationLink {
-                ProviderInstancesView(connector: connector, navigationPath: $navigationPath)
+                ProviderInstancesView(connector: connector, onConnected: handleConnectedSource)
             } label: {
                 LibraryCatalogRow(icon: connector.icon, title: connector.title, subtitle: connector.subtitle, isEnabled: true)
             }
@@ -343,14 +386,16 @@ struct SourceRow: View {
 struct ProviderInstancesView: View {
     let connector: RemoteConnector
     /// Shared with the presenting `SourcesView` so "Connect Another" pushes the newly-connected
-    /// source onto the same stack this screen itself lives on, instead of just dismissing back
-    /// to here with no visible change until the next manual tap.
-    @Binding var navigationPath: NavigationPath
+    /// source onto whatever stack is actually live (or My Music's pending-source route when
+    /// Libraries is nested), instead of appending to a detached path.
+    let onConnected: (Source) -> Void
     @EnvironmentObject var appState: AppState
     @State private var connectingConnector: RemoteConnector?
 
     private var matches: [Source] {
-        appState.sources.filter { connector.sourceKinds.contains($0.kind) }
+        LibraryCatalogOrder.sortedSources(
+            appState.sources.filter { connector.sourceKinds.contains($0.kind) }
+        )
     }
 
     var body: some View {
@@ -369,7 +414,7 @@ struct ProviderInstancesView: View {
                     .accessibilityIdentifier("Source \(source.title)")
                     .contextMenu {
                         Button("Play") { Task { await appState.playSource(source) } }
-                        Button("Remove", role: .destructive) {
+                        Button("Disconnect Library", role: .destructive) {
                             Task { await appState.deleteSource(source) }
                         }
                     }
@@ -394,9 +439,7 @@ struct ProviderInstancesView: View {
         .background(Palette.sourcesBackground.ignoresSafeArea())
         .navigationTitle(connector.title)
         .sheet(item: $connectingConnector) { connector in
-            AddServerSheet(fixedConnector: connector) { source in
-                navigationPath.append(source)
-            }
+            AddServerSheet(fixedConnector: connector, onConnected: onConnected)
         }
     }
 }

@@ -134,6 +134,9 @@ targets:
       path: Sources/App/Info.plist
       properties:
         CFBundleDisplayName: Platterhead
+        # ASWebAuthenticationSession's "Wants to Use accounts.google.com" alert reads
+        # CFBundleName (not CFBundleDisplayName). Keep both on the product name.
+        CFBundleName: Platterhead
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleURLTypes:
