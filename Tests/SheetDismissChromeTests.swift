@@ -12,7 +12,7 @@ import Testing
     @Test func testSharedSheetChromeExists() throws {
         let components = try source("Sources/Features/Components.swift")
         #expect(components.contains("struct SheetDismissChrome"))
-        #expect(components.contains("accessibilityIdentifier(\"sheet.dismiss\")"))
+        #expect(components.contains("BackChevronButton(identifier: \"sheet.dismiss\")"))
         #expect(components.contains("Image(systemName: \"chevron.left\")"))
     }
 
