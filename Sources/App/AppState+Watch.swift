@@ -71,7 +71,7 @@ extension AppState {
         watchInstalledBytes = watchRuntime.installedBytes
         watchSessionState = watchRuntime.sessionDisplayState
         if !wasReachable && watchSessionState == .reachable {
-            ToastCenter.shared.success("Apple Watch connected", icon: "applewatch", tag: "watch.connection")
+            ToastCenter.shared.success(String(localized: "Apple Watch connected"), icon: "applewatch", tag: "watch.connection")
         }
         watchManagement = watchRuntime.management
     }

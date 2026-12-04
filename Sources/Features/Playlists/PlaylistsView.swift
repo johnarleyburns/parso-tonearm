@@ -216,37 +216,40 @@ struct PlaylistDetailView: View {
                     .accessibilityIdentifier("playlist.sortByBPM")
                     .disabled(!hasAnalyzedBPM)
                 }
-                Button { showAddTracks = true } label: {
-                    Image(systemName: "plus")
-                        .font(Typography.body).foregroundStyle(Palette.accent)
-                        .frame(width: 44, height: 44).glassSurface(cornerRadius: 22)
-                }
-                .accessibilityLabel("Add tracks")
-                .accessibilityIdentifier("playlist.add")
-                PlaylistOverflowMenu(
-                    isPinned: pinnedIds.contains(currentPlaylist.id ?? -1),
-                    hasAnalyzedBPM: hasAnalyzedBPM,
-                    togglePin: {
-                        pinnedIds = PinnedPlaylistsStore.togglePin(currentPlaylist.id)
-                    },
-                    rename: { beginRename(currentPlaylist) },
-                    sortByBPM: {
-                        Task {
-                            await appState.sortPlaylistByBPM(currentPlaylist)
-                            await loadTracks()
-                        }
-                    },
-                    downloadAll: {
-                        Task { await appState.download(rows: trackRows) }
-                    },
-                    downloadAllToWatch: {
-                        Task { await appState.downloadAllToWatch(playlistId: currentPlaylist.id ?? -1) }
-                    },
-                    removeAllFromWatch: {
-                        Task { await appState.removeAllFromWatch() }
+                HeaderIconGroup {
+                    Button { showAddTracks = true } label: {
+                        Image(systemName: "plus")
+                            .font(Typography.body).foregroundStyle(Palette.accent)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
-                )
-                .equatable()
+                    .accessibilityLabel("Add tracks")
+                    .accessibilityIdentifier("playlist.add")
+                    PlaylistOverflowMenu(
+                        isPinned: pinnedIds.contains(currentPlaylist.id ?? -1),
+                        hasAnalyzedBPM: hasAnalyzedBPM,
+                        togglePin: {
+                            pinnedIds = PinnedPlaylistsStore.togglePin(currentPlaylist.id)
+                        },
+                        rename: { beginRename(currentPlaylist) },
+                        sortByBPM: {
+                            Task {
+                                await appState.sortPlaylistByBPM(currentPlaylist)
+                                await loadTracks()
+                            }
+                        },
+                        downloadAll: {
+                            Task { await appState.download(rows: trackRows) }
+                        },
+                        downloadAllToWatch: {
+                            Task { await appState.downloadAllToWatch(playlistId: currentPlaylist.id ?? -1) }
+                        },
+                        removeAllFromWatch: {
+                            Task { await appState.removeAllFromWatch() }
+                        }
+                    )
+                    .equatable()
+                }
             }
             .padding(.top, 8)
             .padding(.horizontal, 18)
@@ -416,9 +419,10 @@ private struct PlaylistOverflowMenu: View {
             }
             #endif
         } label: {
-            Image(systemName: "ellipsis.circle")
+            Image(systemName: "ellipsis")
                 .font(Typography.callout).foregroundStyle(Palette.accent)
-                .frame(width: 44, height: 44).glassSurface(cornerRadius: 22)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .accessibilityLabel("More")
         .accessibilityIdentifier("playlist.overflow")

@@ -146,17 +146,17 @@ struct NowPlayingView: View {
                 Task {
                     if removing {
                         await appState.removeDownloadFromPhone(rows: [row])
-                        ToastCenter.shared.info("Removed download")
+                        ToastCenter.shared.info(String(localized: "Removed download"))
                     } else {
-                        ToastCenter.shared.progress("Downloading…", tag: "dl.phone")
+                        ToastCenter.shared.progress(String(localized: "Downloading…"), tag: "dl.phone")
                         let added = await appState.download(rows: [row])
-                        ToastCenter.shared.success(added > 0 ? "Download saved" : "Already saved", tag: "dl.phone")
+                        ToastCenter.shared.success(added > 0 ? String(localized: "Download saved") : String(localized: "Already saved"), tag: "dl.phone")
                     }
                 }
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text(phoneDownloadIsRemoval ? "Remove the local download, keeping the track in your library." : "Save this track for offline playback.")
+            Text(phoneDownloadIsRemoval ? String(localized: "Remove the local download, keeping the track in your library.") : String(localized: "Save this track for offline playback."))
         }
         .onChange(of: invalidation.version) { _, _ in
             Task {
@@ -321,7 +321,7 @@ struct NowPlayingView: View {
     }
 
     private var qualityChip: String {
-        if player.isAmbient { return "WAV · built-in" }
+        if player.isAmbient { return String(localized: "WAV · built-in") }
         let codec = player.currentTrack?.track.codec ?? "AUDIO"
         if player.currentTrack?.asset?.kind == .remote {
             return "\(codec) · ● \(player.cachePercent)% CACHED"
@@ -614,11 +614,13 @@ private struct NowPlayingActionsMenu: View {
                 ShareLink(item: shareURL) { Label("Share Artwork", systemImage: "square.and.arrow.up") }
             }
         } label: {
-            Image(systemName: "ellipsis.circle")
+            // `ellipsis.circle` drew a second ring inside the toolbar's own
+            // container; HIG asks for borderless symbols on standalone items.
+            Image(systemName: "ellipsis")
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)
-                .frame(width: 40, height: 40)
-                .contentShape(Circle())
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .accessibilityLabel("Now Playing Actions")
         .accessibilityIdentifier("np.actions")

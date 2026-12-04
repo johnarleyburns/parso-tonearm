@@ -457,8 +457,8 @@ public actor WatchLibraryRepository {
     // MARK: - Fixtures
 
     public func seedDeterministicFixture() throws {
-        try upsertTrack(.init(trackID: "fixture-track", title: "Ocean", artist: "Built-in", albumTitle: "Built-in Sounds"))
-        try upsertPlaylist(.init(playlistID: "fixture-playlist", title: "Built-in Playlist", trackIDs: ["fixture-track"]),
+        try upsertTrack(.init(trackID: "fixture-track", title: String(localized: "Ocean"), artist: "Built-in", albumTitle: "Built-in Sounds"))
+        try upsertPlaylist(.init(playlistID: "fixture-playlist", title: String(localized: "Built-in Playlist"), trackIDs: ["fixture-track"]),
                            desiredOnWatch: true)
     }
 

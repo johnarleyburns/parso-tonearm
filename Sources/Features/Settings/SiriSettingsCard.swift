@@ -52,7 +52,7 @@ struct SiriSettingsCard: View {
     private var detail: String {
         switch status {
         case .authorized:
-            return "“Play <song> on Platterhead” works hands-free, and CarPlay shows Ask Siri. Turn off in iOS Settings › Apps › Platterhead › Siri."
+            return String(localized: "“Play <song> on Platterhead” works hands-free, and CarPlay shows Ask Siri. Turn off in iOS Settings › Apps › Platterhead › Siri.")
         case .denied:
             return String(localized: "Off. Turn on in iOS Settings › Apps › Platterhead › Siri to ask for songs by name in the car.")
         case .restricted:

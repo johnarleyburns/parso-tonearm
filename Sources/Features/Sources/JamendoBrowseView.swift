@@ -123,12 +123,12 @@ struct JamendoBrowseView: View {
             if showsBackButton {
                 BackChevronButton { dismiss() }
             } else {
-                Color.clear.frame(width: 33, height: 33)
+                Color.clear.frame(width: 44, height: 44)
             }
             Spacer()
             Text("Jamendo").font(Typography.headline)
             Spacer()
-            Color.clear.frame(width: 33, height: 33)
+            Color.clear.frame(width: 44, height: 44)
         }
         .padding(.top, 8)
         .padding(.horizontal, 18)

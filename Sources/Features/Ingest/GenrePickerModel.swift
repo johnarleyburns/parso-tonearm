@@ -38,11 +38,12 @@ public final class GenrePickerModel: ObservableObject {
     /// `nil` until then.
     public var createSource: ((Selection) async throws -> Void)?
 
-    private let api: JamendoAPI
+    private let api: JamendoAPI?
 
     public init(api: JamendoAPI? = nil) {
-        self.api = api ?? JamendoAPI(clientID: JamendoAppConfig.clientID,
-                                     baseURL: JamendoAppConfig.baseURL)
+        // Resolve the app key lazily: reading it touches the Keychain, which
+        // must not happen synchronously while the picker sheet is opening.
+        self.api = api
         self.roots = JamendoGenreTree.roots
     }
 
@@ -104,9 +105,22 @@ public final class GenrePickerModel: ObservableObject {
     }
 
     private func catalogueCount(node: JamendoGenreNode) async throws -> Int {
+        let api: JamendoAPI
+        if let existing = self.api {
+            api = existing
+        } else {
+            api = JamendoAPI(clientID: await Self.resolvedClientID(),
+                             baseURL: JamendoAppConfig.baseURL)
+        }
         let provider = JamendoGenreProvider(clientID: api.clientID,
                                             session: api.session,
                                             sourcePath: node.path)
         return try await provider.catalogueCount(path: node.path)
+    }
+
+    private static func resolvedClientID() async -> String {
+        await Task.detached(priority: .userInitiated) {
+            JamendoAppConfig.clientID
+        }.value
     }
 }

@@ -46,32 +46,33 @@ public struct KeepPlayingProvenance: Codable, Equatable, Sendable {
     public var subtitle: String {
         switch reason {
         case .mixMatched:
-            return "Mix match · \(Self.formatBPM(bpm ?? 0)) BPM · \(camelotKey ?? "")"
+            return String(localized: "Mix match · \(Self.formatBPM(bpm ?? 0)) BPM · \(camelotKey ?? "")")
         case .relaxedMixMatched:
-            return "Nearest match · \(Self.formatBPM(bpm ?? 0)) BPM · \(camelotKey ?? "")"
+            return String(localized: "Nearest match · \(Self.formatBPM(bpm ?? 0)) BPM · \(camelotKey ?? "")")
         case .noMatchShuffle:
-            return "Shuffled · no BPM/key-compatible track was available"
+            return String(localized: "Shuffled · no BPM/key-compatible track was available")
         }
     }
 
-    public var accessibilitySuffix: String { "Recommended by Keep Playing: \(subtitle)" }
+    public var accessibilitySuffix: String { String(localized: "Recommended by Keep Playing: \(subtitle)") }
 
     /// Exact detail lines for the "Why this track?" sheet; only fields that exist.
     public var detailLines: [String] {
         switch reason {
         case .mixMatched:
-            return ["Recommendation: \(subtitle)",
-                    "BPM: \(Self.formatBPM(bpm ?? 0))",
-                    "Camelot key: \(camelotKey ?? "")"]
+            return [String(localized: "Recommendation: \(subtitle)"),
+                    String(localized: "BPM: \(Self.formatBPM(bpm ?? 0))"),
+                    String(localized: "Camelot key: \(camelotKey ?? "")")]
         case .relaxedMixMatched:
-            return ["Recommendation: \(subtitle)",
-                    "BPM: \(Self.formatBPM(bpm ?? 0))",
-                    "Camelot key: \(camelotKey ?? "")",
-                    "No track satisfied the strict ±8% / compatible-key rule"]
+            return [String(localized: "Recommendation: \(subtitle)"),
+                    String(localized: "BPM: \(Self.formatBPM(bpm ?? 0))"),
+                    String(localized: "Camelot key: \(camelotKey ?? "")"),
+                    String(localized: "No track satisfied the strict ±8% / compatible-key rule")]
         case .noMatchShuffle:
-            return ["Recommendation: \(subtitle)", "Reason: the library has no usable BPM/key analysis"]
+            return [String(localized: "Recommendation: \(subtitle)"),
+                    String(localized: "Reason: the library has no usable BPM/key analysis")]
         }
     }
 
-    public static let whyActionName = "Why this track?"
+    public static let whyActionName = String(localized: "Why this track?")
 }

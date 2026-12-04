@@ -30,9 +30,9 @@ final class CarPlayVoiceSearchController: NSObject {
         guard CarPlaySearchAvailability.templateSupported else { return }
         stopListening()
         let states = [
-            CPVoiceControlState(identifier: "listening", titleVariants: ["Say a song, artist, or album"], image: UIImage(systemName: "waveform"), repeats: true),
-            CPVoiceControlState(identifier: "searching", titleVariants: ["Searching your library…"], image: UIImage(systemName: "magnifyingglass"), repeats: true),
-            CPVoiceControlState(identifier: "unavailable", titleVariants: ["Voice search unavailable"], image: UIImage(systemName: "mic.slash"), repeats: false)
+            CPVoiceControlState(identifier: "listening", titleVariants: [String(localized: "Say a song, artist, or album")], image: UIImage(systemName: "waveform"), repeats: true),
+            CPVoiceControlState(identifier: "searching", titleVariants: [String(localized: "Searching your library…")], image: UIImage(systemName: "magnifyingglass"), repeats: true),
+            CPVoiceControlState(identifier: "unavailable", titleVariants: [String(localized: "Voice search unavailable")], image: UIImage(systemName: "mic.slash"), repeats: false)
         ]
         let voice = CPVoiceControlTemplate(voiceControlStates: states)
         template = voice

@@ -6,8 +6,8 @@ public enum RemoteConnectorTier: String, Codable, Equatable, Sendable {
 
     public var title: String {
         switch self {
-        case .guided: return "Guided"
-        case .advanced: return "Advanced"
+        case .guided: return String(localized: "Guided", bundle: .module)
+        case .advanced: return String(localized: "Advanced", bundle: .module)
         }
     }
 }
@@ -107,87 +107,87 @@ public enum RemoteConnectorCatalog {
             connectorID: "subsonic",
             title: "Subsonic",
             proDisplayName: "Subsonic/Navidrome",
-            subtitle: "Navidrome, Ampache, or Funkwhale",
+            subtitle: String(localized: "Navidrome, Ampache, or Funkwhale", bundle: .module),
             tier: .guided,
             authKind: .usernamePassword,
             icon: "server.rack",
             guide: guide(
-                "Connect Subsonic or Navidrome",
-                prerequisites: "A reachable Subsonic-compatible server URL, username, and password. On Ampache, use the account's generated API key as the password, not the regular account password — Ampache hashes the two differently. On Funkwhale, use the separate Subsonic password from the pod's settings page, not the main account password; a pod admin can also disable Subsonic access entirely.",
-                steps: "Enter the server URL, username, and password. Platterhead pings the server, then browses artists, albums, and tracks through the Subsonic API.",
-                troubleshooting: "If connection fails, confirm the URL includes the correct path and port, HTTPS certificate trust is valid, and the account can stream music. On Ampache, re-check that the password field holds the API key, not the account password. On Funkwhale, confirm Subsonic access is enabled for the account and that the dedicated Subsonic password is current. A server that connects but whose library always appears empty likely only partially implements the Subsonic API (common on Funkwhale) rather than being misconfigured.",
-                privacy: "Credentials are stored locally in Apple Keychain. Platterhead asks for stream URLs only when browsing or playing."
+                String(localized: "Connect Subsonic or Navidrome", bundle: .module),
+                prerequisites: String(localized: "A reachable Subsonic-compatible server URL, username, and password. On Ampache, use the account's generated API key as the password, not the regular account password — Ampache hashes the two differently. On Funkwhale, use the separate Subsonic password from the pod's settings page, not the main account password; a pod admin can also disable Subsonic access entirely.", bundle: .module),
+                steps: String(localized: "Enter the server URL, username, and password. Platterhead pings the server, then browses artists, albums, and tracks through the Subsonic API.", bundle: .module),
+                troubleshooting: String(localized: "If connection fails, confirm the URL includes the correct path and port, HTTPS certificate trust is valid, and the account can stream music. On Ampache, re-check that the password field holds the API key, not the account password. On Funkwhale, confirm Subsonic access is enabled for the account and that the dedicated Subsonic password is current. A server that connects but whose library always appears empty likely only partially implements the Subsonic API (common on Funkwhale) rather than being misconfigured.", bundle: .module),
+                privacy: String(localized: "Credentials are stored locally in Apple Keychain. Platterhead asks for stream URLs only when browsing or playing.", bundle: .module)
             )
         ),
         RemoteConnector(
             sourceKinds: [.webDAV],
             connectorID: "webDAV",
             title: "WebDAV",
-            subtitle: "Nextcloud, ownCloud, rclone",
+            subtitle: String(localized: "Nextcloud, ownCloud, rclone", bundle: .module),
             tier: .guided,
             authKind: .usernamePassword,
             icon: "externaldrive.connected.to.line.below",
             guide: guide(
-                "Connect WebDAV",
-                prerequisites: "A WebDAV HTTPS URL and an account or app password with read access to your music folder.",
-                steps: "Enter the WebDAV endpoint, username, and password. Platterhead lists folders with PROPFIND and streams audio files in place.",
-                troubleshooting: "Use an app password when your provider has two-factor authentication. Check that the URL points at the actual WebDAV root.",
-                privacy: "Credentials are stored locally in Apple Keychain. Files are listed and streamed only from the server you add."
+                String(localized: "Connect WebDAV", bundle: .module),
+                prerequisites: String(localized: "A WebDAV HTTPS URL and an account or app password with read access to your music folder.", bundle: .module),
+                steps: String(localized: "Enter the WebDAV endpoint, username, and password. Platterhead lists folders with PROPFIND and streams audio files in place.", bundle: .module),
+                troubleshooting: String(localized: "Use an app password when your provider has two-factor authentication. Check that the URL points at the actual WebDAV root.", bundle: .module),
+                privacy: String(localized: "Credentials are stored locally in Apple Keychain. Files are listed and streamed only from the server you add.", bundle: .module)
             )
         ),
         RemoteConnector(
             sourceKinds: [.jellyfin],
             connectorID: "jellyfin",
             title: "Jellyfin",
-            subtitle: "Music library server",
+            subtitle: String(localized: "Music library server", bundle: .module),
             tier: .guided,
             authKind: .usernamePassword,
             icon: "server.rack",
             guide: guide(
-                "Connect Jellyfin",
-                prerequisites: "A Jellyfin server URL and account with access to the music library.",
-                steps: "Enter the server URL, username, and password. Platterhead authenticates with Jellyfin and browses album artists, albums, and tracks.",
-                troubleshooting: "Check reverse proxy paths and HTTPS certificate trust if authentication works in a browser but not in Platterhead.",
-                privacy: "Platterhead stores the Jellyfin access token locally in Apple Keychain and sends it only to the server you add."
+                String(localized: "Connect Jellyfin", bundle: .module),
+                prerequisites: String(localized: "A Jellyfin server URL and account with access to the music library.", bundle: .module),
+                steps: String(localized: "Enter the server URL, username, and password. Platterhead authenticates with Jellyfin and browses album artists, albums, and tracks.", bundle: .module),
+                troubleshooting: String(localized: "Check reverse proxy paths and HTTPS certificate trust if authentication works in a browser but not in Platterhead.", bundle: .module),
+                privacy: String(localized: "Platterhead stores the Jellyfin access token locally in Apple Keychain and sends it only to the server you add.", bundle: .module)
             )
         ),
         RemoteConnector(
             sourceKinds: [.emby],
             connectorID: "emby",
             title: "Emby",
-            subtitle: "Music library server",
+            subtitle: String(localized: "Music library server", bundle: .module),
             tier: .guided,
             authKind: .usernamePassword,
             icon: "server.rack",
             guide: guide(
-                "Connect Emby",
-                prerequisites: "An Emby server URL and account with access to the music library.",
-                steps: "Enter the server URL, username, and password. Platterhead authenticates with Emby and browses album artists, albums, and tracks.",
-                troubleshooting: "Check reverse proxy paths and HTTPS certificate trust if authentication works in a browser but not in Platterhead. Emby Premiere unlocks client extras like Live TV/DVR and hardware transcoding — basic library browsing and streaming should work on a free server, but confirm against your own server if something unexpected is blocked.",
-                privacy: "Platterhead stores the Emby access token locally in Apple Keychain and sends it only to the server you add."
+                String(localized: "Connect Emby", bundle: .module),
+                prerequisites: String(localized: "An Emby server URL and account with access to the music library.", bundle: .module),
+                steps: String(localized: "Enter the server URL, username, and password. Platterhead authenticates with Emby and browses album artists, albums, and tracks.", bundle: .module),
+                troubleshooting: String(localized: "Check reverse proxy paths and HTTPS certificate trust if authentication works in a browser but not in Platterhead. Emby Premiere unlocks client extras like Live TV/DVR and hardware transcoding — basic library browsing and streaming should work on a free server, but confirm against your own server if something unexpected is blocked.", bundle: .module),
+                privacy: String(localized: "Platterhead stores the Emby access token locally in Apple Keychain and sends it only to the server you add.", bundle: .module)
             )
         ),
         RemoteConnector(
             sourceKinds: [.plex],
             connectorID: "plex",
             title: "Plex",
-            subtitle: "Plex music section",
+            subtitle: String(localized: "Plex music section", bundle: .module),
             tier: .advanced,
             authKind: .token,
             icon: "server.rack",
             guide: guide(
-                "Connect Plex",
-                prerequisites: "A reachable Plex server URL and a Plex token for the account that can access the music library.",
-                steps: "Enter the Plex server URL and token. Platterhead browses music sections, artists, albums, and tracks through the Plex server API.",
-                troubleshooting: "If no music appears, confirm the token belongs to a user with library access and that the URL reaches the Plex Media Server directly.",
-                privacy: "The Plex token is stored locally in Apple Keychain and sent only to the Plex server URL you add."
+                String(localized: "Connect Plex", bundle: .module),
+                prerequisites: String(localized: "A reachable Plex server URL and a Plex token for the account that can access the music library.", bundle: .module),
+                steps: String(localized: "Enter the Plex server URL and token. Platterhead browses music sections, artists, albums, and tracks through the Plex server API.", bundle: .module),
+                troubleshooting: String(localized: "If no music appears, confirm the token belongs to a user with library access and that the URL reaches the Plex Media Server directly.", bundle: .module),
+                privacy: String(localized: "The Plex token is stored locally in Apple Keychain and sent only to the Plex server URL you add.", bundle: .module)
             )
         ),
         RemoteConnector(
             sourceKinds: [.dropbox],
             connectorID: "dropbox",
             title: "Dropbox",
-            subtitle: "Sign in with read-only access",
+            subtitle: String(localized: "Sign in with read-only access", bundle: .module),
             tier: .guided,
             authKind: .oauth,
             icon: "externaldrive.connected.to.line.below",
@@ -197,47 +197,47 @@ public enum RemoteConnectorCatalog {
             sourceKinds: [.googleDrive],
             connectorID: "googleDrive",
             title: "Google Drive",
-            subtitle: "Choose the exact files you want",
+            subtitle: String(localized: "Choose the exact files you want", bundle: .module),
             tier: .guided,
             authKind: .oauth,
             icon: "checklist",
             guide: guide(
-                "Connect Google Drive",
-                prerequisites: "A Google Drive account with audio files. Platterhead uses the narrow drive.file scope and Google Picker; it can only read the files you explicitly select.",
-                steps: "Tap Sign In, approve access, then choose one or more audio files in Google Picker. Platterhead remembers those file IDs and streams only those files.",
-                troubleshooting: "If Google Picker does not appear, the Picker API or the OAuth trigger_onepick redirect is not configured. If the Picker list is empty, select files rather than a folder — drive.file does not grant a folder’s children. Reconnect to choose more files.",
-                privacy: "Only the files you select are shared with Platterhead. Tokens are stored locally in Apple Keychain; no folder-wide Drive access is requested."
+                String(localized: "Connect Google Drive", bundle: .module),
+                prerequisites: String(localized: "A Google Drive account with audio files. Platterhead uses the narrow drive.file scope and Google Picker; it can only read the files you explicitly select.", bundle: .module),
+                steps: String(localized: "Tap Sign In, approve access, then choose one or more audio files in Google Picker. Platterhead remembers those file IDs and streams only those files.", bundle: .module),
+                troubleshooting: String(localized: "If Google Picker does not appear, the Picker API or the OAuth trigger_onepick redirect is not configured. If the Picker list is empty, select files rather than a folder — drive.file does not grant a folder’s children. Reconnect to choose more files.", bundle: .module),
+                privacy: String(localized: "Only the files you select are shared with Platterhead. Tokens are stored locally in Apple Keychain; no folder-wide Drive access is requested.", bundle: .module)
             )
         ),
         RemoteConnector(
             sourceKinds: [.oneDrive],
             connectorID: "oneDrive",
             title: "OneDrive",
-            subtitle: "Sign in with Files.Read",
+            subtitle: String(localized: "Sign in with Files.Read", bundle: .module),
             tier: .guided,
             authKind: .oauth,
             icon: "externaldrive.connected.to.line.below",
-            guide: cloudGuide("OneDrive", permission: "Microsoft Graph Files.Read access")
+            guide: cloudGuide("OneDrive", permission: String(localized: "Microsoft Graph Files.Read access", bundle: .module))
         ),
         RemoteConnector(
             sourceKinds: [.pCloud],
             connectorID: "pCloud",
             title: "pCloud",
-            subtitle: "Sign in with pCloud",
+            subtitle: String(localized: "Sign in with pCloud", bundle: .module),
             tier: .guided,
             authKind: .oauth,
             icon: "externaldrive.connected.to.line.below",
-            guide: cloudGuide("pCloud", permission: "pCloud file listing and download access")
+            guide: cloudGuide("pCloud", permission: String(localized: "pCloud file listing and download access", bundle: .module))
         ),
         RemoteConnector(
             sourceKinds: [.box],
             connectorID: "box",
             title: "Box",
-            subtitle: "Sign in with Box",
+            subtitle: String(localized: "Sign in with Box", bundle: .module),
             tier: .guided,
             authKind: .oauth,
             icon: "externaldrive.connected.to.line.below",
-            guide: cloudGuide("Box", permission: "Box file listing and download access")
+            guide: cloudGuide("Box", permission: String(localized: "Box file listing and download access", bundle: .module))
         ),
         // "Jamendo genres" connector removed from Add Library/onboarding
         // per the user's request — Jamendo's real API has no personal/
@@ -255,34 +255,34 @@ public enum RemoteConnectorCatalog {
             sourceKinds: [.iaItem, .iaList, .iaCollection, .iaFavorites],
             connectorID: "iaPublicList",
             title: "archive.org",
-            proDisplayName: "archive.org (public lists, items, collections)",
-            subtitle: "Public list, item, or collection — URL only",
+            proDisplayName: String(localized: "archive.org (public lists, items, collections)", bundle: .module),
+            subtitle: String(localized: "Public list, item, or collection — URL only", bundle: .module),
             tier: .guided,
             authKind: .urlOnly,
             icon: "link",
             guide: guide(
-                "Add archive.org Library",
-                prerequisites: "An archive.org URL: item, public user list, favorites page, or collection.",
-                steps: "Paste the URL. Platterhead resolves the metadata and streams audio files in place.",
-                troubleshooting: "Collections are capped at 100 members. Favorites pages and public lists should resolve within a few seconds. If a URL does not resolve, confirm the item or list is public.",
-                privacy: "No credentials needed for public lists. Platterhead streams audio only from the URLs you add."
+                String(localized: "Add archive.org Library", bundle: .module),
+                prerequisites: String(localized: "An archive.org URL: item, public user list, favorites page, or collection.", bundle: .module),
+                steps: String(localized: "Paste the URL. Platterhead resolves the metadata and streams audio files in place.", bundle: .module),
+                troubleshooting: String(localized: "Collections are capped at 100 members. Favorites pages and public lists should resolve within a few seconds. If a URL does not resolve, confirm the item or list is public.", bundle: .module),
+                privacy: String(localized: "No credentials needed for public lists. Platterhead streams audio only from the URLs you add.", bundle: .module)
             )
         ),
         RemoteConnector(
             sourceKinds: [.iaList],
             connectorID: "iaPrivateList",
-            title: "archive.org (Private List)",
-            proDisplayName: "archive.org (private lists)",
-            subtitle: "Private list — URL, username, and password",
+            title: String(localized: "archive.org (Private List)", bundle: .module),
+            proDisplayName: String(localized: "archive.org (private lists)", bundle: .module),
+            subtitle: String(localized: "Private list — URL, username, and password", bundle: .module),
             tier: .guided,
             authKind: .usernamePassword,
             icon: "lock.doc",
             guide: guide(
-                "Add archive.org Private List",
-                prerequisites: "An archive.org private list URL and the archive.org username/password that can access it.",
-                steps: "Enter the list URL, archive.org username, and password. Platterhead validates access before saving.",
-                troubleshooting: "Private lists require the correct archive.org account credentials. If access is denied, confirm the username and password and that the account has access to the list.",
-                privacy: "Credentials are stored locally in Apple Keychain. Platterhead sends credentials only to archive.org when resolving the list."
+                String(localized: "Add archive.org Private List", bundle: .module),
+                prerequisites: String(localized: "An archive.org private list URL and the archive.org username/password that can access it.", bundle: .module),
+                steps: String(localized: "Enter the list URL, archive.org username, and password. Platterhead validates access before saving.", bundle: .module),
+                troubleshooting: String(localized: "Private lists require the correct archive.org account credentials. If access is denied, confirm the username and password and that the account has access to the list.", bundle: .module),
+                privacy: String(localized: "Credentials are stored locally in Apple Keychain. Platterhead sends credentials only to archive.org when resolving the list.", bundle: .module)
             )
         ),
     ]
@@ -337,20 +337,20 @@ public enum RemoteConnectorCatalog {
                               troubleshooting: String,
                               privacy: String) -> RemoteConnectorGuide {
         RemoteConnectorGuide(title: title, sections: [
-            .init(title: "Prerequisites", body: prerequisites),
-            .init(title: "Setup", body: steps),
-            .init(title: "Troubleshooting", body: troubleshooting),
-            .init(title: "Privacy", body: privacy),
+            .init(title: String(localized: "Prerequisites", bundle: .module), body: prerequisites),
+            .init(title: String(localized: "Setup", bundle: .module), body: steps),
+            .init(title: String(localized: "Troubleshooting", bundle: .module), body: troubleshooting),
+            .init(title: String(localized: "Privacy", bundle: .module), body: privacy),
         ])
     }
 
     private static func cloudGuide(_ provider: String, permission: String) -> RemoteConnectorGuide {
         guide(
-            "Connect \(provider)",
-            prerequisites: "A \(provider) account with music files stored in folders Platterhead can read.",
-            steps: "Tap Sign In, approve \(permission), then choose music by browsing folders in Platterhead.",
-            troubleshooting: "If sign-in does not return to Platterhead, confirm the OAuth redirect URL is registered for this app build and try again.",
-            privacy: "OAuth tokens are stored locally in Apple Keychain. Platterhead requests file lists and stream URLs only from \(provider) when you browse or play."
+            String(localized: "Connect \(provider)", bundle: .module),
+            prerequisites: String(localized: "A \(provider) account with music files stored in folders Platterhead can read.", bundle: .module),
+            steps: String(localized: "Tap Sign In, approve \(permission), then choose music by browsing folders in Platterhead.", bundle: .module),
+            troubleshooting: String(localized: "If sign-in does not return to Platterhead, confirm the OAuth redirect URL is registered for this app build and try again.", bundle: .module),
+            privacy: String(localized: "OAuth tokens are stored locally in Apple Keychain. Platterhead requests file lists and stream URLs only from \(provider) when you browse or play.", bundle: .module)
         )
     }
 }

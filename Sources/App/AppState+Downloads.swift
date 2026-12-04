@@ -305,7 +305,7 @@ extension AppState {
                 id: nil, kind: .jamendoGenre, iaIdentifier: JamendoImportPolicy.sourceIdentifier,
                 originalURL: nil, title: JamendoImportPolicy.sourceTitle, addedAt: Date(),
                 lastResolvedAt: Date(), followUpdates: false,
-                licenseText: "Creative Commons — attribution kept", memberCapHit: false
+                licenseText: String(localized: "Creative Commons — attribution kept"), memberCapHit: false
             )) else { return false }
             source = inserted
         }

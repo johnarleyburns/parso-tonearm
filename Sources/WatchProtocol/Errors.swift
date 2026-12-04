@@ -74,26 +74,26 @@ extension WatchProtocolErrorCode {
     /// The safe display message §5.5 promises, derived from the code rather than transmitted with
     /// it. This is the whole of A-06's guarantee: because the wire carries only the enum, a
     /// diagnostic can never contain a title, a query, a URL, a token, or an absolute path — there
-    /// is no field for one to travel in. Localization replaces this table in the UI layer.
+    /// is no field for one to travel in. The table is localized at read time.
     public var safeDisplayMessage: String {
         switch self {
-        case .phoneUnavailable: "iPhone isn't reachable right now."
-        case .requestTimedOut: "iPhone didn't answer in time."
-        case .protocolUpgradeRequired: "Update Platterhead on iPhone and Apple Watch."
-        case .pairedLibraryChanged: "This iPhone's library is different from the one on your watch."
-        case .contentNotFound: "That item is no longer in the library."
-        case .sourceUnavailable: "iPhone can't reach that source."
-        case .authenticationRequired: "Sign in to that source on iPhone."
-        case .waitingForWiFi: "Waiting for Wi‑Fi."
-        case .unsupportedAudio: "This audio can't play on Apple Watch."
-        case .unsupportedArtwork: "This artwork can't display on Apple Watch."
-        case .insufficientWatchStorage: "Not enough space on Apple Watch."
-        case .transferFailed: "The transfer didn't finish. Retry when ready."
-        case .checksumMismatch: "The downloaded file was damaged. Retry when ready."
-        case .installationFailed: "The download couldn't be saved. Retry when ready."
-        case .audioRouteUnavailable: "Choose an audio output for Apple Watch."
-        case .playbackItemFailed: "This track wouldn't play."
-        case .storeRecovered: "Your watch library was rebuilt. Reconciling with iPhone."
+        case .phoneUnavailable: String(localized: "iPhone isn't reachable right now.")
+        case .requestTimedOut: String(localized: "iPhone didn't answer in time.")
+        case .protocolUpgradeRequired: String(localized: "Update Platterhead on iPhone and Apple Watch.")
+        case .pairedLibraryChanged: String(localized: "This iPhone's library is different from the one on your watch.")
+        case .contentNotFound: String(localized: "That item is no longer in the library.")
+        case .sourceUnavailable: String(localized: "iPhone can't reach that source.")
+        case .authenticationRequired: String(localized: "Sign in to that source on iPhone.")
+        case .waitingForWiFi: String(localized: "Waiting for Wi‑Fi.")
+        case .unsupportedAudio: String(localized: "This audio can't play on Apple Watch.")
+        case .unsupportedArtwork: String(localized: "This artwork can't display on Apple Watch.")
+        case .insufficientWatchStorage: String(localized: "Not enough space on Apple Watch.")
+        case .transferFailed: String(localized: "The transfer didn't finish. Retry when ready.")
+        case .checksumMismatch: String(localized: "The downloaded file was damaged. Retry when ready.")
+        case .installationFailed: String(localized: "The download couldn't be saved. Retry when ready.")
+        case .audioRouteUnavailable: String(localized: "Choose an audio output for Apple Watch.")
+        case .playbackItemFailed: String(localized: "This track wouldn't play.")
+        case .storeRecovered: String(localized: "Your watch library was rebuilt. Reconciling with iPhone.")
         }
     }
 }

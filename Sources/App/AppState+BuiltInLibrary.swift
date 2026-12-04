@@ -66,5 +66,5 @@ extension AppState {
         }
     }
 
-    private static let builtInSourceTitle = "Built-in Sounds"
+    private static let builtInSourceTitle = String(localized: "Built-in Sounds")
 }

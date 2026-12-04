@@ -178,32 +178,56 @@ struct SourceDetailView: View {
             BackChevronButton(identifier: "source.back") { dismiss() }
             Spacer()
             if isRemoteLibrary {
-                Button { showAddToPlaylist = true } label: {
-                    Image(systemName: "plus")
-                        .font(Typography.body).foregroundStyle(Palette.accent)
-                        .frame(width: 33, height: 33).glassSurface(cornerRadius: 16.5)
-                }
-                .accessibilityLabel("Add tracks to playlist")
-                .accessibilityIdentifier("source.addToPlaylist")
-            }
-            SourceOverflowMenu(
-                isRemoteLibrary: isRemoteLibrary,
-                canReconnect: reconnectConnector != nil,
-                canAddCurrentFolder: isBrowseableServer && !remotePath.isEmpty,
-                rows: tracks,
-                showReconnect: { showReconnect = true },
-                showLibrarySettings: { showLibrarySettings = true },
-                showAddFolderToLibrary: { showAddFolderToLibrary = true },
-                showArtworkPicker: { showArtworkPicker = true },
-                showRemoveArtworkAlert: { showRemoveArtworkAlert = true },
-                removeLibrary: {
-                    Task {
-                        await appState.deleteSource(source)
-                        dismiss()
+                // Two actions in the same corner share one bordered group;
+                // neither icon gets its own circle.
+                HeaderIconGroup {
+                    Button { showAddToPlaylist = true } label: {
+                        Image(systemName: "plus")
+                            .font(Typography.body).foregroundStyle(Palette.accent)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
+                    .accessibilityLabel("Add tracks to playlist")
+                    .accessibilityIdentifier("source.addToPlaylist")
+                    SourceOverflowMenu(
+                        isRemoteLibrary: isRemoteLibrary,
+                        canReconnect: reconnectConnector != nil,
+                        canAddCurrentFolder: isBrowseableServer && !remotePath.isEmpty,
+                        rows: tracks,
+                        showReconnect: { showReconnect = true },
+                        showLibrarySettings: { showLibrarySettings = true },
+                        showAddFolderToLibrary: { showAddFolderToLibrary = true },
+                        showArtworkPicker: { showArtworkPicker = true },
+                        showRemoveArtworkAlert: { showRemoveArtworkAlert = true },
+                        removeLibrary: {
+                            Task {
+                                await appState.deleteSource(source)
+                                dismiss()
+                            }
+                        }
+                    )
+                    .equatable()
                 }
-            )
-            .equatable()
+            } else {
+                SourceOverflowMenu(
+                    isRemoteLibrary: isRemoteLibrary,
+                    canReconnect: reconnectConnector != nil,
+                    canAddCurrentFolder: isBrowseableServer && !remotePath.isEmpty,
+                    rows: tracks,
+                    showReconnect: { showReconnect = true },
+                    showLibrarySettings: { showLibrarySettings = true },
+                    showAddFolderToLibrary: { showAddFolderToLibrary = true },
+                    showArtworkPicker: { showArtworkPicker = true },
+                    showRemoveArtworkAlert: { showRemoveArtworkAlert = true },
+                    removeLibrary: {
+                        Task {
+                            await appState.deleteSource(source)
+                            dismiss()
+                        }
+                    }
+                )
+                .equatable()
+            }
         }
         .padding(.top, 8)
         .artworkImagePicker(isPresented: $showArtworkPicker) { data in
@@ -417,7 +441,8 @@ private struct SourceOverflowMenu: View {
         } label: {
             Image(systemName: "ellipsis")
                 .font(Typography.body).foregroundStyle(Palette.accent)
-                .frame(width: 33, height: 33).glassSurface(cornerRadius: 16.5)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .accessibilityLabel("More")
         .accessibilityIdentifier("source.overflow")

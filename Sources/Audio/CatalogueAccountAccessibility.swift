@@ -6,17 +6,17 @@ public enum CatalogueAccountAccessibility {
     public static let minimumTargetSide: Double = 44
 
     public static func connectorValue(isSelected: Bool) -> String {
-        isSelected ? "Selected" : ""
+        isSelected ? String(localized: "Selected") : ""
     }
 
     public static func connectorLabel(title: String, isAdvanced: Bool) -> String {
-        isAdvanced ? "\(title), advanced" : title
+        isAdvanced ? String(localized: "\(title), advanced") : title
     }
 
     public static func errorAnnouncement(_ message: String) -> String {
-        "Error: \(message)"
+        String(localized: "Error: \(message)")
     }
 
-    public static let connectingLabel = "Connecting"
-    public static let connectingAnnouncement = "Connecting to library"
+    public static let connectingLabel = String(localized: "Connecting")
+    public static let connectingAnnouncement = String(localized: "Connecting to library")
 }

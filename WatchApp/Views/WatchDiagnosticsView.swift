@@ -103,9 +103,9 @@ struct WatchDiagnosticsView: View {
 
     private func reportSummary(_ code: String) -> String {
         switch code {
-        case "reported": "Report queued for iPhone."
-        case "reportQueueFailed": "Apple did not accept the watch status report."
-        default: "Could not read the watch library to report downloads."
+        case "reported": String(localized: "Report queued for iPhone.")
+        case "reportQueueFailed": String(localized: "Apple did not accept the watch status report.")
+        default: String(localized: "Could not read the watch library to report downloads.")
         }
     }
 

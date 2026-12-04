@@ -66,7 +66,6 @@ let package = Package(
                 "Resources/AppShortcuts.xcstrings",
                 "Resources/ArtworkKeywords",
                 "Resources/InfoPlist.xcstrings",
-                "Resources/Localizable.xcstrings",
                 "Sources/CLAMEBridge",
                 "Sources/ObjCSupport",
                 "Sources/Tools",
@@ -113,7 +112,12 @@ let package = Package(
             ],
             resources: [
                 .copy("Resources/Audio"),
-                .copy("Resources/Video")
+                .copy("Resources/Video"),
+                // Shared app/package catalog. `String(localized:bundle:.module)`
+                // in TonearmCore resolves against this bundle; the app target
+                // also compiles the same file for app-only UI. Without this
+                // resource, package strings fell back to English keys.
+                .process("Resources/Localizable.xcstrings")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)],
             linkerSettings: [.linkedLibrary("sqlite3")]

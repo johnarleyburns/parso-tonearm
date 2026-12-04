@@ -383,9 +383,9 @@ struct AddServerSheet: View {
         }
         switch connectorKind {
         case .dropbox, .oneDrive, .pCloud, .box, .yandexDisk:
-            return "OAuth tokens are stored locally in Apple Keychain. Platterhead lists audio files and resolves streams only on demand."
+            return String(localized: "OAuth tokens are stored locally in Apple Keychain. Platterhead lists audio files and resolves streams only on demand.")
         case .googleDrive:
-            return "Platterhead asks Google for drive.file and opens Google Picker. It can read only the audio files you select — not your whole Drive. Tokens stay in Keychain."
+            return String(localized: "Platterhead asks Google for drive.file and opens Google Picker. It can read only the audio files you select — not your whole Drive. Tokens stay in Keychain.")
         default:
             return String(localized: "Credentials are stored locally in Apple Keychain. Platterhead requests a stream URL only when you play.")
         }

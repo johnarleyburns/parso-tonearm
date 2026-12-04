@@ -46,7 +46,7 @@ struct OnboardingView: View {
               url: "https://archive.org/details/lp_the-complete-piano-sonatas-on-thirteen-dis_ludwig-van-beethoven-artur-schnabel_0"),
         .init(kind: .archiveOrg,
               title: "Bach — Open Goldberg Variations",
-              subtitle: "CC0 · Kimiko Ishizaka",
+              subtitle: String(localized: "CC0 · Kimiko Ishizaka"),
               url: "https://archive.org/details/The_Open_Goldberg_Variations-11823"),
         .init(kind: .archiveOrg,
               title: "Bach — Well-Tempered Clavier, Book 1",
