@@ -3,12 +3,11 @@ import Foundation
 /// Tracks how much of the current track was actually heard, and decides when
 /// that listening is real enough to count as a play.
 ///
-/// Why this exists: the old player recorded a play the instant autoplay
-/// started, and `ListeningStats` credited the track's full duration. A long
-/// track that was auto-advanced and skipped after a few seconds therefore
-/// counted as a play and could dominate the weekly top song purely because its
-/// duration was huge. This session credits only elapsed playback time and only
-/// hands back a play once a meaningful share has been heard.
+/// Why this exists: the old player credited the track's full duration as soon
+/// as autoplay started. This session credits only elapsed playback time. The
+/// eligibility threshold is deliberately one second: the owner wants a track
+/// to appear in Jump Back In almost immediately, even when it is skipped
+/// quickly. Listening time itself remains honest.
 public struct ListeningHistorySession: Equatable, Sendable {
     public let trackId: Int64
     public let duration: TimeInterval
@@ -33,14 +32,17 @@ public struct ListeningHistorySession: Equatable, Sendable {
         duration > 0 ? duration : 30
     }
 
-    /// 50% of the track, capped at four minutes. A 3-minute song counts after
-    /// 90 seconds; a four-hour DJ mix must be heard for four minutes.
+    /// Owner request: Jump Back In must fill in as soon as a track is actually
+    /// playing, even if it is only heard for a second. This deliberately no
+    /// longer waits for half the track; a skipped track still appears in
+    /// Jump Back In, which is the behavior the owner asked for.
     public var requiredSeconds: TimeInterval {
-        min(effectiveDuration * 0.5, 240)
+        min(1, effectiveDuration)
     }
 
     /// Returns the credited seconds exactly once, when the session first
-    /// becomes eligible. Subsequent updates return nil.
+    /// becomes eligible (after one second of real playback). Subsequent
+    /// updates return nil.
     @discardableResult
     public mutating func update(position: TimeInterval, isPlaying: Bool) -> TimeInterval? {
         let position = clamped(position)
