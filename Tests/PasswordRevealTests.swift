@@ -17,6 +17,7 @@ import Testing
         #expect(text.contains("@State private var revealPassword = false"))
         #expect(text.contains("@State private var revealToken = false"))
         #expect(text.contains("isSecure: !reveal.wrappedValue"))
+        #expect(text.contains("textField.isSecureTextEntry != isSecure"))
         #expect(text.contains("Image(systemName: reveal.wrappedValue ? \"eye.slash\" : \"eye\")"))
         #expect(text.contains("Add Remote Library \\(identifier) Reveal"))
         #expect(text.contains("secureField(label: \"PASSWORD\""))
