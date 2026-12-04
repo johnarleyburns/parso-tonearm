@@ -46,15 +46,15 @@ public enum JamendoGenreError: LocalizedError, Equatable, Sendable {
         case .transport:
             return String(localized: "Couldn't reach the Jamendo catalogue.", bundle: .module)
         case .catalogue(let message):
-            return "The Jamendo catalogue returned an error: \(message)"
+            return String(localized: "The Jamendo catalogue returned an error: \(message)", bundle: .module)
         }
     }
 }
 
 public enum JamendoImportPolicy {
     public static let sourceIdentifier = "catalog-search"
-    public static let sourceTitle = "Jamendo Search"
-    public static let explanation = "Search and import music from Jamendo and we will index it and add it to your collection."
+    public static let sourceTitle = String(localized: "Jamendo Search", bundle: .module)
+    public static let explanation = String(localized: "Search and import music from Jamendo and we will index it and add it to your collection.", bundle: .module)
 }
 
 /// The application-level Jamendo configuration. `client_id` is an application

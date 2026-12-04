@@ -14,7 +14,7 @@ public enum OAuthError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .invalidClientConfiguration(let provider):
-            return "OAuth is not configured for \(provider)."
+            return String(localized: "OAuth is not configured for \(provider).", bundle: .module)
         case .invalidRedirect:
             return String(localized: "The sign-in redirect was invalid.", bundle: .module)
         case .stateMismatch:

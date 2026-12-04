@@ -114,8 +114,13 @@ if len(plural_hits) > 1:
 # catalog the target compiles.
 coverage = [
     (["Sources/Features", "Sources/App", "Sources/DesignSystem", "Sources/Domain",
-      "Sources/Support", "Sources/Remote"], "Resources/Localizable.xcstrings"),
-    (["WatchApp"], "WatchApp/Localizable.xcstrings"),
+      "Sources/Support", "Sources/Remote", "Sources/Audio", "Sources/Data",
+      "Sources/Intents", "Sources/Media", "Sources/Share", "Sources/Art",
+      "Sources/IA", "Sources/WatchProtocol", "Sources/WatchCore", "Sources/WatchSync",
+      "Sources/StarterGeneratorSupport"],
+     "Resources/Localizable.xcstrings"),
+    (["WatchApp", "Sources/WatchProtocol", "Sources/WatchCore", "Sources/WatchSync"],
+     "WatchApp/Localizable.xcstrings"),
     (["WidgetsExtension"], "WidgetsExtension/Localizable.xcstrings"),
     (["WatchWidgets"], "WatchWidgets/Localizable.xcstrings"),
     (["ShareExtension"], "ShareExtension/Localizable.xcstrings"),
@@ -124,11 +129,19 @@ coverage = [
 ]
 ui_calls = re.compile(
     r'\b(?:Text|Button|Label|Section|Toggle|Picker|NavigationLink|confirmationDialog|alert|'
-    r'navigationTitle|SettingsRow|settingToggle|aboutRow|privacyPoint)\s*\(\s*"((?:\\.|[^"\\])*)"')
+    r'navigationTitle|SettingsRow|settingToggle|aboutRow|privacyPoint|EmptyStateView)\s*\(\s*"((?:\\.|[^"\\])*)"')
 ui_labels = re.compile(
     r'\b(?:title|detail|message|placeholder|prompt|accessibilityLabel|accessibilityHint|'
     r'accessibilityValue|navigationTitle)\s*:\s*(?:Text\()?"((?:\\.|[^"\\])*)"')
-localized_init = re.compile(r'String\(localized:\s*"((?:\\.|[^"\\])*)"')
+accessibility_calls = re.compile(
+    r'\.\s*(?:accessibilityLabel|accessibilityHint|accessibilityValue)\s*\(\s*"((?:\\.|[^"\\])*)"')
+privacy_bodies = re.compile(
+    r'\bprivacyPoint\s*\(\s*"(?:\\.|[^"\\])*"\s*,\s*"((?:\\.|[^"\\])*)"')
+management_values = re.compile(
+    r'\bmanagementRow\s*\(\s*label:\s*"(?:\\.|[^"\\])*"\s*,\s*value:\s*"((?:\\.|[^"\\])*)"')
+setting_subs = re.compile(
+    r'\bsettingToggle\s*\(\s*"(?:\\.|[^"\\])*"\s*,\s*"((?:\\.|[^"\\])*)"')
+localized_init = re.compile(r'String\(\s*localized:\s*"((?:\\.|[^"\\])*)"')
 def unescape(value):
     return value.replace(r'\n', '\n').replace(r'\"', '"').replace(r'\\', '\\')
 for roots, catalog_path in coverage:
@@ -136,7 +149,8 @@ for roots, catalog_path in coverage:
     for root in roots:
         for path in pathlib.Path(root).rglob("*.swift"):
             text = path.read_text(errors="ignore")
-            for pattern in (ui_calls, ui_labels, localized_init):
+            for pattern in (ui_calls, ui_labels, accessibility_calls, privacy_bodies,
+                            management_values, setting_subs, localized_init):
                 for match in pattern.finditer(text):
                     raw = match.group(1)
                     if "\\(" in raw or not raw.strip() or raw.startswith("http"):

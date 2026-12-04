@@ -11374,6 +11374,1085 @@
     },
     "Pinned Track Smoke" : {
       "shouldTranslate" : false
+    },
+    "Sync updated." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync updated." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchronisierung aktualisiert." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronización actualizada." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchronisation mise à jour." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "同期を更新しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronização atualizada." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "同步已更新。" } }
+      }
+    },
+    "Sync scheduled for when the watch is available." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync scheduled for when the watch is available." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchronisierung geplant, sobald die Watch verfügbar ist." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronización programada para cuando el reloj esté disponible." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchronisation planifiée dès que la montre est disponible." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Watchが使用可能になったときに同期するようスケジュールしました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronização agendada para quando o relógio estiver disponível." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已安排在手表可用时同步。" } }
+      }
+    },
+    "Syncing with iPhone…" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Syncing with iPhone…" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchronisierung mit iPhone …" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronizando con el iPhone…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchronisation avec l’iPhone…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhoneと同期中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronizando com o iPhone…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在与 iPhone 同步…" } }
+      }
+    },
+    "Sync did not finish within eight seconds. Open both apps and try again." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync did not finish within eight seconds. Open both apps and try again." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Synchronisierung war nicht innerhalb von acht Sekunden abgeschlossen. Öffne beide Apps und versuche es erneut." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La sincronización no terminó en ocho segundos. Abre ambas apps y vuelve a intentarlo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La synchronisation n’a pas abouti en huit secondes. Ouvrez les deux apps et réessayez." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "同期が8秒以内に完了しませんでした。両方のアプリを開いて、もう一度お試しください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A sincronização não terminou em oito segundos. Abra os dois apps e tente novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "同步未在八秒内完成。请打开两个应用后重试。" } }
+      }
+    },
+    "Sync could not be sent. Try again with both apps open." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync could not be sent. Try again with both apps open." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Synchronisierung konnte nicht gesendet werden. Versuche es erneut, während beide Apps geöffnet sind." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo enviar la sincronización. Vuelve a intentarlo con ambas apps abiertas." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La synchronisation n’a pas pu être envoyée. Réessayez avec les deux apps ouvertes." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "同期を送信できませんでした。両方のアプリを開いた状態で再試行してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível enviar a sincronização. Tente novamente com os dois apps abertos." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法发送同步。请打开两个应用后重试。" } }
+      }
+    },
+    "Device status could not be read. Audio transfers are unchanged." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Device status could not be read. Audio transfers are unchanged." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der Gerätestatus konnte nicht gelesen werden. Audioübertragungen sind unverändert." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo leer el estado del dispositivo. Las transferencias de audio no cambian." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’état de l’appareil n’a pas pu être lu. Les transferts audio sont inchangés." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "デバイス状態を読み取れませんでした。音声転送は変更されていません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível ler o status do dispositivo. As transferências de áudio não foram alteradas." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法读取设备状态。音频传输保持不变。" } }
+      }
+    },
+    "iPhone not connected" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iPhone not connected" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone nicht verbunden" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone no conectado" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone non connecté" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone未接続" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone não conectado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone 未连接" } }
+      }
+    },
+    "iPhone connection blip…" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iPhone connection blip…" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Kurze iPhone-Verbindungsstörung …" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Fallo breve de conexión con el iPhone…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Brève coupure de connexion iPhone…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhoneとの接続が一時的に途切れました…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Oscilação breve na conexão com o iPhone…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone 连接短暂中断…" } }
+      }
+    },
+    "Ocean" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ocean" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ozean" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Océano" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Océan" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "海" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Oceano" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "海洋" } }
+      }
+    },
+    "Built-in Sounds" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Built-in Sounds" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Integrierte Klänge" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sonidos integrados" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sons intégrés" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "内蔵サウンド" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sons integrados" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "内置声音" } }
+      }
+    },
+    "Cover artwork" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cover artwork" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Cover-Artwork" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Carátula" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Pochette" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "カバーアートワーク" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Arte da capa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "封面艺术" } }
+      }
+    },
+    "Go to the track below and try again" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Go to the track below and try again" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Gehe zum Titel unten und versuche es erneut" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Ve a la pista de abajo y vuelve a intentarlo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Allez au morceau ci-dessous et réessayez" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "下の曲に移動して、もう一度お試しください" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Vá até a faixa abaixo e tente novamente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "前往下方曲目并重试" } }
+      }
+    },
+    "iPhone could not convert the local audio to watch AAC. No audio file was submitted." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iPhone could not convert the local audio to watch AAC. No audio file was submitted." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das iPhone konnte das lokale Audio nicht in Watch-AAC umwandeln. Es wurde keine Audiodatei übermittelt." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El iPhone no pudo convertir el audio local a AAC para el reloj. No se envió ningún archivo de audio." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’iPhone n’a pas pu convertir l’audio local en AAC pour la montre. Aucun fichier audio n’a été envoyé." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhoneでローカル音声をWatch用AACに変換できませんでした。音声ファイルは送信されていません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O iPhone não conseguiu converter o áudio local para AAC do relógio. Nenhum arquivo de áudio foi enviado." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone 无法将本地音频转换为手表 AAC。未提交任何音频文件。" } }
+      }
+    },
+    "Genres appear as songs download." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Genres appear as songs download." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Genres erscheinen, sobald Songs heruntergeladen werden." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Los géneros aparecen a medida que se descargan las canciones." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Les genres apparaissent au fur et à mesure du téléchargement des morceaux." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "曲をダウンロードするとジャンルが表示されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Os gêneros aparecem conforme as músicas são baixadas." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "曲目下载后即会显示流派。" } }
+      }
+    },
+    "Artists appear as songs download." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Artists appear as songs download." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Künstler erscheinen, sobald Songs heruntergeladen werden." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Los artistas aparecen a medida que se descargan las canciones." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Les artistes apparaissent au fur et à mesure du téléchargement des morceaux." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "曲をダウンロードするとアーティストが表示されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Os artistas aparecem conforme as músicas são baixadas." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "曲目下载后即会显示艺术家。" } }
+      }
+    },
+    "Last catalog update" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last catalog update" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Letzte Katalogaktualisierung" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Última actualización del catálogo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Dernière mise à jour du catalogue" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最後のカタログ更新" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Última atualização do catálogo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "上次目录更新" } }
+      }
+    },
+    "Last iPhone status" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last iPhone status" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Letzter iPhone-Status" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Último estado del iPhone" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Dernier état de l’iPhone" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最後のiPhoneステータス" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Último status do iPhone" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "上次 iPhone 状态" } }
+      }
+    },
+    "Last audio installed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last audio installed" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zuletzt installiertes Audio" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Último audio instalado" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Dernier audio installé" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最後にインストールされた音声" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Último áudio instalado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "上次安装的音频" } }
+      }
+    },
+    "Last watch report" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last watch report" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Letzter Watch-Bericht" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Último informe del reloj" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Dernier rapport de la montre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最後のWatchレポート" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Último relatório do relógio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "上次手表报告" } }
+      }
+    },
+    "Installed on this watch" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Installed on this watch" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Auf dieser Watch installiert" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Instalado en este reloj" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Installé sur cette montre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このWatchにインストール済み" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Instalado neste relógio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已安装在此手表" } }
+      }
+    },
+    "Actively downloading" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Actively downloading" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wird gerade heruntergeladen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargando activamente" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargement en cours" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロード中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixando ativamente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在下载" } }
+      }
+    },
+    "Transfer queued" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transfer queued" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Übertragung in Warteschlange" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Transferencia en cola" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Transfert en file d’attente" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "転送待ち" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Transferência na fila" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "传输已排队" } }
+      }
+    },
+    "Preparing 128 kbps AAC" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Preparing 128 kbps AAC" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "128-kbit/s-AAC wird vorbereitet" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Preparando AAC de 128 kbps" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Préparation de l’AAC 128 kbit/s" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "128 kbps AACを準備中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Preparando AAC de 128 kbps" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在准备 128 kbps AAC" } }
+      }
+    },
+    "Queued in Apple transfer service" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Queued in Apple transfer service" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "In Apples Übertragungsdienst eingereiht" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "En cola en el servicio de transferencia de Apple" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En file d’attente dans le service de transfert Apple" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Appleの転送サービスで待機中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Na fila do serviço de transferência da Apple" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已加入 Apple 传输服务队列" } }
+      }
+    },
+    "Downloading to this watch" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Downloading to this watch" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wird auf diese Watch heruntergeladen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargando a este reloj" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargement vers cette montre" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このWatchにダウンロード中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixando para este relógio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在下载到此手表" } }
+      }
+    },
+    "Transfer submitted — syncing device status" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transfer submitted — syncing device status" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Übertragung übermittelt — Gerätestatus wird synchronisiert" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Transferencia enviada: sincronizando estado del dispositivo" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Transfert envoyé — synchronisation de l’état de l’appareil" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "転送を送信しました — デバイス状態を同期中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Transferência enviada — sincronizando status do dispositivo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "传输已提交——正在同步设备状态" } }
+      }
+    },
+    "Waiting for chunk confirmation" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for chunk confirmation" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf Bestätigung des Abschnitts" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando confirmación del fragmento" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente de confirmation du segment" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "チャンクの確認を待機中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando confirmação do bloco" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "等待数据块确认" } }
+      }
+    },
+    "Download failed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Download failed" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Download fehlgeschlagen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Error de descarga" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Échec du téléchargement" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロード失敗" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Falha no download" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "下载失败" } }
+      }
+    },
+    "Transfer stalled" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transfer stalled" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Übertragung stockt" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Transferencia estancada" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Transfert bloqué" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "転送が停止しました" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Transferência travada" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "传输停滞" } }
+      }
+    },
+    "Search downloaded music" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search downloaded music" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Heruntergeladene Musik durchsuchen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Buscar música descargada" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Rechercher la musique téléchargée" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロードした音楽を検索" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pesquisar música baixada" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "搜索已下载的音乐" } }
+      }
+    },
+    "Searching this watch…" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Searching this watch…" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diese Watch wird durchsucht …" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Buscando en este reloj…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Recherche sur cette montre…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このWatchを検索中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pesquisando neste relógio…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在搜索此手表…" } }
+      }
+    },
+    "Search audio downloaded to this watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search audio downloaded to this watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Durchsuche Audio, das auf diese Watch heruntergeladen wurde." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Busca el audio descargado a este reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Recherchez l’audio téléchargé sur cette montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このWatchにダウンロードした音声を検索します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pesquise o áudio baixado para este relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "搜索下载到此手表的音频。" } }
+      }
+    },
+    "No matching downloaded music." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No matching downloaded music." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Keine passende heruntergeladene Musik." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No hay música descargada coincidente." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucune musique téléchargée correspondante." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "一致するダウンロード済みの音楽はありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhuma música baixada correspondente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "没有匹配的已下载音乐。" } }
+      }
+    },
+    "Loading diagnostics…" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading diagnostics…" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diagnosedaten werden geladen …" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Cargando diagnósticos…" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Chargement des diagnostics…" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "診断情報を読み込み中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Carregando diagnósticos…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在加载诊断信息…" } }
+      }
+    },
+    "Hide Raw Codes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hide Raw Codes" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Rohe Codes ausblenden" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Ocultar códigos sin formato" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Masquer les codes bruts" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "生コードを隠す" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Ocultar códigos brutos" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "隐藏原始代码" } }
+      }
+    },
+    "Show Raw Codes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show Raw Codes" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Rohe Codes anzeigen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrar códigos sin formato" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Afficher les codes bruts" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "生コードを表示" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostrar códigos brutos" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "显示原始代码" } }
+      }
+    },
+    "Report queued for iPhone." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Report queued for iPhone." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Bericht für iPhone eingereiht." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Informe en cola para el iPhone." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Rapport en file d’attente pour l’iPhone." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone向けレポートをキューに追加しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Relatório na fila para o iPhone." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "报告已排队发送到 iPhone。" } }
+      }
+    },
+    "Apple did not accept the watch status report." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple did not accept the watch status report." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple hat den Watch-Statusbericht nicht angenommen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple no aceptó el informe de estado del reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple n’a pas accepté le rapport d’état de la montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "AppleがWatchのステータスレポートを受け付けませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A Apple não aceitou o relatório de status do relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple 未接受手表状态报告。" } }
+      }
+    },
+    "Could not read the watch library to report downloads." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not read the watch library to report downloads." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Watch-Bibliothek konnte nicht gelesen werden, um Downloads zu melden." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo leer la biblioteca del reloj para informar de las descargas." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de lire la bibliothèque de la montre pour signaler les téléchargements." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロードを報告するためにWatchライブラリを読み取れませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível ler a biblioteca do relógio para relatar downloads." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法读取手表资料库以报告下载。" } }
+      }
+    },
+    "Apple delivered audio; saving the inbox file." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple delivered audio; saving the inbox file." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple hat Audio geliefert; die Posteingangsdatei wird gespeichert." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple entregó audio; guardando el archivo de la bandeja de entrada." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple a livré l’audio ; enregistrement du fichier de la boîte de réception." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Appleが音声を配信しました。受信トレイのファイルを保存しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A Apple entregou áudio; salvando o arquivo da caixa de entrada." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple 已送达音频；正在保存收件箱文件。" } }
+      }
+    },
+    "Audio saved from Apple's inbox; installation worker has not started." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio saved from Apple's inbox; installation worker has not started." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio aus Apples Posteingang gespeichert; der Installationsprozess hat noch nicht begonnen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio guardado desde la bandeja de entrada de Apple; el instalador aún no ha empezado." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio enregistré depuis la boîte de réception Apple ; l’installateur n’a pas encore démarré." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Appleの受信トレイから音声を保存しました。インストール処理はまだ開始されていません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Áudio salvo da caixa de entrada da Apple; o instalador ainda não começou." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已从 Apple 收件箱保存音频；安装程序尚未开始。" } }
+      }
+    },
+    "Audio chunk reached the watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio chunk reached the watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ein Audioabschnitt hat die Watch erreicht." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Un fragmento de audio llegó al reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Un segment audio est arrivé sur la montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声チャンクがWatchに到達しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Um bloco de áudio chegou ao relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音频块已到达手表。" } }
+      }
+    },
+    "Audio installation worker started." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio installation worker started." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der Audio-Installationsprozess wurde gestartet." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El instalador de audio ha comenzado." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’installateur audio a démarré." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声インストール処理を開始しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O instalador de áudio foi iniciado." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音频安装程序已启动。" } }
+      }
+    },
+    "Audio chunk saved and verified." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio chunk saved and verified." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audioabschnitt gespeichert und geprüft." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Fragmento de audio guardado y verificado." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Segment audio enregistré et vérifié." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声チャンクを保存して検証しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Bloco de áudio salvo e verificado." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音频块已保存并验证。" } }
+      }
+    },
+    "Received file could not be saved from Apple's inbox." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Received file could not be saved from Apple's inbox." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die empfangene Datei konnte nicht aus Apples Posteingang gespeichert werden." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo guardar el archivo recibido desde la bandeja de entrada de Apple." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Le fichier reçu n’a pas pu être enregistré depuis la boîte de réception Apple." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "受信したファイルをAppleの受信トレイから保存できませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível salvar o arquivo recebido da caixa de entrada da Apple." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法从 Apple 收件箱保存收到的文件。" } }
+      }
+    },
+    "Audio installed and ready to play." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio installed and ready to play." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio installiert und bereit zum Abspielen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio instalado y listo para reproducir." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio installé et prêt à être lu." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声をインストールしました。再生できます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Áudio instalado e pronto para reproduzir." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音频已安装，可以播放。" } }
+      }
+    },
+    "Audio was already installed." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio was already installed." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio war bereits installiert." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El audio ya estaba instalado." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’audio était déjà installé." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声はすでにインストールされています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O áudio já estava instalado." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音频已安装。" } }
+      }
+    },
+    "Audio waiting for catalog metadata." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio waiting for catalog metadata." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio wartet auf Katalogmetadaten." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio esperando metadatos del catálogo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio en attente des métadonnées du catalogue." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声はカタログのメタデータを待っています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Áudio aguardando metadados do catálogo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音频正在等待目录元数据。" } }
+      }
+    },
+    "Received audio failed its integrity check." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Received audio failed its integrity check." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Integritätsprüfung des empfangenen Audios ist fehlgeschlagen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El audio recibido no superó la comprobación de integridad." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’audio reçu a échoué au contrôle d’intégrité." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "受信した音声の整合性チェックに失敗しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O áudio recebido falhou na verificação de integridade." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "收到的音频未通过完整性检查。" } }
+      }
+    },
+    "Not enough space to save audio." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not enough space to save audio." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Nicht genug Speicherplatz zum Speichern von Audio." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No hay espacio suficiente para guardar el audio." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Espace insuffisant pour enregistrer l’audio." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声を保存する十分な空き容量がありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Espaço insuficiente para salvar o áudio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "保存音频的空间不足。" } }
+      }
+    },
+    "Audio processing failed. Expand Raw Codes for details." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio processing failed. Expand Raw Codes for details." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audioverarbeitung fehlgeschlagen. Erweitere „Rohe Codes“ für Details." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Error al procesar el audio. Expande «Códigos sin formato» para ver detalles." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Échec du traitement audio. Développez « Codes bruts » pour les détails." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声処理に失敗しました。詳細は「生コード」を展開してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Falha no processamento de áudio. Expanda “Códigos brutos” para detalhes." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "音频处理失败。展开“原始代码”查看详情。" } }
+      }
+    },
+    "Audio file callback received." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio file callback received." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio-Datei-Callback empfangen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Callback de archivo de audio recibido." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Rappel de fichier audio reçu." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声ファイルのコールバックを受信しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Callback de arquivo de áudio recebido." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已收到音频文件回调。" } }
+      }
+    },
+    "Live message callback received." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Live message callback received." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Live-Nachrichten-Callback empfangen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Callback de mensaje en vivo recibido." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Rappel de message en direct reçu." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ライブメッセージのコールバックを受信しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Callback de mensagem ao vivo recebido." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已收到实时消息回调。" } }
+      }
+    },
+    "Device status callback received." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Device status callback received." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Gerätestatus-Callback empfangen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Callback de estado del dispositivo recibido." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Rappel d’état de l’appareil reçu." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "デバイス状態のコールバックを受信しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Callback de status do dispositivo recebido." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已收到设备状态回调。" } }
+      }
+    },
+    "Background metadata callback received." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Background metadata callback received." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Hintergrund-Metadaten-Callback empfangen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Callback de metadatos en segundo plano recibido." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Rappel de métadonnées en arrière-plan reçu." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "バックグラウンドメタデータのコールバックを受信しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Callback de metadados em segundo plano recebido." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已收到后台元数据回调。" } }
+      }
+    },
+    "Apple connectivity session activated." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple connectivity session activated." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple-Verbindungssitzung aktiviert." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sesión de conectividad de Apple activada." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Session de connectivité Apple activée." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple接続セッションを有効にしました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sessão de conectividade da Apple ativada." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple 连接会话已激活。" } }
+      }
+    },
+    "Requested in the UI; waiting for the sync worker." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Requested in the UI; waiting for the sync worker." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "In der Oberfläche angefordert; warte auf den Synchronisierungsprozess." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Solicitado en la interfaz; esperando al sincronizador." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Demandé dans l’interface ; en attente du synchroniseur." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "UIから要求済み。同期ワーカーを待っています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Solicitado na interface; aguardando o sincronizador." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已在界面中请求；正在等待同步进程。" } }
+      }
+    },
+    "Sync worker started; reading the watch library." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync worker started; reading the watch library." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchronisierungsprozess gestartet; Watch-Bibliothek wird gelesen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronizador iniciado; leyendo la biblioteca del reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Synchroniseur démarré ; lecture de la bibliothèque de la montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "同期ワーカーを開始しました。Watchライブラリを読み取っています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sincronizador iniciado; lendo a biblioteca do relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "同步进程已启动；正在读取手表资料库。" } }
+      }
+    },
+    "Watch library read finished; preparing the request." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Watch library read finished; preparing the request." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Watch-Bibliothek gelesen; Anfrage wird vorbereitet." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Lectura de la biblioteca del reloj terminada; preparando la solicitud." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lecture de la bibliothèque de la montre terminée ; préparation de la demande." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Watchライブラリの読み取りが完了しました。リクエストを準備しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Leitura da biblioteca do relógio concluída; preparando a solicitação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "手表资料库读取完成；正在准备请求。" } }
+      }
+    },
+    "Request queued; checking live messaging." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Request queued; checking live messaging." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Anfrage eingereiht; Live-Nachrichten werden geprüft." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Solicitud en cola; comprobando mensajería en vivo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Demande en file d’attente ; vérification de la messagerie en direct." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "リクエストをキューに追加しました。ライブメッセージングを確認しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Solicitação na fila; verificando mensagens ao vivo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "请求已排队；正在检查实时消息。" } }
+      }
+    },
+    "Metadata check finished." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Metadata check finished." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Metadatenprüfung abgeschlossen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Comprobación de metadatos terminada." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Vérification des métadonnées terminée." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "メタデータチェックが完了しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Verificação de metadados concluída." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "元数据检查完成。" } }
+      }
+    },
+    "iPhone isn't reachable right now." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iPhone isn't reachable right now." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das iPhone ist gerade nicht erreichbar." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El iPhone no está disponible ahora." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’iPhone n’est pas joignable pour le moment." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhoneに現在接続できません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O iPhone não está acessível agora." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone 当前无法连接。" } }
+      }
+    },
+    "iPhone didn't answer in time." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iPhone didn't answer in time." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das iPhone hat nicht rechtzeitig geantwortet." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El iPhone no respondió a tiempo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’iPhone n’a pas répondu à temps." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhoneが時間内に応答しませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O iPhone não respondeu a tempo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone 未及时响应。" } }
+      }
+    },
+    "Update Platterhead on iPhone and Apple Watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Update Platterhead on iPhone and Apple Watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Aktualisiere Platterhead auf iPhone und Apple Watch." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Actualiza Platterhead en el iPhone y el Apple Watch." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Mettez à jour Platterhead sur l’iPhone et l’Apple Watch." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhoneとApple WatchのPlatterheadをアップデートしてください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Atualize o Platterhead no iPhone e no Apple Watch." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "请更新 iPhone 和 Apple Watch 上的 Platterhead。" } }
+      }
+    },
+    "This iPhone's library is different from the one on your watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This iPhone's library is different from the one on your watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Bibliothek dieses iPhones unterscheidet sich von der auf deiner Watch." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La biblioteca de este iPhone es distinta de la de tu reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La bibliothèque de cet iPhone diffère de celle de votre montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このiPhoneのライブラリはWatch上のものと異なります。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A biblioteca deste iPhone é diferente da do seu relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此 iPhone 的资料库与手表上的不同。" } }
+      }
+    },
+    "That item is no longer in the library." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "That item is no longer in the library." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieses Element ist nicht mehr in der Bibliothek." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Ese elemento ya no está en la biblioteca." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cet élément n’est plus dans la bibliothèque." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "その項目はライブラリにありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esse item não está mais na biblioteca." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "该项目已不在资料库中。" } }
+      }
+    },
+    "iPhone can't reach that source." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iPhone can't reach that source." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das iPhone kann diese Quelle nicht erreichen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El iPhone no puede acceder a esa fuente." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’iPhone ne peut pas atteindre cette source." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhoneがそのソースに接続できません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O iPhone não consegue acessar essa fonte." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone 无法访问该来源。" } }
+      }
+    },
+    "Sign in to that source on iPhone." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign in to that source on iPhone." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Melde dich auf dem iPhone bei dieser Quelle an." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Inicia sesión en esa fuente en el iPhone." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Connectez-vous à cette source sur l’iPhone." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhoneでそのソースにサインインしてください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Entre nessa fonte no iPhone." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "请在 iPhone 上登录该来源。" } }
+      }
+    },
+    "Waiting for Wi‑Fi." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for Wi‑Fi." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf WLAN." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando Wi‑Fi." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente du Wi‑Fi." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Wi‑Fiを待っています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando Wi‑Fi." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待 Wi‑Fi。" } }
+      }
+    },
+    "This audio can't play on Apple Watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This audio can't play on Apple Watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieses Audio kann auf der Apple Watch nicht abgespielt werden." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Este audio no se puede reproducir en el Apple Watch." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cet audio ne peut pas être lu sur l’Apple Watch." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この音声はApple Watchで再生できません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Este áudio não pode ser reproduzido no Apple Watch." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此音频无法在 Apple Watch 上播放。" } }
+      }
+    },
+    "This artwork can't display on Apple Watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This artwork can't display on Apple Watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieses Artwork kann auf der Apple Watch nicht angezeigt werden." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta carátula no se puede mostrar en el Apple Watch." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Cette pochette ne peut pas s’afficher sur l’Apple Watch." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このアートワークはApple Watchに表示できません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta arte não pode ser exibida no Apple Watch." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此封面无法在 Apple Watch 上显示。" } }
+      }
+    },
+    "Not enough space on Apple Watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not enough space on Apple Watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Nicht genug Speicherplatz auf der Apple Watch." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No hay espacio suficiente en el Apple Watch." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Espace insuffisant sur l’Apple Watch." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watchの空き容量が不足しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Espaço insuficiente no Apple Watch." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch 空间不足。" } }
+      }
+    },
+    "The transfer didn't finish. Retry when ready." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The transfer didn't finish. Retry when ready." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Übertragung wurde nicht abgeschlossen. Versuche es erneut, wenn du bereit bist." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La transferencia no terminó. Vuelve a intentarlo cuando quieras." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Le transfert n’a pas abouti. Réessayez quand vous le souhaitez." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "転送が完了しませんでした。準備ができたら再試行してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A transferência não terminou. Tente novamente quando quiser." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "传输未完成。准备好后请重试。" } }
+      }
+    },
+    "The downloaded file was damaged. Retry when ready." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The downloaded file was damaged. Retry when ready." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die heruntergeladene Datei war beschädigt. Versuche es erneut, wenn du bereit bist." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El archivo descargado estaba dañado. Vuelve a intentarlo cuando quieras." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Le fichier téléchargé était endommagé. Réessayez quand vous le souhaitez." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロードしたファイルが破損していました。準備ができたら再試行してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O arquivo baixado estava danificado. Tente novamente quando quiser." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "下载的文件已损坏。准备好后请重试。" } }
+      }
+    },
+    "The download couldn't be saved. Retry when ready." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The download couldn't be saved. Retry when ready." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der Download konnte nicht gespeichert werden. Versuche es erneut, wenn du bereit bist." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo guardar la descarga. Vuelve a intentarlo cuando quieras." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Le téléchargement n’a pas pu être enregistré. Réessayez quand vous le souhaitez." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ダウンロードを保存できませんでした。準備ができたら再試行してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível salvar o download. Tente novamente quando quiser." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法保存下载。准备好后请重试。" } }
+      }
+    },
+    "Choose an audio output for Apple Watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose an audio output for Apple Watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wähle eine Audioausgabe für die Apple Watch." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Elige una salida de audio para el Apple Watch." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Choisissez une sortie audio pour l’Apple Watch." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watchの音声出力を選択してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Escolha uma saída de áudio para o Apple Watch." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "请为 Apple Watch 选择音频输出。" } }
+      }
+    },
+    "This track wouldn't play." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This track wouldn't play." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieser Titel ließ sich nicht abspielen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta pista no se pudo reproducir." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ce morceau n’a pas pu être lu." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲を再生できませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta faixa não pôde ser reproduzida." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此曲目无法播放。" } }
+      }
+    },
+    "Your watch library was rebuilt. Reconciling with iPhone." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your watch library was rebuilt. Reconciling with iPhone." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Deine Watch-Bibliothek wurde neu aufgebaut. Abstimmung mit dem iPhone läuft." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La biblioteca de tu reloj se reconstruyó. Sincronizando con el iPhone." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La bibliothèque de votre montre a été reconstruite. Réconciliation avec l’iPhone." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Watchライブラリを再構築しました。iPhoneと調整しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A biblioteca do seu relógio foi reconstruída. Reconciliando com o iPhone." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "手表资料库已重建。正在与 iPhone 协调。" } }
+      }
+    },
+    "Version %@ (%@)" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version %@ (%@)" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Version %@ (%@)" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Versión %@ (%@)" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Version %@ (%@)" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "バージョン %@（%@）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Versão %@ (%@)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "版本 %@（%@）" } }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version %@" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Version %@" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Versión %@" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Version %@" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "バージョン %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Versão %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "版本 %@" } }
+      }
+    },
+    "Build %@" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Build %@" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Build %@" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Compilación %@" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Build %@" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ビルド %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Compilação %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "构建 %@" } }
+      }
+    },
+    "Build unavailable" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Build unavailable" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Build nicht verfügbar" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Compilación no disponible" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Build indisponible" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ビルド情報なし" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Compilação indisponível" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "构建信息不可用" } }
+      }
+    },
+    "Watch reset did not finish. Close and reopen Platterhead to try again." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Watch reset did not finish. Close and reopen Platterhead to try again." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das Zurücksetzen der Watch wurde nicht abgeschlossen. Schließe Platterhead und öffne es erneut." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El restablecimiento del reloj no terminó. Cierra y vuelve a abrir Platterhead para intentarlo de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La réinitialisation de la montre n’a pas abouti. Fermez puis rouvrez Platterhead pour réessayer." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Watchのリセットが完了しませんでした。Platterheadを閉じて再度開いてください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A redefinição do relógio não terminou. Feche e reabra o Platterhead para tentar novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "手表重置未完成。请关闭并重新打开 Platterhead 后重试。" } }
+      }
+    },
+    "Your watch library was rebuilt. Downloaded music is safe and will be checked against your iPhone." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your watch library was rebuilt. Downloaded music is safe and will be checked against your iPhone." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Deine Watch-Bibliothek wurde neu aufgebaut. Heruntergeladene Musik ist sicher und wird mit dem iPhone abgeglichen." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La biblioteca de tu reloj se reconstruyó. La música descargada está a salvo y se comprobará con tu iPhone." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La bibliothèque de votre montre a été reconstruite. La musique téléchargée est intacte et sera vérifiée avec votre iPhone." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Watchライブラリを再構築しました。ダウンロード済みの音楽は安全で、iPhoneと照合されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A biblioteca do seu relógio foi reconstruída. A música baixada está segura e será verificada com o iPhone." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "手表资料库已重建。已下载的音乐安全，并会与 iPhone 核对。" } }
+      }
+    },
+    "Your watch library is unavailable. Downloaded music has been kept — reopen Platterhead to try again." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your watch library is unavailable. Downloaded music has been kept — reopen Platterhead to try again." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Deine Watch-Bibliothek ist nicht verfügbar. Heruntergeladene Musik wurde behalten — öffne Platterhead erneut." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La biblioteca de tu reloj no está disponible. La música descargada se ha conservado: vuelve a abrir Platterhead para intentarlo de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La bibliothèque de votre montre est indisponible. La musique téléchargée a été conservée — rouvrez Platterhead pour réessayer." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Watchライブラリを利用できません。ダウンロード済みの音楽は保持されています。Platterheadを再度開いてください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A biblioteca do seu relógio está indisponível. A música baixada foi mantida — reabra o Platterhead para tentar novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "手表资料库不可用。已下载的音乐已保留——请重新打开 Platterhead 后重试。" } }
+      }
+    },
+    "Your watch library is being recovered." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your watch library is being recovered." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Deine Watch-Bibliothek wird wiederhergestellt." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La biblioteca de tu reloj se está recuperando." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La bibliothèque de votre montre est en cours de récupération." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Watchライブラリを復元しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A biblioteca do seu relógio está sendo recuperada." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在恢复你的手表资料库。" } }
+      }
+    },
+    "Your watch library is unavailable. Try reopening Platterhead." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your watch library is unavailable. Try reopening Platterhead." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Deine Watch-Bibliothek ist nicht verfügbar. Öffne Platterhead erneut." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La biblioteca de tu reloj no está disponible. Vuelve a abrir Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La bibliothèque de votre montre est indisponible. Rouvrez Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Watchライブラリを利用できません。Platterheadを再度開いてください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A biblioteca do seu relógio está indisponível. Reabra o Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "手表资料库不可用。请重新打开 Platterhead。" } }
+      }
+    },
+    "Yes, Download" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yes, Download" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ja, herunterladen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sí, descargar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Oui, télécharger" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "はい、ダウンロード" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sim, baixar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "是，下载" } }
+      }
+    },
+    "Yes, Remove" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yes, Remove" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ja, entfernen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sí, quitar" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Oui, retirer" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "はい、削除" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sim, remover" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "是，移除" } }
+      }
+    },
+    "Download this track to the Apple Watch for offline playback?" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Download this track to the Apple Watch for offline playback?" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diesen Titel für die Offline-Wiedergabe auf die Apple Watch herunterladen?" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "¿Descargar esta pista al Apple Watch para reproducirla sin conexión?" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Télécharger ce morceau sur l’Apple Watch pour une lecture hors ligne ?" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲をオフライン再生用にApple Watchへダウンロードしますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixar esta faixa para o Apple Watch para reprodução offline?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "将此曲目下载到 Apple Watch 以便离线播放？" } }
+      }
+    },
+    "Remove this track from the Apple Watch?" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remove this track from the Apple Watch?" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diesen Titel von der Apple Watch entfernen?" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "¿Quitar esta pista del Apple Watch?" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Retirer ce morceau de l’Apple Watch ?" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲をApple Watchから削除しますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Remover esta faixa do Apple Watch?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "从此 Apple Watch 移除此曲目？" } }
+      }
+    },
+    "Creative Commons — attribution kept" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Creative Commons — attribution kept" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons — Namensnennung beibehalten" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons: atribución conservada" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons — attribution conservée" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons — 表示を保持" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons — atribuição mantida" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Creative Commons——保留署名" } }
+      }
+    },
+    "OAuth token saved" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "OAuth token saved" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "OAuth-Token gespeichert" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Token OAuth guardado" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Jeton OAuth enregistré" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "OAuthトークンを保存しました" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Token OAuth salvo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "OAuth 令牌已保存" } }
+      }
+    },
+    "Apple Watch connected" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Watch connected" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch verbunden" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch conectado" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch connecté" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch接続済み" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch conectado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Apple Watch 已连接" } }
+      }
+    },
+    "Track" : {
+      "comment" : "UI text shown in: Watch Settings (Sources/Features/Settings/WatchSettingsView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Titel" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Pista" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Morceau" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "曲" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Faixa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "曲目" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Track" } }
+      }
+    },
+    "Waiting" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wartend" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "待機中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "等待中" } }
+      }
+    },
+    "Preparing" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Preparing" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wird vorbereitet" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Preparando" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Préparation" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "準備中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Preparando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "准备中" } }
+      }
+    },
+    "Failed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Failed" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Fehlgeschlagen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Fallidas" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Échecs" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "失敗" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Falhas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "失败" } }
+      }
     }
   },
   "version" : "1.0"

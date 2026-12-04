@@ -88,7 +88,7 @@ public enum WatchStoreBootstrap {
             }
         } catch {
             return WatchStoreBootstrapResult(container: nil, state: .degraded,
-                recoveryNotice: "Watch reset did not finish. Close and reopen Platterhead to try again.",
+                recoveryNotice: String(localized: "Watch reset did not finish. Close and reopen Platterhead to try again."),
                 quarantinedStoreURL: nil, recoverableFiles: [],
                 audioDirectory: root.appendingPathComponent("WatchAudio"),
                 artworkDirectory: root.appendingPathComponent("WatchArtwork"))
@@ -117,11 +117,11 @@ public enum WatchStoreBootstrap {
         do {
             let container = try makeContainer(inMemory: false, storeURL: storeURL)
             return .init(container: container, state: .recovered,
-                         recoveryNotice: "Your watch library was rebuilt. Downloaded music is safe and will be checked against your iPhone.",
+                         recoveryNotice: String(localized: "Your watch library was rebuilt. Downloaded music is safe and will be checked against your iPhone."),
                          quarantinedStoreURL: quarantined, recoverableFiles: retained, audioDirectory: audioDirectory, artworkDirectory: artworkDirectory)
         } catch {
             return .init(container: nil, state: .degraded,
-                         recoveryNotice: "Your watch library is unavailable. Downloaded music has been kept — reopen Platterhead to try again.",
+                         recoveryNotice: String(localized: "Your watch library is unavailable. Downloaded music has been kept — reopen Platterhead to try again."),
                          quarantinedStoreURL: quarantined, recoverableFiles: retained, audioDirectory: audioDirectory, artworkDirectory: artworkDirectory)
         }
     }
@@ -132,8 +132,8 @@ public enum WatchStoreBootstrap {
     ) -> WatchStoreBootstrapResult {
         do { return .init(container: try persistent(), state: .ready, recoveryNotice: nil, quarantinedStoreURL: nil, recoverableFiles: []) }
         catch {
-            do { return .init(container: try recovery(), state: .recovered, recoveryNotice: "Your watch library is being recovered.", quarantinedStoreURL: nil, recoverableFiles: []) }
-            catch { return .init(container: nil, state: .degraded, recoveryNotice: "Your watch library is unavailable. Try reopening Platterhead.", quarantinedStoreURL: nil, recoverableFiles: []) }
+            do { return .init(container: try recovery(), state: .recovered, recoveryNotice: String(localized: "Your watch library is being recovered."), quarantinedStoreURL: nil, recoverableFiles: []) }
+            catch { return .init(container: nil, state: .degraded, recoveryNotice: String(localized: "Your watch library is unavailable. Try reopening Platterhead."), quarantinedStoreURL: nil, recoverableFiles: []) }
         }
     }
 

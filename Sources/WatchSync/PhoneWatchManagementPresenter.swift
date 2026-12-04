@@ -342,7 +342,7 @@ public enum PhoneWatchManagementPresenter {
         snapshot.syncHistory = syncHistory
         let selected = installed.union(roots.flatMap(\.desiredTrackIDs))
         snapshot.watchTracks = selected.map { id in
-            WatchTrackRow(id: id, title: titles[id] ?? "Track", isInstalled: installed.contains(id),
+            WatchTrackRow(id: id, title: titles[id] ?? String(localized: "Track"), isInstalled: installed.contains(id),
                 activity: installed.contains(id) ? nil : activity.first { $0.trackID == id },
                 artworkRow: trackRows[id])
         }.sorted { $0.title == $1.title ? $0.id < $1.id : $0.title.localizedStandardCompare($1.title) == .orderedAscending }

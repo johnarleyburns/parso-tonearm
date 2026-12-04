@@ -15,7 +15,7 @@ public enum QueueAccessibility {
 
     public static func rowValue(isCurrent: Bool, isUpNext: Bool = false, duration: Double? = nil) -> String {
         var parts: [String] = []
-        if isCurrent { parts.append("Now playing") } else if isUpNext { parts.append("Up next") }
+        if isCurrent { parts.append(String(localized: "Now playing")) } else if isUpNext { parts.append(String(localized: "Up next")) }
         if let duration, duration > 0 { parts.append(spokenDuration(duration)) }
         return parts.joined(separator: ", ")
     }
@@ -29,17 +29,17 @@ public enum QueueAccessibility {
     }
 
     public static func rowHint(isCurrent: Bool) -> String {
-        isCurrent ? "Currently playing" : "Plays this track now"
+        isCurrent ? String(localized: "Currently playing") : String(localized: "Plays this track now")
     }
 
     public static func reorderLabel(isReordering: Bool) -> String {
-        isReordering ? "Done Reordering" : "Reorder Up Next"
+        isReordering ? String(localized: "Done Reordering") : String(localized: "Reorder Up Next")
     }
 
     public static func keepPlayingValue(isOn: Bool) -> String {
-        isOn ? "on" : "off"
+        isOn ? String(localized: "on") : String(localized: "off")
     }
 
-    public static let keepPlayingHint = "Toggles adding similar tracks when the queue ends"
-    public static let removeActionName = "Remove from queue"
+    public static let keepPlayingHint = String(localized: "Toggles adding similar tracks when the queue ends")
+    public static let removeActionName = String(localized: "Remove from queue")
 }

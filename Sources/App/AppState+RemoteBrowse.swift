@@ -38,7 +38,7 @@ extension AppState {
             addedAt: Date(),
             lastResolvedAt: Date(),
             followUpdates: false,
-            licenseText: "Creative Commons — attribution kept",
+            licenseText: String(localized: "Creative Commons — attribution kept"),
             memberCapHit: false
         )
         source = try await store.insertSource(source)
@@ -82,7 +82,7 @@ extension AppState {
         case .plex:
             return String(localized: "Token saved")
         case .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk:
-            return "OAuth token saved"
+            return String(localized: "OAuth token saved")
         case .smb:
             return String(localized: "Bookmark saved")
         case .iaItem, .iaList, .iaCollection, .iaFavorites:

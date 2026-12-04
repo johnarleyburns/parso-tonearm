@@ -398,8 +398,8 @@ private struct LibraryAlbumActionsMenu: View {
             Image(systemName: "ellipsis")
                 .font(Typography.body)
                 .foregroundStyle(Palette.accent)
-                .frame(width: 33, height: 33)
-                .glassSurface(cornerRadius: 16.5)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .accessibilityLabel("Album actions")
     }

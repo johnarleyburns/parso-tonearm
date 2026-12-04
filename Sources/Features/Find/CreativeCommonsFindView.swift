@@ -5,11 +5,12 @@ import TonearmCore
 import UIKit
 #endif
 
-/// Find's inline Creative Commons scope. It searches Jamendo's catalogue when
-/// the text-search endpoint is healthy, and falls back to the current chart
-/// plus newest releases when Jamendo's search/tag filters return their known
-/// zero-row success envelopes. An optional genre/subgenre narrows the local
-/// matcher without leaving Find.
+/// Find's inline Creative Commons scope. A selected genre or subgenre is
+/// fetched through Jamendo's own `tags` filter — the same endpoint the genre
+/// library browser uses — so subgenres return their real catalogue instead of
+/// being filtered out of a narrow chart page. Text search uses the search
+/// endpoint when it is healthy and falls back to current charts plus newest
+/// releases when it returns its known zero-row success envelope.
 struct CreativeCommonsFindView: View {
     let query: String
     @EnvironmentObject private var player: AudioPlayer
@@ -22,8 +23,6 @@ struct CreativeCommonsFindView: View {
     private enum LoadState: Equatable {
         case idle, loading, loaded, empty, failed(String)
     }
-
-    private let api = JamendoAPI(clientID: JamendoAppConfig.clientID)
 
     private var reloadKey: String {
         "\(query)|\(genre?.path ?? "all")"
@@ -154,48 +153,42 @@ struct CreativeCommonsFindView: View {
     }
 
     private func reload() async {
-        guard !api.clientID.isEmpty else {
+        // The Jamendo key lives in the Keychain. Resolve it off-main so
+        // opening or re-rendering this scope never does synchronous Keychain
+        // work on the main actor.
+        let clientID = await Self.resolvedClientID()
+        guard !clientID.isEmpty else {
             state = .failed(String(localized: "Jamendo isn't configured in this build yet."))
             return
         }
         state = .loading
         usedChartFallback = false
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let api = JamendoAPI(clientID: clientID, baseURL: JamendoAppConfig.baseURL)
         var tracks: [JamendoTrack] = []
 
-        if !trimmed.isEmpty {
-            var searchResults: [JamendoTrack] = []
-            if let page = try? await api.search(query: trimmed, offset: 0, limit: 40),
-               !page.tracks.isEmpty {
-                searchResults = page.tracks
-            }
-            if !searchResults.isEmpty {
-                if let genre {
-                    let artistTags = (try? await api.artistGenres(
-                        ids: searchResults.compactMap(\.artistID))) ?? [:]
-                    tracks = CreativeCommonsFindPolicy.matching(
-                        searchResults, query: "", genre: genre,
-                        artistGenres: artistTags, limit: 40)
+        do {
+            if let genre {
+                tracks = try await genreTracks(query: trimmed, genre: genre, api: api)
+            } else if !trimmed.isEmpty {
+                if let page = try? await api.search(query: trimmed, offset: 0, limit: 40),
+                   !page.tracks.isEmpty {
+                    tracks = page.tracks
                 } else {
-                    tracks = searchResults
+                    // Jamendo's current search endpoint returns empty success
+                    // envelopes for real keys. Search the chart and newest
+                    // pages locally instead, and say so in the caption above.
+                    usedChartFallback = true
+                    tracks = await fallbackMatches(query: trimmed, api: api)
                 }
             } else {
-                // Jamendo's current search endpoint returns empty success
-                // envelopes for real keys. Search the chart and newest pages
-                // locally instead, and say so in the caption above.
-                usedChartFallback = true
-                tracks = await fallbackMatches(query: trimmed)
-            }
-        } else if let genre {
-            tracks = await matchesInGenre(query: "", genre: genre)
-        } else {
-            do {
                 tracks = try await api.chartTracks(limit: 40)
-            } catch {
-                state = .failed((error as? LocalizedError)?.errorDescription
-                    ?? String(localized: "Couldn't load Creative Commons tracks."))
-                return
             }
+        } catch {
+            guard !Task.isCancelled else { return }
+            state = .failed((error as? LocalizedError)?.errorDescription
+                ?? String(localized: "Couldn't load Creative Commons tracks."))
+            return
         }
 
         guard !Task.isCancelled else { return }
@@ -203,47 +196,36 @@ struct CreativeCommonsFindView: View {
         state = nodes.isEmpty ? .empty : .loaded
     }
 
-    private func fallbackMatches(query: String) async -> [JamendoTrack] {
-        if let genre {
-            return await matchesInGenre(query: query, genre: genre)
+    /// A selected genre is fetched with Jamendo's own `tags` filter — the
+    /// same endpoint the library browser uses. The tag is the selected
+    /// node's leaf (`electronic/progressivehouse` → `progressivehouse`), so
+    /// subgenres return their real catalogue instead of being filtered out
+    /// of a much narrower chart page.
+    private func genreTracks(
+        query: String, genre: JamendoGenreNode, api: JamendoAPI
+    ) async throws -> [JamendoTrack] {
+        if !query.isEmpty {
+            // Prefer the text endpoint when it is healthy; its rows carry
+            // per-track genres, so a subgenre can be matched exactly. If it
+            // answers its known empty envelope, the tag page below is the
+            // real catalogue for the selected genre.
+            if let page = try? await api.search(query: query, offset: 0, limit: 200),
+               !page.tracks.isEmpty {
+                let matches = CreativeCommonsFindPolicy.matching(
+                    page.tracks, query: "", genre: genre, limit: 40)
+                if !matches.isEmpty { return matches }
+            }
         }
+        let page = try await api.tracks(tag: genre.tag, offset: 0, limit: 200)
+        return CreativeCommonsFindPolicy.matching(
+            page.tracks, query: query, genre: nil, limit: 40)
+    }
+
+    private func fallbackMatches(query: String, api: JamendoAPI) async -> [JamendoTrack] {
         let chart = (try? await api.chartTracks(limit: 200)) ?? []
         let recent = (try? await api.recentTracks(limit: 200)) ?? []
         return CreativeCommonsFindPolicy.matching(
             deduped(chart + recent), query: query, genre: nil, limit: 40)
-    }
-
-    /// A chart request scoped by a supported top-level tag is already
-    /// genre-correct at the API, so those rows only need the text matcher.
-    /// Newest releases are not scoped, and subgenres (or roots Jamendo's
-    /// chart has no tag for) need the local tag matcher on both pages.
-    private func matchesInGenre(
-        query: String, genre: JamendoGenreNode
-    ) async -> [JamendoTrack] {
-        let rootTag = CreativeCommonsFindPolicy.chartTag(for: genre)
-        let chart = (try? await api.chartTracks(limit: 200, tag: rootTag)) ?? []
-        let recent = (try? await api.recentTracks(limit: 200)) ?? []
-
-        let chartIsScopedByAPI = rootTag != nil && !genre.path.contains("/")
-        if chartIsScopedByAPI {
-            let chartMatches = CreativeCommonsFindPolicy.matching(
-                chart, query: query, genre: nil, limit: 40)
-            guard chartMatches.count < 40 else { return chartMatches }
-            let combinedRecent = deduped(recent)
-            let artistTags = (try? await api.artistGenres(
-                ids: combinedRecent.compactMap(\.artistID))) ?? [:]
-            let recentMatches = CreativeCommonsFindPolicy.matching(
-                combinedRecent, query: query, genre: genre,
-                artistGenres: artistTags, limit: 40)
-            return Array(deduped(chartMatches + recentMatches).prefix(40))
-        }
-
-        let combined = deduped(chart + recent)
-        let artistTags = (try? await api.artistGenres(
-            ids: combined.compactMap(\.artistID))) ?? [:]
-        return CreativeCommonsFindPolicy.matching(
-            combined, query: query, genre: genre,
-            artistGenres: artistTags, limit: 40)
     }
 
     private func deduped(_ tracks: [JamendoTrack]) -> [JamendoTrack] {
@@ -251,9 +233,16 @@ struct CreativeCommonsFindView: View {
         return tracks.filter { seen.insert($0.id).inserted }
     }
 
+    private static func resolvedClientID() async -> String {
+        await Task.detached(priority: .userInitiated) {
+            JamendoAppConfig.clientID
+        }.value
+    }
+
     private func play(at index: Int) async {
         guard nodes.indices.contains(index) else { return }
-        let provider = JamendoGenreProvider(clientID: JamendoAppConfig.clientID)
+        // `resolve` is pure URL work; the provider never needs the key here.
+        let provider = JamendoGenreProvider(clientID: "")
         var rows: [TrackRow] = []
         rows.reserveCapacity(nodes.count)
         for (offset, node) in nodes.enumerated() {
@@ -383,15 +372,13 @@ private struct CreativeCommonsGenrePicker: View {
             .accessibilityIdentifier("find.creativeCommons.genre.\(node.path)")
 
             if !node.children.isEmpty {
+                // `NavigationLink` in a List already draws the disclosure
+                // chevron; a manual chevron here produced the double "> >"
+                // seen in the Creative Commons genre sheet.
                 NavigationLink(value: node) {
-                    HStack {
-                        Text("Subgenres")
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(Typography.caption)
-                    }
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.accent)
+                    Text("Subgenres")
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.accent)
                 }
                 .accessibilityIdentifier("find.creativeCommons.genre.\(node.path).subgenres")
             }

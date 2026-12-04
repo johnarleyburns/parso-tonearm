@@ -80,6 +80,14 @@ import Testing
         #expect(browser.contains("api.chartTracks("))
         #expect(browser.contains("api.recentTracks("))
         #expect(browser.contains("CreativeCommonsFindPolicy.matching"))
+        #expect(browser.contains("api.tracks(tag: genre.tag"),
+                "a selected genre/subgenre must use Jamendo's tag endpoint directly")
+        #expect(browser.contains("resolvedClientID"),
+                "the Keychain-backed Jamendo key must resolve off the main actor")
+        #expect(!browser.contains("private let api = JamendoAPI"),
+                "a View initializer must not read the Keychain while the sheet renders")
+        #expect(!browser.contains("Image(systemName: \"chevron.right\")"),
+                "NavigationLink already draws its chevron; a manual one doubles it")
         #expect(browser.contains("find.creativeCommons.genre"))
         #expect(browser.contains("Button {\n                select(node)"),
                 "tapping a genre row must select/dismiss immediately, not navigate")

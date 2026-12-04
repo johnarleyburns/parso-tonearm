@@ -567,7 +567,7 @@ public actor PhoneWatchDownloadManager {
                                message: WatchProtocolErrorCode.sourceUnavailable.safeDisplayMessage)
             case .preparationFailed:
                 try await fail(&job, class: .sourceUnavailable, code: .transferFailed,
-                               message: "iPhone could not convert the local audio to watch AAC. No audio file was submitted.")
+                               message: String(localized: "iPhone could not convert the local audio to watch AAC. No audio file was submitted."))
             case .needsAuth:
                 try await fail(&job, class: .needsAuth, code: .authenticationRequired,
                                message: WatchProtocolErrorCode.authenticationRequired.safeDisplayMessage)

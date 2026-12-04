@@ -430,6 +430,17 @@
     },
     "Tomorrow Never Knows" : {
       "shouldTranslate" : false
+    },
+    "What Platterhead is playing on your watch." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What Platterhead is playing on your watch." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Was Platterhead auf deiner Watch abspielt." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Lo que Platterhead reproduce en tu reloj." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ce que Platterhead lit sur votre montre." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "PlatterheadがWatchで再生している内容。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O que o Platterhead está reproduzindo no seu relógio." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead 正在你的手表上播放的内容。" } }
+      }
     }
   },
   "version" : "1.0"

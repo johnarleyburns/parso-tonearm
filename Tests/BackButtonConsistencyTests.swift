@@ -3,8 +3,9 @@ import Testing
 
 /// Owner report: Now Playing, Settings, Settings submenus, and Sound Index
 /// showed two back chevrons, with different sizes/colors. There is now one
-/// shared glass-chevron control; screens that own a NavigationStack hide the
-/// system button and install it explicitly.
+/// shared borderless chevron control; screens that own a NavigationStack hide the
+/// system button and install it explicitly. HIG "Toolbars" asks for borderless
+/// standalone symbols; only groups get a container.
 @Suite struct BackButtonConsistencyTests {
     private func source(_ path: String) throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -15,8 +16,11 @@ import Testing
         let components = try source("Sources/Features/Components.swift")
         #expect(components.contains("struct BackChevronButton"))
         #expect(components.contains("foregroundStyle(Palette.accent)"))
-        #expect(components.contains("frame(width: 33, height: 33)"))
-        #expect(components.contains("glassSurface(cornerRadius: 16.5)"))
+        #expect(components.contains("frame(width: 44, height: 44)"))
+        #expect(!components.contains("glassSurface(cornerRadius: 16.5)"),
+                "a lone chevron must not get its own circle (HIG toolbar guidance)")
+        #expect(components.contains("struct HeaderIconGroup"),
+                "only multi-icon groups share a container")
     }
 
     @Test func testNowPlayingHasExactlyOneBackButton() throws {

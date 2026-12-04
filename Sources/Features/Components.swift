@@ -15,12 +15,28 @@ struct BackChevronButton: View {
             Image(systemName: "chevron.left")
                 .font(Typography.body)
                 .foregroundStyle(Palette.accent)
-                .frame(width: 33, height: 33)
-                .glassSurface(cornerRadius: 16.5)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Back")
         .accessibilityIdentifier(identifier)
+    }
+}
+
+/// A single, borderless header action. HIG "Toolbars" asks for symbols
+/// without borders; the bar already provides the visible container. Borders
+/// are only for grouped controls, never a lone icon.
+struct HeaderIconGroup<Content: View>: View {
+    private let content: () -> Content
+
+    init(@ViewBuilder content: @escaping () -> Content) {
+        self.content = content
+    }
+
+    var body: some View {
+        HStack(spacing: 0) { content() }
+            .glassSurface(cornerRadius: 22)
     }
 }
 
@@ -94,8 +110,8 @@ struct ScreenHeader: View {
                     Image(systemName: actionIcon)
                         .font(Typography.body)
                         .foregroundStyle(Palette.accent)
-                        .frame(width: 33, height: 33)
-                        .glassSurface(cornerRadius: 16.5)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityLabel(actionAccessibilityLabel)
                 .accessibilityIdentifier(addAccessibilityIdentifier ?? "")
@@ -484,11 +500,12 @@ struct TrackContextMenu: ViewModifier {
 enum WatchTransferConfirmation: String, Identifiable {
     case download, remove
     var id: String { rawValue }
-    var title: String { self == .download ? "Download to Apple Watch" : "Remove from Apple Watch" }
-    var confirmTitle: String { self == .download ? "Yes, Download" : "Yes, Remove" }
+    var title: String { self == .download ? String(localized: "Download to Apple Watch") : String(localized: "Remove from Apple Watch") }
+    var confirmTitle: String { self == .download ? String(localized: "Yes, Download") : String(localized: "Yes, Remove") }
     var message: String {
-        self == .download ? "Download this track to the Apple Watch for offline playback?" :
-            "Remove this track from the Apple Watch?"
+        self == .download
+            ? String(localized: "Download this track to the Apple Watch for offline playback?")
+            : String(localized: "Remove this track from the Apple Watch?")
     }
 }
 
