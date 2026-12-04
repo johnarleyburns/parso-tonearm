@@ -553,6 +553,12 @@ struct PasteCapableTextField: UIViewRepresentable {
         if textField.text != text {
             textField.text = text
         }
+        // Toggling the reveal eye changes `isSecure`; the UIView must be
+        // updated or UIKit keeps masking the text.
+        if textField.isSecureTextEntry != isSecure {
+            textField.isSecureTextEntry = isSecure
+            textField.textContentType = isSecure ? .password : nil
+        }
         textField.pasteCoordinator = context.coordinator
         textField.accessibilityIdentifier = accessibilityIdentifier
         textField.attributedPlaceholder = NSAttributedString(
