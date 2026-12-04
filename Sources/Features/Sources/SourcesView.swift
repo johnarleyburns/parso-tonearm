@@ -345,8 +345,14 @@ struct SourceRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            SourceArtworkView(source: source, cornerRadius: 9)
-                .frame(width: 42, height: 42)
+            if let connector = RemoteConnectorCatalog.connector(for: source.kind),
+               source.kind == .plex || source.kind == .emby || source.kind == .webDAV {
+                RemoteProviderIconView(connector: connector, cornerRadius: 9)
+                    .frame(width: 42, height: 42)
+            } else {
+                SourceArtworkView(source: source, cornerRadius: 9)
+                    .frame(width: 42, height: 42)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(source.title).font(Typography.callout).lineLimit(1)
                 Text(subtitle).font(Typography.caption).foregroundStyle(Palette.inkTertiary).lineLimit(1)

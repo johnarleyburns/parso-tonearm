@@ -203,6 +203,56 @@ struct SourceArtworkView: View {
     }
 }
 
+/// Official provider artwork for a connected remote library. Loads the
+/// provider's website/app icon, with a branded SF Symbol fallback when the
+/// network image is unavailable (notably WebDAV, which has no single product
+/// website).
+struct RemoteProviderIconView: View {
+    let connector: RemoteConnector
+    var cornerRadius: CGFloat = 9
+
+    var body: some View {
+        ZStack {
+            if let raw = connector.artworkURL, let url = URL(string: raw) {
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .scaledToFit()
+                            .padding(8)
+                    case .failure:
+                        fallback
+                    case .empty:
+                        fallback
+                    @unknown default:
+                        fallback
+                    }
+                }
+            } else {
+                fallback
+            }
+        }
+        .background(Palette.surface)
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+        .overlay(RoundedRectangle(cornerRadius: cornerRadius)
+            .strokeBorder(Palette.hairline))
+        .accessibilityHidden(true)
+    }
+
+    private var fallback: some View {
+        ZStack {
+            LinearGradient(
+                colors: [Palette.accent.opacity(0.32), Palette.accent.opacity(0.12)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing)
+            Image(systemName: connector.icon)
+                .font(Typography.headline)
+                .foregroundStyle(Palette.accent)
+        }
+    }
+}
+
 struct TrackRowView: View {
     let row: TrackRow
     var showCacheGlyph = true
