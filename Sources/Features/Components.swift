@@ -247,7 +247,7 @@ struct RemoteProviderIconView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing)
             Image(systemName: connector.icon)
-                .font(.system(size: 19, weight: .semibold))
+                .font(Typography.headline)
                 .foregroundStyle(Palette.accent)
         }
     }
