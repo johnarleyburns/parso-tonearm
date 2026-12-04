@@ -255,6 +255,9 @@ struct SourceDetailView: View {
                 if isRemoteLibrary,
                    let firstArtwork = remoteNodes.lazy.compactMap({ $0.metadata?.artwork }).first {
                     RemoteArtworkImageView(artwork: firstArtwork, seed: source.title, cornerRadius: 18)
+                } else if let connector = RemoteConnectorCatalog.connector(for: source.kind),
+                          source.kind == .plex || source.kind == .emby || source.kind == .webDAV {
+                    RemoteProviderIconView(connector: connector, cornerRadius: 18)
                 } else {
                     SourceArtworkView(source: source, cornerRadius: 18)
                 }

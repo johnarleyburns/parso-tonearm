@@ -49,6 +49,9 @@ public struct RemoteConnector: Identifiable, Equatable, Codable, Sendable {
     public var tier: RemoteConnectorTier
     public var authKind: RemoteConnectorAuthKind
     public var icon: String
+    /// Optional official website/app icon used for the provider's library
+    /// rows and detail hero. Nil means use the branded SF Symbol fallback.
+    public var artworkURL: String? = nil
     public var guide: RemoteConnectorGuide
 
     public init(sourceKinds: [SourceKind],
@@ -59,6 +62,7 @@ public struct RemoteConnector: Identifiable, Equatable, Codable, Sendable {
                 tier: RemoteConnectorTier,
                 authKind: RemoteConnectorAuthKind,
                 icon: String,
+                artworkURL: String? = nil,
                 guide: RemoteConnectorGuide) {
         self.sourceKinds = sourceKinds
         self.connectorID = connectorID
@@ -68,6 +72,7 @@ public struct RemoteConnector: Identifiable, Equatable, Codable, Sendable {
         self.tier = tier
         self.authKind = authKind
         self.icon = icon
+        self.artworkURL = artworkURL
         self.guide = guide
     }
 
@@ -159,6 +164,7 @@ public enum RemoteConnectorCatalog {
             tier: .guided,
             authKind: .usernamePassword,
             icon: "server.rack",
+            artworkURL: "https://emby.media/android-chrome-192x192.png",
             guide: guide(
                 String(localized: "Connect Emby", bundle: .module),
                 prerequisites: String(localized: "An Emby server URL and account with access to the music library.", bundle: .module),
@@ -175,6 +181,7 @@ public enum RemoteConnectorCatalog {
             tier: .advanced,
             authKind: .token,
             icon: "server.rack",
+            artworkURL: "https://www.plex.tv/icons/icon-192x192.png",
             guide: guide(
                 String(localized: "Connect Plex", bundle: .module),
                 prerequisites: String(localized: "A reachable Plex server URL and a Plex token for the account that can access the music library.", bundle: .module),
