@@ -95,10 +95,7 @@ struct IndexStatusView: View {
             .compactNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
+                    BackChevronButton { dismiss() }
                 }
             }
             .task {
@@ -432,10 +429,7 @@ private struct IndexTrackListSheet: View {
             .compactNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
+                    BackChevronButton { dismiss() }
                 }
             }
         }
@@ -487,10 +481,7 @@ private struct DiagnosticsShareSheet: View {
                     ShareLink(item: text)
                 }
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
+                    BackChevronButton { dismiss() }
                 }
             }
         }

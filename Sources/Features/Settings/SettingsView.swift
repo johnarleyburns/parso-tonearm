@@ -82,24 +82,17 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
-                    .accessibilityIdentifier("settings.back")
+                    BackChevronButton(identifier: "settings.back") { dismiss() }
                 }
             }
         }
         .task { await refresh() }
         .sheet(item: $activeSheet) { sheet in
-            Group {
-                switch sheet {
-                case .eq: EQView()
-                case .jamendoKey: JamendoCredentialView()
-                case .cacheManagement: cacheManagementSheet
-                }
+            switch sheet {
+            case .eq: EQView()
+            case .jamendoKey: JamendoCredentialView()
+            case .cacheManagement: cacheManagementSheet
             }
-            .sheetDismissChrome()
         }
         .confirmationDialog("Clear \(TimeFmt.megabytes(cacheUsed)) of cached audio?",
                             isPresented: $showClearConfirm, titleVisibility: .visible) {
@@ -226,16 +219,7 @@ struct PrivacyView: View {
         .background(Palette.libraryBackground.ignoresSafeArea())
         .navigationTitle("Privacy Policy")
         .compactNavigationTitle()
-        .toolbar {
-            if ownsNavigationStack {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
-                }
-            }
-        }
+        .backChevronToolbar()
     }
 
     private func privacyPoint(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
@@ -291,16 +275,7 @@ struct ThirdPartyNoticesView: View {
         .background(Palette.libraryBackground.ignoresSafeArea())
         .navigationTitle("Terms & Notices")
         .compactNavigationTitle()
-        .toolbar {
-            if ownsNavigationStack {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
-                }
-            }
-        }
+        .backChevronToolbar()
     }
 
     private func privacyPoint(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {

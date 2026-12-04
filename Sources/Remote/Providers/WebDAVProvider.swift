@@ -63,7 +63,7 @@ public struct WebDAVProvider: RemoteLibraryProvider {
     }
 
     public func browse(path rawPath: String) async throws -> [RemoteNode] {
-        _ = try RemotePathPolicy.normalize(rawPath)
+        let normalized = try RemotePathPolicy.normalize(rawPath)
         let url = url(for: rawPath)
         var request = URLRequest(url: url)
         request.httpMethod = "PROPFIND"
@@ -88,11 +88,18 @@ public struct WebDAVProvider: RemoteLibraryProvider {
             throw URLError(.badServerResponse)
         }
         let listing = try WebDAVParser.parse(data, basePath: url.path)
+        // WebDAVParser returns paths relative to the folder being browsed.
+        // RemoteNode.path is always relative to the provider root, because
+        // resolve() later builds the stream URL from the root. Returning just
+        // the nested filename made every track under an album 404
+        // (`/01 - Track.mp3` instead of `/Album/01 - Track.mp3`).
+        let prefix = normalized.rawValue
         return listing.playableEntries.map { entry in
-            RemoteNode(
+            let rootedPath = prefix.isEmpty ? entry.relativePath : "\(prefix)/\(entry.relativePath)"
+            return RemoteNode(
                 id: entry.href,
                 title: entry.name,
-                path: entry.relativePath,
+                path: rootedPath,
                 kind: entry.kind == .directory ? .directory : .audio,
                 sizeBytes: entry.contentLength
             )

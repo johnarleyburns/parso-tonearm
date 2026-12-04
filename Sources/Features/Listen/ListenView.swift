@@ -86,7 +86,7 @@ struct ListenView: View {
         #endif
         .trackDetailSheet(for: $selectedTrackForDetail)
         .sheet(isPresented: $showSettings) {
-            SettingsView().sheetDismissChrome()
+            SettingsView()
         }
         .sheet(isPresented: $showListeningStats) {
             ListeningStatsDetailView(stats: appState.listeningStats).sheetDismissChrome()

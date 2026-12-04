@@ -534,14 +534,7 @@ private struct LibraryGroupDetailView: View {
 
     private var navRow: some View {
         HStack {
-            Button { dismiss() } label: {
-                Image(systemName: "chevron.left")
-                    .font(Typography.body)
-                    .foregroundStyle(Palette.accent)
-                    .frame(width: 33, height: 33)
-                    .glassSurface(cornerRadius: 16.5)
-            }
-            .accessibilityLabel("Back")
+            BackChevronButton { dismiss() }
             Spacer()
             if let albumId {
                 LibraryAlbumActionsMenu(

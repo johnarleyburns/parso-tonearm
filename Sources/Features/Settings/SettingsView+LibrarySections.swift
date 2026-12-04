@@ -36,6 +36,7 @@ extension SettingsView {
         .background(Palette.libraryBackground.ignoresSafeArea())
         .navigationTitle("Playback")
         .compactNavigationTitle()
+        .backChevronToolbar()
     }
 
     var behaviorCard: some View {
@@ -108,7 +109,7 @@ extension SettingsView {
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.watch")
         .sheet(isPresented: $showWatchSettings) {
-            WatchSettingsView().sheetDismissChrome()
+            WatchSettingsView()
         }
     }
 

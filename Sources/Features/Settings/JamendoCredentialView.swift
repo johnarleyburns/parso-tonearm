@@ -78,10 +78,7 @@ struct JamendoCredentialView: View {
             .navigationTitle("Jamendo Key")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
+                    BackChevronButton { dismiss() }
                 }
             }
             .onAppear(perform: load)

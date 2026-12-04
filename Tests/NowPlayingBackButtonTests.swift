@@ -12,9 +12,9 @@ import Testing
             contentsOf: root.appendingPathComponent("Sources/Features/NowPlaying/NowPlayingView.swift"),
             encoding: .utf8)
         #expect(source.contains("ToolbarItem(placement: .topBarLeading)"))
-        #expect(source.contains("accessibilityIdentifier(\"np.back\")"))
-        #expect(source.contains("Image(systemName: \"chevron.left\")"))
-        #expect(!source.contains(".navigationBarBackButtonHidden(true)"))
+        #expect(source.contains("BackChevronButton(identifier: \"np.back\")"))
+        // Exactly one back affordance: the system button stays hidden.
+        #expect(source.contains(".navigationBarBackButtonHidden(true)"))
         // The old overflow-menu Back item must not remain as a duplicate.
         #expect(!source.contains("Label(\"Back\", systemImage: \"chevron.down\")"))
     }

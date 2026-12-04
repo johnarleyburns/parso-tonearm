@@ -32,10 +32,7 @@ extension SettingsView {
             .compactNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { activeSheet = nil } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
+                    BackChevronButton { activeSheet = nil }
                 }
             }
         }

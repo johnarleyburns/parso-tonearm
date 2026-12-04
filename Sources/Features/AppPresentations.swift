@@ -21,7 +21,7 @@ struct AppPresentations: ViewModifier {
                 CreatePlaylistSheet().sheetDismissChrome()
             }
             .sheet(isPresented: $appState.showWatchSettings) {
-                WatchSettingsView().sheetDismissChrome()
+                WatchSettingsView()
             }
             .sheet(isPresented: $appState.showAddSource) {
                 AddSourceSheet().sheetDismissChrome()

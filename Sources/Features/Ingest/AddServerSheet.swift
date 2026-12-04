@@ -30,6 +30,8 @@ struct AddServerSheet: View {
     @State private var username = ""
     @State private var password = ""
     @State private var token = ""
+    @State private var revealPassword = false
+    @State private var revealToken = false
     @State private var error: String?
     @State private var isConnecting = false
     @State private var showGuide = false
@@ -102,6 +104,8 @@ struct AddServerSheet: View {
         .interactiveDismissDisabled(isConnecting)
         .onChange(of: selectedConnectorID) { _, newValue in
             error = nil
+            revealPassword = false
+            revealToken = false
             // Picking the genre connector is choosing the genre picker — open it
             // directly so one tap on the pill leads straight to the genres
             // (§41.1a): no intermediate "Choose Genres" button to miss.
@@ -243,12 +247,13 @@ struct AddServerSheet: View {
                           prompt: isIAConnector ? String(localized: "archive.org username") : String(localized: "user"),
                           text: $username,
                           keyboardType: .default)
-                secureField(label: "PASSWORD", identifier: "PASSWORD", prompt: String(localized: "password"), text: $password)
+                secureField(label: "PASSWORD", identifier: "PASSWORD", prompt: String(localized: "password"),
+                            text: $password, reveal: $revealPassword)
             }
             if needsToken {
                 secureField(label: "PLEX TOKEN", identifier: "PLEX TOKEN",
                             prompt: String(localized: "token"),
-                            text: $token)
+                            text: $token, reveal: $revealToken)
             }
             if authKind == .oauth {
                 HStack(spacing: 10) {
@@ -291,18 +296,34 @@ struct AddServerSheet: View {
         .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
     }
 
-    private func secureField(label: LocalizedStringKey, identifier: String, prompt: String, text: Binding<String>) -> some View {
+    private func secureField(label: LocalizedStringKey, identifier: String, prompt: String,
+                             text: Binding<String>, reveal: Binding<Bool>) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label).font(Typography.caption).kerning(1)
                 .foregroundStyle(Palette.inkTertiary)
-            PasteCapableTextField(
-                text: text,
-                prompt: prompt,
-                isSecure: true,
-                keyboardType: .default,
-                accessibilityIdentifier: "Add Remote Library \(identifier)"
-            )
-                .frame(height: 28)
+            HStack(spacing: 8) {
+                PasteCapableTextField(
+                    text: text,
+                    prompt: prompt,
+                    isSecure: !reveal.wrappedValue,
+                    keyboardType: .default,
+                    accessibilityIdentifier: "Add Remote Library \(identifier)"
+                )
+                    .frame(height: 28)
+
+                Button {
+                    reveal.wrappedValue.toggle()
+                } label: {
+                    Image(systemName: reveal.wrappedValue ? "eye.slash" : "eye")
+                        .font(Typography.body)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .frame(width: 32, height: 32)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(reveal.wrappedValue ? "Hide \(identifier)" : "Show \(identifier)")
+                .accessibilityIdentifier("Add Remote Library \(identifier) Reveal")
+            }
         }
         .padding(.horizontal, 14).padding(.vertical, 11)
         .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
