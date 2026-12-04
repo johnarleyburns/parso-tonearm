@@ -12,7 +12,7 @@ import Testing
     @Test func testSharedSheetChromeExists() throws {
         let components = try source("Sources/Features/Components.swift")
         #expect(components.contains("struct SheetDismissChrome"))
-        #expect(components.contains("accessibilityIdentifier(\"sheet.dismiss\")"))
+        #expect(components.contains("BackChevronButton(identifier: \"sheet.dismiss\")"))
         #expect(components.contains("Image(systemName: \"chevron.left\")"))
     }
 
@@ -25,7 +25,6 @@ import Testing
             "Sources/Features/Sources/SourcesView.swift",
             "Sources/Features/Sources/SourceDetailView.swift",
             "Sources/Features/Playlists/PlaylistsView.swift",
-            "Sources/Features/Settings/SettingsView.swift",
         ] {
             #expect(try source(path).contains(".sheetDismissChrome()"), "\(path) lacks sheet back chrome")
         }

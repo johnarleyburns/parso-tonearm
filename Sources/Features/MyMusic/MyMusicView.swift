@@ -236,7 +236,7 @@ struct MyMusicView: View {
         }
         .onDisappear { indexStatusModel.stopPolling() }
         .sheet(isPresented: $showIndexStatus) {
-            IndexStatusView(model: indexStatusModel).sheetDismissChrome()
+            IndexStatusView(model: indexStatusModel)
         }
         #if os(iOS)
         .sheet(isPresented: $showWatchMusicPicker) {

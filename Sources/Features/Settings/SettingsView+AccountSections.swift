@@ -41,6 +41,7 @@ extension SettingsView {
         .background(Palette.libraryBackground.ignoresSafeArea())
         .navigationTitle("About")
         .compactNavigationTitle()
+        .backChevronToolbar()
     }
 
     var keepPlayingCard: some View {

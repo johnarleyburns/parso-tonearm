@@ -82,21 +82,15 @@ struct NowPlayingView: View {
             }
         }
         .presentationDragIndicator(.hidden)
+        .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .tabBar)
         .toolbar {
             // Owner report: Back belongs where every other dismissable screen
             // puts it — a "<" in the upper-left — not buried in the overflow
-            // menu. The zoom transition's swipe-down gesture still works too.
+            // menu. Hide the system back button so there is exactly one, in
+            // the app's shared glass-chevron style.
             ToolbarItem(placement: .topBarLeading) {
-                Button { dismiss() } label: {
-                    Image(systemName: "chevron.left")
-                        .font(Typography.body)
-                        .foregroundStyle(Palette.ink)
-                        .frame(width: 40, height: 40)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel("Back")
-                .accessibilityIdentifier("np.back")
+                BackChevronButton(identifier: "np.back") { dismiss() }
             }
             ToolbarItem(placement: .topBarTrailing) {
                 NowPlayingActionsMenu(
@@ -139,7 +133,7 @@ struct NowPlayingView: View {
             npArtwork = await ArtworkService.shared.artwork(forTrackRow: row)
             ArtworkInvalidation.shared.invalidate()
         }
-        .sheet(isPresented: $showEQ) { EQView().sheetDismissChrome() }
+        .sheet(isPresented: $showEQ) { EQView() }
         .sheet(isPresented: $showAirPlayPicker) {
             airPlayPickerSheet.sheetDismissChrome()
         }

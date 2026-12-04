@@ -165,7 +165,7 @@ struct SourcesView: View {
                     .sheetDismissChrome()
             }
             .sheet(isPresented: $showJamendoCredential) {
-                JamendoCredentialView().sheetDismissChrome()
+                JamendoCredentialView()
             }
             .hiddenNavigationBar()
             // Real report: "Settings -> Libraries -> '+' does nothing." Root

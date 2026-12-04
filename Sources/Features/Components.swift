@@ -6,23 +6,32 @@ import TonearmCore
 /// relying on the drag gesture alone. Applied at the sheet's presentation
 /// site so each surface gets one consistent control without duplicating it in
 /// every view body.
+struct BackChevronButton: View {
+    var identifier: String = "back"
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "chevron.left")
+                .font(Typography.body)
+                .foregroundStyle(Palette.accent)
+                .frame(width: 33, height: 33)
+                .glassSurface(cornerRadius: 16.5)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Back")
+        .accessibilityIdentifier(identifier)
+    }
+}
+
 struct SheetDismissChrome: ViewModifier {
     @Environment(\.dismiss) private var dismiss
 
     func body(content: Content) -> some View {
         content.overlay(alignment: .topLeading) {
-            Button { dismiss() } label: {
-                Image(systemName: "chevron.left")
-                    .font(Typography.body)
-                    .foregroundStyle(Palette.ink)
-                    .frame(width: 36, height: 36)
-                    .background(.ultraThinMaterial, in: Circle())
-            }
-            .buttonStyle(.plain)
-            .padding(.leading, 12)
-            .padding(.top, 8)
-            .accessibilityLabel("Back")
-            .accessibilityIdentifier("sheet.dismiss")
+            BackChevronButton(identifier: "sheet.dismiss") { dismiss() }
+                .padding(.leading, 12)
+                .padding(.top, 8)
         }
     }
 }
@@ -30,6 +39,29 @@ struct SheetDismissChrome: ViewModifier {
 extension View {
     func sheetDismissChrome() -> some View {
         modifier(SheetDismissChrome())
+    }
+}
+
+/// Hides the system back button and installs the same glass-chevron control
+/// used by the sheet roots. Apply to pushed screens that would otherwise show
+/// a second, differently styled system chevron.
+struct BackChevronToolbar: ViewModifier {
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        content
+            .navigationBarBackButtonHidden(true)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    BackChevronButton { dismiss() }
+                }
+            }
+    }
+}
+
+extension View {
+    func backChevronToolbar() -> some View {
+        modifier(BackChevronToolbar())
     }
 }
 
@@ -49,15 +81,7 @@ struct ScreenHeader: View {
     var body: some View {
         HStack(spacing: 10) {
             if let backAction {
-                Button(action: backAction) {
-                    Image(systemName: "chevron.left")
-                        .font(Typography.body)
-                        .foregroundStyle(Palette.accent)
-                        .frame(width: 33, height: 33)
-                        .glassSurface(cornerRadius: 16.5)
-                }
-                .accessibilityLabel("Back")
-                .accessibilityIdentifier("screen.back")
+                BackChevronButton(identifier: "screen.back") { backAction() }
             }
             Text(title)
                 .font(Typography.title)

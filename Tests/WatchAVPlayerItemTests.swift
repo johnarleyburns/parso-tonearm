@@ -56,7 +56,7 @@ import TonearmWatchProtocol
         let accessory = try String(contentsOf: root.appendingPathComponent("Sources/Features/Chrome/PlayerAccessory.swift"), encoding: .utf8)
         #expect(accessory.contains(".contentShape(Rectangle())"))
         let settings = try String(contentsOf: root.appendingPathComponent("Sources/Features/Settings/SettingsView.swift"), encoding: .utf8)
-        #expect(settings.contains("Image(systemName: \"chevron.left\")"))
+        #expect(settings.contains("BackChevronButton(identifier: \"settings.back\")"))
         #expect(!settings.contains("Button(\"Done\")"),
                 "field testing replaced Done with a back chevron")
         let jamendo = try String(contentsOf: root.appendingPathComponent("Sources/Features/Sources/JamendoBrowseView.swift"), encoding: .utf8)

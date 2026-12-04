@@ -180,13 +180,7 @@ struct PlaylistDetailView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
-                Button { dismiss() } label: {
-                    Image(systemName: "chevron.left")
-                        .font(Typography.body).foregroundStyle(Palette.accent)
-                        .frame(width: 44, height: 44).glassSurface(cornerRadius: 22)
-                }
-                .accessibilityLabel("Back")
-                .accessibilityIdentifier("playlist.back")
+                BackChevronButton(identifier: "playlist.back") { dismiss() }
                 Spacer()
                 Button { playAll() } label: {
                     Image(systemName: "play.fill")

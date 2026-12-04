@@ -355,10 +355,7 @@ private struct CreativeCommonsGenrePicker: View {
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel("Back")
+                    BackChevronButton { dismiss() }
                 }
             }
         }

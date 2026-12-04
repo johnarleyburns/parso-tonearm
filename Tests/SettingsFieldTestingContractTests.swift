@@ -70,8 +70,8 @@ import Testing
         ] {
             let text = try source(path)
             #expect(!text.contains("Button(\"Done\")"), "\(path) must not show Done")
-            #expect(text.contains("Image(systemName: \"chevron.left\")"),
-                    "\(path) must use a back chevron")
+            #expect(text.contains("BackChevronButton"),
+                    "\(path) must use the shared back chevron")
         }
     }
 
