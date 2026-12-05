@@ -181,7 +181,15 @@ import Testing
         let workflow = try source(".github/workflows/app-store-screenshots.yml")
         #expect(workflow.contains("watch-light"))
         #expect(workflow.contains("carplay-dark"))
-        #expect(workflow.contains("modes=[\"iphone-light\",\"iphone-dark\""))
+        #expect(workflow.contains("modes=[\"iphone-pair\",\"ipad-pair\",\"watch-pair\",\"carplay-pair\"]"),
+                "the default all mode captures light and dark pairs in one job per device")
+        #expect(workflow.contains("iphone-pair|ipad-pair|watch-pair|carplay-pair"),
+                "the workflow exposes the pair modes for dispatch")
         #expect(workflow.contains("screenshots-${{ matrix.mode }}"))
+        #expect(script.contains("iphone-pair) pair_modes=(iphone-light iphone-dark)"))
+        #expect(script.contains("ipad-pair) pair_modes=(ipad-light ipad-dark)"))
+        #expect(script.contains("watch-pair) pair_modes=(watch-light watch-dark)"))
+        #expect(script.contains("carplay-pair) pair_modes=(carplay-light carplay-dark)"))
+        #expect(script.contains("all-pairs) pair_modes=(iphone-pair ipad-pair watch-pair carplay-pair)"))
     }
 }

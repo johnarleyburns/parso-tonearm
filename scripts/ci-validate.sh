@@ -30,6 +30,7 @@ bash scripts/tests/test-release-repair-policy.sh
 bash scripts/tests/test-testflight-delivery-body.sh
 bash scripts/tests/test-testflight-reconciler-discovery.sh
 bash scripts/tests/test-production-regression-wiring.sh
+bash scripts/tests/test-app-store-screenshot-modes.sh
 bash scripts/tests/test-ci-build-efficiency.sh
 bash scripts/tests/test-ci-workflow-consolidation.sh
 bash scripts/tests/test-ci-single-export.sh

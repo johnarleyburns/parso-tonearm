@@ -25,8 +25,13 @@
 #
 # Usage:
 #   scripts/generate-app-store-screenshots.sh \
-#       --mode iphone-light|iphone-dark|ipad-light|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark \
-#       [--output DIR]
+#       --mode iphone-light|iphone-dark|ipad-light|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark|iphone-pair|ipad-pair|watch-pair|carplay-pair|all-pairs \
+#       [--output DIR] [--search QUERY]
+#
+# A *-pair mode captures both appearances in one job: the same runner, derived
+# data, and simulator process are reused, matching parso-voxglass. `all-pairs`
+# runs every pair in one process. The CI workflow maps `all` to four pair jobs,
+# one simulator family per runner.
 #
 set -euo pipefail
 
@@ -39,7 +44,7 @@ search_query="a"
 derived_data="${TONEARM_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshot-build}"
 
 usage() {
-  sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'
 }
 
 while [ "$#" -gt 0 ]; do
@@ -52,6 +57,29 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
+# Pair modes run the base captures back to back in this process tree. Each
+# child reuses the same output directory and derived data, so light and dark
+# stay together in one CI job without paying for a second build from scratch.
+run_screenshot_mode() {
+  local next_mode="$1"
+  "$0" --mode "$next_mode" --output "$output_dir" --search "$search_query"
+}
+
+pair_modes=()
+case "$mode" in
+  all-pairs) pair_modes=(iphone-pair ipad-pair watch-pair carplay-pair) ;;
+  iphone-pair) pair_modes=(iphone-light iphone-dark) ;;
+  ipad-pair) pair_modes=(ipad-light ipad-dark) ;;
+  watch-pair) pair_modes=(watch-light watch-dark) ;;
+  carplay-pair) pair_modes=(carplay-light carplay-dark) ;;
+esac
+if [ "${#pair_modes[@]}" -gt 0 ]; then
+  for pair_mode in "${pair_modes[@]}"; do
+    run_screenshot_mode "$pair_mode"
+  done
+  exit 0
+fi
+
 case "$mode" in
   iphone-light) base_mode="iphone"; appearance="light"; prefix="iphone-light" ;;
   iphone-dark) base_mode="iphone"; appearance="dark"; prefix="iphone-dark" ;;
@@ -61,7 +89,7 @@ case "$mode" in
   watch-dark) base_mode="watch"; appearance="dark"; prefix="watch-dark" ;;
   carplay-light) base_mode="carplay"; appearance="light"; prefix="carplay-light" ;;
   carplay-dark) base_mode="carplay"; appearance="dark"; prefix="carplay-dark" ;;
-  *) echo "--mode must be iphone-light, iphone-dark, ipad-light, ipad-dark, watch-light, watch-dark, carplay-light or carplay-dark" >&2; exit 2 ;;
+  *) echo "--mode must be iphone-light, iphone-dark, ipad-light, ipad-dark, watch-light, watch-dark, carplay-light, carplay-dark, iphone-pair, ipad-pair, watch-pair, carplay-pair or all-pairs" >&2; exit 2 ;;
 esac
 
 mkdir -p "$output_dir"

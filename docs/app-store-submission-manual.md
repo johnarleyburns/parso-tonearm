@@ -1,19 +1,24 @@
 # App Store submission — manual steps
 
-Status date: **2026-12-01**. This is the owner checklist for the items that
+Status date: **2026-12-05**. This is the owner checklist for the items that
 cannot be completed through the App Store Connect API. It complements
 [`app-store-review.md`](app-store-review.md).
 
 ## Already completed through the API
 
-- Latest TestFlight build **1092** (`1.1.1092`, `VALID`, App Store eligible) is
-  attached to the iOS **1.0** version.
-- iPhone 6.9", iPad 13" and Apple Watch 46mm screenshots are uploaded to the
-  `en-US` localization; all are `COMPLETE`. CarPlay screenshots remain local
-  because App Store Connect has no CarPlay screenshot display type.
+- Latest TestFlight upload: **`1.1.1111`** (accepted 2026-12-05). Confirm it is
+  `VALID` in App Store Connect and attach it to the **iOS 1.1** version. Build
+  **1092** (`1.1.1092`) was the prior validated build. App Store Connect
+  requires the build's marketing version (`1.1...`) to match the App Store
+  version; the older notes that said iOS 1.0 were stale.
+- iPhone 6.9", iPad 13" and Apple Watch 46mm screenshots from 2026-12-01 are
+  uploaded to the `en-US` localization; all are `COMPLETE`. The 2026-12-05
+  light/dark pair set is regenerated locally and still needs to be uploaded to
+  the 1.1 localization. CarPlay screenshots remain local because App Store
+  Connect has no CarPlay screenshot display type.
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
   `READY_TO_SUBMIT`, and has its App Review screenshot and review note.
-- App Review notes contain the purpose/audience, setup instructions, all 14
+- App Review notes contain the purpose/audience, setup instructions, all 12
   optional remote libraries, external services, regional consistency, content
   rights and the OAuth approval disclosure.
 - Accessibility nutrition-label drafts exist for iPhone, iPad and Apple Watch.
@@ -56,7 +61,7 @@ recording (its frames show “My Books”), not Platterhead. Record a new one.
 3. Keep the status bar clean and do not show personal data.
 4. Export as H.264 `.mp4` or `.mov` (1080p is fine). If App Store Connect
    rejects the attachment size, compress it and retry.
-5. In App Store Connect → the iOS 1.0 version → **App Review Information**,
+5. In App Store Connect → the iOS 1.1 version → **App Review Information**,
    attach the recording under **Attachment**.
 6. If the review notes need to mention the attachment, add one sentence:
    “A physical-device screen recording of the reviewed build is attached.”
@@ -66,7 +71,7 @@ recording (its frames show “My Books”), not Platterhead. Record a new one.
 The first In-App Purchase must be linked in the web UI; the public API has no
 `reviewSubmissionItems` relationship for IAPs.
 
-1. Open the iOS 1.0 version page.
+1. Open the iOS 1.1 version page.
 2. Find **In-App Purchases and Subscriptions**.
 3. Click **Add** (or **Edit**), select **Contribute to Development**
    (`guru.parso.tonearm.support.dev`), and save.
@@ -75,7 +80,8 @@ The first In-App Purchase must be linked in the web UI; the public API has no
 
 ## 5. Device QA on the exact submitted build
 
-Use build **1092** (or the newest build attached at submission time).
+Use the newest `VALID` build (`1.1.1111` was uploaded on 2026-12-05; substitute
+a newer build if one exists).
 
 1. Install it on a physical iPhone and iPad.
 2. Run through launch, local import, playback, queue, Find, My Music, Settings,
@@ -195,10 +201,30 @@ before launch.
 4. Reference:
    <https://developer.box.com/guides/authorization/platform-app-approval>.
 
-## 8. Final submission order
+## 8. Upload the regenerated screenshots
 
-1. Finish steps 1–6.
-2. In the iOS 1.0 version, confirm:
+The 2026-12-05 light/dark pair run
+([47539969907](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47539969907))
+writes the local set outside the repository in `../tonearm-screenshots`; the
+site's light/dark WebP assets were refreshed from the same run.
+
+1. Open the iOS 1.1 version → `en-US` → App Store screenshots.
+2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`
+   `listen`, `now-playing`, `my-music`, `find` and `settings` (10 total).
+3. Replace the iPad 13" set with the matching `ipad-light-`/`ipad-dark-` files
+   (10 total).
+4. Replace the Apple Watch 46mm set with `watch-light-`/`watch-dark-`
+   `home` and `player` (4 total).
+5. Do not upload `find-creative-commons`, `support-purchase` or the CarPlay
+   images: the first two would exceed the 10-per-set limit, and App Store
+   Connect has no CarPlay display type.
+6. Inspect every image for third-party Jamendo artwork before saving, and
+   confirm each uploaded set reads `COMPLETE`.
+
+## 9. Final submission order
+
+1. Finish steps 1–8.
+2. In the iOS 1.1 version, confirm:
    - build is the latest `VALID` build
    - screenshots are present for iPhone, iPad and Apple Watch
    - IAP is attached
