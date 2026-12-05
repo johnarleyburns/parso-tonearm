@@ -4,12 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Screenshot mode to generate
+        description: Screenshot mode to generate (all runs light/dark pairs)
         required: false
         default: all
         type: choice
         options:
           - all
+          - iphone-pair
+          - ipad-pair
+          - watch-pair
+          - carplay-pair
           - iphone-light
           - iphone-dark
           - ipad-light
@@ -40,8 +44,10 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'all' }}
         run: |
           case "$MODE" in
-            all) echo 'modes=["iphone-light","iphone-dark","ipad-light","ipad-dark","watch-light","watch-dark","carplay-light","carplay-dark"]' >> "$GITHUB_OUTPUT" ;;
-            iphone-light|iphone-dark|ipad-light|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark)
+            # Light and dark for the same device run in one job, the way
+            # parso-voxglass does: one build and simulator process per family.
+            all) echo 'modes=["iphone-pair","ipad-pair","watch-pair","carplay-pair"]' >> "$GITHUB_OUTPUT" ;;
+            iphone-pair|ipad-pair|watch-pair|carplay-pair|iphone-light|iphone-dark|ipad-light|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark)
               echo "modes=[\"$MODE\"]" >> "$GITHUB_OUTPUT" ;;
             *) echo "unknown screenshot mode: $MODE" >&2; exit 2 ;;
           esac

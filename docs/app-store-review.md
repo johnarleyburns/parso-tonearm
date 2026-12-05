@@ -1,10 +1,17 @@
 # App Store review readiness — Platterhead
 
-Audit date: 2026-11-30 · Build source: `main` after PR #485
+Audit date: 2026-12-05 · Build source: `main` after PR #515 (`1.1.1111` uploaded)
 
 This is the submit/review checklist for the iPhone app plus its Watch, widget,
 Share, Siri and CarPlay surfaces. Code-side findings are fixed in the associated
 PR; owner/App Store Connect actions are listed separately.
+
+**Audit verdict:** repository-side checks are green and no code blocker was
+found. Submission is still gated by owner actions in App Store Connect and by
+physical-device evidence, listed below. The latest CI run passed the full Swift
+suite, structural guards, iOS/watchOS builds and the TestFlight upload
+(`1.1.1111`, accepted 2026-12-05); Apple processing and attachment must still be
+confirmed in App Store Connect.
 
 ## Verified in the repository
 
@@ -83,23 +90,32 @@ PR; owner/App Store Connect actions are listed separately.
 ## Screenshots
 
 `scripts/generate-app-store-screenshots.sh` (and the **App Store Screenshots**
-workflow) build a Debug app and capture deterministic iPhone and iPad sets in
-light and dark mode: Listen, My Music (Songs), Find, Creative Commons, Now
-Playing, Settings and the attempted-contribution confirmation on both devices. Separate
-watchOS and CarPlay jobs capture both watch screens and a 1920×1080 CarPlay
-surface. Every mode runs on its own macOS runner. Locally the script writes to
-the sister directory `../tonearm-screenshots` (outside this repository). The
-workflow runs after a successful `iOS Build & TestFlight` run and uploads the
-per-mode and combined artifact bundles. Review the generated images for
-accidental explicit Jamendo chart titles/artwork before uploading them to App
-Store Connect.
+workflow) build a Debug app and capture seeded iPhone and iPad sets in light and
+dark mode: Listen, My Music (Songs), Find, Creative Commons, Now Playing,
+Settings and the attempted-contribution confirmation on both devices. Separate
+watchOS and CarPlay captures cover both watch screens and a 1920×1080 CarPlay
+surface.
 
-As of 2026-12-01, the iOS 1.0 `en-US` localization has 10 iPhone 6.9"
+The generator now has light/dark pair modes that mirror `parso-voxglass`:
+`--mode iphone-pair|ipad-pair|watch-pair|carplay-pair` captures both
+appearances in one job, reusing the same build and simulator process;
+`--mode all-pairs` runs all four locally. The workflow's `all` default fans out
+four pair jobs (one device family per macOS runner) instead of eight separate
+jobs. Individual `*-light`/`*-dark` modes remain available for debugging.
+Locally the script writes to the sister directory `../tonearm-screenshots`
+(outside this repository). The workflow runs after a successful `iOS Build &
+TestFlight` run and uploads the per-mode and combined artifact bundles. Review
+the generated images for accidental explicit Jamendo chart titles/artwork
+before uploading them to App Store Connect.
+
+As of 2026-12-01, the uploaded `en-US` localization has 10 iPhone 6.9"
 (`APP_IPHONE_67`), 10 iPad 13" (`APP_IPAD_PRO_3GEN_129`) and 4 Apple Watch 46mm
 (`APP_WATCH_SERIES_10`) screenshots, all `COMPLETE`. App Store Connect has no
 CarPlay screenshot display type, so the two CarPlay captures remain local; use
 them in review notes/support material if useful. The 10-per-set limit also
-leaves `find-creative-commons` and `support-purchase` local-only.
+leaves `find-creative-commons` and `support-purchase` local-only. The
+2026-12-05 pair run writes a fresh local set; uploading it to the **1.1**
+localization remains an owner action.
 
 The attempted-purchase capture must never start StoreKit. Like
 `../parso-voxglass`, the app first shows its own `PurchaseConfirmationSheet`
@@ -119,26 +135,32 @@ current state:
 1. Confirm the Paid Apps Agreement, tax and banking information are active in
    App Store Connect.
 2. Confirm App Privacy answers are **Data Not Collected** and tracking is off.
-3. `guru.parso.tonearm.support.dev` is a **Consumable** IAP at **$19.99**, is
-   `READY_TO_SUBMIT`, and has its review screenshot and review note. The first
-   IAP must be added in the version's **In-App Purchases and Subscriptions**
+3. Confirm `guru.parso.tonearm.support.dev` is a **Consumable** IAP at **$19.99**
+   and still `READY_TO_SUBMIT`; it has its review screenshot and review note. The
+   first IAP must be added in the version's **In-App Purchases and Subscriptions**
    section in the App Store Connect web UI before the version is submitted.
-4. Build 1092 is attached to the iOS 1.0 version. If a newer main build exists
-   at submission time, attach that build instead.
-5. Add the Platterhead physical-device review recording and finish the
+4. The latest accepted upload is `1.1.1111` (2026-12-05). Confirm App Store
+   Connect reports it `VALID` and attach it to the **iOS 1.1** version. App Store
+   Connect requires the build's `CFBundleShortVersionString` (`1.1...`) to match
+   the App Store version; the earlier “iOS 1.0” notes were stale.
+5. Upload the regenerated 2026-12-05 light/dark pair screenshots to the `en-US`
+   1.1 localization (10 iPhone 6.9", 10 iPad 13", 4 Apple Watch 46mm; CarPlay
+   and the two 11th/12th extras stay local). Review them for third-party Jamendo
+   artwork first.
+6. Add the Platterhead physical-device review recording and finish the
    Guideline 2.1 packet. The generic `app-review-recording.mp4` currently in the
    workspace is a Voxglass recording, not Platterhead.
-6. Test the exact submitted build on a device with VoiceOver at a large
+7. Test the exact submitted build on a device with VoiceOver at a large
    Dynamic Type size, Reduce Motion on, and CarPlay if available.
-7. Publish the accessibility nutrition declarations after that device QA
+8. Publish the accessibility nutrition declarations after that device QA
    (drafts exist for iPhone, iPad and Apple Watch).
-8. Publish the Google Drive OAuth app and test its `drive.file` Picker flow
+9. Publish the Google Drive OAuth app and test its `drive.file` Picker flow
    (no restricted-scope review or CASA). Submit Dropbox, OneDrive, pCloud and Box
    for production approval; until then only allowlisted
    accounts can connect those providers. The pre-launch approval path is documented in
    the manual checklist.
-9. Verify the Support URL and Privacy Policy URL in App Store Connect; both are
-   live, but confirm they are the values saved on the version.
+10. Verify the Support URL and Privacy Policy URL in App Store Connect; both are
+    live, but confirm they are the values saved on the version.
 
 ## Review Notes (current App Store Connect text)
 
@@ -171,6 +193,17 @@ current state:
 - Third-party demo servers and OAuth provider review status are outside the app
   binary. Review notes name the demos and make clear the bundled content works
   without them.
+- The App Store version must be **1.1**, not the stale `1.0` named in earlier
+  notes: the archived builds carry `CFBundleShortVersionString` `1.1.<build>`.
+- The screenshots seed live Jamendo chart tracks. Their album artwork can change
+  between runs and is third-party content; inspect the final set before upload
+  (the 2026-12-05 set includes a Jamendo cover that references Madonna's
+  *Rebel Heart*). The offline fallback uses only the bundled CC0 ambient tracks.
+- iPad simulator screenshots include the current date in the system status area.
+  It is cosmetic, not a review-guideline violation, but can be cropped or
+  regenerated on a fixed-date host if a clean marketing image is required.
+- The app requires iOS 27.0. That is a product decision, not a review blocker;
+  confirm it is the intended audience floor before submission.
 - Google, Dropbox (with an early-review request), Microsoft, pCloud and Box can
   be approved before App Store release. See `app-store-submission-manual.md`.
 - CarPlay and Siri require the app's approved entitlements; they are not needed
