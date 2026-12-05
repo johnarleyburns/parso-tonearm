@@ -53,7 +53,9 @@ public enum JamendoGenreError: LocalizedError, Equatable, Sendable {
 
 public enum JamendoImportPolicy {
     public static let sourceIdentifier = "catalog-search"
-    public static let sourceTitle = String(localized: "Jamendo Search", bundle: .module)
+    /// Stable source identity used to find/merge the existing import source;
+    /// not user-facing display copy. Keep it unlocalized.
+    public static let sourceTitle = "Jamendo Search"
     public static let explanation = String(localized: "Search and import music from Jamendo and we will index it and add it to your collection.", bundle: .module)
 }
 

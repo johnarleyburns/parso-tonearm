@@ -86,6 +86,6 @@ import GRDB
     }
 
     @Test func testMigrationListIncludesTheCatalog() {
-        #expect(Schema.migrationOrder.last == "v58")
+        #expect(Schema.migrationOrder.last == "v59")
     }
 }
