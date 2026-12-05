@@ -1,5 +1,22 @@
 # CLAUDE.md
 
+## NEVER destroy user data — absolute rule
+
+This rule outranks every feature, cleanup, migration, dedupe, import, sync, repair, and "legacy" path in this repository. If a change could remove, overwrite, null out, or cascade user-owned rows or files, stop and design a non-destructive path instead.
+
+- **No automatic deletion.** Launch, bootstrap, background work, schema migrations, repairs, and dedupe passes must never `DELETE`, `deleteAll`, `removeItem`, drop tables, erase databases, or null out identity fields that belong to the user's library, history, playlists, favorites, artwork, downloads, or settings.
+- **Migrations are additive and preserving.** Add columns/tables/indexes and backfill; do not delete or null rows. A migration must not infer that a row is disposable from a missing, empty, or legacy-looking field. Preserve unknown rows.
+- **"Legacy" means preserve, not purge.** Mark old rows unsupported/hidden/unavailable and offer reconnect or cleanup; never delete them automatically because a newer connector or schema exists.
+- **Destructive actions are user-initiated only.** A delete/clear action must have an explicit confirmation that says exactly what will be lost, must create a verified backup first, and must offer restore. No destructive action may be reachable from a background task or an unconfirmed tap.
+- **Back up before touching user data.** Any migration that may rewrite user rows must take a consistent on-disk backup, keep several versions, and prove the backup opens and restores.
+- **Tests must prove preservation.** Every migration/cleanup/dedupe change needs a test asserting the user's rows survive. Never encode deletion of user records as the expected behavior in a test.
+- **Identities are not display copy.** Do not localize, rename, or reformat stable source titles, folder paths, account labels, or other lookup keys. Separate display strings from identity columns.
+- **When in doubt, stop and ask the owner.** "Cleanup" is never sufficient reason to lose data.
+
+This has already gone wrong once: migration v58 nulled every Google Drive source's `originalURL`, and a launch purge then deleted those sources, cascading away their tracks, albums, playlists, favorites, and play history. Do not repeat that pattern.
+
+This rule applies to every repository under `~/github`, not only Tonearm.
+
 ## Swift 6 hard rule
 
 Tonearm is fully on Swift 6 language mode with complete strict-concurrency checking and is kept as warning-free as the selected toolchain permits. Do not introduce or permit any deviation, mixed Swift modes, warning suppression, or unexplained concurrency escape hatch. A commit runs `swift test` only; a push runs no tests. There is no simulator-based UI test suite in this repo — CI and local dev environments cannot reliably run one (simulators crash/are unavailable in this project's CI/CD), so none exists to maintain. Do not add one back.
