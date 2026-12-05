@@ -733,17 +733,53 @@ extension Schema {
             migrator.registerMigration("v58") { db in
                 // Google Drive moved from the restricted drive.readonly
                 // connector to drive.file + Google Picker. Normalize the
-                // short-lived Picker-prototype kind and mark all pre-Picker
-                // Google Drive rows as legacy (no selected file IDs). The
-                // app's launch cleanup deletes those rows with foreign keys
-                // enabled, so the source -> album/track/asset/playlist-item
-                // cascades run normally instead of inside a migrator
-                // transaction that disables foreign-key enforcement.
+                // short-lived Picker-prototype kind, but PRESERVE originalURL:
+                // Picker sources keep their selected file IDs there. The old
+                // version of this migration nulled every Drive row's
+                // originalURL, and a launch-time purge then deleted every
+                // Google Drive library with its tracks, albums, playlists and
+                // play history. Never turn a schema migration into data loss.
                 try db.execute(sql: """
                     UPDATE source
-                    SET kind = 'googleDrive', originalURL = NULL
-                    WHERE kind IN ('googleDrive', 'googleDrivePicker')
+                    SET kind = 'googleDrive'
+                    WHERE kind = 'googleDrivePicker'
                     """)
+            }
+        }
+
+        if shouldRegister("v59", upTo: target) {
+            migrator.registerMigration("v59") { db in
+                // Best-effort recovery for stores that already ran the
+                // destructive v58 body but were not purged yet: rebuild the
+                // Picker selection from the Google Drive media URLs stored on
+                // each track's asset. A source whose rows were already
+                // cascaded away has nothing left to recover.
+                let rows = try Row.fetchAll(db, sql: """
+                    SELECT s.id AS sourceId, a.remoteURL AS remoteURL
+                    FROM source s
+                    JOIN track t ON t.sourceId = s.id
+                    JOIN asset a ON a.trackId = t.id
+                    WHERE s.kind = 'googleDrive'
+                      AND (s.originalURL IS NULL OR s.originalURL = '')
+                      AND a.remoteURL LIKE '%/drive/v3/files/%'
+                    """)
+                var idsBySource: [Int64: Set<String>] = [:]
+                for row in rows {
+                    guard let sourceId: Int64 = row["sourceId"],
+                          let raw: String = row["remoteURL"],
+                          let url = URL(string: raw) else { continue }
+                    let parts = url.pathComponents
+                    guard let files = parts.firstIndex(of: "files"),
+                          parts.indices.contains(files + 1) else { continue }
+                    let id = parts[files + 1].removingPercentEncoding ?? parts[files + 1]
+                    guard !id.isEmpty else { continue }
+                    idsBySource[sourceId, default: []].insert(id)
+                }
+                for (sourceId, ids) in idsBySource {
+                    let selection = GoogleDrivePickerServerPolicy.selection(ids.sorted())
+                    try db.execute(sql: "UPDATE source SET originalURL = ? WHERE id = ?",
+                                   arguments: [selection, sourceId])
+                }
             }
         }
 

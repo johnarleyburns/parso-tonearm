@@ -402,11 +402,6 @@ final class AppState: ObservableObject {
     nonisolated private static func loadCoreSnapshot(
         store: LibraryStore
     ) async throws -> LibraryCoreSnapshot {
-        // v58 normalizes legacy Google Drive rows; this launch-time cleanup
-        // removes them with foreign keys enabled so all dependent tracks,
-        // assets, playlist items and artwork rows cascade correctly.
-        try await store.purgeLegacyGoogleDriveSources()
-
         async let sources = store.allSources()
         async let playlists = store.allPlaylists()
         async let tracks = store.allTrackRows()

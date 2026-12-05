@@ -66,5 +66,9 @@ extension AppState {
         }
     }
 
-    private static let builtInSourceTitle = String(localized: "Built-in Sounds")
+    /// Stable internal identity, not display copy: it is matched by
+    /// `seedBuiltInLibraryContentIfNeeded` and hidden by `SourcesView`.
+    /// Do not localize this string without giving the source a separate
+    /// identity column.
+    private static let builtInSourceTitle = "Built-in Sounds"
 }
