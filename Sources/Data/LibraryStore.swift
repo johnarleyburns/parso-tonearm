@@ -45,6 +45,8 @@ public actor LibraryStore {
     public static let shared = try! LibraryStore()
 
     public let dbQueue: DatabaseQueue
+    /// The on-disk database this store opened. `nil` for an in-memory store.
+    public let databaseURL: URL?
 
     public init(inMemory: Bool = false) throws {
         // Real incident: `Tests/PlaybackPositionLossTests.swift` inserted
@@ -74,6 +76,7 @@ public actor LibraryStore {
             || ProcessInfo.processInfo.environment["SWIFT_TESTING_ENABLED"] != nil
         if inMemory {
             dbQueue = try DatabaseQueue()
+            databaseURL = nil
         } else {
             let fm = FileManager.default
             let dir: URL
@@ -88,10 +91,52 @@ public actor LibraryStore {
             try fm.createDirectory(at: dir, withIntermediateDirectories: true)
             var config = Configuration()
             config.foreignKeysEnabled = true
-            dbQueue = try DatabaseQueue(path: dir.appendingPathComponent("library.sqlite").path,
-                                        configuration: config)
+            let url = dir.appendingPathComponent("library.sqlite")
+            databaseURL = url
+            dbQueue = try DatabaseQueue(path: url.path, configuration: config)
+        }
+        if !isRunningUnderXCTest, let databaseURL {
+            Self.backUpDatabaseIfNeeded(databaseURL)
         }
         try Schema.migrator().migrate(dbQueue)
+    }
+
+    /// A dated copy taken before migrations run. Backup failures never block
+    /// launch; this is a safety net for future schema work, not a substitute
+    /// for the user's own device backup.
+    private nonisolated static func backUpDatabaseIfNeeded(_ databaseURL: URL) {
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: databaseURL.path) else { return }
+        let backups = databaseURL.deletingLastPathComponent()
+            .appendingPathComponent("Backups", isDirectory: true)
+        try? fm.createDirectory(at: backups, withIntermediateDirectories: true)
+        let existing = ((try? fm.contentsOfDirectory(
+            at: backups,
+            includingPropertiesForKeys: [.contentModificationDateKey],
+            options: [.skipsHiddenFiles])) ?? [])
+            .filter { $0.lastPathComponent.hasPrefix("library-") && $0.pathExtension == "sqlite" }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
+        if let newest = existing.last,
+           let modified = try? newest.resourceValues(
+               forKeys: [.contentModificationDateKey]).contentModificationDate,
+           Date().timeIntervalSince(modified) < 6 * 60 * 60 {
+            return
+        }
+        let dest = backups.appendingPathComponent(
+            "library-\(Int(Date().timeIntervalSince1970)).sqlite")
+        guard (try? fm.copyItem(at: databaseURL, to: dest)) != nil else { return }
+        for suffix in ["-wal", "-shm"] {
+            let source = URL(fileURLWithPath: databaseURL.path + suffix)
+            if fm.fileExists(atPath: source.path) {
+                try? fm.copyItem(atPath: source.path, toPath: dest.path + suffix)
+            }
+        }
+        for old in existing.dropLast(4) where old != dest {
+            try? fm.removeItem(at: old)
+            for suffix in ["-wal", "-shm"] {
+                try? fm.removeItem(at: URL(fileURLWithPath: old.path + suffix))
+            }
+        }
     }
 
     // MARK: - Shared row-hydration / search-index helpers

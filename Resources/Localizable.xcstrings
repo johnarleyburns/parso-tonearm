@@ -56933,6 +56933,83 @@
         "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível ler o áudio: %@" } },
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法读取音频：%@" } }
       }
+    },
+    "Library Diagnostics" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Library Diagnostics" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Bibliotheksdiagnose" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Diagnóstico de la biblioteca" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Diagnostic de la bibliothèque" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ライブラリ診断" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Diagnóstico da biblioteca" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "资料库诊断" } }
+      }
+    },
+    "Library counts and database export" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Library counts and database export" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Bibliotheksanzahl und Datenbankexport" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Recuento de la biblioteca y exportación de la base de datos" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Comptes de la bibliothèque et export de la base de données" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ライブラリの件数とデータベースの書き出し" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Contagens da biblioteca e exportação do banco de dados" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "资料库计数和数据库导出" } }
+      }
+    },
+    "Export Library Database" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Export Library Database" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Bibliotheksdatenbank exportieren" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Exportar base de datos de la biblioteca" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Exporter la base de données de la bibliothèque" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ライブラリデータベースを書き出す" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Exportar banco de dados da biblioteca" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "导出资料库数据库" } }
+      }
+    },
+    "Share Latest Backup" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Share Latest Backup" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Neueste Sicherung teilen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Compartir la copia de seguridad más reciente" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Partager la dernière sauvegarde" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最新のバックアップを共有" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Compartilhar o backup mais recente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "共享最新备份" } }
+      }
+    },
+    "Includes your library metadata only; credentials stay in Keychain." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Includes your library metadata only; credentials stay in Keychain." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Enthält nur deine Bibliotheksmetadaten; Zugangsdaten bleiben im Schlüsselbund." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Solo incluye los metadatos de tu biblioteca; las credenciales permanecen en el Llavero." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Contient uniquement les métadonnées de votre bibliothèque ; les identifiants restent dans le trousseau." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ライブラリのメタデータのみが含まれます。認証情報はキーチェーンに残ります。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Inclui apenas os metadados da sua biblioteca; as credenciais permanecem no Keychain." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "仅包含你的资料库元数据；凭据保留在钥匙串中。" } }
+      }
+    },
+    "Load error" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Load error" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ladefehler" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Error de carga" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Erreur de chargement" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "読み込みエラー" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Erro de carregamento" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "加载错误" } }
+      }
+    },
+    "No database file" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No database file" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Keine Datenbankdatei" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No hay archivo de base de datos" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun fichier de base de données" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "データベースファイルがありません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhum arquivo de banco de dados" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "没有数据库文件" } }
+      }
     }
   },
   "version" : "1.0"

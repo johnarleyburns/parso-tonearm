@@ -77,6 +77,10 @@ final class AppState: ObservableObject {
     /// first `reload()` completes (success or failure — an error still
     /// means the load attempt is over, not "still loading forever").
     @Published var didLoadLibraryOnce = false
+    /// Non-nil when the last full catalog reload threw. The UI otherwise
+    /// leaves every library array empty on a failed load, which looks exactly
+    /// like "all my music disappeared"; diagnostics must distinguish the two.
+    @Published var libraryLoadError: String?
     @Published var recentlyPlayed: [TrackRow] = []
     @Published var recentlyAdded: [TrackRow] = []
     @Published var favoriteRows: [TrackRow] = []
@@ -433,11 +437,13 @@ final class AppState: ObservableObject {
             favoriteIds = core.favoriteIds
             // The catalog is usable now. Derived metadata below must not hold
             // My Music behind a full-screen Loading state on large libraries.
+            libraryLoadError = nil
             didLoadLibraryOnce = true
             WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
             await loadDerivedData(for: core.tracks)
         } catch {
             AppLogger.app.error("Reload failed: \(error.localizedDescription, privacy: .public)")
+            libraryLoadError = error.localizedDescription
             didLoadLibraryOnce = true
         }
     }
