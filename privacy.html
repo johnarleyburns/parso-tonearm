@@ -137,7 +137,7 @@
 </header>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="subtitle">Platterhead (bundle id <code>guru.parso.tonearm</code>) &middot; Last updated December 2, 2026</p>
+  <p class="subtitle">Platterhead (bundle id <code>guru.parso.tonearm</code>) &middot; Last updated December 5, 2026</p>
 
   <p class="lede">Platterhead collects nothing. There is no Platterhead server, no account, no analytics, and no advertising of any kind.</p>
 
@@ -189,24 +189,27 @@
     your archive.org username and password.</li>
     <li><strong>Jamendo</strong> — the built-in Creative Commons mood-starter library and any
     Jamendo genre library you add. No account or credentials required.</li>
-    <li><strong>Dropbox, Google Drive, OneDrive, pCloud, Box and Yandex.Disk</strong> — OAuth file
+    <li><strong>Dropbox, Google Drive, OneDrive, pCloud and Box</strong> — OAuth file
     providers. Each uses that provider's standard OAuth sign-in flow, and Platterhead requests
-    read-only access. The resulting tokens are stored only in Keychain.</li>
-    <li><strong>Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and SMB</strong> — your own
+    read-only access to the files you select. The resulting tokens are stored only in Keychain.</li>
+    <li><strong>Subsonic/Navidrome, WebDAV, Jellyfin, Emby and Plex</strong> — your own
     servers. You enter the server address and credentials directly; they are stored only in
     Keychain.</li>
   </ul>
+  <p>Legacy Yandex.Disk and SMB libraries created in earlier builds remain in the local library
+  database for compatibility; new connections are not offered.</p>
   <p>Each connection is made directly between your device and the provider you chose. Platterhead
   never routes your files through, or stores them on, a Platterhead server.</p>
 
   <h2>Google Drive data</h2>
   <p>If you connect Google Drive, Platterhead requests only the
-  <code>https://www.googleapis.com/auth/drive.readonly</code> scope. It uses that access solely
-  to list folders and stream audio files you choose to play. Platterhead does not write, modify,
-  share, sell, or transfer Google user data; does not use Google user data for advertising; and
-  does not store Google user data on a Platterhead server. No human reads your Google data.
-  Platterhead's use of Google user data complies with the Google API Services User Data Policy,
-  including the Limited Use requirements.</p>
+  <code>https://www.googleapis.com/auth/drive.file</code> scope and opens Google Picker. That
+  scope lets Platterhead read only the audio files you explicitly select with Picker; it cannot
+  list or read the rest of your Drive. Platterhead does not write, modify, share, sell, or
+  transfer Google user data; does not use Google user data for advertising; and does not store
+  Google user data on a Platterhead server. No human reads your Google data. Platterhead's use of
+  Google user data complies with the Google API Services User Data Policy, including the Limited
+  Use requirements.</p>
 
   <h2>No ads, no analytics, no tracking</h2>
   <p>Platterhead contains no advertising SDKs, no analytics SDKs, and no tracking of any kind —
