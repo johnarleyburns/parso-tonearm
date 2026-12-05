@@ -121,7 +121,7 @@ leaves `find-creative-commons` and `support-purchase` local-only.
 
 The 2026-12-05 pair run
 ([47539969907](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47539969907))
-produced the fresh local set in `../tonearm-screenshots` (40 PNGs plus
+produced the fresh local set in `../tonearm-screenshots` (34 PNGs plus
 manifests) and refreshed the public site's light/dark WebP assets. Uploading the
 five-per-appearance iPhone/iPad selection and both Watch screens to the **1.1**
 localization remains an owner action; the file list is in
