@@ -57010,6 +57010,83 @@
         "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhum arquivo de banco de dados" } },
         "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "没有数据库文件" } }
       }
+    },
+    "Recovery" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recovery" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wiederherstellung" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Recuperación" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Récupération" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "復元" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Recuperação" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "恢复" } }
+      }
+    },
+    "Import Recovered Play History" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Import Recovered Play History" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wiederhergestellten Hörverlauf importieren" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Importar historial de reproducción recuperado" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Importer l’historique de lecture récupéré" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "復元した再生履歴をインポート" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Importar histórico de reprodução recuperado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "导入恢复的播放历史" } }
+      }
+    },
+    "Plays added" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays added" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Hinzugefügte Wiedergaben" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproducciones añadidas" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Écoutes ajoutées" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "追加された再生" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduções adicionadas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已添加的播放" } }
+      }
+    },
+    "Already present" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Already present" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Bereits vorhanden" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Ya presentes" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Déjà présentes" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "既に存在" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Já presentes" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已存在" } }
+      }
+    },
+    "Missing tracks" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Missing tracks" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Fehlende Titel" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Pistas faltantes" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Morceaux manquants" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "見つからない曲" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Faixas ausentes" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "缺失的曲目" } }
+      }
+    },
+    "Invalid rows" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Invalid rows" } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Ungültige Zeilen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Filas no válidas" } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lignes non valides" } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "無効な行" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Linhas inválidas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无效行" } }
+      }
+    },
+    "Couldn't read that recovery file." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't read that recovery file." } },
+        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Diese Wiederherstellungsdatei konnte nicht gelesen werden." } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo leer ese archivo de recuperación." } },
+        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de lire ce fichier de récupération." } },
+        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "その復元ファイルを読み取れませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível ler esse arquivo de recuperação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法读取该恢复文件。" } }
+      }
     }
   },
   "version" : "1.0"

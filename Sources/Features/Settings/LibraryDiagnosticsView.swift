@@ -1,5 +1,6 @@
 import SwiftUI
 import TonearmCore
+import UniformTypeIdentifiers
 
 /// Read-only on-device diagnostics for the local library database. Added after
 /// a report that My Music looked empty after an update: the counts distinguish
@@ -12,6 +13,9 @@ struct LibraryDiagnosticsView: View {
     @State private var exportURL: URL?
     @State private var errorText: String?
     @State private var isPreparingExport = false
+    @State private var showRecoveryImporter = false
+    @State private var recoveryReport: RecoveredPlayHistoryReport?
+    @State private var recoveryError: String?
 
     var body: some View {
         List {
@@ -73,6 +77,27 @@ struct LibraryDiagnosticsView: View {
                     .foregroundStyle(Palette.inkTertiary)
             }
 
+            Section("Recovery") {
+                Button {
+                    showRecoveryImporter = true
+                } label: {
+                    Label("Import Recovered Play History", systemImage: "clock.arrow.circlepath")
+                }
+                if let recoveryReport {
+                    row("Plays added", recoveryReport.inserted)
+                    row("Already present", recoveryReport.alreadyPresent)
+                    row("Missing tracks", recoveryReport.missingTracks)
+                    if recoveryReport.invalidRows > 0 {
+                        row("Invalid rows", recoveryReport.invalidRows)
+                    }
+                }
+                if let recoveryError {
+                    Text(recoveryError)
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.danger)
+                }
+            }
+
             if errorText != nil {
                 Section {
                     Button("Retry") {
@@ -85,6 +110,17 @@ struct LibraryDiagnosticsView: View {
         .compactNavigationTitle()
         .backChevronToolbar()
         .task { await refresh() }
+        .fileImporter(
+            isPresented: $showRecoveryImporter,
+            allowedContentTypes: [.json]
+        ) { result in
+            switch result {
+            case .success(let url):
+                Task { await importRecovery(from: url) }
+            case .failure:
+                recoveryError = String(localized: "Couldn't read that recovery file.")
+            }
+        }
     }
 
     private func row(_ title: LocalizedStringKey, _ value: Int) -> some View {
@@ -105,6 +141,21 @@ struct LibraryDiagnosticsView: View {
             errorText = nil
         } catch {
             errorText = error.localizedDescription
+        }
+    }
+
+    private func importRecovery(from url: URL) async {
+        do {
+            let accessed = url.startAccessingSecurityScopedResource()
+            defer { if accessed { url.stopAccessingSecurityScopedResource() } }
+            let data = try Data(contentsOf: url)
+            let rows = try JSONDecoder().decode([RecoveredPlayHistoryRow].self, from: data)
+            recoveryReport = try await appState.store.importRecoveredPlayHistory(rows)
+            recoveryError = nil
+            await appState.reload()
+            await refresh()
+        } catch {
+            recoveryError = String(localized: "Couldn't read that recovery file.")
         }
     }
 
