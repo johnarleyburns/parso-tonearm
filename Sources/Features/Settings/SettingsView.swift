@@ -72,6 +72,17 @@ struct SettingsView: View {
                 settingsSection("About", identifier: "settings.section.about") {
                     aboutSection
                 }
+                settingsSection("Diagnostics", identifier: "settings.section.diagnostics") {
+                    NavigationLink {
+                        LibraryDiagnosticsView()
+                    } label: {
+                        SettingsRow(icon: "stethoscope", title: "Library Diagnostics",
+                                    detail: Text("Library counts and database export"))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("settings.diagnostics")
+                }
                 settingsSection("Language", identifier: "settings.section.language") {
                     languagesRow
                 }
