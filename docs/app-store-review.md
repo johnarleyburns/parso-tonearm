@@ -33,6 +33,10 @@ confirmed in App Store Connect.
   The app homepage is <https://johnarleyburns.github.io/parso-tonearm/> and the
   Terms of Service are at <https://johnarleyburns.github.io/parso-tonearm/terms.html>.
   The same policy is reachable in-app at Settings → About → Privacy Policy.
+  Corrected 2026-12-05: the live pages had still described Google Drive as
+  `drive.readonly` and listed Yandex.Disk/SMB as current connectors. They now
+  disclose `drive.file` + Google Picker, the 12 current providers, and legacy
+  Yandex.Disk/SMB rows separately.
 - OAuth connections are for the user's own file providers, not a Platterhead
   account, so Guideline 4.8 does not apply as a primary-account login. State
   this in Review Notes.
@@ -199,6 +203,9 @@ current state:
   between runs and is third-party content; inspect the final set before upload
   (the 2026-12-05 set includes a Jamendo cover that references Madonna's
   *Rebel Heart*). The offline fallback uses only the bundled CC0 ambient tracks.
+- The README lists lyrics and scrobbling, but the shipping app has only dormant
+  policy types for those and no UI or network path. Do not repeat those claims
+  in App Store metadata unless the features are actually shipped.
 - iPad simulator screenshots include the current date in the system status area.
   It is cosmetic, not a review-guideline violation, but can be cropped or
   regenerated on a fixed-date host if a clean marketing image is required.
