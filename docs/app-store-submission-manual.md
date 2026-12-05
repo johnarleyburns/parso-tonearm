@@ -203,8 +203,10 @@ before launch.
 
 ## 8. Upload the regenerated screenshots
 
-The 2026-12-05 light/dark pair run writes the local set outside the repository
-in `../tonearm-screenshots`:
+The 2026-12-05 light/dark pair run
+([47539969907](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47539969907))
+writes the local set outside the repository in `../tonearm-screenshots`; the
+site's light/dark WebP assets were refreshed from the same run.
 
 1. Open the iOS 1.1 version → `en-US` → App Store screenshots.
 2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`

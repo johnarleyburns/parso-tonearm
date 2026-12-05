@@ -117,9 +117,15 @@ As of 2026-12-01, the uploaded `en-US` localization has 10 iPhone 6.9"
 (`APP_WATCH_SERIES_10`) screenshots, all `COMPLETE`. App Store Connect has no
 CarPlay screenshot display type, so the two CarPlay captures remain local; use
 them in review notes/support material if useful. The 10-per-set limit also
-leaves `find-creative-commons` and `support-purchase` local-only. The
-2026-12-05 pair run writes a fresh local set; uploading it to the **1.1**
-localization remains an owner action.
+leaves `find-creative-commons` and `support-purchase` local-only.
+
+The 2026-12-05 pair run
+([47539969907](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47539969907))
+produced the fresh local set in `../tonearm-screenshots` (40 PNGs plus
+manifests) and refreshed the public site's light/dark WebP assets. Uploading the
+five-per-appearance iPhone/iPad selection and both Watch screens to the **1.1**
+localization remains an owner action; the file list is in
+`../tonearm-screenshots/PAIR-RUN-2026-12-05.md`.
 
 The attempted-purchase capture must never start StoreKit. Like
 `../parso-voxglass`, the app first shows its own `PurchaseConfirmationSheet`
@@ -209,6 +215,10 @@ current state:
 - iPad simulator screenshots include the current date in the system status area.
   It is cosmetic, not a review-guideline violation, but can be cropped or
   regenerated on a fixed-date host if a clean marketing image is required.
+- The iPad Now Playing capture renders the built-in "Flowing Water" video
+  artwork as a tall centered sheet with large side margins. It is the real UI,
+  but a square-artwork track or a wider iPad player layout would make a stronger
+  featured image.
 - The app requires iOS 27.0. That is a product decision, not a review blocker;
   confirm it is the intended audience floor before submission.
 - Google, Dropbox (with an early-review request), Microsoft, pCloud and Box can
