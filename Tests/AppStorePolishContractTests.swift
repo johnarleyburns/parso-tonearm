@@ -74,6 +74,10 @@ import Testing
         #expect(watchNow.contains("String(localized: \"Speaker\")"))
         #expect(script.contains("prepare_watch_music"))
         #expect(script.contains("SCREENSHOT_TRACK_TITLE"))
+        #expect(script.contains("prepare_watch_music \"$watch_app\" || true"),
+                "an optional Jamendo fetch must never abort the watch capture")
+        #expect(script.contains("return 0"),
+                "helper early exits must not propagate a failure under set -e")
         let watchSeeder = try source("WatchApp/WatchFixtureSeeder.swift")
         #expect(watchSeeder.contains("screenshot-music"))
         #expect(watchSeeder.contains("SCREENSHOT_TRACK_TITLE"))
