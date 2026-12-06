@@ -32,6 +32,7 @@ extension AppState {
         let ids = builtIn.compactMap(\.track.id)
 
         let jamendoIDs = await seedScreenshotJamendoTracks()
+        await seedRealScreenshotTrack()
         await reload()
         let jamendoRows = allTracks.filter {
             $0.track.id.map(jamendoIDs.contains) ?? false
@@ -92,6 +93,55 @@ extension AppState {
             else { continue }
             _ = try? await store.updateTrackMetadata(
                 trackId: id, title: row.track.title, artistName: ambient.artist)
+        }
+    }
+
+    /// Adds a small real public-domain recording as a local managed copy. The
+    /// App Store Now Playing capture must show real music, and a local file is
+    /// deterministic; a live Jamendo stream can still be resolving when the
+    /// screenshot fires. The audio fixture is injected into the built app by
+    /// `scripts/generate-app-store-screenshots.sh`.
+    private func seedRealScreenshotTrack() async {
+        guard let bundled = Bundle.main.url(
+            forResource: "real-music-watch-fixture", withExtension: "m4a") else { return }
+        let fm = FileManager.default
+        guard let appSupport = try? fm.url(
+            for: .applicationSupportDirectory, in: .userDomainMask,
+            appropriateFor: nil, create: true) else { return }
+        let directory = appSupport.appendingPathComponent("ScreenshotMusic", isDirectory: true)
+        try? fm.createDirectory(at: directory, withIntermediateDirectories: true)
+        let relPath = "ScreenshotMusic/st-louis-blues.m4a"
+        let destination = appSupport.appendingPathComponent(relPath)
+        if !fm.fileExists(atPath: destination.path) {
+            try? fm.copyItem(at: bundled, to: destination)
+        }
+        let sourceTitle = "Public Domain Recordings"
+        let recordingTitle = "St. Louis Blues"
+
+        guard let source = try? await store.insertSource(Source(
+            id: nil, kind: .local, iaIdentifier: nil, originalURL: nil,
+            title: sourceTitle, addedAt: Date(), lastResolvedAt: Date(),
+            followUpdates: false, licenseText: "Public domain", memberCapHit: false)),
+            let sourceID = source.id,
+            let album = try? await store.insertAlbum(Album(
+                id: nil, sourceId: sourceID, title: recordingTitle,
+                artist: "Handy's Memphis Blues Band", year: 1922, artworkId: nil)),
+            let albumID = album.id,
+            let track = try? await store.insertTrack(Track(
+                id: nil, albumId: albumID, sourceId: sourceID, title: recordingTitle,
+                trackNo: 1, discNo: 1, durationSec: 18, codec: "AAC", sampleRate: 44_100,
+                bitDepthOrBitrate: "128 kbps", sortKey: "st louis blues")),
+            let trackID = track.id else { return }
+        _ = try? await store.insertAsset(Asset(
+            id: nil, trackId: trackID, kind: .managedCopy, bookmark: nil,
+            relPath: relPath, remoteURL: nil, altRemoteURL: nil,
+            sizeBytes: nil, unsupportedReason: nil))
+
+        if let artURL = Bundle.main.url(
+            forResource: "night", withExtension: "jpg", subdirectory: "ArtworkKeywords"),
+           let data = try? Data(contentsOf: artURL),
+           let artworkID = await ArtworkStore.shared.store(data) {
+            try? await store.setCustomArtwork(trackId: trackID, artworkId: artworkID)
         }
     }
 

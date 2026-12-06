@@ -89,7 +89,7 @@ struct NowPlayingView: View {
         .onChange(of: player.currentTime) { _, time in
             guard ScreenshotAutomation.nowPlayingRequested,
                   let track = player.currentTrack,
-                  track.asset?.kind == .remote,
+                  track.asset?.kind != .builtIn,
                   !player.isAmbient,
                   time > 0.5 else { return }
             try? Data("ready".utf8).write(

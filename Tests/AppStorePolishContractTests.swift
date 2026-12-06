@@ -60,6 +60,9 @@ import Testing
         let script = try source("scripts/generate-app-store-screenshots.sh")
         #expect(script.contains("real-music-watch-fixture"))
         #expect(script.contains("PlatterheadScreenshotNowPlayingReady"))
+        let appState = try source("Sources/App/AppState+Screenshots.swift")
+        #expect(appState.contains("seedRealScreenshotTrack"))
+        #expect(appState.contains(".managedCopy"))
         #expect(script.contains("capture_ios_when_ready"))
     }
 }
