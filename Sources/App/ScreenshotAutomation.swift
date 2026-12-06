@@ -70,6 +70,14 @@ enum ScreenshotAutomation {
         return documents.appendingPathComponent("PlatterheadScreenshotsSeeded")
     }
 
+    /// Written once a real remote track has confirmed playback, so the
+    /// screenshot script can wait for Now Playing instead of capturing a
+    /// spinner or 0:00. Never used by an ambient row.
+    static var nowPlayingReadyMarkerURL: URL {
+        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return documents.appendingPathComponent("PlatterheadScreenshotNowPlayingReady")
+    }
+
     private static func value(for flag: String) -> String? {
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: flag),

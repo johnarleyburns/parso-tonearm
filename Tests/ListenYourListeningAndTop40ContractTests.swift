@@ -152,8 +152,33 @@ import Testing
         let app = try source("Sources/App/TonearmApp.swift")
         #expect(app.contains("AudioPlayer.shared.pausePlayback()"),
                 "Listen's capture pauses its queue so the Continue card renders")
-        #expect(app.contains("tracks: [bundled] + visible, startAt: 0"),
-                "Now Playing must capture a genuinely playing bundled track")
+        #expect(app.contains("tracks: [real] + visible.filter { $0.id != real.id }"),
+                "Now Playing must start a real remote track, never a bundled ambient loop")
+        #expect(app.contains("$0.asset?.kind == .remote"),
+                "the Now Playing capture must choose a real remote row")
+        let nowPlaying = try source("Sources/Features/NowPlaying/NowPlayingView.swift")
+        #expect(nowPlaying.contains("nowPlayingReadyMarkerURL"),
+                "the script waits for a real track to confirm playback")
+        #expect(automation.contains("PlatterheadScreenshotNowPlayingReady"))
+        #expect(script.contains("capture_ios_when_ready"))
+        #expect(script.contains("--language"))
+        #expect(script.contains("real-music-watch-fixture"))
+        let watchApp = try source("WatchApp/PlatterheadWatchApp.swift")
+        #expect(watchApp.contains("TabView(selection: $player.page)"))
+        #expect(watchApp.contains(".tabViewStyle(.page)"))
+        #expect(!watchApp.contains("isShowingNowPlaying"))
+        let watchNow = try source("WatchApp/Views/WatchNowPlayingView.swift")
+        #expect(!watchNow.contains("chevron.down"),
+                "the oversized close chevron must not push the watch face down")
+        #expect(watchNow.contains("pageActions"))
+        let watchHome = try source("WatchApp/Views/WatchRootView.swift")
+        #expect(watchHome.contains(".font(.footnote)"),
+                "watch home rows use the compact row type")
+        #expect(watchHome.contains(".listRowInsets(EdgeInsets(top: 1"),
+                "watch home rows must not carry large top/bottom margins")
+        let settings = try source("Sources/Features/Settings/SettingsView+AccountSections.swift")
+        #expect(!settings.contains("Clear Custom Artwork"),
+                "the destructive bulk custom-artwork action was removed")
         let myMusic = try source("Sources/Features/MyMusic/MyMusicView.swift")
         #expect(myMusic.contains("ScrollViewReader"),
                 "the scope bar must reveal a programmatically selected scope")

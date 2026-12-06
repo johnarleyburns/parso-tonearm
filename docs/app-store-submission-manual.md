@@ -104,6 +104,10 @@ After step 5 passes:
 
 ## 7. OAuth provider production approval
 
+The exact console paths, fields and reviewer-evidence steps for all five OAuth
+providers are in [`oauth-production-approval.md`](oauth-production-approval.md).
+
+
 The cloud-drive integrations are optional. Google Drive now uses the
 non-sensitive `drive.file` scope with Google Picker and does not need
 restricted-scope verification or CASA. Until another provider approves the app,
@@ -206,7 +210,9 @@ before launch.
 The 2026-12-05 light/dark pair run
 ([47539969907](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47539969907))
 writes the local set outside the repository in `../tonearm-screenshots`; the
-site's light/dark WebP assets were refreshed from the same run.
+site's light/dark WebP assets were refreshed from the same run. The screenshot
+workflow supports `--language de` / `language: de`, which writes German captures
+under `de/` for the German App Store listing.
 
 1. Open the iOS 1.1 version → `en-US` → App Store screenshots.
 2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`
@@ -226,7 +232,8 @@ site's light/dark WebP assets were refreshed from the same run.
 1. Finish steps 1–8.
 2. In the iOS 1.1 version, confirm:
    - build is the latest `VALID` build
-   - screenshots are present for iPhone, iPad and Apple Watch
+   - screenshots are present for iPhone, iPad and Apple Watch, in English and German
+   - the German listing uses `marketing/de-DE.json` and the `de/` captures
    - IAP is attached
    - review attachment is present
    - review notes still say **$19.99** and disclose the OAuth status

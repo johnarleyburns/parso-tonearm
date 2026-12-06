@@ -324,7 +324,7 @@ private struct LibraryBrowseEntryRow: View {
     let entry: LibraryBrowse.Entry
 
     var body: some View {
-        HStack(spacing: 11) {
+        HStack(spacing: 9) {
             // Albums/Artists/Genres previously always showed a generic SF
             // Symbol here — real artwork only ever appeared in the Songs
             // browse mode (TrackRowView), which read as a real bug once
@@ -340,17 +340,17 @@ private struct LibraryBrowseEntryRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 ViewThatFits(in: .horizontal) {
                     Text(entry.title)
-                        .font(Typography.callout)
+                        .font(.footnote)
                         .foregroundStyle(Palette.ink)
                         .lineLimit(1)
                     Text(entry.title)
-                        .font(Typography.callout)
+                        .font(.footnote)
                         .foregroundStyle(Palette.ink)
                         .lineLimit(2)
                 }
                 if let subtitle = entry.subtitle {
                     Text(subtitle)
-                        .font(Typography.caption)
+                        .font(.caption2)
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(1)
                 }
@@ -365,7 +365,8 @@ private struct LibraryBrowseEntryRow: View {
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
         }
-        .padding(.vertical, 9)
+        .padding(.vertical, 6)
+        .frame(minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
     }
 

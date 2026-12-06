@@ -6,13 +6,12 @@ import TonearmWatchCore
 /// Watch redesign §5 N1/N2/S1–S5/T3/A1/A3 — one fixed, non-scrolling Now Playing face for this
 /// watch's local playback. Artwork colours tint the background; the target chip names where the
 /// audio comes out; big round transport; the Digital Crown controls volume through a custom,
-/// centred HUD that only appears while the crown is being turned; a bottom toolbar holds Output ·
-/// Up Next · More. Failures replace the transport *in place* with a Problem Card.
+/// centred HUD that only appears while the crown is being turned; inline Output/More actions sit
+/// above the page dots. Failures replace the transport *in place* with a Problem Card.
 struct WatchNowPlayingView: View {
     @ObservedObject private var player = WatchPlayer.shared
     @ObservedObject private var coordinator = WatchPlaybackCoordinator.shared
     @ObservedObject private var model = WatchAppAssembly.shared.model
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -30,12 +29,16 @@ struct WatchNowPlayingView: View {
             VStack(spacing: 2) {
                 chip
                 localContent
+                if player.currentTrack != nil && !showsProblemCard {
+                    pageActions
+                }
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 4)
-            // The close button and the clock share the top row; the chip gets its own row below
-            // them (mockup N1) instead of sliding under both.
-            .padding(.top, 8)
+            // The old close chevron and its toolbar row are gone; the page
+            // dots and horizontal swipe own navigation now, so the chip starts
+            // at the top edge instead of being pushed down a whole row.
+            .padding(.top, 2)
 
             if showsVolume { volumeOverlay }
         }
@@ -52,7 +55,6 @@ struct WatchNowPlayingView: View {
         }
         .onChange(of: model.tracks) { _, _ in player.refreshLocalArtwork() }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { toolbar }
         .sheet(isPresented: $showingOutput) { WatchOutputSheet() }
     }
 
@@ -255,45 +257,29 @@ struct WatchNowPlayingView: View {
         player.currentTrack != nil && (player.audioRouteProblem != nil || player.playbackErrorMessage != nil)
     }
 
-    // MARK: - Toolbar
+    // MARK: - Page actions
 
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            // Closing only dismisses — playback continues on whichever engine owns it (§7).
-            Button { dismiss() } label: { Image(systemName: "chevron.down") }
-                .accessibilityLabel(Text("Close"))
-        }
-        // A Problem Card owns the screen's actions (S3); the tool row would cover them.
-        if !isLuminanceReduced && !showsProblemCard {
-            ToolbarItemGroup(placement: .bottomBar) {
-                WatchToolButton(systemImage: "airplayaudio", label: Text("Output")) { showingOutput = true }
-                    .accessibilityIdentifier("watch.now.output")
-                Spacer()
-                NavigationLink { WatchUpNextView() } label: {
-                    Image(systemName: "list.bullet")
-                        .font(.caption.weight(.semibold))
-                        .frame(width: WatchMetrics.toolButton, height: WatchMetrics.toolButton)
-                        .background(Circle().fill(WatchPalette.control))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Up Next"))
-                .accessibilityIdentifier("watch.now.upNext")
-                Spacer()
-                NavigationLink {
-                    WatchNowPlayingMoreView(shown: shown ?? coordinator.target,
-                                            pendingDownloadTrackID: $pendingDownloadTrackID)
-                } label: {
-                    Image(systemName: "ellipsis")
-                        .font(.caption.weight(.semibold))
-                        .frame(width: WatchMetrics.toolButton, height: WatchMetrics.toolButton)
-                        .background(Circle().fill(WatchPalette.control))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("More"))
-                .accessibilityIdentifier("watch.now.more")
+    /// Output and More stay on the Now Playing page itself. Up Next is a
+    /// sibling swipe page now, so it no longer needs a toolbar button, and the
+    /// bottom page dots remain the only navigation chrome.
+    private var pageActions: some View {
+        HStack(spacing: 18) {
+            WatchToolButton(systemImage: "airplayaudio", label: Text("Output")) { showingOutput = true }
+                .accessibilityIdentifier("watch.now.output")
+            NavigationLink {
+                WatchNowPlayingMoreView(shown: shown ?? coordinator.target,
+                                        pendingDownloadTrackID: $pendingDownloadTrackID)
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.caption.weight(.semibold))
+                    .frame(width: WatchMetrics.toolButton, height: WatchMetrics.toolButton)
+                    .background(Circle().fill(WatchPalette.control))
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("More"))
+            .accessibilityIdentifier("watch.now.more")
         }
+        .padding(.top, 2)
     }
 
     // MARK: - Crown volume

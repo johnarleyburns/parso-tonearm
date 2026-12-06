@@ -8,9 +8,9 @@ import TonearmWatchProtocol
 /// through the real audio installer using an extensionless cache blob delivered before its
 /// metadata, then builds the playlists the smoke test browses. No network or WCSession transfer.
 enum WatchFixtureSeeder {
-    static let trackID = "fixture-ambient-ocean"
-    static let trackTitle = "ambient-ocean"
-    static let fixtureName = "ambient-ocean-watch-aac128"
+    static let trackID = "fixture-real-music"
+    static let trackTitle = "St. Louis Blues"
+    static let fixtureName = "real-music-watch-fixture"
 
     static func seed(repository: WatchLibraryRepository, audioDirectory: URL) async {
         guard let source = bundledOceanURL() else {
@@ -35,10 +35,11 @@ enum WatchFixtureSeeder {
                 trackID: WatchTrackID(trackID), expectedBytes: measured.bytes, sha256: measured.sha256,
                 fileExtension: WatchAudioFileMetadata.fileExtension(for: incoming)).dictionary)
             try await repository.upsertTrack(.init(
-                trackID: trackID, title: trackTitle, artist: "Nox_Sound · CC0", albumTitle: "Built-in Sounds"))
+                trackID: trackID, title: trackTitle,
+                artist: "Handy's Memphis Blues Band", albumTitle: "Public Domain Jazz"))
             _ = await installer.retryDeferred()
             try await repository.upsertPlaylist(
-                .init(playlistID: "fixture-builtin", title: "Built-in Playlist", trackIDs: [trackID]),
+                .init(playlistID: "fixture-builtin", title: "Public Domain Picks", trackIDs: [trackID]),
                 desiredOnWatch: true)
             try await repository.upsertPlaylist(
                 .init(playlistID: "fixture-pinned", title: "Pinned Track Smoke", trackIDs: [trackID]),

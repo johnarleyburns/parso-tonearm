@@ -1,0 +1,65 @@
+import Foundation
+import Testing
+
+/// Contracts for the 2026-12 App Store polish pass: compact list rows, the
+/// wide iPad Now Playing layout, and real (non-ambient) screenshot media.
+@Suite struct AppStorePolishContractTests {
+    private func source(_ path: String) throws -> String {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
+    }
+
+    @Test func testPhoneTrackRowsUseTheCompactDensity() throws {
+        let components = try source("Sources/Features/Components.swift")
+        #expect(components.contains("Text(titleLine)"))
+        #expect(components.contains(".font(.footnote)"))
+        #expect(components.contains(".padding(.vertical, 6)"))
+        #expect(components.contains(".frame(minHeight: 44, alignment: .leading)"))
+        #expect(!components.contains("thumbnailMaxDimension: 36"),
+                "the old larger song thumbnail size was reduced")
+
+        let library = try source("Sources/Features/Library/LibraryView.swift")
+        #expect(library.contains(".padding(.vertical, 6)"))
+        #expect(library.contains(".frame(minHeight: 44, alignment: .leading)"))
+
+        let creativeCommons = try source("Sources/Features/Find/CreativeCommonsFindView.swift")
+        #expect(creativeCommons.contains(".font(.footnote)"))
+        #expect(creativeCommons.contains(".padding(.vertical, 6)"))
+    }
+
+    @Test func testWatchListsUseCompactRows() throws {
+        let home = try source("WatchApp/Views/WatchRootView.swift")
+        #expect(home.contains("Text(title).font(.footnote)"))
+        #expect(home.contains(".listRowInsets(EdgeInsets(top: 1"))
+        #expect(home.contains(".padding(.vertical, 1)"))
+
+        let collection = try source("WatchApp/Views/WatchCollectionViews.swift")
+        #expect(collection.contains("Text(title).font(.footnote)"))
+        #expect(collection.contains(".padding(.vertical, 1)"))
+
+        let queue = try source("WatchApp/Views/WatchUpNextView.swift")
+        #expect(queue.contains("Text(title).font(.footnote)"))
+    }
+
+    @Test func testIPadNowPlayingUsesAWideTwoColumnLayout() throws {
+        let nowPlaying = try source("Sources/Features/NowPlaying/NowPlayingView.swift")
+        #expect(nowPlaying.contains("@Environment(\\.horizontalSizeClass)"))
+        #expect(nowPlaying.contains("horizontalSizeClass == .regular"))
+        #expect(nowPlaying.contains("regularWidthLayout"))
+        #expect(nowPlaying.contains("frame(width: 560, height: 560)"),
+                "the iPad cover should be a large square, not a phone-width column")
+        #expect(nowPlaying.contains("compactWidthLayout"))
+    }
+
+    @Test func testWatchScreenshotsUseRealMusicNotAmbient() throws {
+        let seeder = try source("WatchApp/WatchFixtureSeeder.swift")
+        #expect(seeder.contains("real-music-watch-fixture"))
+        #expect(seeder.contains("St. Louis Blues"))
+        #expect(!seeder.contains("ambient-ocean"))
+
+        let script = try source("scripts/generate-app-store-screenshots.sh")
+        #expect(script.contains("real-music-watch-fixture"))
+        #expect(script.contains("PlatterheadScreenshotNowPlayingReady"))
+        #expect(script.contains("capture_ios_when_ready"))
+    }
+}

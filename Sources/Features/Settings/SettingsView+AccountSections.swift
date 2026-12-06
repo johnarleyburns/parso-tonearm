@@ -117,18 +117,6 @@ extension SettingsView {
 
             Text("Images you attach to tracks, albums, and libraries. Never auto-deleted.")
                 .font(Typography.caption).foregroundStyle(Palette.inkTertiary)
-                .padding(.bottom, 12)
-
-            Button {
-                showClearCustomConfirm = true
-            } label: {
-                Text("Clear Custom Artwork")
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.danger)
-                    .frame(maxWidth: .infinity)
-            }
-            .disabled(customArtworkBytes == 0)
-            .opacity(customArtworkBytes == 0 ? 0.4 : 1)
         }
         .padding(.vertical, 8)
     }

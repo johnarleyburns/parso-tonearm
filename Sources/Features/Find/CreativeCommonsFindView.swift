@@ -275,18 +275,18 @@ private struct CreativeCommonsTrackRow: View {
     let isLoading: Bool
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 9) {
             if let artwork = node.metadata?.artwork {
                 RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
-                    .frame(width: 40, height: 40)
+                    .frame(width: 32, height: 32)
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(node.title)
-                    .font(Typography.callout)
+                    .font(.footnote)
                     .foregroundStyle(Palette.ink)
                     .lineLimit(1)
                 Text(node.metadata?.artist ?? String(localized: "Unknown Artist"))
-                    .font(Typography.caption)
+                    .font(.caption2)
                     .foregroundStyle(Palette.inkTertiary)
                     .lineLimit(1)
             }
@@ -303,7 +303,8 @@ private struct CreativeCommonsTrackRow: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, 6)
+        .frame(minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:

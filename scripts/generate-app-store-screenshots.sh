@@ -26,7 +26,10 @@
 # Usage:
 #   scripts/generate-app-store-screenshots.sh \
 #       --mode iphone-light|iphone-dark|ipad-light|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark|iphone-pair|ipad-pair|watch-pair|carplay-pair|all-pairs \
-#       [--output DIR] [--search QUERY]
+#       [--output DIR] [--search QUERY] [--language en|de]
+#
+# `--language de` captures German UI into a `de/` subdirectory and sets the
+# simulator's language/locale. The default is English.
 #
 # A *-pair mode captures both appearances in one job: the same runner, derived
 # data, and simulator process are reused, matching parso-voxglass. `all-pairs`
@@ -41,7 +44,9 @@ cd "$ROOT"
 mode="iphone-light"
 output_dir="$(cd "$ROOT/.." && pwd)/tonearm-screenshots"
 search_query="a"
+language="en"
 derived_data="${TONEARM_SCREENSHOT_DERIVED_DATA:-$ROOT/.build/app-store-screenshot-build}"
+LAUNCH_LANGUAGE_ARGS=()
 
 usage() {
   sed -n '2,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'
@@ -52,6 +57,7 @@ while [ "$#" -gt 0 ]; do
     --mode) mode="$2"; shift 2 ;;
     --output) output_dir="$2"; shift 2 ;;
     --search) search_query="$2"; shift 2 ;;
+    --language) language="$2"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
@@ -62,7 +68,7 @@ done
 # stay together in one CI job without paying for a second build from scratch.
 run_screenshot_mode() {
   local next_mode="$1"
-  "$0" --mode "$next_mode" --output "$output_dir" --search "$search_query"
+  "$0" --mode "$next_mode" --output "$output_dir" --search "$search_query" --language "$language"
 }
 
 pair_modes=()
@@ -92,8 +98,24 @@ case "$mode" in
   *) echo "--mode must be iphone-light, iphone-dark, ipad-light, ipad-dark, watch-light, watch-dark, carplay-light, carplay-dark, iphone-pair, ipad-pair, watch-pair, carplay-pair or all-pairs" >&2; exit 2 ;;
 esac
 
-mkdir -p "$output_dir"
-find "$output_dir" -maxdepth 1 -name "$prefix-*.png" -delete
+case "$language" in
+  en) apple_locale="en_US" ;;
+  de) apple_locale="de_DE" ;;
+  *) echo "--language must be en or de" >&2; exit 2 ;;
+esac
+if [ "$language" != "en" ]; then
+  LAUNCH_LANGUAGE_ARGS=(
+    -AppleLanguages "($language)"
+    -AppleLocale "$apple_locale"
+  )
+fi
+capture_prefix="$prefix"
+if [ "$language" != "en" ]; then
+  capture_prefix="$language/$prefix"
+fi
+
+mkdir -p "$output_dir/$(dirname "$capture_prefix")"
+find "$output_dir/$(dirname "$capture_prefix")" -maxdepth 1 -name "$prefix-*.png" -delete
 
 set_status_bar() {
   xcrun simctl status_bar "$1" override \
@@ -109,6 +131,18 @@ boot() {
   xcrun simctl bootstatus "$1" -b >/dev/null 2>&1 || true
 }
 
+set_simulator_language() {
+  local udid="$1"
+  if [ "$language" = "en" ]; then return; fi
+  xcrun simctl spawn "$udid" defaults write .GlobalPreferences AppleLanguages \
+    -array "$language" >/dev/null 2>&1 || true
+  xcrun simctl spawn "$udid" defaults write .GlobalPreferences AppleLocale \
+    "$apple_locale" >/dev/null 2>&1 || true
+  # Do not restart SpringBoard: some simulator runtimes shut down instead of
+  # respringing. The launch arguments also force the app process's language.
+  sleep 2
+}
+
 install_app() {
   local udid="$1" app="$2" bundle="$3"
   test -d "$app"
@@ -120,6 +154,7 @@ seed_ios() {
   local udid="$1"
   xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
   xcrun simctl launch "$udid" guru.parso.tonearm \
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} \
     -resetLibrary -PlatterheadScreenshotSeed 1 -PlatterheadScreenshotInitialTab listen \
     -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
   local container marker
@@ -136,8 +171,38 @@ seed_ios() {
 capture_ios() {
   local udid="$1" prefix="$2" name="$3" delay="$4"; shift 4
   xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
-  xcrun simctl launch "$udid" guru.parso.tonearm "$@" -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
+  xcrun simctl launch "$udid" guru.parso.tonearm \
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} \
+    "$@" -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
   sleep "$delay"
+  xcrun simctl io "$udid" screenshot "$output_dir/$prefix-$name.png" >/dev/null
+  echo "Captured $output_dir/$prefix-$name.png"
+}
+
+# Wait for the app to write the debug-only readiness marker after a real
+# remote track is actually playing. A fixed delay can capture a spinner or an
+# old bundled-ambient row, which is no longer acceptable for App Store Now
+# Playing.
+capture_ios_when_ready() {
+  local udid="$1" prefix="$2" name="$3" marker="$4" timeout="$5"; shift 5
+  local container marker_path waited=0
+  container="$(xcrun simctl get_app_container "$udid" guru.parso.tonearm data)"
+  marker_path="$container/Documents/$marker"
+  rm -f "$marker_path"
+  mkdir -p "$(dirname "$output_dir/$prefix-$name.png")"
+  xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
+  xcrun simctl launch "$udid" guru.parso.tonearm \
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} \
+    "$@" -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
+  while [ ! -f "$marker_path" ]; do
+    if [ "$waited" -ge "$timeout" ]; then
+      echo "Timed out after ${timeout}s waiting for $name marker: $marker_path" >&2
+      exit 1
+    fi
+    sleep 1
+    waited=$((waited + 1))
+  done
+  sleep 2
   xcrun simctl io "$udid" screenshot "$output_dir/$prefix-$name.png" >/dev/null
   echo "Captured $output_dir/$prefix-$name.png"
 }
@@ -184,6 +249,7 @@ if [ "$base_mode" = "watch" ]; then
   fi
   echo "Using watch simulator $watch_udid ($appearance appearance)"
   boot "$watch_udid"
+  set_simulator_language "$watch_udid"
   xcrun simctl ui "$watch_udid" appearance "$appearance" 2>/dev/null || true
   echo "Building Platterhead watch app"
   xcodebuild build \
@@ -193,20 +259,29 @@ if [ "$base_mode" = "watch" ]; then
     -derivedDataPath "$derived_data" \
     CODE_SIGNING_ALLOWED=NO
   watch_app="$(find "$derived_data/Build/Products" -type d -name 'TonearmWatch.app' -path '*watchsimulator*' | head -1)"
+  test -n "$watch_app"
+  # The DEBUG watch screenshot seeder expects a real public-domain music
+  # track. Copy the fixture into the built bundle so App Store Now Playing
+  # never shows one of the bundled ambient loops.
+  real_fixture="$ROOT/Tests/Fixtures/real-music-watch-fixture.m4a"
+  test -f "$real_fixture"
+  cp "$real_fixture" "$watch_app/"
   install_app "$watch_udid" "$watch_app" guru.parso.tonearm.watchkitapp
 
   xcrun simctl terminate "$watch_udid" guru.parso.tonearm.watchkitapp >/dev/null 2>&1 || true
-  xcrun simctl launch "$watch_udid" guru.parso.tonearm.watchkitapp SEED_WATCH_FIXTURES >/dev/null
+  xcrun simctl launch "$watch_udid" guru.parso.tonearm.watchkitapp \
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} SEED_WATCH_FIXTURES >/dev/null
   sleep 8
-  xcrun simctl io "$watch_udid" screenshot "$output_dir/$prefix-home.png" >/dev/null
-  echo "Captured $output_dir/$prefix-home.png"
+  xcrun simctl io "$watch_udid" screenshot "$output_dir/$capture_prefix-home.png" >/dev/null
+  echo "Captured $output_dir/$capture_prefix-home.png"
 
   xcrun simctl terminate "$watch_udid" guru.parso.tonearm.watchkitapp >/dev/null 2>&1 || true
   xcrun simctl launch "$watch_udid" guru.parso.tonearm.watchkitapp \
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} \
     SEED_WATCH_FIXTURES WATCH_SCREENSHOT_NOW_PLAYING >/dev/null
   sleep 8
-  xcrun simctl io "$watch_udid" screenshot "$output_dir/$prefix-player.png" >/dev/null
-  echo "Captured $output_dir/$prefix-player.png"
+  xcrun simctl io "$watch_udid" screenshot "$output_dir/$capture_prefix-player.png" >/dev/null
+  echo "Captured $output_dir/$capture_prefix-player.png"
   xcrun simctl terminate "$watch_udid" guru.parso.tonearm.watchkitapp >/dev/null 2>&1 || true
   exit 0
 fi
@@ -258,6 +333,7 @@ fi
 echo "Using simulator $udid ($appearance appearance)"
 
 boot "$udid"
+set_simulator_language "$udid"
 xcrun simctl ui "$udid" appearance "$appearance" 2>/dev/null || true
 set_status_bar "$udid"
 
@@ -276,25 +352,31 @@ seed_ios "$udid"
 sleep 3
 
 launch() {
-  capture_ios "$udid" "$prefix" "$1" "${2:-8}" "${@:3}"
+  capture_ios "$udid" "$capture_prefix" "$1" "${2:-8}" "${@:3}"
 }
 
 if [ "$base_mode" = "carplay" ]; then
   xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
   xcrun simctl launch "$udid" guru.parso.tonearm \
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} \
     -PlatterheadCarPlayScreenshot 1 -PlatterheadScreenshotSkipQueueRestore 1 >/dev/null
   sleep 6
-  xcrun simctl io "$udid" screenshot "$output_dir/$prefix-carplay-full.png" >/dev/null
-  sips -c 1080 1920 "$output_dir/$prefix-carplay-full.png" \
-    --out "$output_dir/$prefix.png" >/dev/null
-  rm -f "$output_dir/$prefix-carplay-full.png"
-  echo "Captured $output_dir/$prefix.png (1920x1080)"
+  xcrun simctl io "$udid" screenshot "$output_dir/$capture_prefix-carplay-full.png" >/dev/null
+  sips -c 1080 1920 "$output_dir/$capture_prefix-carplay-full.png" \
+    --out "$output_dir/$capture_prefix.png" >/dev/null
+  rm -f "$output_dir/$capture_prefix-carplay-full.png"
+  echo "Captured $output_dir/$capture_prefix.png (1920x1080)"
 else
   launch "listen" 12 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotStartPlayback 1 -PlatterheadScreenshotSupporter 1
   launch "my-music" 12 -PlatterheadScreenshotInitialTab myMusic -PlatterheadScreenshotSupporter 1 -PlatterheadScreenshotMyMusicSongs 1
   launch "find" 12 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query" -PlatterheadScreenshotSupporter 1
   launch "find-creative-commons" 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
-  launch "now-playing" 12 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotStartPlayback 1 -PlatterheadScreenshotNowPlaying 1 -PlatterheadScreenshotSupporter 1
+  # Wait for a real remote track to confirm playback; never capture one of the
+  # bundled ambient loops for App Store Now Playing.
+  capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
+    PlatterheadScreenshotNowPlayingReady 90 \
+    -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotStartPlayback 1 \
+    -PlatterheadScreenshotNowPlaying 1 -PlatterheadScreenshotSupporter 1
   launch "settings" 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotResetSupporter 1
   # Like parso-voxglass, both device families show the app-owned confirmation.
   launch "support-purchase" 10 -PlatterheadScreenshotInitialTab listen -PlatterheadScreenshotSettings 1 -PlatterheadScreenshotSupportPurchase 1 -PlatterheadScreenshotResetSupporter 1
@@ -302,13 +384,14 @@ fi
 
 xcrun simctl terminate "$udid" guru.parso.tonearm >/dev/null 2>&1 || true
 
-cat > "$output_dir/$prefix-manifest.txt" <<EOF
+cat > "$output_dir/$capture_prefix-manifest.txt" <<EOF
 mode=$mode
 appearance=$appearance
+language=$language
 search=$search_query
 generatedAt=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 EOF
 
 echo
-sips -g pixelWidth -g pixelHeight "$output_dir"/$prefix-*.png
+sips -g pixelWidth -g pixelHeight "$output_dir"/$capture_prefix-*.png
 echo "Screenshots written to $output_dir"

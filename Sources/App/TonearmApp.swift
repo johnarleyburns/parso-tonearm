@@ -89,15 +89,17 @@ struct TonearmApp: App {
                     if ScreenshotAutomation.startPlaybackRequested {
                         let visible = AmbientLibraryPolicy.visibleRows(appState.allTracks)
                         if ScreenshotAutomation.nowPlayingRequested,
-                           let bundled = appState.allTracks.first(
-                               where: { $0.asset?.kind == .builtIn }) {
-                            // A remote Jamendo row can still be resolving when
-                            // the capture fires, leaving Now Playing at 0:00.
-                            // A bundled CC0 track supplies real elapsed time,
-                            // duration and cached state; the rest of the queue
-                            // keeps the live Jamendo content.
+                           let real = visible.first(where: { $0.asset?.kind == .remote })
+                               ?? visible.first {
+                            // App Store Now Playing must show real music, never
+                            // one of the bundled ambient loops. The seeded
+                            // library's first remote row is a live Jamendo
+                            // track; the readiness marker in NowPlayingView
+                            // tells the screenshot script when it is actually
+                            // playing.
                             AudioPlayer.shared.play(
-                                tracks: [bundled] + visible, startAt: 0, source: .library)
+                                tracks: [real] + visible.filter { $0.id != real.id },
+                                startAt: 0, source: .library)
                         } else if !visible.isEmpty {
                             AudioPlayer.shared.play(tracks: visible, startAt: 0, source: .library)
                             // Listen's Continue card only exists while the

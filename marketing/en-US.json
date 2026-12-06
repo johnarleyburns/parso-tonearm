@@ -1,0 +1,15 @@
+{
+  "language": "en",
+  "locale": "en-US",
+  "slug": "",
+  "name": "Platterhead",
+  "subtitle": "Your music, beautifully played",
+  "description": "Platterhead is a privacy-first music player for people who own their music. No account, no ads, no analytics, no tracking.\n\n• Local files referenced in place, never uploaded\n• FLAC, Opus, ALAC, MP3, AAC, WAV and AIFF; gapless, 10-band EQ, ReplayGain, crossfeed and convolution\n• Browse by artist, album, genre, song and folder; queue and playlist editing\n• Apple Watch downloads and playback, widgets, Siri, Shortcuts and CarPlay\n• Find across your library and Creative Commons\n• Optional remote libraries: archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby and Plex\n• Explainable Mixes and Keep Playing from your own music\n• Listening stats\n• Streamed audio cached automatically for offline listening\n\nEvery feature is free. The only purchase is an optional one-time contribution that unlocks nothing.\n\nYour library, playlists, history and settings stay on your device. Platterhead talks only to services you explicitly connect.",
+  "keywords": "music,player,offline,flac,opus,alac,mp3,eq,carplay,watch,subsonic,webdav,jellyfin,plex",
+  "promotionalText": "Your music, beautifully played. Local files, Creative Commons and your own servers. No account, ads or tracking.",
+  "whatsNew": "Refreshed light and dark screenshots, a wider iPad Now Playing layout, compact list spacing, and a new swipeable Apple Watch player.",
+  "supportUrl": "https://github.com/johnarleyburns/parso-tonearm/issues",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-tonearm/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-tonearm/privacy.html",
+  "search": "a"
+}

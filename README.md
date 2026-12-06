@@ -11,7 +11,7 @@ phones home; it talks only to services you explicitly connect.
 **FLAC · Opus · ALAC · MP3 · AAC · WAV/AIFF · gapless · 10-band EQ · ReplayGain**
 
 Streamed audio is cached transparently as you listen, so music you've played is simply
-there when you're offline. There is no download button, because you don't need one.
+there when you're offline. You can also download tracks for offline library copies and Apple Watch playback.
 
 ---
 
@@ -27,14 +27,13 @@ development. It unlocks nothing; it simply adds a Supporter badge as a thank-you
 ### Everything, free
 
 All formats (FLAC, Opus, ALAC, MP3, AAC, WAV/AIFF) · gapless · 10-band EQ · ReplayGain ·
-crossfade · unlimited cache, any size · any prefetch depth · folder watch · full Music
-browse by artist, album and genre · queue and playlist editing · local import · widgets,
-Shortcuts, share extension · listening stats · scrobbling · lyrics · parametric EQ ·
-crossfeed · convolution ·
-bit-perfect output · smart playlists · tag editor · bulk edits · duplicate detection ·
+parametric EQ · crossfeed · convolution · bit-perfect output · crossfade ·
+unlimited cache, any size · any prefetch depth · folder watch · full Music
+browse by artist, album and genre · queue and playlist editing · local import · offline downloads ·
+widgets, Shortcuts, share extension · listening stats · Keep Playing ·
 **all 12 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
 Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and Jamendo genre libraries)** ·
-auto-generated playlists · analysis stages 1–2 (BPM, key, energy) ·
+BPM/key/energy analysis ·
 **Mixes** — build an explainable order from your own music with phrase-aware transitions · zero telemetry, no account.
 
 ## Mixes

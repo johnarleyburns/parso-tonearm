@@ -22,6 +22,14 @@ on:
           - watch-dark
           - carplay-light
           - carplay-dark
+      language:
+        description: UI language for the captures
+        required: false
+        default: en
+        type: choice
+        options:
+          - en
+          - de
   workflow_run:
     workflows: ["iOS Build & TestFlight"]
     types: [completed]
@@ -93,10 +101,15 @@ jobs:
         run: make project
 
       - name: Generate ${{ matrix.mode }} screenshots
+        env:
+          LANGUAGE: ${{ inputs.language || 'en' }}
         run: |
-          bash scripts/generate-app-store-screenshots.sh \
-            --mode "${{ matrix.mode }}" \
+          args=(
+            --mode "${{ matrix.mode }}"
             --output "$RUNNER_TEMP/screenshots-${{ matrix.mode }}"
+          )
+          if [ -n "$LANGUAGE" ]; then args+=(--language "$LANGUAGE"); fi
+          bash scripts/generate-app-store-screenshots.sh "${args[@]}"
 
       - name: Upload ${{ matrix.mode }} screenshots
         uses: actions/upload-artifact@v4
