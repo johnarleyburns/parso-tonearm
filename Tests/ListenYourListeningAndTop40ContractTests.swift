@@ -154,8 +154,10 @@ import Testing
                 "Listen's capture pauses its queue so the Continue card renders")
         #expect(app.contains("tracks: [real] + visible.filter { $0.id != real.id }"),
                 "Now Playing must start a real remote track, never a bundled ambient loop")
+        #expect(app.contains("$0.asset?.kind == .managedCopy"),
+                "the Now Playing capture prefers the bundled real local recording")
         #expect(app.contains("$0.asset?.kind == .remote"),
-                "the Now Playing capture must choose a real remote row")
+                "the Now Playing capture can still fall back to a real remote row")
         let nowPlaying = try source("Sources/Features/NowPlaying/NowPlayingView.swift")
         #expect(nowPlaying.contains("nowPlayingReadyMarkerURL"),
                 "the script waits for a real track to confirm playback")
