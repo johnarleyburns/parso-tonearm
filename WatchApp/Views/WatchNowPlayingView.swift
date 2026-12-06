@@ -102,7 +102,7 @@ struct WatchNowPlayingView: View {
     private var chip: some View {
         if let output = player.outputName {
             WatchTargetChip(systemImage: "applewatch",
-                            title: String(localized: "Apple Watch · \(output)"),
+                            title: String(localized: "Apple Watch · \(displayOutputName(output))"),
                             tone: .onArtwork)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(chipSpokenLocal))
@@ -111,9 +111,20 @@ struct WatchNowPlayingView: View {
         }
     }
 
+    private func displayOutputName(_ name: String) -> String {
+        switch name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "speaker":
+            return String(localized: "Speaker")
+        case "headphones":
+            return String(localized: "Headphones")
+        default:
+            return name
+        }
+    }
+
     private var chipSpokenLocal: String {
         if let output = player.outputName {
-            return String(localized: "Playing on Apple Watch through \(output)")
+            return String(localized: "Playing on Apple Watch through \(displayOutputName(output))")
         }
         return String(localized: "Playing on Apple Watch")
     }

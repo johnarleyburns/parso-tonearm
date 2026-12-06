@@ -103,8 +103,9 @@ case "$language" in
   de) apple_locale="de_DE" ;;
   *) echo "--language must be en or de" >&2; exit 2 ;;
 esac
+LAUNCH_LANGUAGE_ARGS=(-PlatterheadScreenshotLanguage "$language")
 if [ "$language" != "en" ]; then
-  LAUNCH_LANGUAGE_ARGS=(
+  LAUNCH_LANGUAGE_ARGS+=(
     -AppleLanguages "($language)"
     -AppleLocale "$apple_locale"
   )

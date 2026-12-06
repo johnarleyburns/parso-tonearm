@@ -12,6 +12,12 @@ enum ScreenshotAutomation {
         value(for: "-PlatterheadScreenshotSearch")
     }
 
+    /// App UI language for the screenshot run (`en`, `de`, `es`, `fr`, `ja`,
+    /// `pt-BR`, `zh-Hans`). Used to seed language-appropriate music.
+    static var screenshotLanguage: String? {
+        value(for: "-PlatterheadScreenshotLanguage")?.lowercased()
+    }
+
     static var settingsRequested: Bool {
         value(for: "-PlatterheadScreenshotSettings") != nil
     }

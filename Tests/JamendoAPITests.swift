@@ -308,6 +308,23 @@ private func artistMusicInfoEnvelope(_ ids: [String]) -> String {
         #expect(query.contains("limit=2"), "\(query)")
     }
 
+    @Test func testLanguageTracksSendTheLanguageAndReturnResults() async throws {
+        JamendoStubProtocol.body = envelope(["1", "2"])
+        let tracks = try await makeAPI().tracks(language: "de", limit: 5)
+        let query = try rawQuery()
+        #expect(query.contains("lang=de"), "\(query)")
+        #expect(query.contains("limit=5"), "\(query)")
+        #expect(tracks.map(\.id) == ["1", "2"])
+    }
+
+    @Test func testBrazilianPortugueseLanguageUsesTheTwoLetterCode() async throws {
+        JamendoStubProtocol.body = envelope(["3"])
+        _ = try await makeAPI().tracks(language: "pt-BR", limit: 3)
+        let query = try rawQuery()
+        #expect(query.contains("lang=pt"), "\(query)")
+        #expect(!query.contains("lang=pt-br"), "\(query)")
+    }
+
     @Test func testTopTracksRejectsAnEmptyClientID() async throws {
         JamendoStubProtocol.requests = []
         let api = JamendoAPI(clientID: "")

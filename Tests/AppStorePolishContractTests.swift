@@ -64,5 +64,13 @@ import Testing
         #expect(appState.contains("seedRealScreenshotTrack"))
         #expect(appState.contains(".managedCopy"))
         #expect(script.contains("capture_ios_when_ready"))
+        #expect(script.contains("-PlatterheadScreenshotLanguage"))
+        #expect(appState.contains("seedLanguageScreenshotTrack"))
+        #expect(appState.contains("api.tracks(language:"))
+        #expect(appState.contains("ScreenshotAutomation.screenshotLanguage"))
+
+        let watchNow = try source("WatchApp/Views/WatchNowPlayingView.swift")
+        #expect(watchNow.contains("displayOutputName"))
+        #expect(watchNow.contains("String(localized: \"Speaker\")"))
     }
 }

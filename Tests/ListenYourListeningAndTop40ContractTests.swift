@@ -135,7 +135,7 @@ import Testing
                      "-PlatterheadScreenshotSupportPurchase", "-PlatterheadScreenshotSupporter",
                      "-PlatterheadScreenshotResetSupporter", "-PlatterheadScreenshotSkipQueueRestore",
                      "-PlatterheadScreenshotMyMusicSongs", "-PlatterheadScreenshotStartPlayback",
-                     "-PlatterheadCarPlayScreenshot"] {
+                     "-PlatterheadScreenshotLanguage", "-PlatterheadCarPlayScreenshot"] {
             #expect(automation.contains(flag), "missing \(flag)")
         }
         let script = try source("scripts/generate-app-store-screenshots.sh")
