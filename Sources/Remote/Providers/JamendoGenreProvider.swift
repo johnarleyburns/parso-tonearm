@@ -692,6 +692,48 @@ public struct JamendoAPI: Sendable {
         return Page(tracks: envelope.results, totalCount: envelope.headers.resultsFullcount)
     }
 
+    /// Tracks whose lyrics are in `language` (ISO 639-1; `pt-BR` maps to
+    /// `pt`). Used by the screenshot seeder so a German capture opens with
+    /// German music, a French capture with French music, and so on.
+    public func tracks(language: String, limit: Int = 40) async throws -> [JamendoTrack] {
+        guard !clientID.isEmpty else { throw JamendoGenreError.notConfigured }
+        let code = language.lowercased().hasPrefix("pt") ? "pt" : String(language.prefix(2)).lowercased()
+        let pageLimit = min(max(1, limit), Self.maxPageLimit)
+        var tracks = try await fetchLanguagePage(code: code, limit: pageLimit)
+        var attempt = 0
+        while tracks.isEmpty, attempt < maxEmptyFirstPageRetries {
+            attempt += 1
+            try await Task.sleep(for: .milliseconds(400))
+            tracks = try await fetchLanguagePage(code: code, limit: pageLimit)
+        }
+        return tracks
+    }
+
+    private func fetchLanguagePage(code: String, limit: Int) async throws -> [JamendoTrack] {
+        var components = URLComponents(
+            url: baseURL.appendingPathComponent("tracks"),
+            resolvingAgainstBaseURL: false)
+        components?.queryItems = [
+            URLQueryItem(name: "client_id", value: clientID),
+            URLQueryItem(name: "format", value: "json"),
+            URLQueryItem(name: "lang", value: code),
+            URLQueryItem(name: "limit", value: String(limit)),
+            URLQueryItem(name: "include", value: "musicinfo"),
+            URLQueryItem(name: "audioformat", value: "mp32"),
+            URLQueryItem(name: "audiodlformat", value: "mp32"),
+        ]
+        guard let url = components?.url else { throw JamendoGenreError.transport }
+        let (data, response) = try await session.data(for: URLRequest(url: url))
+        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
+            throw JamendoGenreError.transport
+        }
+        let envelope = try JSONDecoder().decode(JamendoEnvelope.self, from: data)
+        guard envelope.headers.code == 0, envelope.headers.status == "success" else {
+            throw JamendoGenreError.catalogue(envelope.headers.errorMessage)
+        }
+        return envelope.results
+    }
+
     /// The current most-popular tracks across the whole Jamendo catalogue.
     /// This uses the working `/charts/track` endpoint, not the
     /// `tracks?order=popularity_*` filter (that filter currently answers a

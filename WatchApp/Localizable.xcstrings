@@ -4572,6 +4572,28 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Problema: %@" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "问题：%@" } }
       }
+    },
+    "Speaker" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Speaker" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Lautsprecher" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Altavoz" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Haut-parleur" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スピーカー" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Alto-falante" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "扬声器" } }
+      }
+    },
+    "Headphones" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Headphones" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Kopfhörer" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Auriculares" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Casque" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ヘッドフォン" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fones de ouvido" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "耳机" } }
+      }
     }
   },
   "version" : "1.0"

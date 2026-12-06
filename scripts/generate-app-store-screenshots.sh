@@ -103,8 +103,9 @@ case "$language" in
   de) apple_locale="de_DE" ;;
   *) echo "--language must be en or de" >&2; exit 2 ;;
 esac
+LAUNCH_LANGUAGE_ARGS=(-PlatterheadScreenshotLanguage "$language")
 if [ "$language" != "en" ]; then
-  LAUNCH_LANGUAGE_ARGS=(
+  LAUNCH_LANGUAGE_ARGS+=(
     -AppleLanguages "($language)"
     -AppleLocale "$apple_locale"
   )
@@ -207,6 +208,41 @@ capture_ios_when_ready() {
   echo "Captured $output_dir/$prefix-$name.png"
 }
 
+# The watch has no network. For a language-matched watch screenshot, fetch one
+# Jamendo track in that language, transcode it to AAC, and inject it into the
+# built watch app with metadata arguments read by WatchFixtureSeeder.
+prepare_watch_music() {
+  local app="$1"
+  local fallback="$ROOT/Tests/Fixtures/real-music-watch-fixture.m4a"
+  local destination="$app/screenshot-music.m4a"
+  WATCH_TRACK_TITLE="St. Louis Blues"
+  WATCH_TRACK_ARTIST="Handy's Memphis Blues Band"
+  WATCH_TRACK_ALBUM="Public Domain Jazz"
+  cp "$fallback" "$destination"
+  if [ "$language" = "en" ]; then return; fi
+  command -v afconvert >/dev/null 2>&1 || return
+  local code="$language"
+  if [ "$code" = "pt-BR" ]; then code="pt"; fi
+  local client_id
+  client_id="$(sed -n 's/^TONEARM_JAMENDO_CLIENT_ID *= *//p' "$ROOT/Config/Secrets.xcconfig" 2>/dev/null | tail -1)"
+  if [ -z "$client_id" ]; then return; fi
+  local json line audio title artist album
+  json="$(curl -fsSL --max-time 45 "https://api.jamendo.com/v3.0/tracks/?client_id=${client_id}&format=json&lang=${code}&limit=20&audioformat=mp32&audiodlformat=mp32" 2>/dev/null)" || return
+  line="$(printf '%s' "$json" | python3 -c 'import sys,json; d=json.load(sys.stdin); t=next((x for x in d.get("results",[]) if x.get("audio")), None); print("\t".join([t.get("audio",""),t.get("name",""),t.get("artist_name",""),t.get("album_name","")])) if t else sys.exit(1)' 2>/dev/null)" || return
+  IFS=$'\t' read -r audio title artist album <<< "$line"
+  if [ -z "$audio" ]; then return; fi
+  local tmp
+  tmp="$(mktemp -d)"
+  if curl -fsSL --max-time 90 "$audio" -o "$tmp/input.mp3" 2>/dev/null &&
+     afconvert -f m4af -d aac -b 128000 "$tmp/input.mp3" "$tmp/output.m4a" >/dev/null 2>&1; then
+    cp "$tmp/output.m4a" "$destination"
+    WATCH_TRACK_TITLE="$title"
+    WATCH_TRACK_ARTIST="$artist"
+    WATCH_TRACK_ALBUM="$album"
+  fi
+  rm -rf "$tmp"
+}
+
 if [ "$base_mode" = "watch" ]; then
   # Select from what xcodebuild itself can target. `simctl list` can show
   # watch devices from a runtime this Xcode has no destination for (the real
@@ -260,17 +296,20 @@ if [ "$base_mode" = "watch" ]; then
     CODE_SIGNING_ALLOWED=NO
   watch_app="$(find "$derived_data/Build/Products" -type d -name 'TonearmWatch.app' -path '*watchsimulator*' | head -1)"
   test -n "$watch_app"
-  # The DEBUG watch screenshot seeder expects a real public-domain music
-  # track. Copy the fixture into the built bundle so App Store Now Playing
-  # never shows one of the bundled ambient loops.
-  real_fixture="$ROOT/Tests/Fixtures/real-music-watch-fixture.m4a"
-  test -f "$real_fixture"
-  cp "$real_fixture" "$watch_app/"
+  # Language-matched real music for the watch screenshots; English falls back
+  # to the checked-in public-domain St. Louis Blues fixture.
+  prepare_watch_music "$watch_app"
   install_app "$watch_udid" "$watch_app" guru.parso.tonearm.watchkitapp
+  watch_track_args=(
+    SCREENSHOT_TRACK_TITLE "$WATCH_TRACK_TITLE"
+    SCREENSHOT_TRACK_ARTIST "$WATCH_TRACK_ARTIST"
+    SCREENSHOT_TRACK_ALBUM "$WATCH_TRACK_ALBUM"
+  )
 
   xcrun simctl terminate "$watch_udid" guru.parso.tonearm.watchkitapp >/dev/null 2>&1 || true
   xcrun simctl launch "$watch_udid" guru.parso.tonearm.watchkitapp \
-    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} SEED_WATCH_FIXTURES >/dev/null
+    ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} \
+    "${watch_track_args[@]}" SEED_WATCH_FIXTURES >/dev/null
   sleep 8
   xcrun simctl io "$watch_udid" screenshot "$output_dir/$capture_prefix-home.png" >/dev/null
   echo "Captured $output_dir/$capture_prefix-home.png"
@@ -278,7 +317,7 @@ if [ "$base_mode" = "watch" ]; then
   xcrun simctl terminate "$watch_udid" guru.parso.tonearm.watchkitapp >/dev/null 2>&1 || true
   xcrun simctl launch "$watch_udid" guru.parso.tonearm.watchkitapp \
     ${LAUNCH_LANGUAGE_ARGS[@]+"${LAUNCH_LANGUAGE_ARGS[@]}"} \
-    SEED_WATCH_FIXTURES WATCH_SCREENSHOT_NOW_PLAYING >/dev/null
+    "${watch_track_args[@]}" SEED_WATCH_FIXTURES WATCH_SCREENSHOT_NOW_PLAYING >/dev/null
   sleep 8
   xcrun simctl io "$watch_udid" screenshot "$output_dir/$capture_prefix-player.png" >/dev/null
   echo "Captured $output_dir/$capture_prefix-player.png"

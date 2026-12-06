@@ -23,6 +23,24 @@ decides). Google brand verification and Microsoft publisher verification are
 optional badges, not launch gates. None of the five requires the app to be live
 on the App Store.
 
+## 0.1 Shortest exact path per provider
+
+The full click-by-click paths are in sections 2–6; this table is the one-page
+version for getting each connector usable by a normal user.
+
+| Provider | Console | Production action | Then verify |
+| --- | --- | --- | --- |
+| Google Drive | <https://console.cloud.google.com/apis/credentials> | Enable Drive + Picker APIs; OAuth audience **External** → **Publish app**; Data Access contains only `drive.file` | Open `https://myaccount.google.com/permissions`, revoke, reconnect in a fresh build, pick a file with Google Picker, play + relaunch |
+| Dropbox | <https://www.dropbox.com/developers/console/apps> | Scoped access → Full Dropbox; scopes `files.metadata.read`, `files.content.read`, `account_info.read`; redirect `tonearm://oauth/dropbox`; public client on; **Apply for production** and use **Request early review** | Add the reviewer account under Development users → Enable additional users; sign in with that account, not the owner account |
+| Microsoft OneDrive | <https://entra.microsoft.com> | App registration → Authentication → Mobile and desktop applications → `tonearm://oauth/oneDrive`; public client flows on; delegated `Files.Read`, `User.Read`, `offline_access` | Sign in with a personal Microsoft account; work tenants may require admin consent |
+| pCloud | <https://docs.pcloud.com/my_apps/> | Create app; All folders; write access No; redirect `tonearm://oauth/pCloud`; copy key + secret | Sign in with a US account and an EU account; if New app is unavailable, email support@pcloud.com |
+| Box | <https://app.box.com/developers/console> | Create **User** OAuth app; redirect `tonearm://oauth/box`; scope **Read and write all files and folders stored in Box** (`root_readwrite`) | Use a free/personal Box account, not enterprise; admin enablement is per-org |
+
+**Implementation status (2026-12-06):** all five connectors are implemented and
+their client IDs/secrets are wired into the CI build. Remaining work is the
+provider-console production approval and the reviewer-account evidence above;
+none of it requires the App Store release to happen first.
+
 ## 1. Build precondition: all five client IDs must be compiled in
 
 The local `Config/Secrets.xcconfig` at the time of writing has only the Google
@@ -408,3 +426,22 @@ steps, sample file names and video link
       reviewer account tested.
 - [ ] App Review: Sign-in required off; reviewer guide and video attached; notes
       match the actual provider status.
+
+## 9. What to add next (source coverage)
+
+The companion research report
+[`source-coverage-research.md`](source-coverage-research.md) evaluates 27
+additional cloud, object-storage, NAS, LAN and streaming sources. Its
+priority recommendation is:
+
+- **P0:** S3-compatible object storage (AWS S3, Cloudflare R2, Backblaze B2,
+  MinIO, Wasabi) — one connector, no OAuth, full read-only streaming.
+- **P1:** SMB (after the LGPL dynamic-linking review), Synology DSM, SFTP.
+- **P2:** DLNA/UPnP (multicast entitlement or manual URL first), MEGA.
+- **P3 / decline for now:** NFS, a native QNAP API, Proton Drive (no public
+  auth yet), Jottacloud, SoundCloud (terms conflict), Bandcamp/FMA/YouTube Music
+  (no usable public API), and the DRM streaming services (Apple Music, Spotify,
+  Tidal, Qobuz, Deezer).
+
+The report includes official documentation links, auth models, licensing/App
+Store risks, effort estimates and iOS-specific pitfalls for each candidate.
