@@ -1,21 +1,19 @@
 # App Store submission — manual steps
 
-Status date: **2026-12-05**. This is the owner checklist for the items that
+Status date: **2026-12-06**. This is the owner checklist for the items that
 cannot be completed through the App Store Connect API. It complements
 [`app-store-review.md`](app-store-review.md).
 
 ## Already completed through the API
 
-- Latest TestFlight upload: **`1.1.1111`** (accepted 2026-12-05). Confirm it is
-  `VALID` in App Store Connect and attach it to the **iOS 1.1** version. Build
-  **1092** (`1.1.1092`) was the prior validated build. App Store Connect
-  requires the build's marketing version (`1.1...`) to match the App Store
-  version; the older notes that said iOS 1.0 were stale.
-- iPhone 6.9", iPad 13" and Apple Watch 46mm screenshots from 2026-12-01 are
-  uploaded to the `en-US` localization; all are `COMPLETE`. The 2026-12-05
-  light/dark pair set is regenerated locally and still needs to be uploaded to
-  the 1.1 localization. CarPlay screenshots remain local because App Store
-  Connect has no CarPlay screenshot display type.
+- Build **`1.1.1114`** (accepted 2026-12-06) is attached to the **iOS 1.1**
+  version. Confirm it is still `VALID`; attach a newer main build if one exists.
+  App Store Connect requires the build's marketing version (`1.1...`) to match
+  the App Store version.
+- iPhone 6.9", iPad 13" and Apple Watch 46mm screenshots from the 2026-12-06
+  light/dark pair runs are uploaded to both `en-US` and `de-DE` on the 1.1
+  version. CarPlay screenshots remain local because App Store Connect has no
+  CarPlay screenshot display type.
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
   `READY_TO_SUBMIT`, and has its App Review screenshot and review note.
 - App Review notes contain the purpose/audience, setup instructions, all 12
@@ -80,8 +78,8 @@ The first In-App Purchase must be linked in the web UI; the public API has no
 
 ## 5. Device QA on the exact submitted build
 
-Use the newest `VALID` build (`1.1.1111` was uploaded on 2026-12-05; substitute
-a newer build if one exists).
+Use the newest `VALID` build (`1.1.1114` is attached; substitute a newer build
+if one exists).
 
 1. Install it on a physical iPhone and iPad.
 2. Run through launch, local import, playback, queue, Find, My Music, Settings,
@@ -207,12 +205,10 @@ before launch.
 
 ## 8. Upload the regenerated screenshots
 
-The 2026-12-05 light/dark pair run
-([47539969907](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47539969907))
-writes the local set outside the repository in `../tonearm-screenshots`; the
-site's light/dark WebP assets were refreshed from the same run. The screenshot
-workflow supports `--language de` / `language: de`, which writes German captures
-under `de/` for the German App Store listing.
+The 2026-12-06 English and German pair runs write the local sets outside the
+repository in `../tonearm-screenshots` and refreshed the English/German site
+assets. Both sets are already uploaded. The screenshot workflow supports
+`--language de` / `language: de`, which writes German captures under `de/`.
 
 1. Open the iOS 1.1 version → `en-US` → App Store screenshots.
 2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`
@@ -231,7 +227,7 @@ under `de/` for the German App Store listing.
 
 1. Finish steps 1–8.
 2. In the iOS 1.1 version, confirm:
-   - build is the latest `VALID` build
+   - build 1.1.1114 (or newer) is `VALID` and attached
    - screenshots are present for iPhone, iPad and Apple Watch, in English and German
    - the German listing uses `marketing/de-DE.json` and the `de/` captures
    - IAP is attached

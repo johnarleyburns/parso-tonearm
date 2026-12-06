@@ -1,6 +1,6 @@
 # App Store review readiness — Platterhead
 
-Audit date: 2026-12-05 · Build source: `main` after PR #515 (`1.1.1111` uploaded)
+Audit date: 2026-12-06 · Build source: `main` after PR #519 (`1.1.1114` uploaded and attached to iOS 1.1)
 
 This is the submit/review checklist for the iPhone app plus its Watch, widget,
 Share, Siri and CarPlay surfaces. Code-side findings are fixed in the associated
@@ -10,8 +10,8 @@ PR; owner/App Store Connect actions are listed separately.
 found. Submission is still gated by owner actions in App Store Connect and by
 physical-device evidence, listed below. The latest CI run passed the full Swift
 suite, structural guards, iOS/watchOS builds and the TestFlight upload
-(`1.1.1111`, accepted 2026-12-05); Apple processing and attachment must still be
-confirmed in App Store Connect.
+(`1.1.1114`, accepted 2026-12-06). App Store version **1.1** now has build 1114
+attached and both the English and German screenshot sets uploaded.
 
 ## Verified in the repository
 
@@ -119,13 +119,14 @@ CarPlay screenshot display type, so the two CarPlay captures remain local; use
 them in review notes/support material if useful. The 10-per-set limit also
 leaves `find-creative-commons` and `support-purchase` local-only.
 
-The 2026-12-05 pair run
-([47539969907](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47539969907))
-produced the fresh local set in `../tonearm-screenshots` (34 PNGs plus
-manifests) and refreshed the public site's light/dark WebP assets. Uploading the
-five-per-appearance iPhone/iPad selection and both Watch screens to the **1.1**
-localization remains an owner action; the file list is in
-`../tonearm-screenshots/PAIR-RUN-2026-12-05.md`.
+The 2026-12-06 English pair run
+([47612045403](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47612045403))
+and German pair run
+([47612635825](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47612635825))
+produced the current local sets in `../tonearm-screenshots` (34 PNGs per
+language) and refreshed the English and German site assets. Both sets are
+uploaded to the iOS 1.1 App Store localizations. The file list is in
+`../tonearm-screenshots/PAIR-RUN-2026-12-06.md`.
 
 The attempted-purchase capture must never start StoreKit. Like
 `../parso-voxglass`, the app first shows its own `PurchaseConfirmationSheet`
@@ -149,14 +150,14 @@ current state:
    and still `READY_TO_SUBMIT`; it has its review screenshot and review note. The
    first IAP must be added in the version's **In-App Purchases and Subscriptions**
    section in the App Store Connect web UI before the version is submitted.
-4. The latest accepted upload is `1.1.1111` (2026-12-05). Confirm App Store
-   Connect reports it `VALID` and attach it to the **iOS 1.1** version. App Store
-   Connect requires the build's `CFBundleShortVersionString` (`1.1...`) to match
-   the App Store version; the earlier “iOS 1.0” notes were stale.
-5. Upload the regenerated 2026-12-05 light/dark pair screenshots to the `en-US`
-   1.1 localization (10 iPhone 6.9", 10 iPad 13", 4 Apple Watch 46mm; CarPlay
-   and the two 11th/12th extras stay local). Review them for third-party Jamendo
-   artwork first.
+4. Build `1.1.1114` (accepted 2026-12-06) is attached to the **iOS 1.1**
+   version. Confirm it is still `VALID`; attach a newer main build if one exists.
+   App Store Connect requires the build's `CFBundleShortVersionString` (`1.1...`)
+   to match the App Store version.
+5. The 2026-12-06 light/dark screenshot sets are uploaded to both the `en-US`
+   and `de-DE` 1.1 localizations (10 iPhone 6.9", 10 iPad 13", 4 Apple Watch
+   46mm each; CarPlay and the two 11th/12th extras stay local). Re-check the
+   Jamendo artwork only if a later run replaces this set.
 6. Add the Platterhead physical-device review recording and finish the
    Guideline 2.1 packet. The generic `app-review-recording.mp4` currently in the
    workspace is a Voxglass recording, not Platterhead.
@@ -203,8 +204,6 @@ current state:
 - Third-party demo servers and OAuth provider review status are outside the app
   binary. Review notes name the demos and make clear the bundled content works
   without them.
-- The App Store version must be **1.1**, not the stale `1.0` named in earlier
-  notes: the archived builds carry `CFBundleShortVersionString` `1.1.<build>`.
 - The German site (`/de/`) and German App Store metadata (`marketing/de-DE.json`)
   must be kept in sync with the English feature set; do not translate claims that
   the app does not ship.
@@ -217,16 +216,10 @@ current state:
   swap in the local `find-creative-commons` capture or a Settings section
   without the price. The local-only `support-purchase` capture also shows the
   price.
-- The README lists lyrics and scrobbling, but the shipping app has only dormant
-  policy types for those and no UI or network path. Do not repeat those claims
-  in App Store metadata unless the features are actually shipped.
 - iPad simulator screenshots include the current date in the system status area.
-  It is cosmetic, not a review-guideline violation, but can be cropped or
-  regenerated on a fixed-date host if a clean marketing image is required.
-- The iPad Now Playing capture renders the built-in "Flowing Water" video
-  artwork as a tall centered sheet with large side margins. It is the real UI,
-  but a square-artwork track or a wider iPad player layout would make a stronger
-  featured image.
+  It is cosmetic, not a review-guideline violation.
+- The iPad Now Playing capture now uses the wide two-column layout and a square
+  real-music cover; the old tall-sheet issue is fixed.
 - The app requires iOS 27.0. That is a product decision, not a review blocker;
   confirm it is the intended audience floor before submission.
 - Google, Dropbox (with an early-review request), Microsoft, pCloud and Box can

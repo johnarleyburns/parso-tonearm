@@ -1,3 +1,12 @@
+## Release readiness — 2026-12-06
+
+- App Store version **1.1** now has build **1.1.1114** attached and English +
+  German screenshots/metadata uploaded.
+- German marketing site and privacy/terms pages are live under `/de/`.
+- Remaining owner actions: attach the IAP, finish the physical-device Guideline
+  2.1 recording, device QA, App Privacy/agreements, accessibility declarations,
+  and OAuth provider production approvals.
+
 ## Release readiness — 2026-11-24
 
 - CloudKit/iCloud sync is removed; the app entitlements no longer request iCloud.
