@@ -68,12 +68,22 @@ import Testing
         #expect(appState.contains("seedLanguageScreenshotTrack"))
         #expect(appState.contains("api.tracks(language:"))
         #expect(appState.contains("ScreenshotAutomation.screenshotLanguage"))
+        #expect(appState.contains("seedBundledScreenshotTrack"))
+        #expect(appState.contains("screenshot-music-de-allerseelen"))
+        #expect(appState.contains("National Jukebox"))
+        #expect(script.contains("prepare_ios_music"))
+        #expect(script.contains("screenshot-music-de-still-wie-die-nacht"))
+        _ = try source("Tests/Fixtures/SCREENSHOT-MUSIC.md")
 
         let watchNow = try source("WatchApp/Views/WatchNowPlayingView.swift")
         #expect(watchNow.contains("displayOutputName"))
         #expect(watchNow.contains("String(localized: \"Speaker\")"))
         #expect(script.contains("prepare_watch_music"))
         #expect(script.contains("SCREENSHOT_TRACK_TITLE"))
+        #expect(script.contains("prepare_watch_music \"$watch_app\" || true"),
+                "an optional Jamendo fetch must never abort the watch capture")
+        #expect(script.contains("return 0"),
+                "helper early exits must not propagate a failure under set -e")
         let watchSeeder = try source("WatchApp/WatchFixtureSeeder.swift")
         #expect(watchSeeder.contains("screenshot-music"))
         #expect(watchSeeder.contains("SCREENSHOT_TRACK_TITLE"))

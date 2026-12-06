@@ -208,9 +208,24 @@ capture_ios_when_ready() {
   echo "Captured $output_dir/$prefix-$name.png"
 }
 
-# The watch has no network. For a language-matched watch screenshot, fetch one
-# Jamendo track in that language, transcode it to AAC, and inject it into the
-# built watch app with metadata arguments read by WatchFixtureSeeder.
+# Copy the bundled language fixtures into the built app. They are not app
+# target resources; the DEBUG seeder reads them by name. See
+# Tests/Fixtures/SCREENSHOT-MUSIC.md for the licenses and sources.
+prepare_ios_music() {
+  local app="$1"
+  local fixture
+  for fixture in "$ROOT"/Tests/Fixtures/screenshot-music-"$language"-*.m4a; do
+    if [ -f "$fixture" ]; then cp "$fixture" "$app/"; fi
+  done
+  for fixture in "$ROOT"/Tests/Fixtures/screenshot-art-"$language"-*.jpg; do
+    if [ -f "$fixture" ]; then cp "$fixture" "$app/"; fi
+  done
+}
+
+# The watch has no network. For a German watch screenshot, use the bundled
+# public-domain recording; for other languages, fetch one Jamendo track in that
+# language, transcode it to AAC, and inject it into the built watch app with
+# metadata arguments read by WatchFixtureSeeder.
 prepare_watch_music() {
   local app="$1"
   local fallback="$ROOT/Tests/Fixtures/real-music-watch-fixture.m4a"
@@ -218,29 +233,66 @@ prepare_watch_music() {
   WATCH_TRACK_TITLE="St. Louis Blues"
   WATCH_TRACK_ARTIST="Handy's Memphis Blues Band"
   WATCH_TRACK_ALBUM="Public Domain Jazz"
+  local german="$ROOT/Tests/Fixtures/screenshot-music-de-still-wie-die-nacht.m4a"
+  if [ "$language" = "de" ] && [ -f "$german" ]; then
+    cp "$german" "$destination"
+    WATCH_TRACK_TITLE="Still wie die Nacht"
+    WATCH_TRACK_ARTIST="Ernestine Schumann-Heink"
+    WATCH_TRACK_ALBUM="Victor 78 rpm · 1921"
+    return 0
+  fi
   cp "$fallback" "$destination"
-  if [ "$language" = "en" ]; then return; fi
-  command -v afconvert >/dev/null 2>&1 || return
+  if [ "$language" = "en" ]; then return 0; fi
+  if ! command -v afconvert >/dev/null 2>&1; then
+    echo "::warning::afconvert is unavailable; using the English watch fixture."
+    return 0
+  fi
   local code="$language"
   if [ "$code" = "pt-BR" ]; then code="pt"; fi
   local client_id
-  client_id="$(sed -n 's/^TONEARM_JAMENDO_CLIENT_ID *= *//p' "$ROOT/Config/Secrets.xcconfig" 2>/dev/null | tail -1)"
-  if [ -z "$client_id" ]; then return; fi
-  local json line audio title artist album
-  json="$(curl -fsSL --max-time 45 "https://api.jamendo.com/v3.0/tracks/?client_id=${client_id}&format=json&lang=${code}&limit=20&audioformat=mp32&audiodlformat=mp32" 2>/dev/null)" || return
-  line="$(printf '%s' "$json" | python3 -c 'import sys,json; d=json.load(sys.stdin); t=next((x for x in d.get("results",[]) if x.get("audio")), None); print("\t".join([t.get("audio",""),t.get("name",""),t.get("artist_name",""),t.get("album_name","")])) if t else sys.exit(1)' 2>/dev/null)" || return
-  IFS=$'\t' read -r audio title artist album <<< "$line"
-  if [ -z "$audio" ]; then return; fi
+  # `sed` fails when Config/Secrets.xcconfig is absent; never let an optional
+  # helper abort the whole capture under `set -e`.
+  client_id="$(sed -n 's/^TONEARM_JAMENDO_CLIENT_ID *= *//p' "$ROOT/Config/Secrets.xcconfig" 2>/dev/null | tail -1)" || true
+  if [ -z "$client_id" ]; then
+    echo "::warning::No Jamendo client ID; using the English watch fixture."
+    return 0
+  fi
+  local json line audio title artist album attempt
+  for attempt in 1 2 3; do
+    json="$(curl -fsSL --max-time 45 "https://api.jamendo.com/v3.0/tracks/?client_id=${client_id}&format=json&lang=${code}&limit=20&audioformat=mp32&audiodlformat=mp32" 2>/dev/null)" || {
+      sleep 2
+      continue
+    }
+    line="$(printf '%s' "$json" | python3 -c 'import sys,json; d=json.load(sys.stdin); t=next((x for x in d.get("results",[]) if x.get("audio")), None); print("\t".join([t.get("audio",""),t.get("name",""),t.get("artist_name",""),t.get("album_name","")])) if t else sys.exit(1)' 2>/dev/null)" || {
+      sleep 2
+      continue
+    }
+    audio=""; title=""; artist=""; album=""
+    IFS=$'\t' read -r audio title artist album <<< "$line" || true
+    [ -n "${audio:-}" ] && break
+    sleep 2
+  done
+  if [ -z "${audio:-}" ]; then
+    echo "::warning::No Jamendo track for language '$code'; using the English watch fixture."
+    return 0
+  fi
   local tmp
   tmp="$(mktemp -d)"
-  if curl -fsSL --max-time 90 "$audio" -o "$tmp/input.mp3" 2>/dev/null &&
-     afconvert -f m4af -d aac -b 128000 "$tmp/input.mp3" "$tmp/output.m4a" >/dev/null 2>&1; then
-    cp "$tmp/output.m4a" "$destination"
-    WATCH_TRACK_TITLE="$title"
-    WATCH_TRACK_ARTIST="$artist"
-    WATCH_TRACK_ALBUM="$album"
-  fi
+  for attempt in 1 2 3; do
+    if curl -fsSL --max-time 90 "$audio" -o "$tmp/input.mp3" 2>/dev/null &&
+       afconvert -f m4af -d aac -b 128000 "$tmp/input.mp3" "$tmp/output.m4a" >/dev/null 2>&1; then
+      cp "$tmp/output.m4a" "$destination"
+      WATCH_TRACK_TITLE="$title"
+      WATCH_TRACK_ARTIST="$artist"
+      WATCH_TRACK_ALBUM="$album"
+      rm -rf "$tmp"
+      return 0
+    fi
+    sleep 2
+  done
   rm -rf "$tmp"
+  echo "::warning::Could not prepare language-matched watch music; using the English watch fixture."
+  return 0
 }
 
 if [ "$base_mode" = "watch" ]; then
@@ -298,7 +350,7 @@ if [ "$base_mode" = "watch" ]; then
   test -n "$watch_app"
   # Language-matched real music for the watch screenshots; English falls back
   # to the checked-in public-domain St. Louis Blues fixture.
-  prepare_watch_music "$watch_app"
+  prepare_watch_music "$watch_app" || true
   install_app "$watch_udid" "$watch_app" guru.parso.tonearm.watchkitapp
   watch_track_args=(
     SCREENSHOT_TRACK_TITLE "$WATCH_TRACK_TITLE"
@@ -384,12 +436,13 @@ xcodebuild build \
   -derivedDataPath "$derived_data" \
   CODE_SIGNING_ALLOWED=NO
 app="$derived_data/Build/Products/Debug-iphonesimulator/Tonearm.app"
-# The DEBUG screenshot seeder reads this real public-domain recording from the
-# app bundle. It is copied in only for the screenshot build; it is not an app
-# target resource.
+# The DEBUG screenshot seeder reads these real public-domain recordings from
+# the app bundle. They are copied in only for the screenshot build; they are
+# not app target resources.
 real_fixture="$ROOT/Tests/Fixtures/real-music-watch-fixture.m4a"
 test -f "$real_fixture"
 cp "$real_fixture" "$app/"
+prepare_ios_music "$app"
 install_app "$udid" "$app" guru.parso.tonearm
 
 echo "Seeding deterministic library and listening history"

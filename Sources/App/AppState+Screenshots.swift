@@ -29,15 +29,17 @@ extension AppState {
         await reload()
         builtIn = allTracks.filter { $0.asset?.kind == .builtIn }
 
-        let ids = builtIn.compactMap(\.track.id)
-
         let jamendoIDs = await seedScreenshotJamendoTracks()
-        await seedRealScreenshotTrack()
+        let localIDs = await seedRealScreenshotTrack()
         await reload()
         let jamendoRows = allTracks.filter {
             $0.track.id.map(jamendoIDs.contains) ?? false
         }
-        if jamendoRows.isEmpty {
+        let localRows = allTracks.filter {
+            $0.track.id.map(localIDs.contains) ?? false
+        }
+        let seededRows = localRows + jamendoRows
+        if seededRows.isEmpty {
             // Offline fallback only: still give the screenshot some real
             // history rather than an empty Listen page. Online runs always
             // prefer the live Creative Commons tracks. These are simulated
@@ -52,14 +54,14 @@ extension AppState {
                 try? await store.recordPlay(trackId: id, listenedSeconds: duration)
             }
         } else {
-            for row in jamendoRows {
+            for row in seededRows {
                 guard let id = row.track.id else { continue }
                 let duration = max(0, row.track.durationSec ?? 0)
                 for _ in 0..<5 {
                     try? await store.recordPlay(trackId: id, listenedSeconds: duration)
                 }
             }
-            for row in jamendoRows.prefix(2) {
+            for row in seededRows.prefix(2) {
                 await toggleFavorite(row)
             }
         }
@@ -74,7 +76,7 @@ extension AppState {
         }
 
         await reload()
-        let queue = jamendoRows + builtIn
+        let queue = localRows + jamendoRows + builtIn
         AudioPlayer.shared.play(tracks: queue, startAt: 0, source: .library)
         try? await Task.sleep(for: .seconds(1))
         AudioPlayer.shared.pausePlayback()
@@ -96,83 +98,191 @@ extension AppState {
         }
     }
 
-    /// Adds a small real public-domain recording as a local managed copy. The
-    /// App Store Now Playing capture must show real music, and a local file is
-    /// deterministic; a live Jamendo stream can still be resolving when the
-    /// screenshot fires. The audio fixture is injected into the built app by
-    /// `scripts/generate-app-store-screenshots.sh`.
-    private func seedRealScreenshotTrack() async {
+    /// One real recording injected into the DEBUG screenshot build. The
+    /// fixtures are documented in `Tests/Fixtures/SCREENSHOT-MUSIC.md`; they
+    /// are copied into the app bundle by the screenshot script and are never
+    /// app-target resources.
+    private struct BundledScreenshotTrack {
+        let resource: String
+        let artResource: String?
+        let trackTitle: String
+        let trackArtist: String
+        let trackAlbum: String
+        let duration: TimeInterval
+    }
+
+    /// Language-matched public-domain recordings. German screenshots get a
+    /// small, deterministic 78 rpm library so the queue, My Music and Now
+    /// Playing all show German titles without depending on a live Jamendo
+    /// request (whose language index and quota are both unreliable).
+    private func bundledScreenshotTracks(for language: String) -> [BundledScreenshotTrack] {
+        switch language {
+        case "de":
+            return [
+                .init(resource: "screenshot-music-de-allerseelen",
+                      artResource: "screenshot-art-de-allerseelen",
+                      trackTitle: "Allerseelen", trackArtist: "Rita Fornia",
+                      trackAlbum: "Victor 78 rpm · 1912", duration: 22),
+                .init(resource: "screenshot-music-de-das-wandern",
+                      artResource: "screenshot-art-de-das-wandern",
+                      trackTitle: "Das Wandern", trackArtist: "Karl Jörn",
+                      trackAlbum: "Victor 78 rpm · 1915", duration: 22),
+                .init(resource: "screenshot-music-de-still-wie-die-nacht",
+                      artResource: "screenshot-art-de-still-wie-die-nacht",
+                      trackTitle: "Still wie die Nacht", trackArtist: "Ernestine Schumann-Heink",
+                      trackAlbum: "Victor 78 rpm · 1921", duration: 22),
+                .init(resource: "screenshot-music-de-treue-liebe",
+                      artResource: "screenshot-art-de-treue-liebe",
+                      trackTitle: "Treue Liebe", trackArtist: "Alma Gluck",
+                      trackAlbum: "Victor 78 rpm · 1915", duration: 22),
+            ]
+        default:
+            return []
+        }
+    }
+
+    /// Adds real local managed copies for the App Store captures. The local
+    /// file keeps playback deterministic; a live Jamendo stream can still be
+    /// resolving when the screenshot fires. Returns every seeded track so the
+    /// deterministic queue and listening history can include them.
+    private func seedRealScreenshotTrack() async -> [Int64] {
         let language = ScreenshotAutomation.screenshotLanguage ?? "en"
-        if language != "en", await seedLanguageScreenshotTrack(language: language) {
-            return
+        let bundled = bundledScreenshotTracks(for: language)
+        if !bundled.isEmpty {
+            var seeded: [Int64] = []
+            for fixture in bundled {
+                if let id = await seedBundledScreenshotTrack(fixture) {
+                    seeded.append(id)
+                }
+            }
+            if !seeded.isEmpty { return seeded }
+        }
+        if language != "en", let id = await seedLanguageScreenshotTrack(language: language) {
+            return [id]
         }
         guard let bundled = Bundle.main.url(
-            forResource: "real-music-watch-fixture", withExtension: "m4a") else { return }
+            forResource: "real-music-watch-fixture", withExtension: "m4a") else { return [] }
+        let artData = Bundle.main.url(
+            forResource: "night", withExtension: "jpg", subdirectory: "ArtworkKeywords")
+            .flatMap { try? Data(contentsOf: $0) }
+        let id = await seedLocalScreenshotTrack(
+            audioURL: bundled,
+            relPath: "ScreenshotMusic/st-louis-blues.m4a",
+            artData: artData,
+            sourceTitle: "Public Domain Recordings",
+            albumTitle: "St. Louis Blues",
+            trackArtist: "Handy's Memphis Blues Band",
+            trackTitle: "St. Louis Blues",
+            year: 1922,
+            duration: 18,
+            codec: "AAC")
+        return id.map { [$0] } ?? []
+    }
+
+    private func seedBundledScreenshotTrack(
+        _ fixture: BundledScreenshotTrack
+    ) async -> Int64? {
+        guard let audioURL = Bundle.main.url(
+            forResource: fixture.resource, withExtension: "m4a") else { return nil }
+        let artData = fixture.artResource.flatMap {
+            Bundle.main.url(forResource: $0, withExtension: "jpg")
+                .flatMap { try? Data(contentsOf: $0) }
+        }
+        return await seedLocalScreenshotTrack(
+            audioURL: audioURL,
+            relPath: "ScreenshotMusic/\(fixture.resource).m4a",
+            artData: artData,
+            sourceTitle: "National Jukebox — Public Domain",
+            albumTitle: fixture.trackAlbum,
+            trackArtist: fixture.trackArtist,
+            trackTitle: fixture.trackTitle,
+            year: nil,
+            duration: fixture.duration,
+            codec: "AAC")
+    }
+
+    private func seedLocalScreenshotTrack(
+        audioURL: URL,
+        relPath: String,
+        artData: Data?,
+        sourceTitle: String,
+        albumTitle: String,
+        trackArtist: String,
+        trackTitle: String,
+        year: Int?,
+        duration: TimeInterval,
+        codec: String
+    ) async -> Int64? {
         let fm = FileManager.default
         guard let appSupport = try? fm.url(
             for: .applicationSupportDirectory, in: .userDomainMask,
-            appropriateFor: nil, create: true) else { return }
-        let directory = appSupport.appendingPathComponent("ScreenshotMusic", isDirectory: true)
-        try? fm.createDirectory(at: directory, withIntermediateDirectories: true)
-        let relPath = "ScreenshotMusic/st-louis-blues.m4a"
+            appropriateFor: nil, create: true) else { return nil }
         let destination = appSupport.appendingPathComponent(relPath)
+        try? fm.createDirectory(at: destination.deletingLastPathComponent(),
+                                withIntermediateDirectories: true)
         if !fm.fileExists(atPath: destination.path) {
-            try? fm.copyItem(at: bundled, to: destination)
+            try? fm.copyItem(at: audioURL, to: destination)
         }
-        let sourceTitle = "Public Domain Recordings"
-        let recordingTitle = "St. Louis Blues"
 
-        guard let source = try? await store.insertSource(Source(
+        let source: Source
+        if let existing = (try? await store.allSources())?.first(where: {
+            $0.title == sourceTitle
+        }) {
+            source = existing
+        } else if let inserted = try? await store.insertSource(Source(
             id: nil, kind: .local, iaIdentifier: nil, originalURL: nil,
             title: sourceTitle, addedAt: Date(), lastResolvedAt: Date(),
-            followUpdates: false, licenseText: "Public domain", memberCapHit: false)),
-            let sourceID = source.id,
-            let album = try? await store.insertAlbum(Album(
-                id: nil, sourceId: sourceID, title: recordingTitle,
-                artist: "Handy's Memphis Blues Band", year: 1922, artworkId: nil)),
-            let albumID = album.id,
-            let track = try? await store.insertTrack(Track(
-                id: nil, albumId: albumID, sourceId: sourceID, title: recordingTitle,
-                trackNo: 1, discNo: 1, durationSec: 18, codec: "AAC", sampleRate: 44_100,
-                bitDepthOrBitrate: "128 kbps", sortKey: "st louis blues")),
-            let trackID = track.id else { return }
+            followUpdates: false, licenseText: "Public domain", memberCapHit: false)) {
+            source = inserted
+        } else {
+            return nil
+        }
+        guard let sourceID = source.id,
+              let album = try? await store.insertAlbum(Album(
+                  id: nil, sourceId: sourceID, title: albumTitle,
+                  artist: trackArtist, year: year, artworkId: nil)),
+              let albumID = album.id,
+              let track = try? await store.insertTrack(Track(
+                  id: nil, albumId: albumID, sourceId: sourceID, title: trackTitle,
+                  trackNo: 1, discNo: 1, durationSec: duration, codec: codec,
+                  sampleRate: 44_100, bitDepthOrBitrate: "128 kbps",
+                  sortKey: trackTitle.lowercased())),
+              let trackID = track.id else { return nil }
         _ = try? await store.insertAsset(Asset(
             id: nil, trackId: trackID, kind: .managedCopy, bookmark: nil,
             relPath: relPath, remoteURL: nil, altRemoteURL: nil,
             sizeBytes: nil, unsupportedReason: nil))
-
-        if let artURL = Bundle.main.url(
-            forResource: "night", withExtension: "jpg", subdirectory: "ArtworkKeywords"),
-           let data = try? Data(contentsOf: artURL),
-           let artworkID = await ArtworkStore.shared.store(data) {
+        if let artData,
+           let artworkID = await ArtworkStore.shared.store(artData) {
             try? await store.setCustomArtwork(trackId: trackID, artworkId: artworkID)
         }
+        return trackID
     }
 
     /// Downloads one real Jamendo track whose lyrics match the screenshot
-    /// language and stores it as a local managed copy. This gives a German
-    /// capture a German track, a French capture a French track, etc., while
-    /// keeping playback deterministic (no live stream at capture time).
-    private func seedLanguageScreenshotTrack(language: String) async -> Bool {
+    /// language and stores it as a local managed copy. This gives a language
+    /// without a bundled fixture (for example French or Japanese) a track in
+    /// that language, while keeping playback deterministic.
+    private func seedLanguageScreenshotTrack(language: String) async -> Int64? {
         let api = JamendoAPI(clientID: JamendoAppConfig.clientID)
         guard !api.clientID.isEmpty,
               let candidates = try? await api.tracks(language: language, limit: 20),
               let remote = candidates.first(where: { $0.audio != nil && !$0.name.isEmpty }),
               let audioString = remote.audio,
-              let audioURL = URL(string: audioString),
-              let response = try? await URLSession.shared.data(from: audioURL),
-              let http = response.1 as? HTTPURLResponse,
+              let audioURL = URL(string: audioString) else { return nil }
+        guard let (data, response) = try? await URLSession.shared.data(from: audioURL),
+              let http = response as? HTTPURLResponse,
               (200 ..< 300).contains(http.statusCode),
-              !response.0.isEmpty else { return false }
+              !data.isEmpty else { return nil }
         let fm = FileManager.default
         guard let appSupport = try? fm.url(
             for: .applicationSupportDirectory, in: .userDomainMask,
-            appropriateFor: nil, create: true) else { return false }
+            appropriateFor: nil, create: true) else { return nil }
         let relPath = "ScreenshotMusic/\(language)-screenshot.mp3"
         let destination = appSupport.appendingPathComponent(relPath)
         try? fm.createDirectory(at: destination.deletingLastPathComponent(),
                                 withIntermediateDirectories: true)
-        do { try response.0.write(to: destination, options: .atomic) } catch { return false }
+        do { try data.write(to: destination, options: .atomic) } catch { return nil }
 
         let sourceTitle = "Jamendo — Creative Commons"
         let albumTitle = remote.albumName ?? sourceTitle
@@ -193,11 +303,11 @@ extension AppState {
                 durationSec: remote.duration.map { TimeInterval($0) },
                 codec: "MP3", sampleRate: 44_100, bitDepthOrBitrate: "128 kbps",
                 sortKey: remote.name.lowercased())),
-            let trackID = track.id else { return false }
+            let trackID = track.id else { return nil }
         _ = try? await store.insertAsset(Asset(
             id: nil, trackId: trackID, kind: .managedCopy, bookmark: nil,
             relPath: relPath, remoteURL: nil, altRemoteURL: nil,
-            sizeBytes: Int64(response.0.count), unsupportedReason: nil))
+            sizeBytes: Int64(data.count), unsupportedReason: nil))
 
         if let artString = remote.albumImage,
            let artURL = URL(string: artString),
@@ -205,7 +315,7 @@ extension AppState {
            let artworkID = await ArtworkStore.shared.store(art.0) {
             try? await store.setCustomArtwork(trackId: trackID, artworkId: artworkID)
         }
-        return true
+        return trackID
     }
 
     /// Adds a handful of real Jamendo tracks to the screenshot library. This
@@ -216,6 +326,10 @@ extension AppState {
         let api = JamendoAPI(clientID: JamendoAppConfig.clientID)
         guard !api.clientID.isEmpty else { return [] }
         let language = ScreenshotAutomation.screenshotLanguage ?? "en"
+        // German captures use the bundled public-domain 78 rpm library below;
+        // keeping the live chart out avoids English rows in My Music and the
+        // queue when Jamendo's language index is empty.
+        if language == "de" { return [] }
         var chart = (try? await api.tracks(language: language, limit: 20)) ?? []
         var nodes = JamendoGenreProvider.nodes(from: chart)
         if nodes.isEmpty {
