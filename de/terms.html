@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutzungsbedingungen — Platterhead</title>
+<meta name="description" content="Terms of Service for Platterhead, a privacy-first music player for iPhone, iPad, Apple Watch and CarPlay.">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4efe7;
+    --ink: #171412;
+    --ink-secondary: #6b6157;
+    --accent: #a66a2c;
+    --hairline: rgba(23, 20, 18, 0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141210;
+      --ink: #f6efe5;
+      --ink-secondary: #bdb1a4;
+      --accent: #d9a463;
+      --hairline: rgba(246, 239, 229, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%),
+      var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--hairline);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(16px) saturate(1.2);
+  }
+  .site-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand img { border-radius: 7px; display: block; }
+  .site-nav nav { display: flex; gap: 18px; }
+  .site-nav nav a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .site-nav nav a:hover, .site-nav nav a[aria-current="page"] { color: var(--ink); }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+  }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .subtitle { color: var(--ink-secondary); margin: 0 0 36px; font-size: 15px; }
+  h2 { font-size: 19px; margin: 40px 0 10px; color: var(--accent); }
+  p, li { color: var(--ink-secondary); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .lede { font-size: 19px; color: var(--ink); font-weight: 600; margin: 0 0 24px; }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--hairline); margin: 40px 0; }
+  footer { color: var(--ink-secondary); font-size: 13px; }
+  code {
+    font-size: 0.92em;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+</style>
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/terms.html">
+<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/terms.html">
+</head>
+<body>
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="brand" href="./"><img src="../assets/icon-32.png" alt="" width="28" height="28"><span>Platterhead</span></a>
+    <nav aria-label="Site">
+      <a href="./">Start</a>
+      <a href="privacy.html">Datenschutz</a>
+      <a href="terms.html" aria-current="page">Bedingungen</a>
+      <a href="/terms.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="subtitle">Dies ist eine Übersetzung zur Information. Die englische Fassung ist maßgeblich.</p>
+<h1>Nutzungsbedingungen</h1>
+  <p class="subtitle">Platterhead (bundle id <code>guru.parso.tonearm</code>) &middot; Last updated December 5, 2026</p>
+
+  <p class="lede">Diese Bedingungen regeln deine Nutzung von Platterhead und dieser Website. Durch die Nutzung der App stimmst du ihnen zu.</p>
+
+  <h2>Was Platterhead ist</h2>
+  <p>Platterhead ist ein kostenloser Musikplayer für iPhone, iPad, Apple Watch und CarPlay. Er spielt Musik, die du besitzt, und verbindet sich nur mit Bibliotheken und Diensten, die du ausdrücklich auswählst. Es gibt kein Platterhead-Konto und keinen Platterhead-Server.</p>
+
+  <h2>Open-Source-Lizenz</h2>
+  <p>Platterhead ist kostenlose Open-Source-Software, lizenziert unter der GNU General Public License v3.0 oder später. Diese Lizenz regelt das Kopieren, Ändern und Verteilen der Software. Nichts in diesen Bedingungen beschränkt deine Rechte aus dieser Lizenz.</p>
+
+  <h2>Deine Inhalte und Konten</h2>
+  <p>Du behältst alle Rechte an deiner Musik und deinen Dateien. Du bist dafür verantwortlich, die Berechtigung zum Zugriff auf und Abspielen der verbundenen Inhalte zu besitzen und deine Zugangsdaten sicher aufzubewahren. Zugangsdaten und OAuth-Token werden auf deinem Gerät im Apple Keychain gespeichert. Platterhead erhält deine Dateien nicht und betreibt keinen Server, der sie speichert.</p>
+
+  <h2>Dienste von Drittanbietern</h2>
+  <p>Platterhead kann sich mit Diensten von Drittanbietern verbinden, die du auswählst, darunter Google Drive, Dropbox, OneDrive, pCloud, Box, archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby und Plex. Deine Nutzung dieser Dienste unterliegt deren eigenen Bedingungen und Datenschutzrichtlinien. Platterhead ist nicht mit Google oder einem anderen Anbieter verbunden und wird von ihnen nicht empfohlen.</p>
+
+  <h2>Google-Drive-Daten</h2>
+  <p>Wenn du Google Drive verbindest, fordert Platterhead nur den Scope <code>drive.file</code> an und öffnet Google Picker. Dieser Scope erlaubt Platterhead, nur die Audiodateien zu lesen, die du ausdrücklich mit Picker auswählst; Platterhead kann den Rest deines Drive weder auflisten noch lesen. Platterhead schreibt, ändert, teilt, verkauft oder überträgt keine Google-Nutzerdaten; verwendet Google-Nutzerdaten nicht für Werbung und speichert sie nicht auf einem Platterhead-Server. Kein Mensch liest deine Google-Daten.</p>
+
+  <h2>Apple und In-App-Käufe</h2>
+  <p>Wenn du Platterhead aus dem App Store lädst, gelten zusätzlich Apples Standard-Endnutzerlizenzbedingungen. Die optionale Unterstützung „Contribute to Development“ wird von Apple als In-App-Kauf abgewickelt und schaltet nichts frei. Für diese Transaktion gelten Apples Bedingungen.</p>
+
+  <h2>Zulässige Nutzung</h2>
+  <p>Nutze Platterhead nicht, um gegen Gesetze oder Rechte anderer zu verstoßen oder auf Inhalte zuzugreifen, für die du nicht autorisiert bist.</p>
+
+  <h2>Keine Gewährleistung</h2>
+  <p>Platterhead wird „wie besehen“ und „wie verfügbar“ bereitgestellt, ohne Gewährleistungen jeglicher Art, ausdrücklich oder stillschweigend, soweit gesetzlich zulässig. Die Autoren haften nicht für Verluste oder Schäden, die aus deiner Nutzung der App oder dieser Website entstehen.</p>
+
+  <h2>Datenschutz</h2>
+  <p>Siehe die <a href="privacy.html">Datenschutzerklärung</a> für eine verständliche Erklärung, was auf deinem Gerät bleibt und mit wem Platterhead spricht.</p>
+
+  <h2>Änderungen dieser Bedingungen</h2>
+  <p>Wir können diese Bedingungen aktualisieren. Die aktuelle Version wird immer unter dieser URL mit einem neuen Datum „Zuletzt aktualisiert“ veröffentlicht.</p>
+
+  <hr>
+  <footer>
+    Fragen zu diesen Bedingungen: <a href="mailto:contact@parso.guru">contact@parso.guru</a><br>
+    <a href="./">Start</a> · <a href="privacy.html">Datenschutz</a> · <a href="terms.html">Bedingungen</a> · <a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
+  </footer>
+</main>
+</body>
+</html>
