@@ -101,13 +101,23 @@ struct WatchNowPlayingView: View {
     @ViewBuilder
     private var chip: some View {
         if let output = player.outputName {
-            WatchTargetChip(systemImage: "applewatch",
-                            title: String(localized: "Apple Watch · \(displayOutputName(output))"),
-                            tone: .onArtwork)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(chipSpokenLocal))
-                .accessibilityIdentifier("watch.now.target")
-                .accessibilityValue("Apple Watch")
+            let display = displayOutputName(output)
+            // The full "Apple Watch · Lautsprecher" pill is wider than a
+            // 41/45 mm watch once the output name is localized. Keep the full
+            // label when it fits and fall back to the output name alone
+            // instead of truncating it ("Lauts…").
+            ViewThatFits(in: .horizontal) {
+                WatchTargetChip(systemImage: "applewatch",
+                                title: String(localized: "Apple Watch · \(display)"),
+                                tone: .onArtwork)
+                WatchTargetChip(systemImage: "applewatch",
+                                title: display,
+                                tone: .onArtwork)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(chipSpokenLocal))
+            .accessibilityIdentifier("watch.now.target")
+            .accessibilityValue("Apple Watch")
         }
     }
 
