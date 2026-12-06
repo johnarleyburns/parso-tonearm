@@ -69,38 +69,46 @@ struct WatchContentView: View {
     @ObservedObject private var chrome = WatchAppAssembly.shared.chrome
 
     var body: some View {
-        NavigationStack(path: $player.navigationPath) {
-            WatchRootView()
-                .navigationTitle("Platterhead")
-                .navigationDestination(for: WatchNav.self) { nav in
-                    switch nav {
-                    case .search: WatchSearchView(mode: .thisWatch)
-                    case .searchThisWatch: WatchSearchView(mode: .thisWatch)
-                    case .downloads: WatchDownloadsView()
-                    case .playlists: WatchPlaylistsView()
-                    case .albums: WatchAlbumsView()
-                    case .songs: WatchSongsView()
-                    case .artists: WatchLocalGroupsView(isGenre: false)
-                    case .genres: WatchLocalGroupsView(isGenre: true)
-                    case .artist(let name): WatchCollectionDetailView(source: .localArtist(name))
-                    case .genre(let name): WatchCollectionDetailView(source: .localGenre(name))
-                    case .storage: WatchStorageView()
-                    case .playlist(let id): WatchPlaylistDetailView(playlistID: id)
-                    case .album(let id): WatchAlbumDetailView(albumID: id)
-                    case .recovery: WatchRecoveryView()
-                    case .about: WatchAboutView()
-                    case .syncStatus: WatchSyncStatusView()
+        TabView(selection: $player.page) {
+            NavigationStack(path: $player.navigationPath) {
+                WatchRootView()
+                    .navigationTitle("Platterhead")
+                    .navigationDestination(for: WatchNav.self) { nav in
+                        switch nav {
+                        case .search: WatchSearchView(mode: .thisWatch)
+                        case .searchThisWatch: WatchSearchView(mode: .thisWatch)
+                        case .downloads: WatchDownloadsView()
+                        case .playlists: WatchPlaylistsView()
+                        case .albums: WatchAlbumsView()
+                        case .songs: WatchSongsView()
+                        case .artists: WatchLocalGroupsView(isGenre: false)
+                        case .genres: WatchLocalGroupsView(isGenre: true)
+                        case .artist(let name): WatchCollectionDetailView(source: .localArtist(name))
+                        case .genre(let name): WatchCollectionDetailView(source: .localGenre(name))
+                        case .storage: WatchStorageView()
+                        case .playlist(let id): WatchPlaylistDetailView(playlistID: id)
+                        case .album(let id): WatchAlbumDetailView(albumID: id)
+                        case .recovery: WatchRecoveryView()
+                        case .about: WatchAboutView()
+                        case .syncStatus: WatchSyncStatusView()
+                        }
                     }
-                }
+            }
+            .tag(WatchPlayer.Page.home)
+
+            // Swipe left from Home for Now Playing; swipe again for the queue.
+            // This replaces the old modal sheet whose top-left chevron consumed
+            // the first row of the fixed-height watch face.
+            NavigationStack { WatchNowPlayingView() }
+                .tag(WatchPlayer.Page.nowPlaying)
+
+            NavigationStack { WatchUpNextView() }
+                .tag(WatchPlayer.Page.queue)
         }
+        .tabViewStyle(.page)
         // Watch redesign A2: tapping the Smart Stack card opens Now Playing.
         .onOpenURL { url in
             if url.scheme == "platterhead-watch" { player.navigateToNowPlaying() }
-        }
-        .sheet(isPresented: $player.isShowingNowPlaying) {
-            NavigationStack {
-                WatchNowPlayingView()
-            }
         }
         .sheet(isPresented: needsRecoveryScreen) {
             NavigationStack { WatchRecoveryView() }

@@ -281,19 +281,19 @@ struct TrackRowView: View {
     @EnvironmentObject var appState: AppState
 
     var body: some View {
-        HStack(spacing: 11) {
+        HStack(spacing: 9) {
             if showArtwork {
                 ArtworkView(trackRow: row, seed: row.album?.title ?? row.track.title,
-                            cornerRadius: 6, thumbnailMaxDimension: 36)
-                    .frame(width: 36, height: 36)
+                            cornerRadius: 6, thumbnailMaxDimension: 32)
+                    .frame(width: 32, height: 32)
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(titleLine)
-                    .font(Typography.callout)
+                    .font(.footnote)
                     .foregroundStyle(row.asset?.unsupportedReason != nil ? Palette.inkTertiary : Palette.ink)
                     .lineLimit(1)
                 Text(subtitle)
-                    .font(Typography.caption)
+                    .font(.caption2)
                     .foregroundStyle(Palette.inkTertiary)
                     .lineLimit(1)
             }
@@ -315,7 +315,8 @@ struct TrackRowView: View {
                 phoneDownloadGlyph
             }
         }
-        .padding(.vertical, 9)
+        .padding(.vertical, 6)
+        .frame(minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
     }
 

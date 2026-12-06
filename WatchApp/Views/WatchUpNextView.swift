@@ -46,7 +46,7 @@ struct WatchUpNextView: View {
                 WatchArtTile(tint: WatchArtTint.color(for: title), size: 28)
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.body).lineLimit(1)
+                Text(title).font(.footnote).lineLimit(1)
                 if !detail.isEmpty {
                     Text(detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                 }

@@ -9,6 +9,12 @@ import TonearmWatchCore
 final class WatchPlayer: ObservableObject {
     static let shared = WatchPlayer()
 
+    enum Page: Hashable {
+        case home
+        case nowPlaying
+        case queue
+    }
+
     @Published var currentTrack: WatchTrackSnapshot?
     @Published var isPlaying = false
     @Published var volume: Double = 1.0 {
@@ -43,10 +49,10 @@ final class WatchPlayer: ObservableObject {
     @Published var isShuffled = false
     @Published var repeatMode: WatchRepeatMode = .off
     @Published var navigationPath = NavigationPath()
-    /// Drives presentation of Now Playing. A boolean-bound sheet is used instead of a programmatic
-    /// `NavigationPath` push because external mutations to a `NavigationPath` binding do not reliably
-    /// drive the stack on watchOS — the symptom being "tap Play → nothing happens".
-    @Published var isShowingNowPlaying = false
+    /// Horizontal paged navigation: Home, Now Playing and the current queue.
+    /// The digital-crown-driven page dots replace the old modal Now Playing
+    /// sheet and its oversized top-left close chevron.
+    @Published var page: Page = .home
 
     private var engine = WatchPlayerEngine()
     private var output = AVPlayerOutput()
@@ -145,8 +151,8 @@ final class WatchPlayer: ObservableObject {
         scheduleCurrentTrackPlayback()
     }
 
-    func navigateToNowPlaying() { isShowingNowPlaying = true }
-    func dismissNowPlaying() { isShowingNowPlaying = false }
+    func navigateToNowPlaying() { page = .nowPlaying }
+    func dismissNowPlaying() { page = .home }
 
     func togglePlayPause() {
         guard !queue.isEmpty else { return }

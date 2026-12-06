@@ -1,0 +1,107 @@
+name: App Store Listing
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: Inspect the listing or apply a localized update
+        required: true
+        default: inspect
+        type: choice
+        options:
+          - inspect
+          - apply
+      locale:
+        description: App Store locale
+        required: true
+        default: en-US
+        type: choice
+        options:
+          - en-US
+          - de-DE
+      version:
+        description: App Store version to edit (for example 1.1)
+        required: false
+        default: "1.1"
+      build:
+        description: Optional build number to attach (for example 1112)
+        required: false
+      create_version:
+        description: Create this version if none is editable (for example 1.1)
+        required: false
+      metadata:
+        description: Repository path to the locale metadata JSON
+        required: false
+        default: marketing/en-US.json
+      screenshots_run_id:
+        description: Screenshot run ID to download (required for apply)
+        required: false
+      confirm:
+        description: Type UPDATE to apply changes
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+      ASC_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+      APP_BUNDLE_ID: guru.parso.tonearm
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Write App Store Connect API key
+        run: |
+          test -n "$ASC_KEY" || { echo '::error::APPSTORE_API_PRIVATE_KEY is not configured'; exit 1; }
+          key="$RUNNER_TEMP/appstore-key.p8"
+          printf '%s\n' "$ASC_KEY" > "$key"
+          chmod 600 "$key"
+          echo "ASC_KEY_PATH=$key" >> "$GITHUB_ENV"
+
+      - name: Inspect App Store listing
+        if: inputs.command == 'inspect'
+        run: ruby scripts/app_store_listing.rb inspect
+
+      - name: Download screenshots
+        if: inputs.command == 'apply'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.screenshots_run_id }}
+        run: |
+          set -Eeuo pipefail
+          test -n "$RUN_ID" || { echo '::error::screenshots_run_id is required for apply'; exit 2; }
+          out="$RUNNER_TEMP/app-store-screenshots"
+          mkdir -p "$out"
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name app-store-screenshots --dir "$out"
+          find "$out" -maxdepth 2 -type f -name '*.png' | sort
+
+      - name: Apply App Store listing update
+        if: inputs.command == 'apply'
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          LOCALE: ${{ inputs.locale }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          CREATE_VERSION: ${{ inputs.create_version }}
+          METADATA: ${{ inputs.metadata }}
+        run: |
+          set -Eeuo pipefail
+          test "$CONFIRM" = "UPDATE" || { echo 'Type UPDATE in confirm to apply' >&2; exit 2; }
+          args=(
+            apply
+            --screenshots "$RUNNER_TEMP/app-store-screenshots"
+            --locale "$LOCALE"
+            --metadata "$METADATA"
+          )
+          if [ -n "$VERSION" ]; then args+=(--version "$VERSION"); fi
+          if [ -n "$BUILD" ]; then args+=(--build "$BUILD"); fi
+          if [ -n "$CREATE_VERSION" ]; then args+=(--create-version "$CREATE_VERSION"); fi
+          ruby scripts/app_store_listing.rb "${args[@]}"

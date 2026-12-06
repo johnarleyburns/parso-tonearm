@@ -47,16 +47,18 @@ struct WatchRootView: View {
             Button {
                 player.navigationPath.append(WatchNav.about)
             } label: {
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     Image(systemName: "info.circle")
-                        .font(.callout)
+                        .font(.caption)
                         .foregroundStyle(WatchPalette.accent)
-                        .frame(width: 24)
+                        .frame(width: 20)
                         .accessibilityHidden(true)
                     Text("About")
                 }
-                .padding(.vertical, 6)
+                .font(.footnote)
+                .padding(.vertical, 1)
             }
+            .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
             .accessibilityIdentifier("watch.about")
         }
         .listStyle(.plain)
@@ -140,22 +142,23 @@ struct WatchRootView: View {
         Button {
             player.navigationPath.append(nav)
         } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 Image(systemName: systemImage)
-                    .font(.callout)
+                    .font(.caption)
                     .foregroundStyle(WatchPalette.accent)
-                    .frame(width: 24)
+                    .frame(width: 20)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(title).font(.body)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(title).font(.footnote)
                     if let detail {
                         Text(detail).font(.caption2).foregroundStyle(.secondary)
                     }
                 }
             }
-            .padding(.vertical, 6)
+            .padding(.vertical, 1)
         }
-        .listRowBackground(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(WatchPalette.surface))
+        .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
+        .listRowBackground(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(WatchPalette.surface))
         .accessibilityIdentifier(identifier)
     }
 

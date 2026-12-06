@@ -26,7 +26,6 @@ struct SettingsView: View {
     @State var customArtworkBytes: Int64 = 0
     @State var activeSheet: SettingsSheet?
     @State var showClearConfirm = false
-    @State var showClearCustomConfirm = false
     @State var showCustomCacheLimit = false
     @State var customCacheLimitMB = ""
     @State var customCacheLimitMessage: String?
@@ -117,26 +116,6 @@ struct SettingsView: View {
             }
         }
         .sensoryFeedback(.warning, trigger: showClearConfirm)
-        .alert("Delete all custom artwork?", isPresented: $showClearCustomConfirm) {
-            Button("Cancel", role: .cancel) {}
-            Button("Delete All", role: .destructive) {
-                Task {
-                    var allIDs: [String] = []
-                    if let ids = try? await appState.store.allCustomArtworkIds() { allIDs += ids }
-                    if let ids = try? await appState.store.allAlbumCustomArtworkIds() { allIDs += ids }
-                    if let ids = try? await appState.store.allSourceCustomArtworkIds() { allIDs += ids }
-                    for aid in Set(allIDs) { await ArtworkStore.shared.delete(id: aid) }
-                    try? await appState.store.clearAllCustomArtwork()
-                    try? await appState.store.clearAllAlbumCustomArtwork()
-                    try? await appState.store.clearAllSourceCustomArtwork()
-                    ArtworkInvalidation.shared.invalidate()
-                    await refresh()
-                }
-            }
-        } message: {
-            Text("Custom artwork you've uploaded — for tracks, albums, and libraries — will be permanently lost. This cannot be undone.")
-        }
-        .sensoryFeedback(.warning, trigger: showClearCustomConfirm)
     }
 
     @ViewBuilder

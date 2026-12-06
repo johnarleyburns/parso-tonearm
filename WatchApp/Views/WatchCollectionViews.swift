@@ -282,7 +282,7 @@ struct WatchCollectionDetailView: View {
             HStack(spacing: 8) {
                 WatchLocalArtTile(filename: song.artworkFilename, tintKey: song.albumTitle.isEmpty ? song.title : song.albumTitle)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(song.title).font(.body).lineLimit(1)
+                    Text(song.title).font(.footnote).lineLimit(1)
                     Text(rowDetail(song)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                 }
                 Spacer(minLength: 2)
@@ -411,7 +411,7 @@ struct WatchTargetChoiceView: View {
                 Text(detail).font(.caption2).foregroundStyle(.secondary)
             }
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, 3)
     }
 }
 
@@ -429,7 +429,7 @@ struct WatchCollectionRowLabel: View {
             WatchLocalArtTile(filename: artworkFilename, tintKey: tintKey, size: 32,
                               systemImage: "music.note.list")
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.body).lineLimit(1)
+                Text(title).font(.footnote).lineLimit(1)
                 Text(detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 2)
@@ -438,7 +438,7 @@ struct WatchCollectionRowLabel: View {
                     .accessibilityLabel(Text("On this watch"))
             }
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 1)
     }
 }
 

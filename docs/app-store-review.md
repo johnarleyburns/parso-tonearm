@@ -167,8 +167,8 @@ current state:
 9. Publish the Google Drive OAuth app and test its `drive.file` Picker flow
    (no restricted-scope review or CASA). Submit Dropbox, OneDrive, pCloud and Box
    for production approval; until then only allowlisted
-   accounts can connect those providers. The pre-launch approval path is documented in
-   the manual checklist.
+   accounts can connect those providers. Exact console steps are in
+   [`oauth-production-approval.md`](oauth-production-approval.md).
 10. Verify the Support URL and Privacy Policy URL in App Store Connect; both are
     live, but confirm they are the values saved on the version.
 
@@ -205,6 +205,9 @@ current state:
   without them.
 - The App Store version must be **1.1**, not the stale `1.0` named in earlier
   notes: the archived builds carry `CFBundleShortVersionString` `1.1.<build>`.
+- The German site (`/de/`) and German App Store metadata (`marketing/de-DE.json`)
+  must be kept in sync with the English feature set; do not translate claims that
+  the app does not ship.
 - The screenshots seed live Jamendo chart tracks. Their album artwork can change
   between runs and is third-party content; inspect the final set before upload
   (the 2026-12-05 set includes a Jamendo cover that references Madonna's

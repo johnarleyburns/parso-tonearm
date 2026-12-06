@@ -6,6 +6,7 @@ struct NowPlayingView: View {
     @EnvironmentObject var player: AudioPlayer
     @EnvironmentObject var appState: AppState
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @ObservedObject private var invalidation = ArtworkInvalidation.shared
     @State private var scrubValue: Double = 0
     @State private var isScrubbing = false
@@ -35,51 +36,13 @@ struct NowPlayingView: View {
         ZStack {
             npBackground.ignoresSafeArea()
             nowPlayingScroll {
-            VStack(spacing: 0) {
-                // The grabber belongs to the iPhone's swipe-down screen.
-                Capsule().fill(Palette.ink.opacity(0.35))
-                    .frame(width: 36, height: 5).padding(.top, 8)
-
-                ArtworkView(
-                    image: npArtwork,
-                    trackRow: player.currentTrack,
-                    seed: player.currentTrack?.album?.title ?? "np",
-                    cornerRadius: 16
-                )
-                .frame(maxWidth: 360)
-                .aspectRatio(1, contentMode: .fit)
-                .shadow(color: Palette.ink.opacity(0.55), radius: 30, y: 16)
-                .padding(.top, 22)
-                .overlay {
-                    if player.isAmbient, let channelId = player.ambientChannelId,
-                       let videoURL = BuiltInContentProvider.bundledVideoURL(forChannelId: channelId) {
-                        LoopingVideoView(url: videoURL, isPlaying: player.isPlaying)
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
-                            .allowsHitTesting(false)
-                    }
+                if horizontalSizeClass == .regular {
+                    regularWidthLayout
+                } else {
+                    compactWidthLayout
                 }
-                .contentShape(RoundedRectangle(cornerRadius: 16))
-                .modifier(NowPlayingArtworkContextMenu(
-                    canEdit: !player.isAmbient && player.currentTrack != nil,
-                    hasArtwork: npArtwork != nil,
-                    showPhotoPicker: { showPhotoPicker = true },
-                    showRemoveArtworkAlert: { showArtworkDeleteAlert = true }
-                ))
-
-                meta.padding(.top, 22)
-                if !player.isAmbient {
-                    scrubber.padding(.top, 20)
-                    // Real report: this card ("Continuous playback", "No blend plan for this
-                    // transition"...) was a confusing leftover from the removed automatic/manual
-                    // blend features — removed. See also UpNextView.swift's connector-row removal.
-                }
-                transport.padding(.top, 16)
-                UpNextView()
-                    .padding(.top, 20)
             }
-            .padding(.horizontal, 24)
             .foregroundStyle(Palette.ink)
-            }
         }
         .presentationDragIndicator(.hidden)
         .navigationBarBackButtonHidden(true)
@@ -122,6 +85,17 @@ struct NowPlayingView: View {
         }
         .onAppear { LocalPlaybackDiagnostics.shared.record(.nowPlayingAppear, loadID: 0) }
         .onDisappear { LocalPlaybackDiagnostics.shared.record(.nowPlayingDisappear, loadID: 0) }
+        #if DEBUG
+        .onChange(of: player.currentTime) { _, time in
+            guard ScreenshotAutomation.nowPlayingRequested,
+                  let track = player.currentTrack,
+                  track.asset?.kind == .remote,
+                  !player.isAmbient,
+                  time > 0.5 else { return }
+            try? Data("ready".utf8).write(
+                to: ScreenshotAutomation.nowPlayingReadyMarkerURL, options: .atomic)
+        }
+        #endif
         .task(id: player.currentTrack?.id) {
             guard let row = player.currentTrack else { return }
             LocalPlaybackDiagnostics.shared.record(.artworkRequest, loadID: 0)
@@ -221,6 +195,95 @@ struct NowPlayingView: View {
             pendingWatchToastTrackID = nil
             ToastCenter.shared.error("Apple Watch download failed", icon: "applewatch.slash", tag: "dl.watch")
         }
+    }
+
+    /// iPhone keeps the familiar single-column, swipe-down Now Playing sheet.
+    private var compactWidthLayout: some View {
+        VStack(spacing: 0) {
+            // The grabber belongs to the iPhone's swipe-down screen.
+            Capsule().fill(Palette.ink.opacity(0.35))
+                .frame(width: 36, height: 5).padding(.top, 8)
+            ArtworkView(
+                image: npArtwork,
+                trackRow: player.currentTrack,
+                seed: player.currentTrack?.album?.title ?? "np",
+                cornerRadius: 16
+            )
+            .frame(maxWidth: 360)
+            .aspectRatio(1, contentMode: .fit)
+            .shadow(color: Palette.ink.opacity(0.55), radius: 30, y: 16)
+            .padding(.top, 22)
+            .overlay {
+                if player.isAmbient, let channelId = player.ambientChannelId,
+                   let videoURL = BuiltInContentProvider.bundledVideoURL(forChannelId: channelId) {
+                    LoopingVideoView(url: videoURL, isPlaying: player.isPlaying)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .allowsHitTesting(false)
+                }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+            .modifier(NowPlayingArtworkContextMenu(
+                canEdit: !player.isAmbient && player.currentTrack != nil,
+                hasArtwork: npArtwork != nil,
+                showPhotoPicker: { showPhotoPicker = true },
+                showRemoveArtworkAlert: { showArtworkDeleteAlert = true }
+            ))
+            meta.padding(.top, 22)
+            if !player.isAmbient {
+                scrubber.padding(.top, 20)
+            }
+            transport.padding(.top, 16)
+            UpNextView()
+                .padding(.top, 20)
+        }
+        .padding(.horizontal, 24)
+    }
+
+    /// iPad and other regular-width screens get the Book-style wide player:
+    /// a large square cover on the left and metadata, scrubber, transport and
+    /// queue on the right, instead of a phone-width column floating in the
+    /// middle of the screen.
+    private var regularWidthLayout: some View {
+        HStack(alignment: .top, spacing: 44) {
+            ArtworkView(
+                image: npArtwork,
+                trackRow: player.currentTrack,
+                seed: player.currentTrack?.album?.title ?? "np",
+                cornerRadius: 16
+            )
+            .frame(width: 560, height: 560)
+            .shadow(color: Palette.ink.opacity(0.55), radius: 30, y: 16)
+            .padding(.top, 22)
+            .overlay {
+                if player.isAmbient, let channelId = player.ambientChannelId,
+                   let videoURL = BuiltInContentProvider.bundledVideoURL(forChannelId: channelId) {
+                    LoopingVideoView(url: videoURL, isPlaying: player.isPlaying)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .allowsHitTesting(false)
+                }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+            .modifier(NowPlayingArtworkContextMenu(
+                canEdit: !player.isAmbient && player.currentTrack != nil,
+                hasArtwork: npArtwork != nil,
+                showPhotoPicker: { showPhotoPicker = true },
+                showRemoveArtworkAlert: { showArtworkDeleteAlert = true }
+            ))
+            VStack(alignment: .leading, spacing: 0) {
+                meta.padding(.top, 8)
+                if !player.isAmbient {
+                    scrubber.padding(.top, 24)
+                }
+                transport.padding(.top, 20)
+                UpNextView()
+                    .padding(.top, 28)
+            }
+            .frame(maxWidth: 620, alignment: .leading)
+        }
+        .frame(maxWidth: 1280)
+        .padding(.horizontal, 44)
+        .padding(.top, 28)
+        .frame(maxWidth: .infinity)
     }
 
     /// The queue renders inline so the header and transport stay reachable however long the queue is.
