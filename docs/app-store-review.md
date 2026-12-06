@@ -88,7 +88,9 @@ attached and both the English and German screenshot sets uploaded.
   literal in the app, Watch app, widgets, Watch widgets, Share extension, Siri
   extension and Discovery target now has a catalog entry in all seven languages.
   `scripts/check-localization-catalogs.sh` now scans each target against its own
-  catalog, so a new English literal fails CI. Non-English entries remain marked
+  catalog and requires a value for every supported locale on every key, so a new
+  English literal or a missing translation fails CI. Brand names and genre labels
+  may legitimately keep their English spelling. Non-English entries remain marked
   `needs_review` until a native-speaker pass.
 
 ## Screenshots

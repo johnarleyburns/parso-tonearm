@@ -159,6 +159,39 @@ for roots, catalog_path in coverage:
                     if key not in catalog:
                         errors.append(f"{catalog_path}: {path} literal missing {key!r}")
 
+# Every key must carry a value for every supported app language. Genres and
+# brand names legitimately keep their English spelling, but a missing unit is
+# always a localization gap. Recognize all three xcstrings value shapes:
+# stringUnit, stringSet (App Shortcuts) and plural variations.
+SUPPORTED_LOCALES = ("en", "de", "es", "fr", "ja", "pt-BR", "zh-Hans")
+
+def has_localized_value(entry):
+    if not isinstance(entry, dict):
+        return False
+    unit = entry.get("stringUnit")
+    if isinstance(unit, dict) and unit.get("value"):
+        return True
+    string_set = entry.get("stringSet")
+    if isinstance(string_set, dict) and any(v for v in string_set.get("values", []) if v):
+        return True
+    variations = entry.get("variations")
+    if isinstance(variations, dict):
+        for plural in variations.get("plural", {}).values():
+            unit = plural.get("stringUnit") if isinstance(plural, dict) else None
+            if isinstance(unit, dict) and unit.get("value"):
+                return True
+    return False
+
+for catalog_path in catalogs:
+    catalog = json.loads(pathlib.Path(catalog_path).read_text()).get("strings", {})
+    for key, entry in catalog.items():
+        if key == "":
+            continue
+        localizations = entry.get("localizations", {})
+        for locale in SUPPORTED_LOCALES:
+            if not has_localized_value(localizations.get(locale, {})):
+                errors.append(f"{catalog_path}: missing {locale} translation for {key!r}")
+
 if errors:
     print("localization catalog guard failed:")
     print("\n".join(f"  - {error}" for error in errors))
