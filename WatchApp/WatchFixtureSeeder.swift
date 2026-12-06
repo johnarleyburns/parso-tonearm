@@ -39,7 +39,7 @@ enum WatchFixtureSeeder {
                 artist: "Handy's Memphis Blues Band", albumTitle: "Public Domain Jazz"))
             _ = await installer.retryDeferred()
             try await repository.upsertPlaylist(
-                .init(playlistID: "fixture-builtin", title: "Public Domain Picks", trackIDs: [trackID]),
+                .init(playlistID: "fixture-builtin", title: "Built-in Playlist", trackIDs: [trackID]),
                 desiredOnWatch: true)
             try await repository.upsertPlaylist(
                 .init(playlistID: "fixture-pinned", title: "Pinned Track Smoke", trackIDs: [trackID]),
