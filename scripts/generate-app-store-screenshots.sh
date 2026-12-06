@@ -208,9 +208,24 @@ capture_ios_when_ready() {
   echo "Captured $output_dir/$prefix-$name.png"
 }
 
-# The watch has no network. For a language-matched watch screenshot, fetch one
-# Jamendo track in that language, transcode it to AAC, and inject it into the
-# built watch app with metadata arguments read by WatchFixtureSeeder.
+# Copy the bundled language fixtures into the built app. They are not app
+# target resources; the DEBUG seeder reads them by name. See
+# Tests/Fixtures/SCREENSHOT-MUSIC.md for the licenses and sources.
+prepare_ios_music() {
+  local app="$1"
+  local fixture
+  for fixture in "$ROOT"/Tests/Fixtures/screenshot-music-"$language"-*.m4a; do
+    if [ -f "$fixture" ]; then cp "$fixture" "$app/"; fi
+  done
+  for fixture in "$ROOT"/Tests/Fixtures/screenshot-art-"$language"-*.jpg; do
+    if [ -f "$fixture" ]; then cp "$fixture" "$app/"; fi
+  done
+}
+
+# The watch has no network. For a German watch screenshot, use the bundled
+# public-domain recording; for other languages, fetch one Jamendo track in that
+# language, transcode it to AAC, and inject it into the built watch app with
+# metadata arguments read by WatchFixtureSeeder.
 prepare_watch_music() {
   local app="$1"
   local fallback="$ROOT/Tests/Fixtures/real-music-watch-fixture.m4a"
@@ -218,6 +233,14 @@ prepare_watch_music() {
   WATCH_TRACK_TITLE="St. Louis Blues"
   WATCH_TRACK_ARTIST="Handy's Memphis Blues Band"
   WATCH_TRACK_ALBUM="Public Domain Jazz"
+  local german="$ROOT/Tests/Fixtures/screenshot-music-de-still-wie-die-nacht.m4a"
+  if [ "$language" = "de" ] && [ -f "$german" ]; then
+    cp "$german" "$destination"
+    WATCH_TRACK_TITLE="Still wie die Nacht"
+    WATCH_TRACK_ARTIST="Ernestine Schumann-Heink"
+    WATCH_TRACK_ALBUM="Victor 78 rpm · 1921"
+    return 0
+  fi
   cp "$fallback" "$destination"
   if [ "$language" = "en" ]; then return 0; fi
   if ! command -v afconvert >/dev/null 2>&1; then
@@ -413,12 +436,13 @@ xcodebuild build \
   -derivedDataPath "$derived_data" \
   CODE_SIGNING_ALLOWED=NO
 app="$derived_data/Build/Products/Debug-iphonesimulator/Tonearm.app"
-# The DEBUG screenshot seeder reads this real public-domain recording from the
-# app bundle. It is copied in only for the screenshot build; it is not an app
-# target resource.
+# The DEBUG screenshot seeder reads these real public-domain recordings from
+# the app bundle. They are copied in only for the screenshot build; they are
+# not app target resources.
 real_fixture="$ROOT/Tests/Fixtures/real-music-watch-fixture.m4a"
 test -f "$real_fixture"
 cp "$real_fixture" "$app/"
+prepare_ios_music "$app"
 install_app "$udid" "$app" guru.parso.tonearm
 
 echo "Seeding deterministic library and listening history"
