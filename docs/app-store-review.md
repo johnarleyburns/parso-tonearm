@@ -209,7 +209,7 @@ current state:
   the app does not ship.
 - The screenshots seed live Jamendo chart tracks. Their album artwork can change
   between runs and is third-party content; inspect the final set before upload
-  (the 2026-12-05 set includes a Jamendo cover that references Madonna's
+  (the 2026-12-06 set includes a Jamendo cover that references Madonna's
   *Rebel Heart*). The offline fallback uses only the bundled CC0 ambient tracks.
 - The Settings capture shows the **$19.99** tip price. Prices vary by storefront
   and some reviewers prefer screenshots without them; if that becomes a problem,
