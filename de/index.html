@@ -12,7 +12,7 @@
 <meta property="og:title" content="Platterhead — Deine Musik, schön gespielt">
 <meta property="og:description" content="Ein datenschutzfreundlicher Musikplayer für Menschen, die ihre eigene Musik besitzen. Lokale Dateien, 12 Remote-Bibliotheken, kein Konto, keine Werbung, kein Tracking.">
 <meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/de/">
-<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/de/assets/icon-512.png">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
@@ -499,6 +499,15 @@
   .shot figcaption strong { font-size: 0.98rem; letter-spacing: -0.015em; }
   .shot figcaption span { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
 
+
+  .light-band {
+    padding: 30px 26px 4px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface);
+  }
+  .light-band .section-head { margin-bottom: 10px; }
+
   /* Formats */
   .formats {
     background:
@@ -746,9 +755,9 @@
 
       <div class="hero-art" aria-hidden="true">
         <div class="glow"></div>
-        <div class="phone side left"><img src="assets/iphone-light-listen.webp" alt="" width="900" height="1955"></div>
+        <div class="phone side left"><img src="assets/iphone-dark-listen.webp" alt="" width="900" height="1955"></div>
         <div class="phone main"><img src="assets/iphone-dark-now-playing.webp" alt="" width="900" height="1955"></div>
-        <div class="phone side right"><img src="assets/iphone-light-my-music.webp" alt="" width="900" height="1955"></div>
+        <div class="phone side right"><img src="assets/iphone-dark-my-music.webp" alt="" width="900" height="1955"></div>
       </div>
     </div>
   </section>
@@ -814,50 +823,80 @@
         </ul>
       </div>
       <div class="tablet-stage">
-        <div class="tablet"><img src="assets/ipad-light-listen.webp" alt="Platterhead auf dem iPad mit dem Tab Hören, Hörstatistiken und zuletzt gehörten Alben" width="1200" height="1600" loading="lazy"></div>
+        <div class="tablet"><img src="assets/ipad-dark-listen.webp" alt="Platterhead auf dem iPad mit dem Tab Hören, Hörstatistiken und zuletzt gehörten Alben" width="1200" height="1600" loading="lazy"></div>
       </div>
     </div>
   </section>
 
   <section class="section wrap" id="screens">
-    <div class="section-head row">
-      <div>
-        <p class="kicker">Screenshots</p>
-        <h2>Schau dich um.</h2>
-      </div>
-      <div class="switch" role="group" aria-label="Screenshot appearance">
-        <button type="button" class="active" data-theme="light" aria-pressed="true">Light</button>
-        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
-      </div>
+    <div class="section-head">
+      <p class="kicker">Screenshots · Dunkelmodus</p>
+      <h2>Für das Dunkel gemacht.</h2>
+      <p class="section-sub">Player, Bibliothek, Suche und Einstellungen sind dunkel-first gestaltet – mit vollständiger Hellmodus-Unterstützung unten.</p>
     </div>
-    <div class="shot-rail" aria-label="Platterhead app screenshots" tabindex="0">
+    <div class="shot-rail" aria-label="Platterhead dark mode screenshots" tabindex="0">
       <figure class="shot">
-        <div class="phone"><img class="shot-img" src="assets/iphone-light-listen.webp" data-light="assets/iphone-light-listen.webp" data-dark="assets/iphone-dark-listen.webp" alt="Tab Hören mit „Album fortsetzen“, Hörstatistiken und zuletzt gehörten Titeln" width="900" height="1955" loading="lazy"></div>
+        <div class="phone"><img src="assets/iphone-dark-listen.webp" alt="Tab Hören mit „Album fortsetzen“, Hörstatistiken und zuletzt gehörten Titeln" width="900" height="1955" loading="lazy"></div>
         <figcaption><strong>Hören</strong><span>Deine Woche, deine Alben, deine Musik.</span></figcaption>
       </figure>
       <figure class="shot">
-        <div class="phone"><img class="shot-img" src="assets/iphone-light-now-playing.webp" data-light="assets/iphone-light-now-playing.webp" data-dark="assets/iphone-dark-now-playing.webp" alt="Jetzt läuft mit Cover, Wiedergabesteuerung und Warteschlange" width="900" height="1955" loading="lazy"></div>
+        <div class="phone"><img src="assets/iphone-dark-now-playing.webp" alt="Jetzt läuft mit Cover, Wiedergabesteuerung und Warteschlange" width="900" height="1955" loading="lazy"></div>
         <figcaption><strong>Jetzt läuft</strong><span>Cover, Warteschlange und Steuerung, für das Album gestaltet.</span></figcaption>
       </figure>
       <figure class="shot">
-        <div class="phone"><img class="shot-img" src="assets/iphone-light-my-music.webp" data-light="assets/iphone-light-my-music.webp" data-dark="assets/iphone-dark-my-music.webp" alt="Meine Musik mit Künstler:innen, Alben, Titeln, Ambient und Genres" width="900" height="1955" loading="lazy"></div>
+        <div class="phone"><img src="assets/iphone-dark-my-music.webp" alt="Meine Musik mit Künstler:innen, Alben, Titeln, Ambient und Genres" width="900" height="1955" loading="lazy"></div>
         <figcaption><strong>Meine Musik</strong><span>Künstler:innen, Alben, Titel und Genres – mit BPM und Tonart.</span></figcaption>
       </figure>
       <figure class="shot">
-        <div class="phone"><img class="shot-img" src="assets/iphone-light-find.webp" data-light="assets/iphone-light-find.webp" data-dark="assets/iphone-dark-find.webp" alt="Finden-Suche über Titel, Künstler:innen, Alben und Creative Commons" width="900" height="1955" loading="lazy"></div>
+        <div class="phone"><img src="assets/iphone-dark-find.webp" alt="Finden-Suche über Titel, Künstler:innen, Alben und Creative Commons" width="900" height="1955" loading="lazy"></div>
         <figcaption><strong>Finden</strong><span>Überall suchen, auch in Creative Commons.</span></figcaption>
       </figure>
       <figure class="shot">
-        <div class="phone"><img class="shot-img" src="assets/iphone-light-find-creative-commons.webp" data-light="assets/iphone-light-find-creative-commons.webp" data-dark="assets/iphone-dark-find-creative-commons.webp" alt="Creative-Commons-Suchergebnisse in Platterhead" width="900" height="1955" loading="lazy"></div>
+        <div class="phone"><img src="assets/iphone-dark-find-creative-commons.webp" alt="Creative-Commons-Suchergebnisse in Platterhead" width="900" height="1955" loading="lazy"></div>
         <figcaption><strong>Creative Commons</strong><span>Freie, legale Musik von Jamendo, integriert.</span></figcaption>
       </figure>
       <figure class="shot">
-        <div class="phone"><img class="shot-img" src="assets/iphone-light-settings.webp" data-light="assets/iphone-light-settings.webp" data-dark="assets/iphone-dark-settings.webp" alt="Platterhead-Einstellungen für Darstellung, Wiedergabe und Datenschutz" width="900" height="1955" loading="lazy"></div>
+        <div class="phone"><img src="assets/iphone-dark-settings.webp" alt="Platterhead-Einstellungen für Darstellung, Wiedergabe und Datenschutz" width="900" height="1955" loading="lazy"></div>
         <figcaption><strong>Einstellungen</strong><span>Darstellung, Wiedergabe und Datenschutz – alles lokal.</span></figcaption>
       </figure>
     </div>
   </section>
 
+  <section class="section wrap" id="light">
+    <div class="light-band">
+      <div class="section-head">
+        <p class="kicker">Hellmodus</p>
+        <h2>Dieselbe App. Hellerer Raum.</h2>
+        <p class="section-sub">Platterhead folgt der Darstellung deines iPhone oder iPad. Alle Bildschirme wechseln gemeinsam.</p>
+      </div>
+      <div class="shot-rail" aria-label="Platterhead light mode screenshots" tabindex="0">
+      <figure class="shot">
+        <div class="phone"><img src="assets/iphone-light-listen.webp" alt="Tab Hören mit „Album fortsetzen“, Hörstatistiken und zuletzt gehörten Titeln" width="900" height="1955" loading="lazy"></div>
+        <figcaption><strong>Hören</strong><span>Deine Woche, deine Alben, deine Musik.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="assets/iphone-light-now-playing.webp" alt="Jetzt läuft mit Cover, Wiedergabesteuerung und Warteschlange" width="900" height="1955" loading="lazy"></div>
+        <figcaption><strong>Jetzt läuft</strong><span>Cover, Warteschlange und Steuerung, für das Album gestaltet.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="assets/iphone-light-my-music.webp" alt="Meine Musik mit Künstler:innen, Alben, Titeln, Ambient und Genres" width="900" height="1955" loading="lazy"></div>
+        <figcaption><strong>Meine Musik</strong><span>Künstler:innen, Alben, Titel und Genres – mit BPM und Tonart.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="assets/iphone-light-find.webp" alt="Finden-Suche über Titel, Künstler:innen, Alben und Creative Commons" width="900" height="1955" loading="lazy"></div>
+        <figcaption><strong>Finden</strong><span>Überall suchen, auch in Creative Commons.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="assets/iphone-light-find-creative-commons.webp" alt="Creative-Commons-Suchergebnisse in Platterhead" width="900" height="1955" loading="lazy"></div>
+        <figcaption><strong>Creative Commons</strong><span>Freie, legale Musik von Jamendo, integriert.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img src="assets/iphone-light-settings.webp" alt="Platterhead-Einstellungen für Darstellung, Wiedergabe und Datenschutz" width="900" height="1955" loading="lazy"></div>
+        <figcaption><strong>Einstellungen</strong><span>Darstellung, Wiedergabe und Datenschutz – alles lokal.</span></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
   <section class="formats">
     <div class="wrap formats-inner">
       <div>
@@ -942,25 +981,6 @@
   </div>
 </footer>
 
-<script>
-  (function () {
-    var buttons = document.querySelectorAll('.switch button');
-    var shots = document.querySelectorAll('.shot-img');
-    function setTheme(theme) {
-      buttons.forEach(function (button) {
-        var active = button.getAttribute('data-theme') === theme;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      shots.forEach(function (image) {
-        var next = image.getAttribute('data-' + theme);
-        if (next && image.getAttribute('src') !== next) image.setAttribute('src', next);
-      });
-    }
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () { setTheme(button.getAttribute('data-theme')); });
-    });
-  }());
-</script>
+
 </body>
 </html>
