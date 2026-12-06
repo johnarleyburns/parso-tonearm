@@ -89,7 +89,8 @@ struct TonearmApp: App {
                     if ScreenshotAutomation.startPlaybackRequested {
                         let visible = AmbientLibraryPolicy.visibleRows(appState.allTracks)
                         if ScreenshotAutomation.nowPlayingRequested,
-                           let real = visible.first(where: { $0.asset?.kind == .remote })
+                           let real = visible.first(where: { $0.asset?.kind == .managedCopy })
+                               ?? visible.first(where: { $0.asset?.kind == .remote })
                                ?? visible.first {
                             // App Store Now Playing must show real music, never
                             // one of the bundled ambient loops. The seeded

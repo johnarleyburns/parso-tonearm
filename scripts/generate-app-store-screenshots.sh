@@ -345,6 +345,12 @@ xcodebuild build \
   -derivedDataPath "$derived_data" \
   CODE_SIGNING_ALLOWED=NO
 app="$derived_data/Build/Products/Debug-iphonesimulator/Tonearm.app"
+# The DEBUG screenshot seeder reads this real public-domain recording from the
+# app bundle. It is copied in only for the screenshot build; it is not an app
+# target resource.
+real_fixture="$ROOT/Tests/Fixtures/real-music-watch-fixture.m4a"
+test -f "$real_fixture"
+cp "$real_fixture" "$app/"
 install_app "$udid" "$app" guru.parso.tonearm
 
 echo "Seeding deterministic library and listening history"
