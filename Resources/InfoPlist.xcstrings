@@ -5,144 +5,48 @@
       "comment" : "Info.plist CFBundleDisplayName",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Platterhead"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead"
-          }
-        }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead" } }
       }
     },
     "NSLocalNetworkUsageDescription" : {
       "comment" : "Info.plist NSLocalNetworkUsageDescription",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Platterhead connects only to music servers you add on your local network, such as WebDAV, Jellyfin, Plex, or Subsonic."
-          }
-        },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead connects only to music servers you add on your local network, such as WebDAV, Jellyfin, Plex, or Subsonic." } },
         "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead verbindet sich nur mit Musikservern, die du in deinem lokalen Netzwerk hinzufügst, z. B. WebDAV, Jellyfin, Plex oder Subsonic."
-          }
+          "stringUnit" : { "state" : "translated", "value" : "Platterhead verbindet sich nur mit Musikservern, die du in deinem lokalen Netzwerk hinzufügst, z. B. WebDAV, Jellyfin, Plex oder Subsonic." }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead solo se conecta a servidores de música que añadas en tu red local, como WebDAV, Jellyfin, Plex o Subsonic."
-          }
-        },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead solo se conecta a servidores de música que añadas en tu red local, como WebDAV, Jellyfin, Plex o Subsonic." } },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Platterhead se connecte uniquement aux serveurs de musique que vous ajoutez sur votre réseau local, comme WebDAV, Jellyfin, Plex ou Subsonic."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterheadは、ローカルネットワーク上で追加した音楽サーバー（WebDAV、Jellyfin、Plex、Subsonicなど）にのみ接続します。"
-          }
-        },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadは、ローカルネットワーク上で追加した音楽サーバー（WebDAV、Jellyfin、Plex、Subsonicなど）にのみ接続します。" } },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Platterhead se conecta apenas a servidores de música que você adiciona na sua rede local, como WebDAV, Jellyfin, Plex ou Subsonic."
-          }
+          "stringUnit" : { "state" : "translated", "value" : "O Platterhead se conecta apenas a servidores de música que você adiciona na sua rede local, como WebDAV, Jellyfin, Plex ou Subsonic." }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead 只会连接你在本地网络中添加的音乐服务器，例如 WebDAV、Jellyfin、Plex 或 Subsonic。"
-          }
-        }
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 只会连接你在本地网络中添加的音乐服务器，例如 WebDAV、Jellyfin、Plex 或 Subsonic。" } }
       }
     },
     "NSMicrophoneUsageDescription" : {
       "comment" : "Info.plist NSMicrophoneUsageDescription",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Platterhead uses the microphone in CarPlay to hear your music searches."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead verwendet in CarPlay das Mikrofon, um deine Musiksuchen zu hören."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead usa el micrófono en CarPlay para oír tus búsquedas de música."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead utilise le micro dans CarPlay pour entendre vos recherches musicales."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PlatterheadはCarPlayで音楽の検索内容を聞き取るためにマイクを使用します。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Platterhead usa o microfone no CarPlay para ouvir suas buscas de música."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead 会在 CarPlay 中使用麦克风来听取你的音乐搜索。"
-          }
-        }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead uses the microphone in CarPlay to hear your music searches." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead verwendet in CarPlay das Mikrofon, um deine Musiksuchen zu hören." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead usa el micrófono en CarPlay para oír tus búsquedas de música." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead utilise le micro dans CarPlay pour entendre vos recherches musicales." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "PlatterheadはCarPlayで音楽の検索内容を聞き取るためにマイクを使用します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Platterhead usa o microfone no CarPlay para ouvir suas buscas de música." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 会在 CarPlay 中使用麦克风来听取你的音乐搜索。" } }
       }
     },
     "NSSiriUsageDescription" : {
@@ -157,88 +61,43 @@
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Siri kann auf Anfrage Songs, Künstler:innen und Playlists aus deiner Platterhead-Bibliothek abspielen, auch in CarPlay. Platterhead selbst erfasst und sendet nichts."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Siri puede reproducir canciones, artistas y playlists de tu biblioteca de Platterhead cuando se lo pidas, también en CarPlay. Platterhead no recopila ni envía nada."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Siri peut lire des morceaux, des artistes et des playlists de votre bibliothèque Platterhead à votre demande, y compris dans CarPlay. Platterhead ne collecte et n’envoie rien."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "頼めばSiriがPlatterheadライブラリの曲、アーティスト、プレイリストを再生します。CarPlayでも使えます。Platterhead自体は何も収集・送信しません。"
-          }
-        },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "頼めばSiriがPlatterheadライブラリの曲、アーティスト、プレイリストを再生します。CarPlayでも使えます。Platterhead自体は何も収集・送信しません。" } },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "A Siri pode tocar músicas, artistas e playlists da sua biblioteca do Platterhead quando você pedir, inclusive no CarPlay. O Platterhead não coleta nem envia nada."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "在你提出请求时，Siri 可以播放 Platterhead 资料库中的歌曲、艺人和播放列表，CarPlay 中也可以。Platterhead 本身不收集也不发送任何信息。"
-          }
-        }
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在你提出请求时，Siri 可以播放 Platterhead 资料库中的歌曲、艺人和播放列表，CarPlay 中也可以。Platterhead 本身不收集也不发送任何信息。" } }
       }
     },
     "NSSpeechRecognitionUsageDescription" : {
       "comment" : "Info.plist NSSpeechRecognitionUsageDescription",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Platterhead transcribes your CarPlay music search so you can find tracks hands-free."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead transkribiert deine Musiksuche in CarPlay, damit du Titel freihändig finden kannst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead transcribe tu búsqueda de música en CarPlay para que encuentres pistas sin usar las manos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead transcrit votre recherche musicale dans CarPlay pour que vous trouviez des morceaux sans les mains."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PlatterheadはCarPlayでの音楽検索を文字に起こし、ハンズフリーで曲を探せるようにします。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O Platterhead transcreve sua busca de música no CarPlay para você encontrar faixas sem usar as mãos."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead 会转写你在 CarPlay 中的音乐搜索，让你免提查找曲目。"
-          }
-        }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead transcribes your CarPlay music search so you can find tracks hands-free." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead transkribiert deine Musiksuche in CarPlay, damit du Titel freihändig finden kannst." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead transcribe tu búsqueda de música en CarPlay para que encuentres pistas sin usar las manos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead transcrit votre recherche musicale dans CarPlay pour que vous trouviez des morceaux sans les mains." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "PlatterheadはCarPlayでの音楽検索を文字に起こし、ハンズフリーで曲を探せるようにします。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Platterhead transcreve sua busca de música no CarPlay para você encontrar faixas sem usar as mãos." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 会转写你在 CarPlay 中的音乐搜索，让你免提查找曲目。" } }
       }
     }
   },

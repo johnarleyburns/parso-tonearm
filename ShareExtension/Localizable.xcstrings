@@ -3,95 +3,25 @@
   "strings" : {
     "No archive.org URL was shared." : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Es wurde keine archive.org-URL geteilt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No se compartió ninguna URL de archive.org."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucune URL archive.org n’a été partagée."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "archive.orgのURLが共有されませんでした。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhuma URL do archive.org foi compartilhada."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "未共享任何 archive.org 网址。"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No archive.org URL was shared."
-          }
-        }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Es wurde keine archive.org-URL geteilt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se compartió ninguna URL de archive.org." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune URL archive.org n’a été partagée." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "archive.orgのURLが共有されませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma URL do archive.org foi compartilhada." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "未共享任何 archive.org 网址。" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No archive.org URL was shared." } }
       },
       "comment" : "UI text shown in: Share Controller (ShareExtension/ShareViewController.swift)"
     },
     "Opening Platterhead..." : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterhead wird geöffnet …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abriendo Platterhead…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ouverture de Platterhead…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Platterheadを開いています…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abrindo o Platterhead…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "正在打开 Platterhead…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opening Platterhead..."
-          }
-        }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead wird geöffnet …" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abriendo Platterhead…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouverture de Platterhead…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadを開いています…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrindo o Platterhead…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在打开 Platterhead…" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opening Platterhead..." } }
       },
       "comment" : "UI text shown in: Share Controller (ShareExtension/ShareViewController.swift)"
     }
