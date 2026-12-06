@@ -206,6 +206,19 @@ def create_version(api, app, version_string)
   version
 end
 
+def rename_version(api, version, version_string)
+  api.patch("/appStoreVersions/#{version.fetch('id')}", {
+    data: {
+      type: "appStoreVersions",
+      id: version.fetch("id"),
+      attributes: { versionString: version_string }
+    }
+  })
+  puts "Renamed App Store version #{version.dig('attributes', 'versionString')} to #{version_string}"
+  version["attributes"]["versionString"] = version_string
+  version
+end
+
 def ensure_localization(api, version, source_version, locale)
   existing = localization(api, version, locale)
   return existing if existing
@@ -377,6 +390,14 @@ def apply_listing(
   app = app_record(api)
   source_version = versions(api, app).find { |version| version.dig("attributes", "appStoreState") == "READY_FOR_SALE" }
   version = editable_version(api, app, requested_version)
+  if version.nil? && requested_version
+    # A first release can only have one PREPARE_FOR_SUBMISSION version. Rename
+    # it instead of creating a second one (App Store Connect rejects that with
+    # a 409 "cannot create a new version in the current state").
+    if (existing = editable_version(api, app, nil))
+      version = rename_version(api, existing, requested_version)
+    end
+  end
   if version.nil?
     abort "No editable App Store version found for #{BUNDLE_ID}; pass --create-version VERSION" unless create_version_string
     version = create_version(api, app, create_version_string)
