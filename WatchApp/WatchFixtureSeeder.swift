@@ -9,11 +9,28 @@ import TonearmWatchProtocol
 /// metadata, then builds the playlists the smoke test browses. No network or WCSession transfer.
 enum WatchFixtureSeeder {
     static let trackID = "fixture-real-music"
-    static let trackTitle = "St. Louis Blues"
-    static let fixtureName = "real-music-watch-fixture"
+
+    /// The screenshot script injects `screenshot-music.m4a` plus language-matched
+    /// metadata. The checked-in public-domain fixture remains the fallback for
+    /// local smoke runs.
+    static var trackTitle: String {
+        screenshotArgument("SCREENSHOT_TRACK_TITLE") ?? "St. Louis Blues"
+    }
+
+    static var trackArtist: String {
+        screenshotArgument("SCREENSHOT_TRACK_ARTIST") ?? "Handy's Memphis Blues Band"
+    }
+
+    static var trackAlbum: String {
+        screenshotArgument("SCREENSHOT_TRACK_ALBUM") ?? "Public Domain Jazz"
+    }
+
+    private static var fixtureNames: [String] {
+        ["screenshot-music", "real-music-watch-fixture"]
+    }
 
     static func seed(repository: WatchLibraryRepository, audioDirectory: URL) async {
-        guard let source = bundledOceanURL() else {
+        guard let source = bundledFixtureURL() else {
             NSLog("WatchFixtureSeeder: AAC128 fixture not found in bundle")
             return
         }
@@ -36,7 +53,7 @@ enum WatchFixtureSeeder {
                 fileExtension: WatchAudioFileMetadata.fileExtension(for: incoming)).dictionary)
             try await repository.upsertTrack(.init(
                 trackID: trackID, title: trackTitle,
-                artist: "Handy's Memphis Blues Band", albumTitle: "Public Domain Jazz"))
+                artist: trackArtist, albumTitle: trackAlbum))
             _ = await installer.retryDeferred()
             try await repository.upsertPlaylist(
                 .init(playlistID: "fixture-builtin", title: "Built-in Playlist", trackIDs: [trackID]),
@@ -52,22 +69,32 @@ enum WatchFixtureSeeder {
     /// The bundled WAV lives in the `TonearmCore` SPM resource bundle nested inside the watch app
     /// (`TonearmCore_TonearmCore.bundle/Audio/`), not at the main-bundle root — so a plain
     /// `Bundle.main.url(forResource:)` misses it. Search the main bundle, then every nested `.bundle`.
-    private static func bundledOceanURL() -> URL? {
+    private static func bundledFixtureURL() -> URL? {
         let fm = FileManager.default
         for bundle in [Bundle.main] + nestedBundles(in: Bundle.main) {
-            if let url = bundle.url(forResource: fixtureName, withExtension: "m4a") { return url }
-            if let url = bundle.url(forResource: fixtureName, withExtension: "m4a", subdirectory: "Audio") {
-                return url
+            for name in fixtureNames {
+                if let url = bundle.url(forResource: name, withExtension: "m4a") { return url }
+                if let url = bundle.url(forResource: name, withExtension: "m4a",
+                                        subdirectory: "Audio") { return url }
             }
         }
         // Last resort: a direct filesystem walk of the app bundle.
         if let enumerator = fm.enumerator(at: Bundle.main.bundleURL,
                                           includingPropertiesForKeys: nil) {
-            for case let url as URL in enumerator where url.lastPathComponent == "\(fixtureName).m4a" {
+            for case let url as URL in enumerator
+            where fixtureNames.contains(url.deletingPathExtension().lastPathComponent) {
                 return url
             }
         }
         return nil
+    }
+
+    private static func screenshotArgument(_ key: String) -> String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: key),
+              arguments.indices.contains(index + 1) else { return nil }
+        let value = arguments[index + 1].trimmingCharacters(in: .whitespacesAndNewlines)
+        return value.isEmpty ? nil : value
     }
 
     private static func nestedBundles(in bundle: Bundle) -> [Bundle] {

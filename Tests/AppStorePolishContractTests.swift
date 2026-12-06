@@ -72,5 +72,10 @@ import Testing
         let watchNow = try source("WatchApp/Views/WatchNowPlayingView.swift")
         #expect(watchNow.contains("displayOutputName"))
         #expect(watchNow.contains("String(localized: \"Speaker\")"))
+        #expect(script.contains("prepare_watch_music"))
+        #expect(script.contains("SCREENSHOT_TRACK_TITLE"))
+        let watchSeeder = try source("WatchApp/WatchFixtureSeeder.swift")
+        #expect(watchSeeder.contains("screenshot-music"))
+        #expect(watchSeeder.contains("SCREENSHOT_TRACK_TITLE"))
     }
 }
