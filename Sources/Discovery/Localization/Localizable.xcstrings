@@ -3,60 +3,60 @@
   "strings" : {
     " (CPU — background task)" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – Hintergrundaufgabe)" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU: tarea en segundo plano)" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – tâche d’arrière-plan)" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — バックグラウンドタスク）" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU — tarefa em segundo plano)" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — 后台任务）" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – Hintergrundaufgabe)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : " (CPU: tarea en segundo plano)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – tâche d’arrière-plan)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — バックグラウンドタスク）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — tarefa em segundo plano)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — 后台任务）" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — background task)" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     " (CPU — cooling down)" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – kühlt ab)" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU: enfriándose)" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – refroidissement)" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — クールダウン中）" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU — esfriando)" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — 正在降温）" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – kühlt ab)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : " (CPU: enfriándose)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – refroidissement)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — クールダウン中）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — esfriando)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — 正在降温）" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — cooling down)" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     " (CPU — device is hot)" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – Gerät ist heiß)" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU: el dispositivo está caliente)" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – l’appareil est chaud)" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — デバイスが高温）" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU — dispositivo quente)" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — 设备过热）" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – Gerät ist heiß)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : " (CPU: el dispositivo está caliente)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – l’appareil est chaud)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — デバイスが高温）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — dispositivo quente)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — 设备过热）" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — device is hot)" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     " (CPU — paused for playback)" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – pausiert für Wiedergabe)" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU: en pausa por la reproducción)" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – en pause pendant la lecture)" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — 再生中のため一時停止）" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU — pausado para reprodução)" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — 因播放而暂停）" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – pausiert für Wiedergabe)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : " (CPU: en pausa por la reproducción)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – en pause pendant la lecture)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — 再生中のため一時停止）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — pausado para reprodução)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — 因播放而暂停）" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — paused for playback)" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     " (CPU — ran warm recently)" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – war kürzlich warm)" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU: se calentó hace poco)" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU – a chauffé récemment)" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — 最近高温になりました）" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : " (CPU — aqueceu recentemente)" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "（CPU — 最近温度偏高）" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – war kürzlich warm)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : " (CPU: se calentó hace poco)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : " (CPU – a chauffé récemment)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — 最近高温になりました）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — aqueceu recentemente)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "（CPU — 最近温度偏高）" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : " (CPU — ran warm recently)" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
@@ -64,12 +64,12 @@
     "%lld refinement terms supplied; at most %lld are allowed." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "%1$lld refinement terms supplied; at most %2$lld are allowed." } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Anzahl der Verfeinerungsbegriffe: %lld; höchstens %lld sind erlaubt." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Términos de refinamiento: %lld; se permiten como máximo %lld." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Termes d’affinage : %lld ; %lld au maximum sont autorisés." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "絞り込み語句が%lld個指定されています。最大%lld個までです。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Termos de refinamento: %lld; no máximo %lld são permitidos." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "提供了 %lld 个细化词，最多允许 %lld 个。" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Anzahl der Verfeinerungsbegriffe: %lld; höchstens %lld sind erlaubt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Términos de refinamiento: %lld; se permiten como máximo %lld." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Termes d’affinage : %lld ; %lld au maximum sont autorisés." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "絞り込み語句が%lld個指定されています。最大%lld個までです。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Termos de refinamento: %lld; no máximo %lld são permitidos." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "提供了 %lld 个细化词，最多允许 %lld 个。" } }
       },
       "comment" : "UI text shown in: Discovery Search Query (Sources/Discovery/DiscoverySearchQuery.swift)"
     },
@@ -86,37 +86,37 @@
         "de" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld Titel konnte nicht indexiert werden." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld Titel konnten nicht indexiert werden." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld Titel konnte nicht indexiert werden." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld Titel konnten nicht indexiert werden." } }
             }
           }
         },
         "es" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo indexar %lld pista." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudieron indexar %lld pistas." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo indexar %lld pista." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "No se pudieron indexar %lld pistas." } }
             }
           }
         },
         "fr" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld morceau n’a pas pu être indexé." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld morceaux n’ont pas pu être indexés." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld morceau n’a pas pu être indexé." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld morceaux n’ont pas pu être indexés." } }
             }
           }
         },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld曲をインデックスに追加できませんでした。" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld曲をインデックスに追加できませんでした。" } },
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível indexar %lld faixa." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível indexar %lld faixas." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível indexar %lld faixa." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível indexar %lld faixas." } }
             }
           }
         },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "有 %lld 首曲目无法编入索引。" } }
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "有 %lld 首曲目无法编入索引。" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
@@ -133,49 +133,49 @@
         "de" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "Bei %lld Titel ist ein vorübergehender Fehler aufgetreten; es wird automatisch erneut versucht." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "Bei %lld Titeln ist ein vorübergehender Fehler aufgetreten; es wird automatisch erneut versucht." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Bei %lld Titel ist ein vorübergehender Fehler aufgetreten; es wird automatisch erneut versucht." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Bei %lld Titeln ist ein vorübergehender Fehler aufgetreten; es wird automatisch erneut versucht." } }
             }
           }
         },
         "es" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld pista tuvo un error temporal y se reintentará automáticamente." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld pistas tuvieron un error temporal y se reintentarán automáticamente." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld pista tuvo un error temporal y se reintentará automáticamente." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld pistas tuvieron un error temporal y se reintentarán automáticamente." } }
             }
           }
         },
         "fr" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld morceau a rencontré une erreur temporaire et sera réessayé automatiquement." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld morceaux ont rencontré une erreur temporaire et seront réessayés automatiquement." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld morceau a rencontré une erreur temporaire et sera réessayé automatiquement." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld morceaux ont rencontré une erreur temporaire et seront réessayés automatiquement." } }
             }
           }
         },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld曲で一時的なエラーが発生しました。自動的に再試行します。" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld曲で一時的なエラーが発生しました。自動的に再試行します。" } },
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld faixa teve um erro temporário e será tentada novamente automaticamente." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld faixas tiveram um erro temporário e serão tentadas novamente automaticamente." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld faixa teve um erro temporário e será tentada novamente automaticamente." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld faixas tiveram um erro temporário e serão tentadas novamente automaticamente." } }
             }
           }
         },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld 首曲目遇到临时错误，将自动重试。" } }
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%lld 首曲目遇到临时错误，将自动重试。" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "%lld tracks hit a temporary error and will retry automatically. Last error: %@." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "%1$lld tracks hit a temporary error and will retry automatically. Last error: %2$@." } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Vorübergehender Fehler bei Titeln: %lld. Es wird automatisch erneut versucht. Letzter Fehler: %@." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Pistas con un error temporal: %lld. Se reintentará automáticamente. Último error: %@." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Morceaux ayant rencontré une erreur temporaire : %lld. Nouvel essai automatique. Dernière erreur : %@." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld曲で一時的なエラーが発生しました。自動的に再試行します。最後のエラー：%@。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Faixas com erro temporário: %lld. Nova tentativa automática. Último erro: %@." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld 首曲目遇到临时错误，将自动重试。最近的错误：%@。" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Vorübergehender Fehler bei Titeln: %lld. Es wird automatisch erneut versucht. Letzter Fehler: %@." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pistas con un error temporal: %lld. Se reintentará automáticamente. Último error: %@." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Morceaux ayant rencontré une erreur temporaire : %lld. Nouvel essai automatique. Dernière erreur : %@." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld曲で一時的なエラーが発生しました。自動的に再試行します。最後のエラー：%@。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Faixas com erro temporário: %lld. Nova tentativa automática. Último erro: %@." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%lld 首曲目遇到临时错误，将自动重试。最近的错误：%@。" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
@@ -192,8 +192,8 @@
         "de" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld Titel wartet auf seine Audiodatei – verschoben, gelöscht oder nicht vollständig aus dem Cloud-Speicher geladen." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld Titel warten auf ihre Audiodatei – verschoben, gelöscht oder nicht vollständig aus dem Cloud-Speicher geladen." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld Titel wartet auf seine Audiodatei – verschoben, gelöscht oder nicht vollständig aus dem Cloud-Speicher geladen." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld Titel warten auf ihre Audiodatei – verschoben, gelöscht oder nicht vollständig aus dem Cloud-Speicher geladen." } }
             }
           }
         },
@@ -201,13 +201,10 @@
           "variations" : {
             "plural" : {
               "one" : {
-                "stringUnit" : { "state" : "needs_review", "value" : "%lld pista está esperando su archivo de audio: se movió, se eliminó o no se descargó por completo del almacenamiento en la nube." }
+                "stringUnit" : { "state" : "translated", "value" : "%lld pista está esperando su archivo de audio: se movió, se eliminó o no se descargó por completo del almacenamiento en la nube." }
               },
               "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld pistas están esperando su archivo de audio: se movieron, se eliminaron o no se descargaron por completo del almacenamiento en la nube."
-                }
+                "stringUnit" : { "state" : "translated", "value" : "%lld pistas están esperando su archivo de audio: se movieron, se eliminaron o no se descargaron por completo del almacenamiento en la nube." }
               }
             }
           }
@@ -215,168 +212,166 @@
         "fr" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld morceau attend son fichier audio – déplacé, supprimé ou pas entièrement téléchargé depuis le stockage cloud." } },
-              "other" : {
-                "stringUnit" : { "state" : "needs_review", "value" : "%lld morceaux attendent leur fichier audio – déplacés, supprimés ou pas entièrement téléchargés depuis le stockage cloud." }
-              }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld morceau attend son fichier audio – déplacé, supprimé ou pas entièrement téléchargé depuis le stockage cloud." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld morceaux attendent leur fichier audio – déplacés, supprimés ou pas entièrement téléchargés depuis le stockage cloud." } }
             }
           }
         },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld曲がオーディオファイルを待っています。ファイルが移動・削除されたか、クラウドストレージから完全にダウンロードされていません。" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld曲がオーディオファイルを待っています。ファイルが移動・削除されたか、クラウドストレージから完全にダウンロードされていません。" } },
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld faixa está aguardando o arquivo de áudio — movido, apagado ou não totalmente baixado do armazenamento em nuvem." } },
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld faixa está aguardando o arquivo de áudio — movido, apagado ou não totalmente baixado do armazenamento em nuvem." } },
               "other" : {
-                "stringUnit" : { "state" : "needs_review", "value" : "%lld faixas estão aguardando os arquivos de áudio — movidos, apagados ou não totalmente baixados do armazenamento em nuvem." }
+                "stringUnit" : { "state" : "translated", "value" : "%lld faixas estão aguardando os arquivos de áudio — movidos, apagados ou não totalmente baixados do armazenamento em nuvem." }
               }
             }
           }
         },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld 首曲目正在等待其音频文件 — 文件已移动、删除或尚未从云存储完整下载。" } }
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%lld 首曲目正在等待其音频文件 — 文件已移动、删除或尚未从云存储完整下载。" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Add music to start building the sound index." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Füge Musik hinzu, um mit dem Aufbau des Klangindex zu beginnen." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Añade música para empezar a crear el índice de sonido." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ajoutez de la musique pour commencer à créer l’index sonore." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音楽を追加するとサウンドインデックスの作成が始まります。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Adicione músicas para começar a criar o índice sonoro." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "添加音乐以开始建立声音索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Füge Musik hinzu, um mit dem Aufbau des Klangindex zu beginnen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Añade música para empezar a crear el índice de sonido." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajoutez de la musique pour commencer à créer l’index sonore." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音楽を追加するとサウンドインデックスの作成が始まります。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adicione músicas para começar a criar o índice sonoro." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "添加音乐以开始建立声音索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Add music to start building the sound index." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "All music is indexed." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Alle Musik ist indexiert." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Toda la música está indexada." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Toute la musique est indexée." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "すべての音楽がインデックス済みです。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Todas as músicas estão indexadas." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "所有音乐均已编入索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Alle Musik ist indexiert." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toda la música está indexada." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Toute la musique est indexée." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべての音楽がインデックス済みです。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Todas as músicas estão indexadas." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "所有音乐均已编入索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "All music is indexed." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Could not compile the model: %@" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das Modell konnte nicht kompiliert werden: %@" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo compilar el modelo: %@" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de compiler le modèle : %@" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "モデルをコンパイルできませんでした：%@" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível compilar o modelo: %@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法编译模型：%@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das Modell konnte nicht kompiliert werden: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo compilar el modelo: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de compiler le modèle : %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "モデルをコンパイルできませんでした：%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível compilar o modelo: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法编译模型：%@" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not compile the model: %@" } }
       },
       "comment" : "UI text shown in: Compiled Model Cache (Sources/Discovery/CompiledModelCache.swift)"
     },
     "Could not create an audio resampler: %@" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio-Resampler konnte nicht erstellt werden: %@" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo crear un remuestreador de audio: %@" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de créer un rééchantillonneur audio : %@" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "オーディオリサンプラを作成できませんでした：%@" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível criar um reamostrador de áudio: %@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法创建音频重采样器：%@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Audio-Resampler konnte nicht erstellt werden: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo crear un remuestreador de audio: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de créer un rééchantillonneur audio : %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "オーディオリサンプラを作成できませんでした：%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível criar um reamostrador de áudio: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法创建音频重采样器：%@" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not create an audio resampler: %@" } }
       },
       "comment" : "UI text shown in: Windowed Audio Reader (Sources/Discovery/WindowedAudioReader.swift)"
     },
     "Could not load the model's mel filterbank: %@" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Mel-Filterbank des Modells konnte nicht geladen werden: %@" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo cargar el banco de filtros mel del modelo: %@" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de charger le banc de filtres mel du modèle : %@" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "モデルのメルフィルタバンクを読み込めませんでした：%@" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível carregar o banco de filtros mel do modelo: %@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法载入模型的梅尔滤波器组：%@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Mel-Filterbank des Modells konnte nicht geladen werden: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar el banco de filtros mel del modelo: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de charger le banc de filtres mel du modèle : %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "モデルのメルフィルタバンクを読み込めませんでした：%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar o banco de filtros mel do modelo: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法载入模型的梅尔滤波器组：%@" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not load the model's mel filterbank: %@" } }
       },
       "comment" : "UI text shown in: Model Manager (Sources/Discovery/ModelManager.swift)"
     },
     "Could not load the text model's tokenizer: %@" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der Tokenizer des Textmodells konnte nicht geladen werden: %@" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo cargar el tokenizador del modelo de texto: %@" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de charger le tokeniseur du modèle de texte : %@" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "テキストモデルのトークナイザを読み込めませんでした：%@" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível carregar o tokenizador do modelo de texto: %@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法载入文本模型的分词器：%@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der Tokenizer des Textmodells konnte nicht geladen werden: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar el tokenizador del modelo de texto: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de charger le tokeniseur du modèle de texte : %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "テキストモデルのトークナイザを読み込めませんでした：%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar o tokenizador do modelo de texto: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法载入文本模型的分词器：%@" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not load the text model's tokenizer: %@" } }
       },
       "comment" : "UI text shown in: Model Manager (Sources/Discovery/ModelManager.swift)"
     },
     "Could not open audio file: %@" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audiodatei konnte nicht geöffnet werden: %@" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo abrir el archivo de audio: %@" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible d’ouvrir le fichier audio : %@" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "オーディオファイルを開けませんでした：%@" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível abrir o arquivo de áudio: %@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法打开音频文件：%@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Audiodatei konnte nicht geöffnet werden: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo abrir el archivo de audio: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible d’ouvrir le fichier audio : %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "オーディオファイルを開けませんでした：%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível abrir o arquivo de áudio: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法打开音频文件：%@" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not open audio file: %@" } }
       },
       "comment" : "UI text shown in: Windowed Audio Reader (Sources/Discovery/WindowedAudioReader.swift)"
     },
     "Could not prepare the sound-search model: %@" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das Klangsuchmodell konnte nicht vorbereitet werden: %@" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo preparar el modelo de búsqueda por sonido: %@" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de préparer le modèle de recherche sonore : %@" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンド検索モデルを準備できませんでした：%@" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível preparar o modelo de busca sonora: %@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法准备声音搜索模型：%@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das Klangsuchmodell konnte nicht vorbereitet werden: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo preparar el modelo de búsqueda por sonido: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de préparer le modèle de recherche sonore : %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンド検索モデルを準備できませんでした：%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível preparar o modelo de busca sonora: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法准备声音搜索模型：%@" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not prepare the sound-search model: %@" } }
       },
       "comment" : "UI text shown in: Model Manager (Sources/Discovery/ModelManager.swift)"
     },
     "Could not read audio: %@" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Audio konnte nicht gelesen werden: %@" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se pudo leer el audio: %@" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Impossible de lire l’audio : %@" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "オーディオを読み取れませんでした：%@" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Não foi possível ler o áudio: %@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法读取音频：%@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Audio konnte nicht gelesen werden: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo leer el audio: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de lire l’audio : %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "オーディオを読み取れませんでした：%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível ler o áudio: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法读取音频：%@" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not read audio: %@" } }
       },
       "comment" : "UI text shown in: Windowed Audio Reader (Sources/Discovery/WindowedAudioReader.swift)"
     },
     "Couldn't download the sound-search model yet (%@). Retrying automatically…" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das Klangsuchmodell konnte noch nicht geladen werden (%@). Neuer Versuch erfolgt automatisch …" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Aún no se pudo descargar el modelo de búsqueda por sonido (%@). Reintentando automáticamente…" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Le modèle de recherche sonore n’a pas encore pu être téléchargé (%@). Nouvel essai automatique…" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンド検索モデルをまだダウンロードできません（%@）。自動的に再試行しています…" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Ainda não foi possível baixar o modelo de busca sonora (%@). Tentando novamente automaticamente…" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "暂时无法下载声音搜索模型（%@）。正在自动重试…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das Klangsuchmodell konnte noch nicht geladen werden (%@). Neuer Versuch erfolgt automatisch …" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no se pudo descargar el modelo de búsqueda por sonido (%@). Reintentando automáticamente…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le modèle de recherche sonore n’a pas encore pu être téléchargé (%@). Nouvel essai automatique…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンド検索モデルをまだダウンロードできません（%@）。自動的に再試行しています…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ainda não foi possível baixar o modelo de busca sonora (%@). Tentando novamente automaticamente…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "暂时无法下载声音搜索模型（%@）。正在自动重试…" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't download the sound-search model yet (%@). Retrying automatically…" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Device temperature is back to normal. Resuming in %llds (confirming it stays cool)." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Gerätetemperatur ist wieder normal. Fortsetzung in %lld s (es wird geprüft, ob es kühl bleibt)." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La temperatura del dispositivo ha vuelto a la normalidad. Se reanudará en %lld s (comprobando que se mantiene fresco)." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La température de l’appareil est revenue à la normale. Reprise dans %lld s (vérification qu’il reste frais)." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "デバイスの温度は正常に戻りました。%lld秒後に再開します（温度が下がったままか確認中）。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A temperatura do dispositivo voltou ao normal. Retomando em %lld s (confirmando que continua fria)." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "设备温度已恢复正常。%lld 秒后继续（正在确认温度保持正常）。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Gerätetemperatur ist wieder normal. Fortsetzung in %lld s (es wird geprüft, ob es kühl bleibt)." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La temperatura del dispositivo ha vuelto a la normalidad. Se reanudará en %lld s (comprobando que se mantiene fresco)." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La température de l’appareil est revenue à la normale. Reprise dans %lld s (vérification qu’il reste frais)." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "デバイスの温度は正常に戻りました。%lld秒後に再開します（温度が下がったままか確認中）。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A temperatura do dispositivo voltou ao normal. Retomando em %lld s (confirmando que continua fria)." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备温度已恢复正常。%lld 秒后继续（正在确认温度保持正常）。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Device temperature is back to normal. Resuming in %llds (confirming it stays cool)." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Device temperature is back to normal. Resuming indexing…" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Gerätetemperatur ist wieder normal. Indexierung wird fortgesetzt …" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La temperatura del dispositivo ha vuelto a la normalidad. Reanudando la indexación…" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La température de l’appareil est revenue à la normale. Reprise de l’indexation…" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "デバイスの温度は正常に戻りました。インデックス作成を再開しています…" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A temperatura do dispositivo voltou ao normal. Retomando a indexação…" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "设备温度已恢复正常。正在继续索引…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Gerätetemperatur ist wieder normal. Indexierung wird fortgesetzt …" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La temperatura del dispositivo ha vuelto a la normalidad. Reanudando la indexación…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La température de l’appareil est revenue à la normale. Reprise de l’indexation…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "デバイスの温度は正常に戻りました。インデックス作成を再開しています…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A temperatura do dispositivo voltou ao normal. Retomando a indexação…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备温度已恢复正常。正在继续索引…" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Device temperature is back to normal. Resuming indexing…" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
@@ -384,47 +379,47 @@
     "Downloading the sound-search model — %lld of %lld MB (%lld%%)." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "Downloading the sound-search model — %1$lld of %2$lld MB (%3$lld%%)." } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Klangsuchmodell wird geladen – %lld von %lld MB (%lld %%)." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargando el modelo de búsqueda por sonido: %lld de %lld MB (%lld %%)." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargement du modèle de recherche sonore – %lld Mo sur %lld (%lld %%)." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンド検索モデルをダウンロード中 — %2$lld MB中%1$lld MB（%3$lld%%）。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixando o modelo de busca sonora — %lld de %lld MB (%lld%%)." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在下载声音搜索模型 — %lld / %lld MB（%lld%%）。" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Klangsuchmodell wird geladen – %lld von %lld MB (%lld %%)." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Descargando el modelo de búsqueda por sonido: %lld de %lld MB (%lld %%)." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Téléchargement du modèle de recherche sonore – %lld Mo sur %lld (%lld %%)." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンド検索モデルをダウンロード中 — %2$lld MB中%1$lld MB（%3$lld%%）。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Baixando o modelo de busca sonora — %lld de %lld MB (%lld%%)." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在下载声音搜索模型 — %lld / %lld MB（%lld%%）。" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Downloading the sound-search model — %lld of %lld MB." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "Downloading the sound-search model — %1$lld of %2$lld MB." } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Klangsuchmodell wird geladen – %lld von %lld MB." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargando el modelo de búsqueda por sonido: %lld de %lld MB." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargement du modèle de recherche sonore – %lld Mo sur %lld." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンド検索モデルをダウンロード中 — %2$lld MB中%1$lld MB。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixando o modelo de busca sonora — %lld de %lld MB." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在下载声音搜索模型 — %lld / %lld MB。" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Klangsuchmodell wird geladen – %lld von %lld MB." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Descargando el modelo de búsqueda por sonido: %lld de %lld MB." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Téléchargement du modèle de recherche sonore – %lld Mo sur %lld." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンド検索モデルをダウンロード中 — %2$lld MB中%1$lld MB。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Baixando o modelo de busca sonora — %lld de %lld MB." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在下载声音搜索模型 — %lld / %lld MB。" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Downloading the sound-search model — %lld of %lld components ready." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "Downloading the sound-search model — %1$lld of %2$lld components ready." } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Klangsuchmodell wird geladen – %lld von %lld Komponenten bereit." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargando el modelo de búsqueda por sonido: %lld de %lld componentes listos." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargement du modèle de recherche sonore – %lld composants prêts sur %lld." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンド検索モデルをダウンロード中 — %2$lld個中%1$lld個のコンポーネントが準備完了。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixando o modelo de busca sonora — %lld de %lld componentes prontos." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在下载声音搜索模型 — 已就绪 %lld 个组件（共 %lld 个）。" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Klangsuchmodell wird geladen – %lld von %lld Komponenten bereit." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Descargando el modelo de búsqueda por sonido: %lld de %lld componentes listos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Téléchargement du modèle de recherche sonore – %lld composants prêts sur %lld." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンド検索モデルをダウンロード中 — %2$lld個中%1$lld個のコンポーネントが準備完了。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Baixando o modelo de busca sonora — %lld de %lld componentes prontos." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在下载声音搜索模型 — 已就绪 %lld 个组件（共 %lld 个）。" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Downloading the sound-search model…" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Klangsuchmodell wird geladen …" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Descargando el modelo de búsqueda por sonido…" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Téléchargement du modèle de recherche sonore…" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンド検索モデルをダウンロード中…" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Baixando o modelo de busca sonora…" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在下载声音搜索模型…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Klangsuchmodell wird geladen …" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Descargando el modelo de búsqueda por sonido…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Téléchargement du modèle de recherche sonore…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンド検索モデルをダウンロード中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Baixando o modelo de busca sonora…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在下载声音搜索模型…" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Downloading the sound-search model…" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
@@ -442,72 +437,72 @@
         "de" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld Titel wird indexiert …" } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld Titel werden indexiert …" } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld Titel wird indexiert …" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld Titel werden indexiert …" } }
             }
           }
         },
         "es" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexando %lld pista…" } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexando %lld pistas…" } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Indexando %lld pista…" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Indexando %lld pistas…" } }
             }
           }
         },
         "fr" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexation de %lld morceau…" } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexation de %lld morceaux…" } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Indexation de %lld morceau…" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Indexation de %lld morceaux…" } }
             }
           }
         },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld曲をインデックス化中…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld曲をインデックス化中…" } },
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexando %lld faixa…" } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "Indexando %lld faixas…" } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Indexando %lld faixa…" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Indexando %lld faixas…" } }
             }
           }
         },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在为 %lld 首曲目建立索引…" } }
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在为 %lld 首曲目建立索引…" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Indexing is idle." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Die Indexierung ruht." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La indexación está inactiva." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’indexation est au repos." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "インデックス作成は待機中です。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A indexação está ociosa." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "索引处于空闲状态。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Indexierung ruht." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La indexación está inactiva." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’indexation est au repos." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "インデックス作成は待機中です。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A indexação está ociosa." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "索引处于空闲状态。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Indexing is idle." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Most recent error: %@." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Letzter Fehler: %@." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Error más reciente: %@." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Erreur la plus récente : %@." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最新のエラー：%@。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Erro mais recente: %@." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "最近的错误：%@。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Letzter Fehler: %@." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Error más reciente: %@." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Erreur la plus récente : %@." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "最新のエラー：%@。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Erro mais recente: %@." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最近的错误：%@。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Most recent error: %@." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Paused. Resume to continue indexing." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Pausiert. Fortsetzen, um weiter zu indexieren." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "En pausa. Reanuda para seguir indexando." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En pause. Reprenez pour continuer l’indexation." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "一時停止中です。再開するとインデックス作成を続けます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pausado. Retome para continuar a indexação." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已暂停。继续即可恢复索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Pausiert. Fortsetzen, um weiter zu indexieren." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En pausa. Reanuda para seguir indexando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En pause. Reprenez pour continuer l’indexation." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "一時停止中です。再開するとインデックス作成を続けます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pausado. Retome para continuar a indexação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已暂停。继续即可恢复索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Paused. Resume to continue indexing." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
@@ -515,59 +510,59 @@
     "Refinement \"%@\" is %lld characters; the maximum is %lld." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "Refinement \"%1$@\" is %2$lld characters; the maximum is %3$lld." } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der Verfeinerungsbegriff „%@“ hat %lld Zeichen; das Maximum ist %lld." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El término de refinamiento «%@» tiene %lld caracteres; el máximo es %lld." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Le terme d’affinage « %@ » compte %lld caractères ; le maximum est %lld." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "絞り込み語句「%@」は%lld文字です。最大%lld文字までです。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O termo de refinamento “%@” tem %lld caracteres; o máximo é %lld." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "细化词“%@”有 %lld 个字符，最多 %lld 个。" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der Verfeinerungsbegriff „%@“ hat %lld Zeichen; das Maximum ist %lld." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El término de refinamiento «%@» tiene %lld caracteres; el máximo es %lld." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le terme d’affinage « %@ » compte %lld caractères ; le maximum est %lld." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "絞り込み語句「%@」は%lld文字です。最大%lld文字までです。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O termo de refinamento “%@” tem %lld caracteres; o máximo é %lld." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "细化词“%@”有 %lld 个字符，最多 %lld 个。" } }
       },
       "comment" : "UI text shown in: Discovery Search Query (Sources/Discovery/DiscoverySearchQuery.swift)"
     },
     "Search text is %lld characters; the maximum is %lld." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "Search text is %1$lld characters; the maximum is %2$lld." } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der Suchtext hat %lld Zeichen; das Maximum ist %lld." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El texto de búsqueda tiene %lld caracteres; el máximo es %lld." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Le texte de recherche compte %lld caractères ; le maximum est %lld." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "検索テキストは%lld文字です。最大%lld文字までです。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O texto da busca tem %lld caracteres; o máximo é %lld." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "搜索文本有 %lld 个字符，最多 %lld 个。" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der Suchtext hat %lld Zeichen; das Maximum ist %lld." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El texto de búsqueda tiene %lld caracteres; el máximo es %lld." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le texte de recherche compte %lld caractères ; le maximum est %lld." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索テキストは%lld文字です。最大%lld文字までです。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O texto da busca tem %lld caracteres; o máximo é %lld." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "搜索文本有 %lld 个字符，最多 %lld 个。" } }
       },
       "comment" : "UI text shown in: Discovery Search Query (Sources/Discovery/DiscoverySearchQuery.swift)"
     },
     "Sound index: %@ / %@ tracks" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "Sound index: %1$@ / %2$@ tracks" } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Klangindex: %@ / %@ Titel" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Índice de sonido: %@ / %@ pistas" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Index sonore : %@ / %@ morceaux" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンドインデックス：%@ / %@曲" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Índice sonoro: %@ / %@ faixas" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "声音索引：%@ / %@ 首曲目" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Klangindex: %@ / %@ Titel" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Índice de sonido: %@ / %@ pistas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Index sonore : %@ / %@ morceaux" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンドインデックス：%@ / %@曲" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Índice sonoro: %@ / %@ faixas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "声音索引：%@ / %@ 首曲目" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Sound index: not started" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Klangindex: nicht gestartet" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Índice de sonido: sin empezar" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Index sonore : non démarré" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンドインデックス：未開始" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Índice sonoro: não iniciado" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "声音索引：未开始" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Klangindex: nicht gestartet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Índice de sonido: sin empezar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Index sonore : non démarré" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンドインデックス：未開始" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Índice sonoro: não iniciado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "声音索引：未开始" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound index: not started" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "The BPM range contains a value that is not a finite number." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der BPM-Bereich enthält einen Wert, der keine endliche Zahl ist." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El rango de BPM contiene un valor que no es un número finito." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La plage de BPM contient une valeur qui n’est pas un nombre fini." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "BPMの範囲に有限の数ではない値が含まれています。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O intervalo de BPM contém um valor que não é um número finito." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "BPM 范围包含非有限数值。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der BPM-Bereich enthält einen Wert, der keine endliche Zahl ist." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El rango de BPM contiene un valor que no es un número finito." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La plage de BPM contient une valeur qui n’est pas un nombre fini." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "BPMの範囲に有限の数ではない値が含まれています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O intervalo de BPM contém um valor que não é um número finito." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "BPM 范围包含非有限数值。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "The BPM range contains a value that is not a finite number." } }
       },
       "comment" : "UI text shown in: Discovery Search Query (Sources/Discovery/DiscoverySearchQuery.swift)"
@@ -575,35 +570,35 @@
     "The BPM range is reversed (%lf–%lf); the low value must not exceed the high value." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "new", "value" : "The BPM range is reversed (%1$lf–%2$lf); the low value must not exceed the high value." } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Der BPM-Bereich ist vertauscht (%lf–%lf); der untere Wert darf den oberen nicht überschreiten." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El rango de BPM está invertido (%lf–%lf); el valor mínimo no puede superar al máximo." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La plage de BPM est inversée (%lf–%lf) ; la valeur basse ne doit pas dépasser la valeur haute." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "BPMの範囲が逆になっています（%lf〜%lf）。下限は上限を超えてはいけません。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O intervalo de BPM está invertido (%lf–%lf); o valor mínimo não pode exceder o máximo." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "BPM 范围颠倒（%lf–%lf）；下限不得超过上限。" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der BPM-Bereich ist vertauscht (%lf–%lf); der untere Wert darf den oberen nicht überschreiten." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El rango de BPM está invertido (%lf–%lf); el valor mínimo no puede superar al máximo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La plage de BPM est inversée (%lf–%lf) ; la valeur basse ne doit pas dépasser la valeur haute." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "BPMの範囲が逆になっています（%lf〜%lf）。下限は上限を超えてはいけません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O intervalo de BPM está invertido (%lf–%lf); o valor mínimo não pode exceder o máximo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "BPM 范围颠倒（%lf–%lf）；下限不得超过上限。" } }
       },
       "comment" : "UI text shown in: Discovery Search Query (Sources/Discovery/DiscoverySearchQuery.swift)"
     },
     "The device is running hot (thermal state: Serious). Indexing is paused until it cools." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das Gerät ist heiß (thermischer Zustand: ernst). Die Indexierung pausiert, bis es abgekühlt ist." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El dispositivo está caliente (estado térmico: grave). La indexación está en pausa hasta que se enfríe." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’appareil chauffe (état thermique : grave). L’indexation est en pause jusqu’à ce qu’il refroidisse." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "デバイスが高温です（温度状態：深刻）。冷えるまでインデックス作成を一時停止しています。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O dispositivo está quente (estado térmico: grave). A indexação está pausada até ele esfriar." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "设备温度较高（热状态：严重）。索引已暂停，直到设备降温。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das Gerät ist heiß (thermischer Zustand: ernst). Die Indexierung pausiert, bis es abgekühlt ist." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El dispositivo está caliente (estado térmico: grave). La indexación está en pausa hasta que se enfríe." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’appareil chauffe (état thermique : grave). L’indexation est en pause jusqu’à ce qu’il refroidisse." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "デバイスが高温です（温度状態：深刻）。冷えるまでインデックス作成を一時停止しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O dispositivo está quente (estado térmico: grave). A indexação está pausada até ele esfriar." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备温度较高（热状态：严重）。索引已暂停，直到设备降温。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "The device is running hot (thermal state: Serious). Indexing is paused until it cools." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "The device is very hot (thermal state: Critical). Indexing is paused until it cools." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das Gerät ist sehr heiß (thermischer Zustand: kritisch). Die Indexierung pausiert, bis es abgekühlt ist." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El dispositivo está muy caliente (estado térmico: crítico). La indexación está en pausa hasta que se enfríe." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "L’appareil est très chaud (état thermique : critique). L’indexation est en pause jusqu’à ce qu’il refroidisse." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "デバイスが非常に高温です（温度状態：危険）。冷えるまでインデックス作成を一時停止しています。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O dispositivo está muito quente (estado térmico: crítico). A indexação está pausada até ele esfriar." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "设备温度过高（热状态：危急）。索引已暂停，直到设备降温。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das Gerät ist sehr heiß (thermischer Zustand: kritisch). Die Indexierung pausiert, bis es abgekühlt ist." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El dispositivo está muy caliente (estado térmico: crítico). La indexación está en pausa hasta que se enfríe." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’appareil est très chaud (état thermique : critique). L’indexation est en pause jusqu’à ce qu’il refroidisse." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "デバイスが非常に高温です（温度状態：危険）。冷えるまでインデックス作成を一時停止しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O dispositivo está muito quente (estado térmico: crítico). A indexação está pausada até ele esfriar." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备温度过高（热状态：危急）。索引已暂停，直到设备降温。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "The device is very hot (thermal state: Critical). Indexing is paused until it cools." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
@@ -611,58 +606,55 @@
     "The device's thermal state is elevated (Fair). Indexing pauses until it's back to normal for a full minute." : {
       "localizations" : {
         "de" : {
-          "stringUnit" : { "state" : "needs_review", "value" : "Der thermische Zustand des Geräts ist erhöht (mittel). Die Indexierung pausiert, bis er eine volle Minute lang wieder normal ist." }
+          "stringUnit" : { "state" : "translated", "value" : "Der thermische Zustand des Geräts ist erhöht (mittel). Die Indexierung pausiert, bis er eine volle Minute lang wieder normal ist." }
         },
         "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "El estado térmico del dispositivo es elevado (moderado). La indexación se pausa hasta que vuelva a la normalidad durante un minuto completo."
-          }
+          "stringUnit" : { "state" : "translated", "value" : "El estado térmico del dispositivo es elevado (moderado). La indexación se pausa hasta que vuelva a la normalidad durante un minuto completo." }
         },
         "fr" : {
-          "stringUnit" : { "state" : "needs_review", "value" : "L’état thermique de l’appareil est élevé (modéré). L’indexation est en pause jusqu’à un retour à la normale pendant une minute complète." }
+          "stringUnit" : { "state" : "translated", "value" : "L’état thermique de l’appareil est élevé (modéré). L’indexation est en pause jusqu’à un retour à la normale pendant une minute complète." }
         },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "デバイスの温度状態が上昇しています（やや高い）。正常な状態が丸1分続くまでインデックス作成を一時停止します。" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "デバイスの温度状態が上昇しています（やや高い）。正常な状態が丸1分続くまでインデックス作成を一時停止します。" } },
         "pt-BR" : {
-          "stringUnit" : { "state" : "needs_review", "value" : "O estado térmico do dispositivo está elevado (moderado). A indexação pausa até ele voltar ao normal por um minuto inteiro." }
+          "stringUnit" : { "state" : "translated", "value" : "O estado térmico do dispositivo está elevado (moderado). A indexação pausa até ele voltar ao normal por um minuto inteiro." }
         },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "设备热状态偏高（一般）。索引会暂停，直到恢复正常并持续整整一分钟。" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设备热状态偏高（一般）。索引会暂停，直到恢复正常并持续整整一分钟。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "The device's thermal state is elevated (Fair). Indexing pauses until it's back to normal for a full minute." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "The sound-search model has not been downloaded yet." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Das Klangsuchmodell wurde noch nicht geladen." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "El modelo de búsqueda por sonido aún no se ha descargado." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Le modèle de recherche sonore n’a pas encore été téléchargé." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンド検索モデルはまだダウンロードされていません。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O modelo de busca sonora ainda não foi baixado." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "声音搜索模型尚未下载。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das Klangsuchmodell wurde noch nicht geladen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El modelo de búsqueda por sonido aún no se ha descargado." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le modèle de recherche sonore n’a pas encore été téléchargé." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンド検索モデルはまだダウンロードされていません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O modelo de busca sonora ainda não foi baixado." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "声音搜索模型尚未下载。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "The sound-search model has not been downloaded yet." } }
       },
       "comment" : "UI text shown in: Model Manager (Sources/Discovery/ModelManager.swift)"
     },
     "Unsupported audio format: %@" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Nicht unterstütztes Audioformat: %@" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Formato de audio no compatible: %@" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Format audio non pris en charge : %@" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "対応していないオーディオ形式：%@" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Formato de áudio incompatível: %@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "不支持的音频格式：%@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht unterstütztes Audioformat: %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Formato de audio no compatible: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Format audio non pris en charge : %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "対応していないオーディオ形式：%@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Formato de áudio incompatível: %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "不支持的音频格式：%@" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Unsupported audio format: %@" } }
       },
       "comment" : "UI text shown in: Windowed Audio Reader (Sources/Discovery/WindowedAudioReader.swift)"
     },
     "Waiting for Wi-Fi before indexing this remote track." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf WLAN, bevor dieser Remote-Titel indexiert wird." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando Wi-Fi para indexar esta pista remota." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente du Wi-Fi avant d’indexer ce morceau distant." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Wi-Fiに接続されるのを待ってからこのリモートの曲をインデックス化します。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando Wi-Fi para indexar esta faixa remota." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待 Wi-Fi 后为此远程曲目建立索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf WLAN, bevor dieser Remote-Titel indexiert wird." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando Wi-Fi para indexar esta pista remota." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente du Wi-Fi avant d’indexer ce morceau distant." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Wi-Fiに接続されるのを待ってからこのリモートの曲をインデックス化します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando Wi-Fi para indexar esta faixa remota." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待 Wi-Fi 后为此远程曲目建立索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for Wi-Fi before indexing this remote track." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
@@ -680,279 +672,279 @@
         "de" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf eine Netzwerkverbindung, um %lld Titel zu erreichen." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf eine Netzwerkverbindung, um %lld Titel zu erreichen." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf eine Netzwerkverbindung, um %lld Titel zu erreichen." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf eine Netzwerkverbindung, um %lld Titel zu erreichen." } }
             }
           }
         },
         "es" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando una conexión de red para acceder a %lld pista." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando una conexión de red para acceder a %lld pistas." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Esperando una conexión de red para acceder a %lld pista." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Esperando una conexión de red para acceder a %lld pistas." } }
             }
           }
         },
         "fr" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente d’une connexion réseau pour atteindre %lld morceau." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente d’une connexion réseau pour atteindre %lld morceaux." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "En attente d’une connexion réseau pour atteindre %lld morceau." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "En attente d’une connexion réseau pour atteindre %lld morceaux." } }
             }
           }
         },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "%lld曲にアクセスするためのネットワーク接続を待っています。" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld曲にアクセスするためのネットワーク接続を待っています。" } },
         "pt-BR" : {
           "variations" : {
             "plural" : {
-              "one" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando uma conexão de rede para acessar %lld faixa." } },
-              "other" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando uma conexão de rede para acessar %lld faixas." } }
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando uma conexão de rede para acessar %lld faixa." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando uma conexão de rede para acessar %lld faixas." } }
             }
           }
         },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待网络连接以访问 %lld 首曲目。" } }
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待网络连接以访问 %lld 首曲目。" } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for background processing time from iOS." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf Hintergrund-Rechenzeit von iOS." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando tiempo de procesamiento en segundo plano de iOS." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente de temps de traitement en arrière-plan accordé par iOS." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iOSからバックグラウンド処理時間が割り当てられるのを待っています。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando tempo de processamento em segundo plano do iOS." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待 iOS 分配后台处理时间。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf Hintergrund-Rechenzeit von iOS." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando tiempo de procesamiento en segundo plano de iOS." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente de temps de traitement en arrière-plan accordé par iOS." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "iOSからバックグラウンド処理時間が割り当てられるのを待っています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando tempo de processamento em segundo plano do iOS." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待 iOS 分配后台处理时间。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for background processing time from iOS." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for memory pressure to ease before indexing continues." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte, bis der Speicherdruck nachlässt, bevor die Indexierung fortgesetzt wird." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando a que baje el uso de memoria para seguir indexando." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente d’une baisse de la pression mémoire avant de poursuivre l’indexation." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "メモリ不足が解消されるのを待ってからインデックス作成を続けます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando a pressão de memória diminuir para continuar a indexação." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待内存压力缓解后继续索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte, bis der Speicherdruck nachlässt, bevor die Indexierung fortgesetzt wird." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando a que baje el uso de memoria para seguir indexando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente d’une baisse de la pression mémoire avant de poursuivre l’indexation." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "メモリ不足が解消されるのを待ってからインデックス作成を続けます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando a pressão de memória diminuir para continuar a indexação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待内存压力缓解后继续索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for memory pressure to ease before indexing continues." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for more battery before indexing continues." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf mehr Akkuladung, bevor die Indexierung fortgesetzt wird." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando más batería para seguir indexando." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente de plus de batterie avant de poursuivre l’indexation." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "バッテリー残量が増えるのを待ってからインデックス作成を続けます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando mais bateria para continuar a indexação." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待电量充足后继续索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf mehr Akkuladung, bevor die Indexierung fortgesetzt wird." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando más batería para seguir indexando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente de plus de batterie avant de poursuivre l’indexation." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "バッテリー残量が増えるのを待ってからインデックス作成を続けます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando mais bateria para continuar a indexação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待电量充足后继续索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for more battery before indexing continues." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for more battery, or for Low Power Mode to turn off, before indexing continues." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf mehr Akkuladung oder bis der Stromsparmodus deaktiviert ist, bevor die Indexierung fortgesetzt wird." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando más batería o a que se desactive el modo de bajo consumo para seguir indexando." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente de plus de batterie ou de la désactivation du mode Économie d’énergie avant de poursuivre l’indexation." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "バッテリー残量が増えるか、低電力モードがオフになるのを待ってからインデックス作成を続けます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando mais bateria ou que o Modo de Pouca Energia seja desativado para continuar a indexação." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待电量充足或低电量模式关闭后继续索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf mehr Akkuladung oder bis der Stromsparmodus deaktiviert ist, bevor die Indexierung fortgesetzt wird." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando más batería o a que se desactive el modo de bajo consumo para seguir indexando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente de plus de batterie ou de la désactivation du mode Économie d’énergie avant de poursuivre l’indexation." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "バッテリー残量が増えるか、低電力モードがオフになるのを待ってからインデックス作成を続けます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando mais bateria ou que o Modo de Pouca Energia seja desativado para continuar a indexação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待电量充足或低电量模式关闭后继续索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for more battery, or for Low Power Mode to turn off, before indexing continues." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for playback to stop before indexing continues." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte, bis die Wiedergabe stoppt, bevor die Indexierung fortgesetzt wird." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando a que se detenga la reproducción para seguir indexando." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente de l’arrêt de la lecture avant de poursuivre l’indexation." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "再生が止まるのを待ってからインデックス作成を続けます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando a reprodução parar para continuar a indexação." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待播放停止后继续索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte, bis die Wiedergabe stoppt, bevor die Indexierung fortgesetzt wird." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando a que se detenga la reproducción para seguir indexando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente de l’arrêt de la lecture avant de poursuivre l’indexation." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再生が止まるのを待ってからインデックス作成を続けます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando a reprodução parar para continuar a indexação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待播放停止后继续索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for playback to stop before indexing continues." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for power before background indexing continues." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf Stromversorgung, bevor die Indexierung im Hintergrund fortgesetzt wird." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando alimentación para seguir indexando en segundo plano." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente d’alimentation avant de poursuivre l’indexation en arrière-plan." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "電源に接続されるのを待ってからバックグラウンドのインデックス作成を続けます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando energia para continuar a indexação em segundo plano." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待接通电源后继续后台索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf Stromversorgung, bevor die Indexierung im Hintergrund fortgesetzt wird." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando alimentación para seguir indexando en segundo plano." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente d’alimentation avant de poursuivre l’indexation en arrière-plan." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "電源に接続されるのを待ってからバックグラウンドのインデックス作成を続けます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando energia para continuar a indexação em segundo plano." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待接通电源后继续后台索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for power before background indexing continues." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for power. Indexing resumes while charging." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf Stromversorgung. Die Indexierung wird beim Laden fortgesetzt." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando alimentación. La indexación se reanuda mientras se carga." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente d’alimentation. L’indexation reprend pendant la recharge." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "電源を待っています。充電中にインデックス作成を再開します。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando energia. A indexação continua durante o carregamento." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待接通电源。充电时将继续索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf Stromversorgung. Die Indexierung wird beim Laden fortgesetzt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando alimentación. La indexación se reanuda mientras se carga." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente d’alimentation. L’indexation reprend pendant la recharge." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "電源を待っています。充電中にインデックス作成を再開します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando energia. A indexação continua durante o carregamento." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待接通电源。充电时将继续索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for power. Indexing resumes while charging." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for the device to cool down before indexing continues." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte, bis das Gerät abgekühlt ist, bevor die Indexierung fortgesetzt wird." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando a que el dispositivo se enfríe para seguir indexando." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente du refroidissement de l’appareil avant de poursuivre l’indexation." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "デバイスが冷えるのを待ってからインデックス作成を続けます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando o dispositivo esfriar para continuar a indexação." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待设备降温后继续索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte, bis das Gerät abgekühlt ist, bevor die Indexierung fortgesetzt wird." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando a que el dispositivo se enfríe para seguir indexando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente du refroidissement de l’appareil avant de poursuivre l’indexation." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "デバイスが冷えるのを待ってからインデックス作成を続けます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando o dispositivo esfriar para continuar a indexação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待设备降温后继续索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for the device to cool down before indexing continues." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting for the sound-search model to finish downloading." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte, bis das Klangsuchmodell vollständig geladen ist." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando a que termine de descargarse el modelo de búsqueda por sonido." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente de la fin du téléchargement du modèle de recherche sonore." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サウンド検索モデルのダウンロード完了を待っています。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando o modelo de busca sonora terminar de baixar." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待声音搜索模型下载完成。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte, bis das Klangsuchmodell vollständig geladen ist." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando a que termine de descargarse el modelo de búsqueda por sonido." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente de la fin du téléchargement du modèle de recherche sonore." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サウンド検索モデルのダウンロード完了を待っています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando o modelo de busca sonora terminar de baixar." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待声音搜索模型下载完成。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting for the sound-search model to finish downloading." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Waiting to continue. Indexing resumes when conditions allow." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Warte auf Fortsetzung. Die Indexierung wird fortgesetzt, sobald es die Bedingungen erlauben." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esperando para continuar. La indexación se reanudará cuando las condiciones lo permitan." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En attente de reprise. L’indexation reprendra dès que les conditions le permettront." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "続行を待っています。条件が整えばインデックス作成を再開します。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Aguardando para continuar. A indexação será retomada quando as condições permitirem." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在等待继续。条件允许时将恢复索引。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf Fortsetzung. Die Indexierung wird fortgesetzt, sobald es die Bedingungen erlauben." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando para continuar. La indexación se reanudará cuando las condiciones lo permitan." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente de reprise. L’indexation reprendra dès que les conditions le permettront." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "続行を待っています。条件が整えばインデックス作成を再開します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando para continuar. A indexação será retomada quando as condições permitirem." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在等待继续。条件允许时将恢复索引。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Waiting to continue. Indexing resumes when conditions allow." } }
       },
       "comment" : "UI text shown in: Index Status Model (Sources/Discovery/IndexStatusModel.swift)"
     },
     "Finishing up…" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wird abgeschlossen …" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wird abgeschlossen …" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Finishing up…" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Terminando…" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Finalisation…" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "仕上げ中…" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Finalizando…" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在完成…" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Terminando…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Finalisation…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "仕上げ中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Finalizando…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在完成…" } }
       }
     },
     "cannot add track output" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Track-Ausgabe kann nicht hinzugefügt werden" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Track-Ausgabe kann nicht hinzugefügt werden" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "cannot add track output" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "no se puede añadir la salida de pista" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "impossible d’ajouter la sortie de piste" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "トラック出力を追加できません" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "não é possível adicionar a saída da faixa" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "无法添加曲目输出" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "no se puede añadir la salida de pista" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "impossible d’ajouter la sortie de piste" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "トラック出力を追加できません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "não é possível adicionar a saída da faixa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法添加曲目输出" } }
       }
     },
     "invalid duration" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "ungültige Dauer" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "ungültige Dauer" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "invalid duration" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "duración no válida" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "durée non valide" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "無効な再生時間" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "duração inválida" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "时长无效" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "duración no válida" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "durée non valide" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "無効な再生時間" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "duração inválida" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "时长无效" } }
       }
     },
     "no audio track" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "kein Audiotrack" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "kein Audiotrack" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "no audio track" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "no hay pista de audio" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "aucune piste audio" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "音声トラックがありません" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "nenhuma faixa de áudio" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "没有音频轨道" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "no hay pista de audio" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "aucune piste audio" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声トラックがありません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "nenhuma faixa de áudio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "没有音频轨道" } }
       }
     },
     "This library type can't be sampled for indexing." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieser Bibliothekstyp kann nicht für die Indizierung gesampelt werden." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dieser Bibliothekstyp kann nicht für die Indizierung gesampelt werden." } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "This library type can't be sampled for indexing." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Este tipo de biblioteca no se puede muestrear para indexar." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ce type de bibliothèque ne peut pas être échantillonné pour l’indexation." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このライブラリ形式はインデックス用にサンプリングできません。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Este tipo de biblioteca não pode ser amostrado para indexação." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此媒体库类型无法为建立索引进行采样。" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Este tipo de biblioteca no se puede muestrear para indexar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ce type de bibliothèque ne peut pas être échantillonné pour l’indexation." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このライブラリ形式はインデックス用にサンプリングできません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Este tipo de biblioteca não pode ser amostrado para indexação." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此媒体库类型无法为建立索引进行采样。" } }
       }
     },
     "This server can't stream part of a file, so this track can't be sampled." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieser Server kann keinen Teil einer Datei streamen, daher kann dieser Titel nicht gesampelt werden." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dieser Server kann keinen Teil einer Datei streamen, daher kann dieser Titel nicht gesampelt werden." } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "This server can't stream part of a file, so this track can't be sampled." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Este servidor no puede transmitir parte de un archivo, así que esta pista no se puede muestrear." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ce serveur ne peut pas diffuser une partie d’un fichier ; ce titre ne peut donc pas être échantillonné." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "このサーバーはファイルの一部をストリーミングできないため、この曲はサンプリングできません。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Este servidor não consegue transmitir parte de um arquivo, então esta faixa não pode ser amostrada." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此服务器无法流式传输文件的一部分，因此无法采样此曲目。" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Este servidor no puede transmitir parte de un archivo, así que esta pista no se puede muestrear." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ce serveur ne peut pas diffuser une partie d’un fichier ; ce titre ne peut donc pas être échantillonné." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このサーバーはファイルの一部をストリーミングできないため、この曲はサンプリングできません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Este servidor não consegue transmitir parte de um arquivo, então esta faixa não pode ser amostrada." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此服务器无法流式传输文件的一部分，因此无法采样此曲目。" } }
       }
     },
     "This track reports an invalid duration." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Dieser Titel meldet eine ungültige Dauer." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dieser Titel meldet eine ungültige Dauer." } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "This track reports an invalid duration." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta pista indica una duración no válida." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ce titre signale une durée non valide." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲の再生時間は無効です。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Esta faixa informa uma duração inválida." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此曲目报告的时长无效。" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esta pista indica una duración no válida." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ce titre signale une durée non valide." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この曲の再生時間は無効です。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Esta faixa informa uma duração inválida." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此曲目报告的时长无效。" } }
       }
     },
     "No decodable audio was found in this track." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "In diesem Titel wurde kein dekodierbares Audio gefunden." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In diesem Titel wurde kein dekodierbares Audio gefunden." } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "No decodable audio was found in this track." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "No se encontró audio decodificable en esta pista." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun audio décodable n’a été trouvé dans ce titre." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "この曲にデコード可能な音声が見つかりません。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhum áudio decodificável foi encontrado nesta faixa." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "此曲目中未找到可解码的音频。" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontró audio decodificable en esta pista." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun audio décodable n’a été trouvé dans ce titre." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この曲にデコード可能な音声が見つかりません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum áudio decodificável foi encontrado nesta faixa." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此曲目中未找到可解码的音频。" } }
       }
     },
     "Core Audio couldn't read this file's audio (unspecified audio file error)." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio konnte die Audiodaten dieser Datei nicht lesen (unspezifischer Audiodateifehler)." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Core Audio konnte die Audiodaten dieser Datei nicht lesen (unspezifischer Audiodateifehler)." } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Core Audio couldn't read this file's audio (unspecified audio file error)." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio no pudo leer el audio de este archivo (error de archivo de audio no especificado)." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio n’a pas pu lire l’audio de ce fichier (erreur de fichier audio non spécifiée)." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio がこのファイルの音声を読み取れませんでした（不明なオーディオファイルエラー）。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O Core Audio não conseguiu ler o áudio deste arquivo (erro de arquivo de áudio não especificado)." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Core Audio 无法读取此文件的音频（未指定的音频文件错误）。" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Core Audio no pudo leer el audio de este archivo (error de archivo de audio no especificado)." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Core Audio n’a pas pu lire l’audio de ce fichier (erreur de fichier audio non spécifiée)." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Core Audio がこのファイルの音声を読み取れませんでした（不明なオーディオファイルエラー）。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Core Audio não conseguiu ler o áudio deste arquivo (erro de arquivo de áudio não especificado)." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Core Audio 无法读取此文件的音频（未指定的音频文件错误）。" } }
       }
     },
     "About %lld min remaining" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "About %lld min remaining" } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Noch etwa %lld Min." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Quedan unos %lld min" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Environ %lld min restantes" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "残り約%lld分" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Cerca de %lld min restantes" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "约剩 %lld 分钟" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Noch etwa %lld Min." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Quedan unos %lld min" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Environ %lld min restantes" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "残り約%lld分" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %lld min restantes" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "约剩 %lld 分钟" } }
       }
     },
     "About %lld hr remaining" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "About %lld hr remaining" } },
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Noch etwa %lld Std." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Quedan unas %lld h" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Environ %lld h restantes" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "残り約%lld時間" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Cerca de %lld h restantes" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "约剩 %lld 小时" } }
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Noch etwa %lld Std." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Quedan unas %lld h" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Environ %lld h restantes" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "残り約%lld時間" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %lld h restantes" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "约剩 %lld 小时" } }
       }
     }
   },

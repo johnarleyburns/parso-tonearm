@@ -3,228 +3,228 @@
   "strings" : {
     "Next" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Weiter" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Siguiente" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Suivant" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "次へ" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Próximo" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "下一步" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weiter" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Siguiente" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suivant" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "次へ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Próximo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "下一步" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Next" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "No History Yet" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Noch kein Verlauf" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Aún no hay historial" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucun historique pour l’instant" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "履歴はまだありません" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nenhum histórico ainda" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "尚无历史记录" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Noch kein Verlauf" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no hay historial" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun historique pour l’instant" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "履歴はまだありません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum histórico ainda" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "尚无历史记录" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "No History Yet" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Nothing Playing" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Keine Wiedergabe" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Nada en reproducción" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Aucune lecture" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "再生していません" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Nada tocando" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "未在播放" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine Wiedergabe" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nada en reproducción" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune lecture" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再生していません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada tocando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "未在播放" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing Playing" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Now Playing" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Jetzt läuft" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Ahora suena" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "À l’écoute" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "再生中" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Tocando agora" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在播放" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Jetzt läuft" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ahora suena" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "À l’écoute" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再生中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tocando agora" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在播放" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Now Playing" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Open Platterhead" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead öffnen" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Abrir Platterhead" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ouvrir Platterhead" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterheadを開く" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Abrir o Platterhead" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "打开 Platterhead" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Platterhead" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Platterhead" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadを開く" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir o Platterhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开 Platterhead" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Platterhead" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Paused" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Pausiert" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "En pausa" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "En pause" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "一時停止中" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pausado" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "已暂停" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Pausiert" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En pausa" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En pause" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "一時停止中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pausado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已暂停" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Paused" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Platterhead Next" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead weiter" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead siguiente" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead suivant" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead 次へ" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead próxima" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead 下一首" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead weiter" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead siguiente" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead suivant" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 次へ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead próxima" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 下一首" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead Next" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Platterhead Play/Pause" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead Wiedergabe/Pause" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead reproducir/pausa" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead lecture/pause" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead 再生／一時停止" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead reproduzir/pausar" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead 播放/暂停" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead Wiedergabe/Pause" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead reproducir/pausa" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead lecture/pause" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 再生／一時停止" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead reproduzir/pausar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 播放/暂停" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead Play/Pause" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Platterhead Previous" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead zurück" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead anterior" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead précédent" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead 前へ" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead anterior" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead 上一首" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead zurück" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead anterior" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead précédent" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 前へ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead anterior" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 上一首" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead Previous" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Play something in Platterhead" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Spiele etwas in Platterhead ab" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduce algo en Platterhead" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lancez quelque chose dans Platterhead" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterheadで何か再生してください" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Toque algo no Platterhead" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "在 Platterhead 中播放一些内容" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Spiele etwas in Platterhead ab" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproduce algo en Platterhead" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lancez quelque chose dans Platterhead" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadで何か再生してください" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque algo no Platterhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在 Platterhead 中播放一些内容" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Play something in Platterhead" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Play/Pause" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wiedergabe/Pause" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproducir/Pausa" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lecture/Pause" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "再生／一時停止" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduzir/Pausar" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "播放/暂停" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wiedergabe/Pause" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproducir/Pausa" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lecture/Pause" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再生／一時停止" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reproduzir/Pausar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播放/暂停" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Play/Pause" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Playing" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Wiedergabe" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproduciendo" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Lecture" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "再生中" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Tocando" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在播放" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wiedergabe" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproduciendo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lecture" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再生中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tocando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在播放" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Playing" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Previous" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zurück" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Anterior" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Précédent" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "前へ" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Anterior" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "上一首" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zurück" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Anterior" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Précédent" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "前へ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Anterior" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上一首" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Previous" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Recently Played" : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zuletzt gespielt" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Reproducido recientemente" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Écouté récemment" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "最近再生した項目" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Tocadas recentemente" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "最近播放" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zuletzt gespielt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproducido recientemente" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Écouté récemment" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "最近再生した項目" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tocadas recentemente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最近播放" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Recently Played" } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Return to the previous Platterhead track." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zum vorherigen Platterhead-Titel zurückkehren." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Vuelve a la pista anterior de Platterhead." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Revenir au morceau précédent de Platterhead." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterheadの前の曲に戻ります。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Volta à faixa anterior do Platterhead." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "返回 Platterhead 的上一首曲目。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zum vorherigen Platterhead-Titel zurückkehren." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vuelve a la pista anterior de Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Revenir au morceau précédent de Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadの前の曲に戻ります。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Volta à faixa anterior do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "返回 Platterhead 的上一首曲目。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Return to the previous Platterhead track." } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Shows recent Platterhead tracks." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zeigt die zuletzt gespielten Platterhead-Titel." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Muestra las pistas recientes de Platterhead." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Affiche les morceaux récents de Platterhead." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterheadの最近の曲を表示します。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostra as faixas recentes do Platterhead." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "显示 Platterhead 的最近曲目。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zeigt die zuletzt gespielten Platterhead-Titel." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Muestra las pistas recientes de Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Affiche les morceaux récents de Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadの最近の曲を表示します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostra as faixas recentes do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示 Platterhead 的最近曲目。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows recent Platterhead tracks." } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Shows the current Platterhead track." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zeigt den aktuellen Platterhead-Titel." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Muestra la pista actual de Platterhead." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Affiche le morceau en cours dans Platterhead." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterheadの現在の曲を表示します。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mostra a faixa atual do Platterhead." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "显示 Platterhead 的当前曲目。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zeigt den aktuellen Platterhead-Titel." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Muestra la pista actual de Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Affiche le morceau en cours dans Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadの現在の曲を表示します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostra a faixa atual do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示 Platterhead 的当前曲目。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows the current Platterhead track." } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Skip to the next Platterhead track." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Zum nächsten Platterhead-Titel springen." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Salta a la siguiente pista de Platterhead." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Passer au morceau suivant de Platterhead." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterheadの次の曲にスキップします。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pula para a próxima faixa do Platterhead." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "跳到 Platterhead 的下一首曲目。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zum nächsten Platterhead-Titel springen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Salta a la siguiente pista de Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Passer au morceau suivant de Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadの次の曲にスキップします。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pula para a próxima faixa do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "跳到 Platterhead 的下一首曲目。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Skip to the next Platterhead track." } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
     },
     "Toggle Platterhead playback." : {
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterhead-Wiedergabe umschalten." } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Alterna la reproducción de Platterhead." } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Basculer la lecture de Platterhead." } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Platterheadの再生を切り替えます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Alterna a reprodução do Platterhead." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "切换 Platterhead 播放。" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead-Wiedergabe umschalten." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alterna la reproducción de Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Basculer la lecture de Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadの再生を切り替えます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Alterna a reprodução do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换 Platterhead 播放。" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Toggle Platterhead playback." } }
       },
       "comment" : "UI text shown in: Widgets (WidgetsExtension/Widgets.swift)"
@@ -232,36 +232,36 @@
     "Clair de lune" : {
       "shouldTranslate" : false,
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Clair de lune" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Claro de luna" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Clair de lune" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "月の光" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Clair de lune" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "月光" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Clair de lune" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Claro de luna" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Clair de lune" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "月の光" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Clair de lune" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "月光" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Clair de lune" } }
       }
     },
     "Nocturne in E-flat major" : {
       "shouldTranslate" : false,
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Nocturne in Es-Dur" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Nocturno en mi bemol mayor" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Nocturne en mi bémol majeur" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "変ホ長調のノクターン" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Noturno em mi bemol maior" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "降E大调夜曲" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nocturne in Es-Dur" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nocturno en mi bemol mayor" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nocturne en mi bémol majeur" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "変ホ長調のノクターン" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Noturno em mi bemol maior" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "降E大调夜曲" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Nocturne in E-flat major" } }
       }
     },
     "Piano Sonata No. 14" : {
       "shouldTranslate" : false,
       "localizations" : {
-        "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Klaviersonate Nr. 14" } },
-        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Sonata para piano n.º 14" } },
-        "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sonate pour piano n° 14" } },
-        "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "ピアノソナタ第14番" } },
-        "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Sonata para piano nº 14" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "第14号钢琴奏鸣曲" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Klaviersonate Nr. 14" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sonata para piano n.º 14" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sonate pour piano n° 14" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ピアノソナタ第14番" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sonata para piano nº 14" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "第14号钢琴奏鸣曲" } },
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Piano Sonata No. 14" } }
       }
     }
