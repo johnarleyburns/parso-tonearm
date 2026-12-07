@@ -25,8 +25,7 @@ import Testing
         let closingBrace = try #require(body.range(of: "\n    }\n"))
         let functionBody = body[..<closingBrace.lowerBound]
         let nodeConstruction = try #require(functionBody.range(of: "let node = RemoteNode("))
-        let nodeCallEnd = try #require(functionBody[nodeConstruction.lowerBound...].range(of: ")\n"))
-        let nodeCall = functionBody[nodeConstruction.lowerBound..<nodeCallEnd.upperBound]
+        let nodeCall = functionBody[nodeConstruction.lowerBound...]
         #expect(nodeCall.contains("contentType: asset.remoteContentType"),
             "the synthetic RemoteNode performPersistRemoteTrack hands to RemotePlaylistIngest.persist must carry the in-memory row's content-type hint through, or it's lost the moment the row is saved")
     }

@@ -13,6 +13,11 @@ struct CuratedCollection: Identifiable, Equatable, Sendable {
     let collectionSubtitle: String
     let identifier: String
     let artworkAsset: String
+    /// A stable image used by playback surfaces (the album/Now Playing art).
+    /// Three of these are archive.org's own item covers; the Musopen Chopin
+    /// item only publishes a generated waveform, so it uses the public-domain
+    /// Bisson portrait of Chopin from Wikimedia Commons instead.
+    let artworkURL: String
 
     var url: String { "https://archive.org/details/\(identifier)" }
 
@@ -22,25 +27,29 @@ struct CuratedCollection: Identifiable, Equatable, Sendable {
               collectionTitle: "Bach: Well-Tempered Clavier, Book 1",
               collectionSubtitle: "Kimiko Ishizaka · public domain",
               identifier: "bach-well-tempered-clavier-book-1",
-              artworkAsset: "CollectionBachWTC"),
+              artworkAsset: "CollectionBachWTC",
+              artworkURL: "https://archive.org/download/bach-well-tempered-clavier-book-1/cover.jpg"),
         .init(id: "chopin",
               pillTitle: "Chopin",
               collectionTitle: "Chopin: Complete Collection",
               collectionSubtitle: "Musopen · public domain",
               identifier: "musopen-chopin",
-              artworkAsset: "CollectionChopin"),
+              artworkAsset: "CollectionChopin",
+              artworkURL: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Fr%C3%A9d%C3%A9ric_Chopin_by_Bisson%2C_1849.png/1280px-Fr%C3%A9d%C3%A9ric_Chopin_by_Bisson%2C_1849.png"),
         .init(id: "beethoven",
               pillTitle: "Beethoven",
               collectionTitle: "Beethoven: Complete Piano Sonatas",
               collectionSubtitle: "Artur Schnabel · public domain",
               identifier: "lp_the-complete-piano-sonatas-on-thirteen-dis_ludwig-van-beethoven-artur-schnabel_0",
-              artworkAsset: "CollectionBeethoven"),
+              artworkAsset: "CollectionBeethoven",
+              artworkURL: "https://archive.org/download/lp_the-complete-piano-sonatas-on-thirteen-dis_ludwig-van-beethoven-artur-schnabel_0/lp_the-complete-piano-sonatas-on-thirteen-dis_ludwig-van-beethoven-artur-schnabel_0_itemimage.png"),
         .init(id: "goldberg",
               pillTitle: "Goldbergs",
               collectionTitle: "Bach: Open Goldberg Variations",
               collectionSubtitle: "Kimiko Ishizaka · CC0",
               identifier: "The_Open_Goldberg_Variations-11823",
-              artworkAsset: "CollectionGoldberg"),
+              artworkAsset: "CollectionGoldberg",
+              artworkURL: "https://archive.org/download/The_Open_Goldberg_Variations-11823/The_Open_Goldberg_Variations-11823.jpg"),
     ]
 }
 
@@ -148,7 +157,9 @@ struct CuratedCollectionsFindView: View {
                             let isLoading = player.isLoadingCurrentTrack
                                 && player.currentTrack?.asset?.remoteNodeID == node.id
                             Button { Task { await play(node: node, at: index) } } label: {
-                                CuratedCollectionTrackRow(node: node, isLoading: isLoading)
+                                CuratedCollectionTrackRow(node: node,
+                                                          artworkAsset: collection.artworkAsset,
+                                                          isLoading: isLoading)
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("find.collection.\(collection.id).track.\(node.id)")
@@ -174,7 +185,7 @@ struct CuratedCollectionsFindView: View {
             }
             let artwork = RemoteArtwork(
                 id: collection.identifier,
-                url: URL(string: "https://archive.org/services/img/\(collection.identifier)"))
+                url: URL(string: collection.artworkURL))
             let source = Source(
                 id: nil, kind: .iaItem, iaIdentifier: collection.identifier,
                 originalURL: collection.url, title: item.title,
@@ -233,14 +244,17 @@ struct CuratedCollectionsFindView: View {
 
 private struct CuratedCollectionTrackRow: View {
     let node: RemoteNode
+    let artworkAsset: String
     let isLoading: Bool
 
     var body: some View {
         HStack(spacing: 9) {
-            if let artwork = node.metadata?.artwork {
-                RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
-                    .frame(width: 32, height: 32)
-            }
+            Image(artworkAsset)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 32, height: 32)
+                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(node.title)
                     .font(.footnote)

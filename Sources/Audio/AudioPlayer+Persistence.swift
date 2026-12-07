@@ -23,6 +23,10 @@ extension AudioPlayer {
         updateNowPlaying()
     }
     func pause() {
+        // Credit the final partial tick before `isPlaying` flips false. Every
+        // pause path funnels here: the transport button, lock-screen command,
+        // route change and sleep timer.
+        finishListeningHistoryForPause()
         catalogPlaybackAutoplay = false
         stallWatchTask?.cancel()
         stallWatchTask = nil

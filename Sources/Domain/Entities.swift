@@ -295,10 +295,8 @@ public struct Asset: Identifiable, Equatable, Codable, Sendable {
     /// anywhere to remember its real `album_image` URL (Jamendo's own
     /// `JamendoTrack.albumImage`, a plain CDN URL needing no auth), so it
     /// fell through to embedded-tag/iTunes-search fallbacks that usually
-    /// miss for obscure CC tracks. `LibraryStore` bridges this into
-    /// `transientArtwork` when loading a row, so `ArtworkService`'s
-    /// existing `remoteProviderArtwork(asset:)` resolution needs no changes
-    /// at all.
+    /// miss for obscure CC tracks. `ArtworkService.remoteProviderArtwork`
+    /// reads this field directly after a reload.
     public var persistedArtworkURL: String? = nil
 
     public init(id: Int64?,

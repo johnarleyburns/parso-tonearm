@@ -147,14 +147,18 @@ extension AudioPlayer {
             let total = await AudioCache.shared.totalBytes(for: key) ?? 0
             await MainActor.run {
                 guard self.currentTrack?.track.id == trackId else { return }
-                self.cacheState = state
+                if self.cacheState != state { self.cacheState = state }
+                let fraction: Double
                 if state == .cached {
-                    self.cachedFraction = 1
-                    self.cachePercent = 100
+                    fraction = 1
                 } else if total > 0 {
-                    self.cachedFraction = min(1, Double(map.totalBytes()) / Double(total))
-                    self.cachePercent = Int((self.cachedFraction * 100).rounded())
+                    fraction = min(1, Double(map.totalBytes()) / Double(total))
+                } else {
+                    fraction = self.cachedFraction
                 }
+                let percent = Int((fraction * 100).rounded())
+                if self.cachedFraction != fraction { self.cachedFraction = fraction }
+                if self.cachePercent != percent { self.cachePercent = percent }
             }
         }
     }

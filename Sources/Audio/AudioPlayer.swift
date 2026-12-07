@@ -499,6 +499,7 @@ public final class AudioPlayer: ObservableObject {
         // writers, so a toggle can land on the wrong branch and then "fix" the flag by accident
         // while doing nothing audible (a tap that looks like it did nothing).
         if player.timeControlStatus != .paused {
+            finishListeningHistoryForPause()
             player.pause()
             isPlaying = false
         } else {
@@ -542,7 +543,6 @@ public final class AudioPlayer: ObservableObject {
             updateNowPlaying()
             return
         }
-        pauseListeningHistory(at: currentTime)
         if isAmbient {
             loopPlayer?.pause()
             isPlaying = false

@@ -9,6 +9,11 @@ and are never part of a Release/App Store build.
 - `real-music-watch-fixture.m4a` — “St. Louis Blues”, Handy’s Memphis Blues
   Band (1922). Public domain. Used for the English Now Playing and watch
   captures.
+- `screenshot-art-en-st-louis-blues.jpg` — the public-domain 1914 sheet-music
+  cover for W. C. Handy’s “St. Louis Blues”, from Wikimedia Commons
+  (<https://commons.wikimedia.org/wiki/File:St._Louis_Blues_cover_1914.jpg>).
+  Padded to 800×800 for the screenshot library so the English Now Playing
+  capture shows real artwork instead of a placeholder.
 
 ## German
 

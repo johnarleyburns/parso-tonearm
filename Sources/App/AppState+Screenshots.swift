@@ -194,9 +194,17 @@ extension AppState {
         }
         guard let bundled = Bundle.main.url(
             forResource: "real-music-watch-fixture", withExtension: "m4a") else { return [] }
+        // App Store captures must show real artwork, not the keyword-art
+        // placeholder. Use the public-domain 1914 sheet-music cover for this
+        // exact recording, copied into the bundle by the screenshot script;
+        // the keyword image remains a last-resort fallback for local runs
+        // that do not stage the fixture.
         let artData = Bundle.main.url(
-            forResource: "night", withExtension: "jpg", subdirectory: "ArtworkKeywords")
+            forResource: "screenshot-art-en-st-louis-blues", withExtension: "jpg")
             .flatMap { try? Data(contentsOf: $0) }
+            ?? Bundle.main.url(
+                forResource: "night", withExtension: "jpg", subdirectory: "ArtworkKeywords")
+                .flatMap { try? Data(contentsOf: $0) }
         let id = await seedLocalScreenshotTrack(
             audioURL: bundled,
             relPath: "ScreenshotMusic/st-louis-blues.m4a",
@@ -299,7 +307,9 @@ extension AppState {
         let api = JamendoAPI(clientID: JamendoAppConfig.clientID)
         guard !api.clientID.isEmpty,
               let candidates = try? await api.tracks(language: language, limit: 20),
-              let remote = candidates.first(where: { $0.audio != nil && !$0.name.isEmpty }),
+              let remote = candidates.first(where: {
+                  $0.audio != nil && !$0.name.isEmpty && $0.albumImage?.isEmpty == false
+              }) ?? candidates.first(where: { $0.audio != nil && !$0.name.isEmpty }),
               let audioString = remote.audio,
               let audioURL = URL(string: audioString) else { return nil }
         guard let (data, response) = try? await URLSession.shared.data(from: audioURL),
@@ -363,11 +373,15 @@ extension AppState {
         // queue when Jamendo's language index is empty.
         if language == "de" { return [] }
         var chart = (try? await api.tracks(language: language, limit: 20)) ?? []
-        var nodes = JamendoGenreProvider.nodes(from: chart)
-        if nodes.isEmpty {
+        if chart.isEmpty {
             chart = (try? await api.chartTracks(limit: 20)) ?? []
-            nodes = JamendoGenreProvider.nodes(from: chart)
         }
+        // Prefer rows Jamendo itself gives a cover for: App Store captures
+        // should show real album art for every seeded row, not the keyword
+        // placeholder used when a provider has no artwork.
+        let withArtwork = chart.filter { $0.albumImage?.isEmpty == false }
+        if !withArtwork.isEmpty { chart = withArtwork }
+        let nodes = JamendoGenreProvider.nodes(from: chart)
         guard !chart.isEmpty, !nodes.isEmpty else { return [] }
 
         let source: Source

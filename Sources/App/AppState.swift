@@ -85,6 +85,13 @@ final class AppState: ObservableObject {
     @Published var recentlyAdded: [TrackRow] = []
     @Published var favoriteRows: [TrackRow] = []
     @Published var favoriteIds: Set<Int64> = []
+    /// Precomputed off the main actor from the catalog snapshot. Listen's body
+    /// used to re-scan every track for these sets on each player tick (twice
+    /// per second), which made the iPhone home screen stutter on large
+    /// libraries.
+    @Published private(set) var ambientArtistNames: Set<String> = []
+    @Published private(set) var ambientAlbumTitles: Set<String> = []
+    @Published private(set) var hasVisibleLibraryTracks = false
     /// Real report: re-browsing to and replaying/favoriting the same Dropbox/Google Drive file in
     /// quick succession created a genuine duplicate track — a second `persistRemoteTrack` call
     /// for the same provider node could start before the first one's insert had committed, so
@@ -401,6 +408,9 @@ final class AppState: ObservableObject {
         var recentlyAdded: [TrackRow]
         var favoriteRows: [TrackRow]
         var favoriteIds: Set<Int64>
+        var ambientArtistNames: Set<String>
+        var ambientAlbumTitles: Set<String>
+        var hasVisibleLibraryTracks: Bool
     }
 
     nonisolated private static func loadCoreSnapshot(
@@ -414,14 +424,21 @@ final class AppState: ObservableObject {
         async let favoriteRows = store.favoriteRows()
         async let favoriteIds = store.favoriteTrackIds()
 
+        let loadedTracks = try await tracks
+        let ambientRows = loadedTracks.filter(AmbientLibraryPolicy.isAmbient)
         return try await LibraryCoreSnapshot(
             sources: sources,
             playlists: playlists,
-            tracks: tracks,
+            tracks: loadedTracks,
             recentlyPlayed: recentlyPlayed,
             recentlyAdded: recentlyAdded,
             favoriteRows: favoriteRows,
-            favoriteIds: favoriteIds)
+            favoriteIds: favoriteIds,
+            ambientArtistNames: Set(ambientRows.compactMap {
+                TrackArtistDisplayPolicy.artistName(for: $0)
+            }),
+            ambientAlbumTitles: Set(ambientRows.compactMap { $0.album?.title }),
+            hasVisibleLibraryTracks: loadedTracks.contains { !AmbientLibraryPolicy.isAmbient($0) })
     }
 
     func reload() async {
@@ -435,6 +452,9 @@ final class AppState: ObservableObject {
             recentlyAdded = core.recentlyAdded
             favoriteRows = core.favoriteRows
             favoriteIds = core.favoriteIds
+            ambientArtistNames = core.ambientArtistNames
+            ambientAlbumTitles = core.ambientAlbumTitles
+            hasVisibleLibraryTracks = core.hasVisibleLibraryTracks
             // The catalog is usable now. Derived metadata below must not hold
             // My Music behind a full-screen Loading state on large libraries.
             libraryLoadError = nil

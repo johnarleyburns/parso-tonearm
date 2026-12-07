@@ -71,6 +71,16 @@ import Testing
         #expect(appState.contains("seedBundledScreenshotTrack"))
         #expect(appState.contains("screenshot-music-de-allerseelen"))
         #expect(appState.contains("National Jukebox"))
+        #expect(appState.contains("screenshot-art-en-st-louis-blues"))
+        #expect(script.contains("screenshot-art-en-st-louis-blues"),
+                "the real English fallback cover must be staged for every language")
+        #expect(appState.contains("albumImage?.isEmpty == false"),
+                "screenshot seeds must prefer Jamendo rows that carry real album art")
+        let englishArt = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Tests/Fixtures/screenshot-art-en-st-louis-blues.jpg")
+        #expect(FileManager.default.fileExists(atPath: englishArt.path),
+                "the English Now Playing capture needs its real artwork fixture")
         #expect(script.contains("prepare_ios_music"))
         #expect(script.contains("screenshot-music-de-still-wie-die-nacht"))
         _ = try source("Tests/Fixtures/SCREENSHOT-MUSIC.md")

@@ -143,6 +143,10 @@ enum RemoteTrackUpsert {
         stored.sizeBytes = asset.sizeBytes ?? stored.sizeBytes
         stored.remoteContentType = asset.remoteContentType ?? stored.remoteContentType
         if let path = asset.remoteNodePath, !path.isEmpty { stored.remoteNodePath = path }
+        if let artwork = asset.persistedArtworkURL?
+            .trimmingCharacters(in: .whitespacesAndNewlines), !artwork.isEmpty {
+            stored.persistedArtworkURL = artwork
+        }
         try stored.update(db)
     }
 }
