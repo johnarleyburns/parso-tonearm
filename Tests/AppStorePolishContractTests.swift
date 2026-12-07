@@ -78,6 +78,8 @@ import Testing
         let watchNow = try source("WatchApp/Views/WatchNowPlayingView.swift")
         #expect(watchNow.contains("displayOutputName"))
         #expect(watchNow.contains("String(localized: \"Speaker\")"))
+        #expect(watchNow.contains("ViewThatFits(in: .horizontal)"),
+                "the localized output pill must not truncate on a small watch")
         #expect(script.contains("prepare_watch_music"))
         #expect(script.contains("SCREENSHOT_TRACK_TITLE"))
         #expect(script.contains("prepare_watch_music \"$watch_app\" || true"),
