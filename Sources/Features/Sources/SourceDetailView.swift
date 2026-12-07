@@ -252,12 +252,12 @@ struct SourceDetailView: View {
     private var hero: some View {
         VStack(spacing: 0) {
             Group {
-                if isRemoteLibrary,
-                   let firstArtwork = remoteNodes.lazy.compactMap({ $0.metadata?.artwork }).first {
-                    RemoteArtworkImageView(artwork: firstArtwork, seed: source.title, cornerRadius: 18)
-                } else if let connector = RemoteConnectorCatalog.connector(for: source.kind),
-                          source.kind == .plex || source.kind == .emby || source.kind == .webDAV {
+                if let connector = RemoteConnectorCatalog.connector(for: source.kind) {
                     RemoteProviderIconView(connector: connector, cornerRadius: 18)
+                } else if let logo = ProviderLogo.assetName(for: source.kind) {
+                    RemoteProviderIconView(assetName: logo,
+                                           fallbackIcon: ProviderLogo.fallbackIcon(for: source.kind),
+                                           cornerRadius: 18)
                 } else {
                     SourceArtworkView(source: source, cornerRadius: 18)
                 }

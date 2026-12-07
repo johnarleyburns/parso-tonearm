@@ -209,7 +209,8 @@ struct NowPlayingView: View {
                 seed: player.currentTrack?.album?.title ?? "np",
                 cornerRadius: 16
             )
-            .frame(maxWidth: 360)
+            // Match the scrubber exactly: both live inside the same 24 pt
+            // horizontal padding, so no extra width cap on the cover.
             .aspectRatio(1, contentMode: .fit)
             .shadow(color: Palette.ink.opacity(0.55), radius: 30, y: 16)
             .padding(.top, 22)

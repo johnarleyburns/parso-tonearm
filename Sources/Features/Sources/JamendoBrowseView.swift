@@ -126,7 +126,13 @@ struct JamendoBrowseView: View {
                 Color.clear.frame(width: 44, height: 44)
             }
             Spacer()
-            Text("Jamendo").font(Typography.headline)
+            HStack(spacing: 8) {
+                RemoteProviderIconView(assetName: ProviderLogo.jamendo,
+                                       fallbackIcon: "dot.radiowaves.left.and.right",
+                                       cornerRadius: 8)
+                    .frame(width: 30, height: 30)
+                Text("Jamendo").font(Typography.headline)
+            }
             Spacer()
             Color.clear.frame(width: 44, height: 44)
         }

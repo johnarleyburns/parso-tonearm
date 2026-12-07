@@ -20232,6 +20232,42 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Verificando… %lld faixas encontradas em %lld pastas" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在扫描…在 %lld 个文件夹中找到 %lld 首曲目" } }
       }
+    },
+    "Loading…" : {
+      "comment" : "Curated archive.org collection screen",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wird geladen…" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Chargement…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み込み中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carregando…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在加载…" } }
+      }
+    },
+    "Couldn't load this collection." : {
+      "comment" : "Curated archive.org collection screen",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Diese Sammlung konnte nicht geladen werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load this collection." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar esta colección." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de charger cette collection." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このコレクションを読み込めませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar esta coleção." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法加载此合集。" } }
+      }
+    },
+    "No tracks in this collection." : {
+      "comment" : "Curated archive.org collection screen",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine Titel in dieser Sammlung." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No tracks in this collection." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay pistas en esta colección." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune piste dans cette collection." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このコレクションにトラックはありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma faixa nesta coleção." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此合集没有曲目。" } }
+      }
     }
   },
   "version" : "1.0"

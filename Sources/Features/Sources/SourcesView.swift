@@ -265,14 +265,16 @@ struct SourcesView: View {
             NavigationLink {
                 JamendoBrowseView()
             } label: {
-                LibraryCatalogRow(icon: "dot.radiowaves.left.and.right", title: LibraryService.jamendo.title,
+                LibraryCatalogRow(icon: "dot.radiowaves.left.and.right", logoAsset: ProviderLogo.jamendo,
+                                  title: LibraryService.jamendo.title,
                                   subtitle: "Browse by genre or search · streams from Jamendo", isEnabled: true)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("Service Jamendo")
         } else {
             Button { showJamendoCredential = true } label: {
-                LibraryCatalogRow(icon: "dot.radiowaves.left.and.right", title: LibraryService.jamendo.title,
+                LibraryCatalogRow(icon: "dot.radiowaves.left.and.right", logoAsset: ProviderLogo.jamendo,
+                                  title: LibraryService.jamendo.title,
                                   subtitle: "Browse by genre or search · streams from Jamendo", isEnabled: false)
             }
             .buttonStyle(.plain)
@@ -291,13 +293,13 @@ struct SourcesView: View {
             NavigationLink {
                 ProviderInstancesView(connector: connector, onConnected: handleConnectedSource)
             } label: {
-                LibraryCatalogRow(icon: connector.icon, title: connector.title, subtitle: connector.subtitle, isEnabled: true)
+                LibraryCatalogRow(icon: connector.icon, logoAsset: connector.logoAsset, title: connector.title, subtitle: connector.subtitle, isEnabled: true)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("Remote Library \(connector.connectorID)")
         } else {
             Button { connectingConnector = connector } label: {
-                LibraryCatalogRow(icon: connector.icon, title: connector.title, subtitle: connector.subtitle, isEnabled: false)
+                LibraryCatalogRow(icon: connector.icon, logoAsset: connector.logoAsset, title: connector.title, subtitle: connector.subtitle, isEnabled: false)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("Remote Library \(connector.connectorID)")
@@ -310,17 +312,30 @@ struct SourcesView: View {
 /// reads without relying on color alone (CLAUDE.md accessibility expectations).
 struct LibraryCatalogRow: View {
     let icon: String
+    var logoAsset: String? = nil
     let title: String
     let subtitle: String
     let isEnabled: Bool
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(Typography.body)
-                .foregroundStyle(Palette.accent)
-                .frame(width: 42, height: 42)
-                .glassSurface(cornerRadius: 9)
+            if let logoAsset {
+                Image(logoAsset)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(7)
+                    .frame(width: 42, height: 42)
+                    .background(Color(red: 0.97, green: 0.97, blue: 0.98),
+                                in: RoundedRectangle(cornerRadius: 9))
+                    .overlay(RoundedRectangle(cornerRadius: 9)
+                        .strokeBorder(Palette.hairline))
+            } else {
+                Image(systemName: icon)
+                    .font(Typography.body)
+                    .foregroundStyle(Palette.accent)
+                    .frame(width: 42, height: 42)
+                    .glassSurface(cornerRadius: 9)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(Typography.callout).lineLimit(1)
                 Text(subtitle).font(Typography.caption).foregroundStyle(Palette.inkTertiary).lineLimit(1)
@@ -345,9 +360,13 @@ struct SourceRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            if let connector = RemoteConnectorCatalog.connector(for: source.kind),
-               source.kind == .plex || source.kind == .emby || source.kind == .webDAV {
+            if let connector = RemoteConnectorCatalog.connector(for: source.kind) {
                 RemoteProviderIconView(connector: connector, cornerRadius: 9)
+                    .frame(width: 42, height: 42)
+            } else if let logo = ProviderLogo.assetName(for: source.kind) {
+                RemoteProviderIconView(assetName: logo,
+                                       fallbackIcon: ProviderLogo.fallbackIcon(for: source.kind),
+                                       cornerRadius: 9)
                     .frame(width: 42, height: 42)
             } else {
                 SourceArtworkView(source: source, cornerRadius: 9)
