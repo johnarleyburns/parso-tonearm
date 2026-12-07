@@ -39,8 +39,13 @@ on:
         required: false
         default: marketing/en-US.json
       screenshots_run_id:
-        description: Screenshot run ID to download (required for apply)
+        description: Screenshot run ID(s) to download, comma-separated (required for apply)
         required: false
+      allow_partial_sets:
+        description: Update only the complete device sets present in the artifact
+        required: false
+        default: false
+        type: boolean
       confirm:
         description: Type UPDATE to apply changes
         required: false
@@ -85,7 +90,12 @@ jobs:
           test -n "$RUN_ID" || { echo '::error::screenshots_run_id is required for apply'; exit 2; }
           out="$RUNNER_TEMP/app-store-screenshots"
           mkdir -p "$out"
-          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name app-store-screenshots --dir "$out"
+          IFS=',' read -ra run_ids <<< "$RUN_ID"
+          for id in "${run_ids[@]}"; do
+            id="$(printf '%s' "$id" | tr -d '[:space:]')"
+            [ -n "$id" ] || continue
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --name app-store-screenshots --dir "$out"
+          done
           find "$out" -maxdepth 2 -type f -name '*.png' | sort
 
       - name: Apply App Store listing update
@@ -97,6 +107,7 @@ jobs:
           BUILD: ${{ inputs.build }}
           CREATE_VERSION: ${{ inputs.create_version }}
           METADATA: ${{ inputs.metadata }}
+          ALLOW_PARTIAL_SETS: ${{ inputs.allow_partial_sets }}
         run: |
           set -Eeuo pipefail
           test "$CONFIRM" = "UPDATE" || { echo 'Type UPDATE in confirm to apply' >&2; exit 2; }
@@ -109,4 +120,5 @@ jobs:
           if [ -n "$VERSION" ]; then args+=(--version "$VERSION"); fi
           if [ -n "$BUILD" ]; then args+=(--build "$BUILD"); fi
           if [ -n "$CREATE_VERSION" ]; then args+=(--create-version "$CREATE_VERSION"); fi
+          if [ "$ALLOW_PARTIAL_SETS" = "true" ]; then args+=(--allow-partial-sets); fi
           ruby scripts/app_store_listing.rb "${args[@]}"

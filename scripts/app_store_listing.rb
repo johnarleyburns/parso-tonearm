@@ -392,13 +392,33 @@ def apply_listing(
   requested_version,
   create_version_string,
   metadata,
-  build_number
+  build_number,
+  allow_partial_sets: false
 )
   prefix = screenshot_prefix(locale)
   file_list = SCREENSHOT_FILES.transform_values { |files| files.map { |name| "#{prefix}#{name}" } }
-  required = file_list.values.flatten
-  missing = required.reject { |name| File.file?(File.join(screenshots_dir, name)) }
-  abort "Missing screenshots: #{missing.join(', ')}" unless missing.empty?
+  if allow_partial_sets
+    # Accept a directory that contains only some device families (for example
+    # an iPhone/iPad-only refresh). Update every set that is complete and leave
+    # the others untouched; never replace a set with a half-populated one.
+    incomplete = file_list.select do |_type, files|
+      present = files.count { |name| File.file?(File.join(screenshots_dir, name)) }
+      present.positive? && present < files.length
+    end
+    unless incomplete.empty?
+      abort "Incomplete screenshot sets: #{incomplete.keys.join(', ')}"
+    end
+    file_list = file_list.select do |_type, files|
+      files.all? { |name| File.file?(File.join(screenshots_dir, name)) }
+    end
+    abort "No complete screenshot sets found in #{screenshots_dir}" if file_list.empty?
+    puts "Updating only the complete sets present: #{file_list.keys.join(', ')}"
+  else
+    missing = file_list.values.flatten.reject do |name|
+      File.file?(File.join(screenshots_dir, name))
+    end
+    abort "Missing screenshots: #{missing.join(', ')}" unless missing.empty?
+  end
 
   app = app_record(api)
   source_version = versions(api, app).find { |version| version.dig("attributes", "appStoreState") == "READY_FOR_SALE" }
@@ -488,7 +508,8 @@ options = {
   create_version: nil,
   metadata: nil,
   build: nil,
-  confirm: nil
+  confirm: nil,
+  allow_partial_sets: false
 }
 command = ARGV.shift
 OptionParser.new do |parser|
@@ -499,6 +520,7 @@ OptionParser.new do |parser|
   parser.on("--metadata FILE") { |value| options[:metadata] = value }
   parser.on("--build VERSION") { |value| options[:build] = value }
   parser.on("--confirm WORD") { |value| options[:confirm] = value }
+  parser.on("--allow-partial-sets") { options[:allow_partial_sets] = true }
 end.parse!
 
 api = Api.new
@@ -516,7 +538,8 @@ when "apply"
     options[:version],
     options[:create_version],
     metadata,
-    options[:build]
+    options[:build],
+    allow_partial_sets: options[:allow_partial_sets]
   )
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
