@@ -48,9 +48,12 @@ import Testing
 
         let persistence = try source("Sources/Audio/AudioPlayer+Persistence.swift")
         let pauseBody = try #require(persistence.range(of: "func pause() {"))
-        let finish = try #require(persistence.range(of: "finishListeningHistoryForPause()", range: pauseBody.upperBound..<persistence.endIndex))
-        let actualPause = try #require(persistence.range(of: "player.pause()", range: finish.upperBound..<persistence.endIndex))
-        #expect(finish.lowerBound < actualPause.lowerBound,
+        let finishInPause = try #require(persistence.range(
+            of: "finishListeningHistoryForPause()",
+            range: pauseBody.upperBound..<persistence.endIndex))
+        let actualPause = try #require(persistence.range(
+            of: "player.pause()", range: finishInPause.upperBound..<persistence.endIndex))
+        #expect(finishInPause.lowerBound < actualPause.lowerBound,
                 "pause() must finish history before AVPlayer is paused")
     }
 
