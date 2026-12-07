@@ -207,22 +207,17 @@ struct WatchHomeHero: View {
                     player.navigateToNowPlaying()
                 } label: {
                     VStack(alignment: .leading, spacing: 6) {
-                        HStack(spacing: 8) {
-                            WatchArtTile(image: hero.image, tint: hero.tint, size: 38)
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(hero.title).font(.headline).lineLimit(1)
-                                if !hero.subtitle.isEmpty {
-                                    Text(hero.subtitle).font(.caption2)
-                                        .foregroundStyle(.white.opacity(0.75)).lineLimit(1)
-                                }
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(hero.title)
+                                .font(.subheadline.weight(.semibold))
+                                .lineLimit(1)
+                            if !hero.subtitle.isEmpty {
+                                Text(hero.subtitle).font(.caption2)
+                                    .foregroundStyle(.white.opacity(0.75)).lineLimit(1)
                             }
-                            Spacer(minLength: 0)
                         }
-                        HStack(spacing: 6) {
-                            WatchTargetChip(systemImage: "applewatch", title: String(localized: "On Watch"),
-                                            tone: .onArtwork)
-                            WatchProgressHairline(elapsed: hero.elapsed, duration: hero.duration, showsTimes: false)
-                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        WatchProgressHairline(elapsed: hero.elapsed, duration: hero.duration, showsTimes: false)
                     }
                     .contentShape(Rectangle())
                 }
@@ -237,8 +232,8 @@ struct WatchHomeHero: View {
                     hero.toggle()
                 } label: {
                     Image(systemName: hero.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.callout.weight(.bold))
-                        .frame(width: 32, height: 32)
+                        .font(.caption.weight(.bold))
+                        .frame(width: 28, height: 28)
                         .background(Circle().fill(Color.white.opacity(0.22)))
                 }
                 .buttonStyle(.plain)
@@ -261,7 +256,6 @@ struct WatchHomeHero: View {
         var elapsed: Double
         var duration: Double
         var tint: Color
-        var image: UIImage?
         var toggle: () -> Void
     }
 
@@ -271,7 +265,7 @@ struct WatchHomeHero: View {
         let subtitle = artist.caseInsensitiveCompare(track.title) == .orderedSame ? "" : artist
         return Hero(title: track.title, subtitle: subtitle, isPlaying: player.isPlaying,
                     elapsed: player.elapsed, duration: player.duration,
-                    tint: player.artworkTint ?? WatchPalette.accent, image: player.artwork,
+                    tint: player.artworkTint ?? WatchPalette.accent,
                     toggle: { player.togglePlayPause() })
     }
 }

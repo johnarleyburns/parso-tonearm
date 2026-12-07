@@ -219,17 +219,39 @@ struct SourceArtworkView: View {
     }
 }
 
-/// Official provider artwork for a connected remote library. Loads the
-/// provider's website/app icon, with a branded SF Symbol fallback when the
-/// network image is unavailable (notably WebDAV, which has no single product
-/// website).
+/// Official provider artwork for a connected remote library. Prefers the
+/// provider mark bundled in the asset catalog (so the Libraries list is
+/// branded offline), then the provider's website/app icon, with a branded SF
+/// Symbol fallback when neither is available (notably WebDAV, which has no
+/// single product website).
 struct RemoteProviderIconView: View {
-    let connector: RemoteConnector
+    let logoAsset: String?
+    let fallbackIcon: String
+    let artworkURL: String?
     var cornerRadius: CGFloat = 9
+
+    init(connector: RemoteConnector, cornerRadius: CGFloat = 9) {
+        self.logoAsset = connector.logoAsset
+        self.fallbackIcon = connector.icon
+        self.artworkURL = connector.artworkURL
+        self.cornerRadius = cornerRadius
+    }
+
+    init(assetName: String?, fallbackIcon: String, cornerRadius: CGFloat = 9) {
+        self.logoAsset = assetName
+        self.fallbackIcon = fallbackIcon
+        self.artworkURL = nil
+        self.cornerRadius = cornerRadius
+    }
 
     var body: some View {
         ZStack {
-            if let raw = connector.artworkURL, let url = URL(string: raw) {
+            if let logoAsset {
+                Image(logoAsset)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(7)
+            } else if let raw = artworkURL, let url = URL(string: raw) {
                 AsyncImage(url: url) { phase in
                     switch phase {
                     case .success(let image):
@@ -249,7 +271,10 @@ struct RemoteProviderIconView: View {
                 fallback
             }
         }
-        .background(Palette.surface)
+        // A light tile keeps brand marks legible in both appearances; several
+        // official marks (archive.org, Jamendo, pCloud) disappear on a dark
+        // surface.
+        .background(Color(red: 0.97, green: 0.97, blue: 0.98))
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
         .overlay(RoundedRectangle(cornerRadius: cornerRadius)
             .strokeBorder(Palette.hairline))
@@ -262,7 +287,7 @@ struct RemoteProviderIconView: View {
                 colors: [Palette.accent.opacity(0.32), Palette.accent.opacity(0.12)],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing)
-            Image(systemName: connector.icon)
+            Image(systemName: fallbackIcon)
                 .font(Typography.headline)
                 .foregroundStyle(Palette.accent)
         }

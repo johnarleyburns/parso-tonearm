@@ -53,8 +53,11 @@ struct AddServerSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5).padding(.top, 14)
+            RemoteProviderIconView(connector: connector, cornerRadius: 12)
+                .frame(width: 46, height: 46)
+                .padding(.top, 12)
             Text(reconnectingSource != nil ? "Reconnect \(connector.title)" : fixedConnector == nil ? "Add Remote Library" : "Connect \(connector.title)")
-                .font(Typography.headline).padding(.top, 12)
+                .font(Typography.headline).padding(.top, 8)
             Text(connector.subtitle)
                 .font(Typography.callout).foregroundStyle(Palette.inkSecondary)
                 .multilineTextAlignment(.center).padding(.top, 5)

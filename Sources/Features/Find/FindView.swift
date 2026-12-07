@@ -14,6 +14,7 @@ struct FindView: View {
     @State private var mixKey: String?
     @State private var queryFocused = false
     @State private var creativeCommonsActive = false
+    @State private var selectedCollection: CuratedCollection?
     @State private var creativeCommonsSession = UUID()
 
     // Reduced from 320 — a tall header (BPM/Key's two chip rows) plus a 320pt floor could still
@@ -56,7 +57,12 @@ struct FindView: View {
                     }
 
                 Group {
-                if creativeCommonsActive {
+                if let selectedCollection {
+                    CuratedCollectionsFindView(collection: selectedCollection,
+                                               query: appState.searchText)
+                        .id(selectedCollection.id)
+                        .accessibilityIdentifier("find.collection")
+                } else if creativeCommonsActive {
                     CreativeCommonsFindView(query: appState.searchText)
                         .id(creativeCommonsSession)
                         .accessibilityIdentifier("find.creativeCommons")
@@ -99,6 +105,7 @@ struct FindView: View {
             if newMode == .mix {
                 browseMode = .songs
                 creativeCommonsActive = false
+                selectedCollection = nil
             }
         }
         .onChange(of: appState.showNowPlaying) { _, showing in
@@ -115,6 +122,7 @@ struct FindView: View {
             appState.searchText = ""
             creativeCommonsSession = UUID()
             creativeCommonsActive = true
+            selectedCollection = nil
             appState.pendingFindCreativeCommons = false
         }
         #if DEBUG
@@ -160,6 +168,7 @@ struct FindView: View {
                         let selected = candidate == browseMode && !creativeCommonsActive
                         Button {
                             creativeCommonsActive = false
+                            selectedCollection = nil
                             browseMode = candidate
                         } label: {
                             Text(candidate.title)
@@ -177,7 +186,10 @@ struct FindView: View {
                         .accessibilityAddTraits(selected ? .isSelected : [])
                     }
                     let creativeCommonsSelected = creativeCommonsActive
-                    Button { creativeCommonsActive = true } label: {
+                    Button {
+                        selectedCollection = nil
+                        creativeCommonsActive = true
+                    } label: {
                         Text("Creative Commons")
                             .font(Typography.caption)
                             .foregroundStyle(creativeCommonsSelected ? Palette.accentOnFill : Palette.inkSecondary)
@@ -191,15 +203,38 @@ struct FindView: View {
                     .accessibilityIdentifier("find.scope.creativecommons")
                     .accessibilityValue(creativeCommonsSelected ? "selected" : "not selected")
                     .accessibilityAddTraits(creativeCommonsSelected ? .isSelected : [])
+                    ForEach(CuratedCollection.all) { collection in
+                        let selected = selectedCollection?.id == collection.id
+                        Button {
+                            creativeCommonsActive = false
+                            selectedCollection = collection
+                        } label: {
+                            Text(collection.pillTitle)
+                                .font(Typography.caption)
+                                .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 7)
+                                .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
+                                            in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .id("find.scope.collection.\(collection.id)")
+                        .accessibilityIdentifier("find.scope.collection.\(collection.id)")
+                        .accessibilityValue(selected ? "selected" : "not selected")
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    }
                 }
                 .padding(.horizontal, 16)
             }
-            // The four chips are wider than a compact iPhone; keep the
-            // selected scope (notably the new Creative Commons one) fully
-            // visible instead of leaving its trailing edge clipped.
+            // The scope + collection chips are wider than a compact iPhone;
+            // keep the selected chip fully visible instead of clipping it.
             .onChange(of: creativeCommonsActive) { _, active in
                 guard active else { return }
                 proxy.scrollTo("find.scope.creativecommons", anchor: .trailing)
+            }
+            .onChange(of: selectedCollection?.id) { _, id in
+                guard let id else { return }
+                proxy.scrollTo("find.scope.collection.\(id)", anchor: .trailing)
             }
         }
         .padding(.top, 4)

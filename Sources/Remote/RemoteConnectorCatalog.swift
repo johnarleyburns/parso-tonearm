@@ -84,6 +84,25 @@ public struct RemoteConnector: Identifiable, Equatable, Codable, Sendable {
     public var sourceKind: SourceKind {
         sourceKinds.sorted { $0.rawValue < $1.rawValue }.first ?? .local
     }
+
+    /// Bundled provider mark for the Libraries list and the provider detail
+    /// page. Nil means the connector keeps its branded SF Symbol (WebDAV is a
+    /// protocol, not a service with a single official mark).
+    public var logoAsset: String? {
+        switch connectorID {
+        case "dropbox": return "ProviderDropbox"
+        case "googleDrive": return "ProviderGoogleDrive"
+        case "oneDrive": return "ProviderOneDrive"
+        case "pCloud": return "ProviderPCloud"
+        case "box": return "ProviderBox"
+        case "subsonic": return "ProviderSubsonic"
+        case "jellyfin": return "ProviderJellyfin"
+        case "emby": return "ProviderEmby"
+        case "plex": return "ProviderPlex"
+        case "iaPublicList", "iaPrivateList": return "ProviderArchiveOrg"
+        default: return nil
+        }
+    }
 }
 
 public enum LibraryCatalogOrder {
