@@ -1,0 +1,14 @@
+{
+  "language": "fr",
+  "locale": "fr-FR",
+  "slug": "fr",
+  "name": "Platterhead",
+  "subtitle": "Votre musique, sublimée",
+  "description": "Platterhead est un lecteur de musique respectueux de la vie privée, pour celles et ceux qui possèdent leur musique. Sans compte, sans publicité, sans analyse et sans pistage.\n\n• Fichiers locaux référencés sur place, jamais envoyés\n• 12 bibliothèques distantes : archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby et Plex\n• Playlists et files d'attente inter-bibliothèques : mélangez pistes locales et distantes, réorganisez et téléchargez\n• Sound Index sur l'appareil : BPM, tonalité et énergie pour la recherche, des mixes explicables et Keep Playing. L'historique d'écoute ne quitte jamais votre appareil.\n• Collections du domaine public archive.org sélectionnées dans Find, plus la musique Creative Commons de Jamendo\n• FLAC, Opus, ALAC, MP3, AAC, WAV et AIFF ; lecture sans coupure, EQ 10 bandes et paramétrique, ReplayGain, crossfeed, convolution, crossfade et sortie bit-perfect\n• Audio long sans limite de durée cachée : sets d'une heure et plus, concerts, opéras et livres audio\n• Téléchargements et lecture autonome sur Apple Watch ; widgets, Siri, Raccourcis, extension de partage et CarPlay\n• L'audio en streaming est mis en cache automatiquement pour une écoute hors ligne ; cache illimité\n• Parcourez par artiste, album, genre, titre et dossier ; statistiques d'écoute\n• La surveillance de dossier récupère automatiquement les nouveaux fichiers\n\nToutes les fonctions sont gratuites. Le seul achat est une contribution facultative unique qui ne débloque rien.\n\nVotre bibliothèque, vos playlists, votre historique et vos réglages restent sur votre appareil. Platterhead ne contacte que les services que vous connectez explicitement. Sept langues.",
+  "keywords": "lecteur,musique,horsligne,flac,opus,alac,mp3,eq,carplay,watch,subsonic,webdav,jellyfin,plex",
+  "promotionalText": "Fichiers locaux, 12 bibliothèques distantes et un Sound Index sur l'appareil. Sans compte, pub ni pistage.",
+  "supportUrl": "https://github.com/johnarleyburns/parso-tonearm/issues",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-tonearm/fr/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-tonearm/fr/privacy.html",
+  "search": "a"
+}

@@ -1,0 +1,14 @@
+{
+  "language": "pt-BR",
+  "locale": "pt-BR",
+  "slug": "pt",
+  "name": "Platterhead",
+  "subtitle": "Sua música, bem tocada",
+  "description": "O Platterhead é um player de música focado em privacidade para quem é dono da própria música. Sem conta, anúncios, análise ou rastreamento.\n\n• Arquivos locais referenciados no lugar, nunca enviados\n• 12 bibliotecas remotas: archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby e Plex\n• Playlists e filas entre bibliotecas: misture faixas locais e remotas, reordene e baixe\n• Sound Index no dispositivo: BPM, tom e energia para busca, mixes explicáveis e Keep Playing. O histórico de audição nunca sai do seu dispositivo.\n• Coleções de domínio público do archive.org selecionadas no Find, além de música Creative Commons do Jamendo\n• FLAC, Opus, ALAC, MP3, AAC, WAV e AIFF; reprodução sem intervalos, EQ de 10 bandas e paramétrico, ReplayGain, crossfeed, convolução, crossfade e saída bit-perfect\n• Áudio longo sem limite de duração oculto: sets de mais de uma hora, concertos, ópera e audiolivros\n• Downloads e reprodução independente no Apple Watch; widgets, Siri, Atalhos, extensão de compartilhamento e CarPlay\n• O áudio em streaming é armazenado automaticamente para ouvir offline; cache ilimitado\n• Navegue por artista, álbum, gênero, música e pasta; estatísticas de audição\n• O monitoramento de pastas detecta arquivos novos automaticamente\n\nTodos os recursos são gratuitos. A única compra é uma contribuição opcional única que não desbloqueia nada.\n\nSua biblioteca, playlists, histórico e ajustes ficam no seu dispositivo. O Platterhead só se comunica com os serviços que você conecta explicitamente. Sete idiomas.",
+  "keywords": "player,musica,offline,flac,opus,alac,mp3,equalizador,carplay,watch,subsonic,webdav,jellyfin,plex",
+  "promotionalText": "Arquivos locais, 12 bibliotecas remotas e Sound Index no dispositivo. Sem conta, anúncios ou rastreamento.",
+  "supportUrl": "https://github.com/johnarleyburns/parso-tonearm/issues",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-tonearm/pt/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-tonearm/pt/privacy.html",
+  "search": "a"
+}

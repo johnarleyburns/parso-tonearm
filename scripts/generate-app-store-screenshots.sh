@@ -26,10 +26,11 @@
 # Usage:
 #   scripts/generate-app-store-screenshots.sh \
 #       --mode iphone-light|iphone-dark|ipad-light|ipad-dark|watch-light|watch-dark|carplay-light|carplay-dark|iphone-pair|ipad-pair|watch-pair|carplay-pair|all-pairs \
-#       [--output DIR] [--search QUERY] [--language en|de]
+#       [--output DIR] [--search QUERY] [--language en|de|es|fr|ja|pt-BR|zh-Hans]
 #
-# `--language de` captures German UI into a `de/` subdirectory and sets the
-# simulator's language/locale. The default is English.
+# A non-English `--language` captures that UI into a matching subdirectory
+# (for example `fr/`) and sets the simulator's language/locale. The default is
+# English.
 #
 # A *-pair mode captures both appearances in one job: the same runner, derived
 # data, and simulator process are reused, matching parso-voxglass. `all-pairs`
@@ -101,7 +102,12 @@ esac
 case "$language" in
   en) apple_locale="en_US" ;;
   de) apple_locale="de_DE" ;;
-  *) echo "--language must be en or de" >&2; exit 2 ;;
+  es) apple_locale="es_ES" ;;
+  fr) apple_locale="fr_FR" ;;
+  ja) apple_locale="ja_JP" ;;
+  pt-BR) apple_locale="pt_BR" ;;
+  zh-Hans) apple_locale="zh_CN" ;;
+  *) echo "--language must be en, de, es, fr, ja, pt-BR or zh-Hans" >&2; exit 2 ;;
 esac
 LAUNCH_LANGUAGE_ARGS=(-PlatterheadScreenshotLanguage "$language")
 if [ "$language" != "en" ]; then

@@ -30,6 +30,11 @@ on:
         options:
           - en
           - de
+          - es
+          - fr
+          - ja
+          - pt-BR
+          - zh-Hans
   workflow_run:
     workflows: ["iOS Build & TestFlight"]
     types: [completed]
