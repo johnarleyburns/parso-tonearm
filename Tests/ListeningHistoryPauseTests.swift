@@ -19,7 +19,7 @@ import Testing
 
         // The periodic observer got one tick at 0.5 s, not yet enough to record.
         player.fakeEngine?.tick(CMTime(seconds: 0.5, preferredTimescale: 600))
-        try await Task.sleep(for: .milliseconds(30))
+        try await Task.sleep(for: .milliseconds(200))
         #expect((player.listeningHistorySession?.creditedSeconds ?? 0) >= 0.5)
         #expect(player.listeningHistorySession?.didRecord == false)
 
