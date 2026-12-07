@@ -84,14 +84,13 @@ struct ListeningStatsDetailView: View {
         let byDay = Dictionary(uniqueKeysWithValues: stats.dailyRollups.map {
             (calendar.startOfDay(for: $0.start), $0.listeningTime)
         })
-        let formatter: DateFormatter = {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "EEEEE"
-            return formatter
-        }()
+        let weekdaySymbols = calendar.veryShortWeekdaySymbols
         let bars: [(label: String, seconds: TimeInterval)] = (0..<7).reversed().map { offset in
             let day = calendar.date(byAdding: .day, value: -offset, to: today) ?? today
-            return (formatter.string(from: day), byDay[day] ?? 0)
+            let weekday = calendar.component(.weekday, from: day)
+            let label = weekdaySymbols.indices.contains(weekday - 1)
+                ? weekdaySymbols[weekday - 1] : ""
+            return (label, byDay[day] ?? 0)
         }
         let maxSeconds = max(bars.map(\.seconds).max() ?? 1, 1)
 

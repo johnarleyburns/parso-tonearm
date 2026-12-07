@@ -3,14 +3,14 @@ import TonearmCore
 
 struct ListenView: View {
     @EnvironmentObject var appState: AppState
-    @EnvironmentObject var player: AudioPlayer
     @ObservedObject private var support = SupportDevelopmentStore.shared
     /// Settings › Support can hide the purely cosmetic badge without giving
     /// up supporter status. On by default, as it was before the knob existed.
     @AppStorage("showSupporterHeartOnListen") private var showSupporterHeartOnListen = true
 
     /// Backs the shared `trackDetailSheet` (plan §3.6) — every track tap on
-    /// this screen sets this instead of calling `player.play(...)` directly.
+    /// this screen sets this instead of calling `AudioPlayer.shared.play(...)`
+    /// directly.
     @State private var selectedTrackForDetail: TrackRow?
     @State private var showSettings = false
     @State private var yourListeningText: String?
@@ -34,13 +34,7 @@ struct ListenView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                if let presentation = player.continueListeningPresentation {
-                    ContinueListeningCard(presentation: presentation) {
-                        player.resumePlayback()
-                        appState.showNowPlaying = true
-                    }
-                    .padding(.bottom, 20)
-                }
+                ContinueListeningSlot()
                 yourListening
                 shelves
                 statsCard(appState.listeningStats)
@@ -166,21 +160,9 @@ struct ListenView: View {
         }
     }
 
-    private var ambientArtistNames: Set<String> {
-        Set(appState.allTracks
-            .filter(AmbientLibraryPolicy.isAmbient)
-            .compactMap { TrackArtistDisplayPolicy.artistName(for: $0) })
-    }
-
-    private var ambientAlbumTitles: Set<String> {
-        Set(appState.allTracks
-            .filter(AmbientLibraryPolicy.isAmbient)
-            .compactMap { $0.album?.title })
-    }
-
     private var yourListeningContext: YourListeningContext {
         let weekly = appState.weeklyListening
-        let artists = weekly.topArtists.filter { !ambientArtistNames.contains($0.name) }
+        let artists = weekly.topArtists.filter { !appState.ambientArtistNames.contains($0.name) }
         let tracks = weekly.topTracks.filter { !AmbientLibraryPolicy.isAmbient($0.row) }
         return YourListeningContext(
             playCount: weekly.playCount,
@@ -188,7 +170,7 @@ struct ListenView: View {
             activeDays: weekly.activeDays,
             topArtists: artists.map(\.name),
             topTracks: tracks.map { $0.row.track.title },
-            hasLibrary: !AmbientLibraryPolicy.visibleRows(appState.allTracks).isEmpty,
+            hasLibrary: appState.hasVisibleLibraryTracks,
             topArtistPlayCount: artists.first?.playCount ?? 0,
             topTrackPlayCount: tracks.first?.playCount ?? 0,
             currentStreakDays: appState.listeningStats.currentStreakDays,
@@ -236,10 +218,10 @@ struct ListenView: View {
             .filter { !AmbientLibraryPolicy.isAmbient($0.row) }
             .prefix(20))
         let artists = Array(stats.topArtists
-            .filter { !ambientArtistNames.contains($0.name) }
+            .filter { !appState.ambientArtistNames.contains($0.name) }
             .prefix(20))
         let albums = Array(stats.topAlbums
-            .filter { !ambientAlbumTitles.contains($0.name) }
+            .filter { !appState.ambientAlbumTitles.contains($0.name) }
             .prefix(20))
 
         if !songs.isEmpty {
@@ -361,14 +343,13 @@ struct ListenView: View {
         let byDay = Dictionary(uniqueKeysWithValues: dailyRollups.map {
             (calendar.startOfDay(for: $0.start), $0.listeningTime)
         })
-        let formatter: DateFormatter = {
-            let f = DateFormatter()
-            f.dateFormat = "EEEEE"
-            return f
-        }()
+        let weekdaySymbols = calendar.veryShortWeekdaySymbols
         let bars: [(label: String, seconds: TimeInterval)] = (0..<7).reversed().map { offset in
             let day = calendar.date(byAdding: .day, value: -offset, to: today) ?? today
-            return (formatter.string(from: day), byDay[day] ?? 0)
+            let weekday = calendar.component(.weekday, from: day)
+            let label = weekdaySymbols.indices.contains(weekday - 1)
+                ? weekdaySymbols[weekday - 1] : ""
+            return (label, byDay[day] ?? 0)
         }
         let maxSeconds = max(bars.map(\.seconds).max() ?? 1, 1)
 
@@ -456,7 +437,9 @@ struct ListenView: View {
                 } else {
                     let visible = Array(topTracks.prefix(5))
                     ForEach(Array(visible.enumerated()), id: \.element.id) { index, node in
-                        topTrackRow(node, index: index)
+                        TopTrackRow(node: node, index: index) {
+                            Task { await playTopTrack(at: index) }
+                        }
                         Divider().overlay(Palette.hairline)
                     }
                 }
@@ -466,12 +449,77 @@ struct ListenView: View {
         .accessibilityIdentifier("listen.top40")
     }
 
-    private func topTrackRow(_ node: RemoteNode, index: Int) -> some View {
-        let isLoading = player.isLoadingCurrentTrack
+    private func loadTopTracks(forceRefresh: Bool = false) async {
+        guard topTracksState != .loading else { return }
+        topTracksState = .loading
+        do {
+            let snapshot = try await JamendoTopTracksStore.shared.snapshot(forceRefresh: forceRefresh)
+            topTracks = JamendoGenreProvider.nodes(from: snapshot.tracks)
+            topTracksAreStale = snapshot.isStale
+            topTracksState = .loaded
+        } catch {
+            topTracksState = .failed(
+                (error as? LocalizedError)?.errorDescription
+                    ?? String(localized: "Couldn't load Creative Commons charts."))
+        }
+    }
+
+    private func playTopTrack(at index: Int) async {
+        guard topTracks.indices.contains(index) else { return }
+        let provider = JamendoGenreProvider(clientID: JamendoAppConfig.clientID)
+        var rows: [TrackRow] = []
+        rows.reserveCapacity(topTracks.count)
+        for (offset, node) in topTracks.enumerated() {
+            guard let resolved = try? await provider.resolve(node: node) else { continue }
+            rows.append(RemoteTrackRowFactory.row(
+                source: Self.topTracksSource,
+                node: node,
+                resolved: resolved,
+                index: offset))
+        }
+        guard !rows.isEmpty else { return }
+        AudioPlayer.shared.play(
+            tracks: rows,
+            startAt: min(index, rows.count - 1),
+            source: .source(Self.topTracksSource))
+    }
+}
+
+/// Isolates the per-tick player observation to a small subtree. When this was
+/// inline in `ListenView`, every 0.5-second playback tick rebuilt Listen's
+/// whole body — including shelves and the weekly chart — which is what made
+/// the iPhone home screen feel laggy.
+private struct ContinueListeningSlot: View {
+    @EnvironmentObject private var player: AudioPlayer
+    @EnvironmentObject private var appState: AppState
+
+    var body: some View {
+        if let presentation = player.continueListeningPresentation {
+            ContinueListeningCard(presentation: presentation) {
+                player.resumePlayback()
+                appState.showNowPlaying = true
+            }
+            .padding(.bottom, 20)
+        }
+    }
+}
+
+/// Same reason as `ContinueListeningSlot`: only these five rows need to know
+/// which track is loading, not the entire Listen screen.
+private struct TopTrackRow: View {
+    let node: RemoteNode
+    let index: Int
+    let action: () -> Void
+
+    @EnvironmentObject private var player: AudioPlayer
+
+    private var isLoading: Bool {
+        player.isLoadingCurrentTrack
             && player.currentTrack?.asset?.remoteNodeID == node.id
-        return Button {
-            Task { await playTopTrack(at: index) }
-        } label: {
+    }
+
+    var body: some View {
+        Button(action: action) {
             HStack(spacing: 10) {
                 Text(verbatim: "\(index + 1)")
                     .font(Typography.caption.monospacedDigit())
@@ -513,41 +561,6 @@ struct ListenView: View {
             Text(verbatim: "\(index + 1). \(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))"))
         .accessibilityHint(Text("Plays this track"))
         .accessibilityIdentifier("listen.top40.track.\(node.id)")
-    }
-
-    private func loadTopTracks(forceRefresh: Bool = false) async {
-        guard topTracksState != .loading else { return }
-        topTracksState = .loading
-        do {
-            let snapshot = try await JamendoTopTracksStore.shared.snapshot(forceRefresh: forceRefresh)
-            topTracks = JamendoGenreProvider.nodes(from: snapshot.tracks)
-            topTracksAreStale = snapshot.isStale
-            topTracksState = .loaded
-        } catch {
-            topTracksState = .failed(
-                (error as? LocalizedError)?.errorDescription
-                    ?? String(localized: "Couldn't load Creative Commons charts."))
-        }
-    }
-
-    private func playTopTrack(at index: Int) async {
-        guard topTracks.indices.contains(index) else { return }
-        let provider = JamendoGenreProvider(clientID: JamendoAppConfig.clientID)
-        var rows: [TrackRow] = []
-        rows.reserveCapacity(topTracks.count)
-        for (offset, node) in topTracks.enumerated() {
-            guard let resolved = try? await provider.resolve(node: node) else { continue }
-            rows.append(RemoteTrackRowFactory.row(
-                source: Self.topTracksSource,
-                node: node,
-                resolved: resolved,
-                index: offset))
-        }
-        guard !rows.isEmpty else { return }
-        player.play(
-            tracks: rows,
-            startAt: min(index, rows.count - 1),
-            source: .source(Self.topTracksSource))
     }
 }
 

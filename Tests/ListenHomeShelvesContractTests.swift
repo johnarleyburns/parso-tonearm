@@ -13,7 +13,7 @@ import Testing
     @Test func testContinueCardIsFirstThenShelves() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
         // Body order: Continue card, then the shelves block, then stats.
-        let continueCard = try #require(listen.range(of: "ContinueListeningCard("))
+        let continueCard = try #require(listen.range(of: "ContinueListeningSlot("))
         let shelves = try #require(listen.range(of: "                shelves\n"))
         let stats = try #require(listen.range(of: "statsCard(appState.listeningStats)"))
         #expect(continueCard.lowerBound < shelves.lowerBound)
@@ -92,5 +92,27 @@ import Testing
         let appState = try source("Sources/App/AppState.swift")
         #expect(appState.contains("rankLimit: 20"),
                 "the summary must rank at least 20 so the shelves are not short")
+    }
+
+    /// Owner report: the iPhone home screen felt laggy. Listen observed the
+    /// whole player object, so its 0.5 s time/cache ticks rebuilt this entire
+    /// screen — including the shelf filters and weekly chart — twice a second.
+    /// Only the two small subtrees that actually display live playback state
+    /// may observe the player now.
+    @Test func testListenDoesNotRecomputeTheWholeHomeScreenOnEveryPlayerTick() throws {
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        #expect(!listen.contains("@EnvironmentObject var player: AudioPlayer"))
+        #expect(listen.contains("ContinueListeningSlot("))
+        #expect(listen.contains("private struct ContinueListeningSlot: View"))
+        #expect(listen.contains("private struct TopTrackRow: View"))
+        #expect(!listen.contains("DateFormatter()"),
+                "weekday labels must not build a DateFormatter on every body evaluation")
+
+        let appState = try source("Sources/App/AppState.swift")
+        #expect(appState.contains("ambientArtistNames"))
+        #expect(appState.contains("ambientAlbumTitles"))
+        #expect(appState.contains("hasVisibleLibraryTracks"))
+        #expect(appState.contains("loadedTracks.filter(AmbientLibraryPolicy.isAmbient)"),
+                "the all-library ambient scan belongs off the main actor, in loadCoreSnapshot")
     }
 }

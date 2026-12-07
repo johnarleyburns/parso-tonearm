@@ -49,8 +49,19 @@ extension AudioPlayer {
     /// Captures the last tick before a track change or pause. The periodic
     /// observer normally does this, but a track can cross the threshold in the
     /// half-second between ticks.
-    func flushListeningHistory() {
-        updateListeningHistory(position: currentTime, isPlaying: isPlaying)
+    func flushListeningHistory(at position: TimeInterval? = nil) {
+        updateListeningHistory(position: position ?? currentTime, isPlaying: isPlaying)
+    }
+
+    /// Every pause entry point (mini player, Now Playing, lock-screen remote
+    /// command, route change, sleep timer) must credit the audio heard since
+    /// the last 0.5-second tick before playback state flips to paused. Without
+    /// this, a track paused just after crossing the one-second Jump Back In
+    /// threshold could still be discarded as "never played".
+    func finishListeningHistoryForPause() {
+        let position = player.currentTime().seconds
+        updateListeningHistory(position: position, isPlaying: true)
+        pauseListeningHistory(at: position)
     }
 
     func seekListeningHistory(to position: TimeInterval) {

@@ -258,6 +258,9 @@ extension AppState {
                               path: asset.remoteNodePath ?? rawURL, kind: .audio,
                               sizeBytes: asset.sizeBytes,
                               durationSec: row.track.durationSec,
+                              metadata: asset.transientArtwork.map {
+                                  RemoteTrackMetadata(artwork: $0)
+                              },
                               contentType: asset.remoteContentType)
         let resolved = ResolvedAsset(url: url, headers: asset.transientRemoteHeaders,
                                      supportsByteRanges: asset.transientRemoteSupportsByteRanges,
@@ -279,6 +282,7 @@ extension AppState {
         if var persistedAsset = persisted.asset {
             persistedAsset.transientRemoteHeaders = asset.transientRemoteHeaders
             persistedAsset.transientRemoteSupportsByteRanges = asset.transientRemoteSupportsByteRanges
+            persistedAsset.transientArtwork = asset.transientArtwork
             persisted.asset = persistedAsset
         }
         if prefetchBytes {

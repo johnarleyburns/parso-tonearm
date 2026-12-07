@@ -344,6 +344,21 @@ extension LibraryStore {
         }
     }
 
+    /// Stores the provider's stable, public cover URL for an imported remote
+    /// row. `ArtworkService` reads `persistedArtworkURL` after the transient
+    /// browse-session artwork is gone, which is what keeps Jamendo covers on
+    /// My Music, Now Playing, the mini player and the queue across launches.
+    public func updateRemoteAssetArtwork(trackID: Int64, artworkURL: URL) throws {
+        let url = artworkURL.absoluteString.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !url.isEmpty else { return }
+        try dbQueue.write { db in
+            guard var asset = try Asset.filter(Column("trackId") == trackID).fetchOne(db),
+                  asset.kind == .remote else { throw LibraryStoreError.assetNotFound(trackID) }
+            asset.persistedArtworkURL = url
+            try asset.update(db)
+        }
+    }
+
     public func tracks(forSource sourceId: Int64) throws -> [TrackRow] {
         try dbQueue.read { db in
             let tracks = try Track.filter(Column("sourceId") == sourceId)

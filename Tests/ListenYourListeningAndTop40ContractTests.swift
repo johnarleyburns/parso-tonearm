@@ -14,7 +14,7 @@ import Testing
         let bodyStart = try #require(listen.range(of: "var body: some View {"))
         let body = listen[bodyStart.upperBound...]
         let listening = try #require(body.range(of: "yourListening"))
-        let continueCard = try #require(body.range(of: "ContinueListeningCard("))
+        let continueCard = try #require(body.range(of: "ContinueListeningSlot("))
         #expect(continueCard.lowerBound < listening.lowerBound,
                 "Continue your album/queue must sit above Your Listening")
         #expect(listen.contains("yourListeningTextHeight"))

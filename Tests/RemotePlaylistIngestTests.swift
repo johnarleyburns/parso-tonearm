@@ -259,4 +259,68 @@ import Testing
         let rows = try await store.tracks(forSource: try #require(source.id))
         #expect(rows.count == 1)
     }
+
+    /// Jamendo's `album_image` is a plain, public CDN URL. Persisting it is
+    /// what lets My Music, Now Playing, the mini player and the queue show the
+    /// same cover Find already shows from the transient browse row.
+    @Test func testJamendoIngestPersistsThePublicAlbumImageURL() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let source = try await jamendoSource(in: store)
+        let art = URL(string: "https://cdn.example.test/albums/42.jpg")!
+        let node = RemoteNode(
+            id: "99123", title: "Song", path: "track/99123", kind: .audio,
+            metadata: RemoteTrackMetadata(
+                title: "Song", artist: "Artist", album: "Album",
+                artwork: RemoteArtwork(id: "42", url: art)))
+        let result = await RemotePlaylistIngest.persist(
+            nodes: [node],
+            resolve: { _ in ResolvedAsset(url: URL(string: "https://stream.example.test/99123")!) },
+            source: source, store: store)
+        let trackID = try #require(result.trackIDs.first)
+        let row = try #require(try await store.trackRow(id: trackID))
+        #expect(row.asset?.persistedArtworkURL == art.absoluteString)
+    }
+
+    @Test func testJamendoRefreshUpdatesThePersistedAlbumImageURL() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let source = try await jamendoSource(in: store)
+        let firstArt = URL(string: "https://cdn.example.test/albums/old.jpg")!
+        let freshArt = URL(string: "https://cdn.example.test/albums/new.jpg")!
+        func node(_ artwork: RemoteArtwork) -> RemoteNode {
+            RemoteNode(
+                id: "99123", title: "Song", path: "track/99123", kind: .audio,
+                metadata: RemoteTrackMetadata(title: "Song", artwork: artwork))
+        }
+        let first = await RemotePlaylistIngest.persist(
+            nodes: [node(RemoteArtwork(id: "42", url: firstArt))],
+            resolve: { _ in ResolvedAsset(url: URL(string: "https://stream.example.test/99123")!) },
+            source: source, store: store)
+        let trackID = try #require(first.trackIDs.first)
+        _ = await RemotePlaylistIngest.persist(
+            nodes: [node(RemoteArtwork(id: "42", url: freshArt))],
+            resolve: { _ in ResolvedAsset(url: URL(string: "https://fresh.example.test/99123")!) },
+            source: source, store: store)
+        let row = try #require(try await store.trackRow(id: trackID))
+        #expect(row.asset?.persistedArtworkURL == freshArt.absoluteString)
+    }
+
+    /// Other providers can return authenticated or expiring artwork URLs.
+    /// Only Jamendo's public CDN URL is safe to write to the database.
+    @Test func testNonJamendoIngestDoesNotPersistProviderArtworkURL() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let source = try await source(.webDAV, in: store)
+        let art = URL(string: "https://private.example.test/temporary-cover.jpg")!
+        let node = RemoteNode(
+            id: "track-1", title: "Song", path: "/song.mp3", kind: .audio,
+            metadata: RemoteTrackMetadata(
+                title: "Song", artwork: RemoteArtwork(id: "cover", url: art)))
+        let result = await RemotePlaylistIngest.persist(
+            nodes: [node],
+            resolve: { _ in ResolvedAsset(url: URL(string: "https://example.test/song.mp3")!,
+                                          headers: ["Authorization": "Bearer secret"]) },
+            source: source, store: store)
+        let trackID = try #require(result.trackIDs.first)
+        let row = try #require(try await store.trackRow(id: trackID))
+        #expect(row.asset?.persistedArtworkURL == nil)
+    }
 }

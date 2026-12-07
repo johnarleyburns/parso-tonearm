@@ -53,6 +53,10 @@ import Testing
         }
         #expect(collections.contains("SourceService(preferFLAC: false).preview"))
         #expect(collections.contains("ResolvedAsset("))
+        #expect(collections.contains("artworkURL"))
+        #expect(collections.contains("archive.org/download/bach-well-tempered-clavier-book-1/cover.jpg"))
+        #expect(collections.contains("upload.wikimedia.org/wikipedia/commons"))
+        #expect(collections.contains("CuratedCollectionTrackRow(node: node,"))
 
         let find = try source("Sources/Features/Find/FindView.swift")
         #expect(find.contains("ForEach(CuratedCollection.all)"))

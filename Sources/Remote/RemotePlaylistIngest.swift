@@ -69,6 +69,8 @@ public struct RemotePlaylistIngest: Sendable {
                 }
                 let resolved = try await resolve(node)
                 let url = resolved.url.absoluteString
+                let metadata = resolved.metadata ?? node.metadata
+                let publicArtworkURL = persistedArtworkURL(source: source, metadata: metadata)
                 if source.kind == .jamendoGenre, let id = existingJamendoNode[node.id] {
                     // Refresh cache data and the asset URL, but never make a second library track.
                     let old = oldAssets[id] ?? nil
@@ -84,20 +86,23 @@ public struct RemotePlaylistIngest: Sendable {
                         }
                         throw error
                     }
+                    if let publicArtworkURL {
+                        try? await store.updateRemoteAssetArtwork(trackID: id,
+                                                                  artworkURL: publicArtworkURL)
+                    }
                     // Older imports kept every Jamendo track under the source's
                     // generic album with no artist row, so Listen showed
                     // "Unknown Artist". Backfill the real credit.
                     await applyJamendoArtist(
                         trackID: id,
-                        title: node.metadata?.title ?? node.title,
-                        artist: node.metadata?.artist)
+                        title: metadata?.title ?? node.title,
+                        artist: metadata?.artist)
                     existing[url] = id
                     ids.append(id)
                     continue
                 }
                 // One atomic, database-enforced get-or-create per source-scoped remote identity
                 // (`RemoteTrackIdentity`): a rotated URL refreshes the stored locator in place.
-                let metadata = resolved.metadata ?? node.metadata
                 let number = metadata?.trackNumber ?? index + 1
                 let outcome = try await store.upsertRemoteTrack(
                     sourceID: sourceID,
@@ -114,7 +119,8 @@ public struct RemotePlaylistIngest: Sendable {
                         remoteURL: url, altRemoteURL: nil,
                         sizeBytes: resolved.sizeBytes ?? node.sizeBytes, unsupportedReason: nil,
                         remoteNodeID: node.id, remoteNodePath: node.path,
-                        remoteContentType: node.contentType))
+                        remoteContentType: node.contentType,
+                        persistedArtworkURL: publicArtworkURL?.absoluteString))
                 let trackID = outcome.trackID
                 await applyJamendoArtist(
                     trackID: trackID,
@@ -143,5 +149,18 @@ public struct RemotePlaylistIngest: Sendable {
             }
         }
         return Result(trackIDs: ids, skipped: skipped)
+    }
+
+    /// Jamendo's `album_image` is a plain, public CDN URL: no auth header, no
+    /// expiring signature. That is the one provider artwork URL this app can
+    /// safely persist. Other providers may hand back authenticated or
+    /// short-lived artwork URLs, which must stay in `transientArtwork` only.
+    private static func persistedArtworkURL(source: Source,
+                                            metadata: RemoteTrackMetadata?) -> URL? {
+        guard source.kind == .jamendoGenre,
+              let url = metadata?.artwork?.url,
+              let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http" else { return nil }
+        return url
     }
 }
