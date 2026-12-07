@@ -1,19 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Platterhead — Deine Musik, schön gespielt</title>
-<meta name="description" content="Ein datenschutzfreundlicher Musikplayer für iPhone, iPad, Apple Watch und CarPlay. Lokale Dateien, 12 Remote-Bibliotheken, FLAC bis AAC, Gapless, EQ, Sound Index, lange Titel und kein Tracking.">
-<meta name="theme-color" content="#f4efe7">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Platterhead — Deine Musik, schön gespielt">
-<meta property="og:description" content="Ein datenschutzfreundlicher Musikplayer für Menschen, die ihre eigene Musik besitzen. Lokale Dateien, 12 Remote-Bibliotheken, On-Device Sound Index, kein Konto, keine Werbung, kein Tracking.">
-<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/de/">
-<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta content="Ein datenschutzfreundlicher Musikplayer für iPhone, iPad, Apple Watch und CarPlay. Lokale Dateien, 12 Remote-Bibliotheken, FLAC bis AAC, Gapless, EQ, Sound Index, lange Titel und kein Tracking." name="description"/>
+<meta content="#f4efe7" name="theme-color"/>
+<link href="assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/icon-180.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="Platterhead — Deine Musik, schön gespielt" property="og:title"/>
+<meta content="Ein datenschutzfreundlicher Musikplayer für Menschen, die ihre eigene Musik besitzen. Lokale Dateien, 12 Remote-Bibliotheken, On-Device Sound Index, kein Konto, keine Werbung, kein Tracking." property="og:description"/>
+<meta content="https://johnarleyburns.github.io/parso-tonearm/de/" property="og:url"/>
+<meta content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
 <style>
   :root {
     --bg: #f4efe7;
@@ -1517,630 +1518,646 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+
+
+
+  /* locale typography */
+  html[lang="ja"] h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  html[lang="ja"] .lede { line-height: 1.85; }
+  html[lang="zh-Hans"] h1 { letter-spacing: -0.035em; }
+
+  /* locale mobile nav */
+  @media (max-width: 720px) {
+    .site-nav-inner { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav nav { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav .lang-switch { width: 100%; margin-left: 0; }
+    .site-nav .lang-switch a { padding: 3px 4px !important; }
+  }
+
+  /* language switcher */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .lang-switch a {
+    padding: 4px 6px !important;
+    border-bottom: 0 !important;
+    border-radius: 7px;
+    color: var(--muted, var(--ink-secondary));
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .lang-switch a:hover { color: var(--ink); background: rgba(23, 20, 18, 0.05); }
+  .lang-switch a.current { color: var(--accent); background: rgba(165, 104, 43, 0.1); }
 </style>
-<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/">
-<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/">
-</head>
+<link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/es/" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/fr/" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/ja/" hreflang="ja" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/pt/" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="Platterhead home">
-      <img src="assets/icon-32.png" alt="" width="30" height="30">
-      <span>Platterhead</span>
-    </a>
-    <nav aria-label="Primary">
-      <a href="#libraries">Bibliotheken</a>
-      <a href="#sound-index">Sound Index</a>
-      <a href="#screens">Screenshots</a>
-      <a href="#privacy">Datenschutz</a>
-      <a href="../" hreflang="en" lang="en">English</a>
-    </nav>
-    <span class="pill">Bald verfügbar</span>
-  </div>
+<div class="wrap nav-inner">
+<a aria-label="Platterhead home" class="brand" href="#top">
+<img alt="" height="30" src="assets/icon-32.png" width="30"/>
+<span>Platterhead</span>
+</a>
+<nav aria-label="Primary">
+<a href="#libraries">Bibliotheken</a>
+<a href="#sound-index">Sound Index</a>
+<a href="#screens">Screenshots</a>
+<a href="#privacy">Datenschutz</a>
+<span aria-label="Language" class="lang-switch"><a href="../" hreflang="en" lang="en">EN</a><a class="current" href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../fr/" hreflang="fr" lang="fr">FR</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../pt/" hreflang="pt-BR" lang="pt-BR">PT</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></span></nav>
+<span class="pill">Bald verfügbar</span>
+</div>
 </header>
-
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Für Menschen, die ihre Musik besitzen</p>
-        <h1>Deine Musik,<br><span class="shine">schön gespielt.</span></h1>
-        <p class="lede">Ein datenschutzfreundlicher Player für die Musik, die dir gehört. Behalte lokale Ordner an Ort und Stelle und streame aus <strong>12 Remote-Bibliotheken</strong> – archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby und Plex. Kein Konto. Keine Werbung. Kein Tracking.</p>
-        <div class="hero-actions">
-          <span class="store">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"/></svg>
-            <span><small>Bald im</small><strong>App Store</strong></span>
-          </span>
-          <a class="ghost" href="#screens">Screenshots ansehen <span aria-hidden="true">→</span></a>
-        </div>
-        <ul class="meta" aria-label="At a glance">
-          <li>Kostenlos</li>
-          <li>iPhone · iPad · Watch · CarPlay</li>
-          <li>Kein Tracking</li>
-          <li>7 Sprachen</li>
-        </ul>
-        <div class="hero-proof" role="group" aria-label="Remote-Bibliotheken: archive.org, Jamendo, Dropbox, Google Drive, OneDrive, Plex und sechs weitere">
-          <span class="hero-proof-label">12 Remote-Bibliotheken · ein Player</span>
-          <div class="hero-logos" aria-hidden="true">
-            <span><img src="assets/providers/archive.webp" alt="" width="256" height="256"></span>
-            <span><img src="assets/providers/jamendo.webp" alt="" width="256" height="256"></span>
-            <span><img src="assets/providers/dropbox.webp" alt="" width="256" height="256"></span>
-            <span><img src="assets/providers/google-drive.webp" alt="" width="256" height="256"></span>
-            <span><img src="assets/providers/onedrive.webp" alt="" width="256" height="256"></span>
-            <span><img src="assets/providers/plex.webp" alt="" width="256" height="256"></span>
-            <span class="more">+6</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-art" aria-hidden="true">
-        <div class="glow"></div>
-        <div class="phone side left"><img src="assets/iphone-dark-listen.webp" alt="" width="900" height="1955"></div>
-        <div class="phone main"><img src="assets/iphone-dark-now-playing.webp" alt="" width="900" height="1955"></div>
-        <div class="phone side right"><img src="assets/iphone-dark-my-music.webp" alt="" width="900" height="1955"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap stats" aria-label="Platterhead at a glance">
-    <div><strong>12</strong><span>Remote-Bibliotheken</span></div>
-    <div><strong>7</strong><span>Audioformate</span></div>
-    <div><strong>0</strong><span>Konten, Werbung oder Tracker</span></div>
-    <div><strong>∞</strong><span>Cache, nur durch deinen Speicher begrenzt</span></div>
-  </section>
-
-  <section class="section wrap" id="features">
-    <div class="section-head">
-      <p class="kicker">Alles in einem Player</p>
-      <h2>Besitze deine Bibliothek.<br>Miete sie nicht zurück.</h2>
-      <p class="section-sub">Platterhead baut auf den Dateien auf, die du bereits hast, und den Diensten, die du bereits nutzt – nicht auf einem Katalog, der mit dem Abo verschwindet.</p>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg></span>
-        <h3>Deine Dateien bleiben deine</h3>
-        <p>Importiere einen Ordner, und Platterhead referenziert ihn an Ort und Stelle. Nichts wird kopiert, hochgeladen oder neu codiert.</p>
-      </article>
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></svg></span>
-        <h3>12 Remote-Bibliotheken</h3>
-        <p><em>archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby und Plex.</em> Jede Verbindung geht direkt von deinem Gerät zum Anbieter.</p>
-      </article>
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span>
-        <h3>Für Qualität gebaut</h3>
-        <p>FLAC, Opus, ALAC, MP3, AAC, WAV und AIFF. Gapless, 10-Band- und parametrischer EQ, ReplayGain, Crossfeed, Convolution, Crossfade und bit-perfekte Ausgabe.</p>
-      </article>
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 4v16M12 8h5M12 12h5M12 16h3"/></svg></span>
-        <h3>Eine echte Musikbibliothek</h3>
-        <p>Stöbere nach Künstler:in, Album und Genre. Warteschlange und Playlists bearbeiten, Hörstatistiken und erklärbare Mixes.</p>
-      </article>
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.7"/><path d="M10.5 18.5h3"/></svg></span>
-        <h3>Jeder Bildschirm</h3>
-        <p>iPhone, iPad, Apple Watch und CarPlay. Widgets, Siri und Kurzbefehle halten die richtige Musik nur einen Tipp entfernt.</p>
-      </article>
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
-        <h3>Leise by Design</h3>
-        <p>Kein Konto, keine Werbung, keine Analyse, kein Platterhead-Server. Zugangsdaten und OAuth-Token bleiben im Apple Keychain.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section libraries-section" id="libraries">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Ein Player, jedes Regal</p>
-        <h2>Deine Bibliotheken.<br>Nicht unsere.</h2>
-        <p class="section-sub">Lokale Ordner bleiben lokal. Zwölf Remote-Bibliotheken verbinden sich direkt von deinem iPhone oder iPad mit dem Dienst, den du bereits nutzt – kein Platterhead-Konto, kein Proxy, kein erneutes Hochladen.</p>
-      </div>
-      <div class="library-grid" aria-label="Jede Bibliothek, die Platterhead abspielen kann">
-        <article class="library-card library-card--local">
-          <span class="library-logo library-logo--glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
-          </span>
-          <span class="library-copy"><strong>Lokale Dateien</strong><span>Ordner auf iPhone, iPad oder iCloud Drive – an Ort und Stelle referenziert, nie kopiert oder hochgeladen.</span></span>
-          <span class="library-tag">Kein Upload</span>
-        </article>
-        <a class="library-card" href="https://archive.org/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/archive.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>archive.org</strong><span>Öffentliche Items, Listen, Sammlungen &amp; Favoriten</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://www.jamendo.com/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/jamendo.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>Jamendo</strong><span>Creative-Commons-Genres · ohne Anmeldung</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://www.dropbox.com/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/dropbox.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>Dropbox</strong><span>OAuth · Ordner direkt durchsuchen</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://drive.google.com/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/google-drive.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>Google Drive</strong><span>Picker-Auswahl · nur <code>drive.file</code></span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://onedrive.live.com/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/onedrive.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>OneDrive</strong><span>OAuth · Lesezugriff auf Dateien</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://www.pcloud.com/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/pcloud.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>pCloud</strong><span>OAuth · automatischer US- oder EU-Host</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://www.box.com/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/box.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>Box</strong><span>OAuth · Lesezugriff auf Dateien</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://www.subsonic.org/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/subsonic.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>Subsonic / Navidrome</strong><span>Subsonic-API · auch Ampache &amp; Funkwhale</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://en.wikipedia.org/wiki/WebDAV" target="_blank" rel="noopener">
-          <span class="library-logo library-logo--glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01"/></svg>
-          </span>
-          <span class="library-copy"><strong>WebDAV</strong><span>Nextcloud, ownCloud, rclone oder NAS</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://jellyfin.org/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/jellyfin.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>Jellyfin</strong><span>Dein Server, deine Bibliothek</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://emby.media/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/emby.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>Emby</strong><span>Dein Server, deine Bibliothek</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="library-card" href="https://www.plex.tv/" target="_blank" rel="noopener">
-          <span class="library-logo"><img src="assets/providers/plex.webp" alt="" width="256" height="256" loading="lazy"></span>
-          <span class="library-copy"><strong>Plex</strong><span>Direkte Server-URL + Plex-Token</span></span>
-          <span class="library-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <p class="library-footnote">Anbieternamen und -logos gehören ihren jeweiligen Inhabern; Platterhead ist nicht mit ihnen verbunden. Verbindungen sind optional. Lokale Wiedergabe, Jamendo und archive.org-URL-Bibliotheken funktionieren ohne Platterhead-Konto, und jede Verbindung geht direkt von deinem Gerät zum Anbieter.</p>
-
-      <div class="ia-guide">
-        <article class="ia-card">
-          <div class="ia-head">
-            <span class="ia-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"/><path d="M14 11a5 5 0 0 0-7.54-.54l-2 2a5 5 0 0 0 7.07 7.07l1.15-1.15"/></svg></span>
-            <div><span class="ia-label">Öffentlich · nur URL</span><h3>Eine öffentliche archive.org-Liste hinzufügen</h3></div>
-          </div>
-          <p>Öffne ein öffentliches Item, eine Liste, eine Favoritenseite oder eine Sammlung, kopiere die URL und füge sie in Platterhead hinzu. Ein archive.org-Konto ist nicht nötig.</p>
-          <ol class="ia-steps">
-            <li>Tippe in Platterhead auf <strong>Hinzufügen</strong> → <strong>Remote-Bibliothek</strong> → <strong>archive.org</strong>.</li>
-            <li>Füge eine URL wie <code>archive.org/details/@name/lists/12345/title</code> oder <code>archive.org/details/fav-name</code> ein.</li>
-            <li>Hinzufügen. Titel werden direkt gestreamt; Sammlungen sind auf 100 Mitglieder begrenzt.</li>
-          </ol>
-          <a class="ia-link" href="https://archive.org/" target="_blank" rel="noopener">archive.org durchsuchen <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="ia-card ia-card--private">
-          <div class="ia-head">
-            <span class="ia-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
-            <div><span class="ia-label">Privat · URL + Anmeldung</span><h3>Eine private archive.org-Liste hinzufügen</h3></div>
-          </div>
-          <p>Private Listen nutzen dieselbe URL-Form, zusätzlich den archive.org-Benutzernamen und das Passwort, mit dem sie sich öffnen lassen. Platterhead prüft den Zugriff vor dem Speichern.</p>
-          <ol class="ia-steps">
-            <li>Erstelle oder öffne die Liste auf archive.org und kopiere ihre URL aus der Adressleiste.</li>
-            <li>Wähle in Platterhead <strong>Hinzufügen</strong> → <strong>Remote-Bibliothek</strong> → <strong>archive.org (Private List)</strong>.</li>
-            <li>Füge die URL ein und gib archive.org-Benutzername und Passwort ein. Sie bleiben im Apple Keychain und werden nur an archive.org gesendet.</li>
-          </ol>
-          <a class="ia-link" href="https://archive.org/account/login" target="_blank" rel="noopener">Bei archive.org anmelden <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section music-section" id="collections">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Freie Musik, integriert</p>
-        <h2>Starte mit etwas Schönem.</h2>
-        <p class="section-sub">Kuratierte Public-Domain- und Creative-Commons-Aufnahmen, schon beim ersten Start bereit. Tippe in Finden auf eine Pille und höre zu – ohne Anmeldung, ohne Testphase, ohne Katalog, der verschwindet.</p>
-      </div>
-      <div class="music-grid">
-        <article class="collection-card">
-          <div class="collection-cover"><img src="assets/collections/bach-wtc.webp" alt="Wellenform-Cover für Bachs Wohltemperiertes Klavier, Buch 1" width="512" height="512" loading="lazy"></div>
-          <span class="license">Gemeinfrei</span>
-          <h3>Bach: Wohltemperiertes Klavier, Buch 1</h3>
-          <p class="performer">Kimiko Ishizaka · Klavier</p>
-          <div class="collection-actions">
-            <span class="find-pill">Bach: WTC</span>
-            <a class="collection-link" href="https://archive.org/details/bach-well-tempered-clavier-book-1" target="_blank" rel="noopener">archive.org ↗</a>
-          </div>
-        </article>
-        <article class="collection-card">
-          <div class="collection-cover"><img src="assets/collections/chopin.webp" alt="Wellenform-Cover für Platterheads Chopin-Sammlung" width="512" height="512" loading="lazy"></div>
-          <span class="license">Gemeinfrei</span>
-          <h3>Chopin: Gesamtaufnahme</h3>
-          <p class="performer">Musopen · Klavieraufnahmen</p>
-          <div class="collection-actions">
-            <span class="find-pill">Chopin</span>
-            <a class="collection-link" href="https://archive.org/details/musopen-chopin" target="_blank" rel="noopener">archive.org ↗</a>
-          </div>
-        </article>
-        <article class="collection-card">
-          <div class="collection-cover"><img src="assets/collections/beethoven.webp" alt="Wellenform-Cover für Beethovens Sämtliche Klaviersonaten" width="512" height="512" loading="lazy"></div>
-          <span class="license">Gemeinfrei</span>
-          <h3>Beethoven: Sämtliche Klaviersonaten</h3>
-          <p class="performer">Artur Schnabel · Klavier</p>
-          <div class="collection-actions">
-            <span class="find-pill">Beethoven</span>
-            <a class="collection-link" href="https://archive.org/details/lp_the-complete-piano-sonatas-on-thirteen-dis_ludwig-van-beethoven-artur-schnabel_0" target="_blank" rel="noopener">archive.org ↗</a>
-          </div>
-        </article>
-        <article class="collection-card">
-          <div class="collection-cover"><img src="assets/collections/goldberg.webp" alt="Wellenform-Cover für Bachs Offene Goldberg-Variationen" width="512" height="512" loading="lazy"></div>
-          <span class="license">CC0</span>
-          <h3>Bach: Offene Goldberg-Variationen</h3>
-          <p class="performer">Kimiko Ishizaka · Klavier</p>
-          <div class="collection-actions">
-            <span class="find-pill">Goldbergs</span>
-            <a class="collection-link" href="https://archive.org/details/The_Open_Goldberg_Variations-11823" target="_blank" rel="noopener">archive.org ↗</a>
-          </div>
-        </article>
-      </div>
-      <div class="jamendo-band">
-        <span class="jamendo-logo"><img src="assets/providers/jamendo.webp" alt="" width="256" height="256" loading="lazy"></span>
-        <div>
-          <h3>Jamendo, nach Genre.</h3>
-          <p>Wähle ein Genre und streame freie, legale Creative-Commons-Musik. Keine Anmeldung, kein Konto; die Attribution bleibt bei jedem Titel.</p>
-        </div>
-        <a class="ia-link" href="https://www.jamendo.com/" target="_blank" rel="noopener">Jamendo entdecken <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="music-note">Kuratierte Sammlungen erscheinen als Pillen in <strong>Finden</strong>. Sie streamen direkt von archive.org und werden deiner Bibliothek nur hinzugefügt, wenn du sie speicherst.</p>
-    </div>
-  </section>
-
-  <section class="split-wrap">
-    <div class="wrap split">
-      <div class="split-copy">
-        <p class="kicker">Für eine echte Sammlung gemacht</p>
-        <h2>Groß genug für deine Bibliothek. Leise genug, um zu verschwinden.</h2>
-        <p class="section-sub">Ein Player sollte aus dem Weg gehen. Platterhead bietet schnelles Stöbern, ehrliche Metadaten und Werkzeuge, um eine große Sammlung ordentlich zu halten – ohne das Hören in einen Feed zu verwandeln.</p>
-        <ul class="checks">
-          <li>Künstler:innen, Alben, Genres, Titel und Ordner</li>
-          <li>Warteschlange und Playlists für große Sammlungen bearbeiten</li>
-          <li>Hörstatistiken und Mixes aus deiner eigenen Musik</li>
-          <li>Gestreamte Musik für Offline-Hören zwischengespeichert</li>
-        </ul>
-      </div>
-      <div class="tablet-stage">
-        <div class="tablet"><img src="assets/ipad-dark-listen.webp" alt="Platterhead auf dem iPad mit dem Tab Hören, Hörstatistiken und zuletzt gehörten Alben" width="1200" height="1600" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="screens">
-    <div class="section-head">
-      <p class="kicker">Screenshots · Dunkelmodus</p>
-      <h2>Für das Dunkel gemacht.</h2>
-      <p class="section-sub">Player, Bibliothek, Suche und Einstellungen sind dunkel-first gestaltet – mit vollständiger Hellmodus-Unterstützung unten.</p>
-    </div>
-    <div class="shot-rail" aria-label="Platterhead dark mode screenshots" tabindex="0">
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-dark-listen.webp" alt="Tab Hören mit „Album fortsetzen“, Hörstatistiken und zuletzt gehörten Titeln" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Hören</strong><span>Deine Woche, deine Alben, deine Musik.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-dark-now-playing.webp" alt="Jetzt läuft mit Cover, Wiedergabesteuerung und Warteschlange" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Jetzt läuft</strong><span>Cover, Warteschlange und Steuerung, für das Album gestaltet.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-dark-my-music.webp" alt="Meine Musik mit Künstler:innen, Alben, Titeln, Ambient und Genres" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Meine Musik</strong><span>Künstler:innen, Alben, Titel und Genres – mit BPM und Tonart.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-dark-find.webp" alt="Finden-Suche über Titel, Künstler:innen, Alben und Creative Commons" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Finden</strong><span>Überall suchen, auch in Creative Commons.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-dark-find-creative-commons.webp" alt="Creative-Commons-Suchergebnisse in Platterhead" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Creative Commons</strong><span>Freie, legale Musik von Jamendo, integriert.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-dark-settings.webp" alt="Platterhead-Einstellungen für Darstellung, Wiedergabe und Datenschutz" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Einstellungen</strong><span>Darstellung, Wiedergabe und Datenschutz – alles lokal.</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section wrap" id="light">
-    <div class="light-band">
-      <div class="section-head">
-        <p class="kicker">Hellmodus</p>
-        <h2>Dieselbe App. Hellerer Raum.</h2>
-        <p class="section-sub">Platterhead folgt der Darstellung deines iPhone oder iPad. Alle Bildschirme wechseln gemeinsam.</p>
-      </div>
-      <div class="shot-rail" aria-label="Platterhead light mode screenshots" tabindex="0">
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-light-listen.webp" alt="Tab Hören mit „Album fortsetzen“, Hörstatistiken und zuletzt gehörten Titeln" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Hören</strong><span>Deine Woche, deine Alben, deine Musik.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-light-now-playing.webp" alt="Jetzt läuft mit Cover, Wiedergabesteuerung und Warteschlange" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Jetzt läuft</strong><span>Cover, Warteschlange und Steuerung, für das Album gestaltet.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-light-my-music.webp" alt="Meine Musik mit Künstler:innen, Alben, Titeln, Ambient und Genres" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Meine Musik</strong><span>Künstler:innen, Alben, Titel und Genres – mit BPM und Tonart.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-light-find.webp" alt="Finden-Suche über Titel, Künstler:innen, Alben und Creative Commons" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Finden</strong><span>Überall suchen, auch in Creative Commons.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-light-find-creative-commons.webp" alt="Creative-Commons-Suchergebnisse in Platterhead" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Creative Commons</strong><span>Freie, legale Musik von Jamendo, integriert.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="phone"><img src="assets/iphone-light-settings.webp" alt="Platterhead-Einstellungen für Darstellung, Wiedergabe und Datenschutz" width="900" height="1955" loading="lazy"></div>
-        <figcaption><strong>Einstellungen</strong><span>Darstellung, Wiedergabe und Datenschutz – alles lokal.</span></figcaption>
-      </figure>
-      </div>
-    </div>
-  </section>
-  <section class="formats">
-    <div class="wrap formats-inner">
-      <div>
-        <p class="kicker">Formate</p>
-        <h2>Spielt, was du hast.</h2>
-        <p>Keine Konvertierung. Keine „nicht unterstützte Datei“. Gapless-Wiedergabe, 10-Band- und parametrischer EQ, ReplayGain, Crossfeed, Convolution, Crossfade und bit-perfekte Ausgabe inklusive.</p>
-      </div>
-      <div class="chips" aria-label="Supported formats">
-        <span>FLAC</span><span>Opus</span><span>ALAC</span><span>MP3</span><span>AAC</span><span>WAV</span><span>AIFF</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="longform-section" id="long-tracks">
-    <div class="wrap longform-grid">
-      <div>
-        <p class="kicker">Langform, ganz ohne Zeremonie</p>
-        <h2>Stundenlange Sets.<br>Kein Sondermodus.</h2>
-        <p class="longform-lead">Ein zweistündiges DJ-Set, ein Live-Konzert, ein Hörbuch, eine ganze Oper. Platterhead behandelt lange Audioinhalte wie jeden anderen Titel: eine scrubbbare Zeitleiste, sofortiges Fortsetzen, Hintergrund-Caching und kein verstecktes Längenlimit.</p>
-        <ul class="checks checks--light">
-          <li>Stundenlange Dateien scrubben, pausieren, fortsetzen und cachen, ohne sie zu teilen</li>
-          <li>Ein ganzes Set einmal herunterladen und dann offline auf dem Telefon hören</li>
-          <li>Einen Titel auf die Apple Watch senden und das Telefon zu Hause lassen</li>
-          <li>Watch-gerechte AAC-Kopie, Speicherplatzprüfung und verifizierter Transfer</li>
-        </ul>
-        <div class="longform-tags" aria-label="Für lange Audioinhalte gemacht">
-          <span>DJ-Sets</span><span>Live-Shows</span><span>Oper</span><span>Hörbücher</span><span>Hörspiele</span>
-        </div>
-      </div>
-      <div class="long-player" aria-label="Illustration eines zweistündigen Titels in Platterhead">
-        <div class="long-player-head">
-          <div class="long-player-art" aria-hidden="true">LIVE</div>
-          <div class="long-player-meta"><strong>Live at the Planetarium</strong><span>Night Shift · 2004</span></div>
-          <span class="long-player-duration">2:14:07</span>
-        </div>
-        <svg class="long-waveform" viewBox="0 0 640 104" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="longWave" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f1c184"/>
-              <stop offset="1" stop-color="#a5682b"/>
-            </linearGradient>
-          </defs>
-          <g fill="url(#longWave)"><rect x="0" y="27.8" width="4.4" height="48.4" rx="2.2"/><rect x="8" y="28.5" width="4.4" height="46.9" rx="2.2"/><rect x="16" y="28.3" width="4.4" height="47.4" rx="2.2"/><rect x="24" y="16.7" width="4.4" height="70.6" rx="2.2"/><rect x="32" y="20.2" width="4.4" height="63.6" rx="2.2"/><rect x="40" y="17.2" width="4.4" height="69.5" rx="2.2"/><rect x="48" y="18.2" width="4.4" height="67.5" rx="2.2"/><rect x="56" y="20.0" width="4.4" height="63.9" rx="2.2"/><rect x="64" y="13.2" width="4.4" height="77.7" rx="2.2"/><rect x="72" y="15.0" width="4.4" height="74.0" rx="2.2"/><rect x="80" y="10.6" width="4.4" height="82.8" rx="2.2"/><rect x="88" y="12.2" width="4.4" height="79.7" rx="2.2"/><rect x="96" y="8.4" width="4.4" height="87.2" rx="2.2"/><rect x="104" y="15.6" width="4.4" height="72.7" rx="2.2"/><rect x="112" y="20.9" width="4.4" height="62.2" rx="2.2"/><rect x="120" y="21.1" width="4.4" height="61.9" rx="2.2"/><rect x="128" y="10.4" width="4.4" height="83.1" rx="2.2"/><rect x="136" y="21.2" width="4.4" height="61.7" rx="2.2"/><rect x="144" y="12.7" width="4.4" height="78.7" rx="2.2"/><rect x="152" y="14.0" width="4.4" height="76.1" rx="2.2"/><rect x="160" y="24.6" width="4.4" height="54.8" rx="2.2"/><rect x="168" y="12.9" width="4.4" height="78.1" rx="2.2"/><rect x="176" y="26.4" width="4.4" height="51.2" rx="2.2"/><rect x="184" y="14.0" width="4.4" height="75.9" rx="2.2"/><rect x="192" y="15.8" width="4.4" height="72.3" rx="2.2"/><rect x="200" y="26.3" width="4.4" height="51.4" rx="2.2"/><rect x="208" y="20.4" width="4.4" height="63.2" rx="2.2"/><rect x="216" y="21.8" width="4.4" height="60.5" rx="2.2"/><rect x="224" y="30.6" width="4.4" height="42.7" rx="2.2"/><rect x="232" y="25.5" width="4.4" height="53.1" rx="2.2"/><rect x="240" y="32.7" width="4.4" height="38.6" rx="2.2"/><rect x="248" y="25.9" width="4.4" height="52.2" rx="2.2"/><rect x="256" y="29.5" width="4.4" height="45.1" rx="2.2"/><rect x="264" y="28.3" width="4.4" height="47.4" rx="2.2"/><rect x="272" y="37.0" width="4.4" height="30.0" rx="2.2"/><rect x="280" y="35.9" width="4.4" height="32.2" rx="2.2"/><rect x="288" y="34.8" width="4.4" height="34.4" rx="2.2"/><rect x="296" y="35.8" width="4.4" height="32.3" rx="2.2"/><rect x="304" y="39.1" width="4.4" height="25.7" rx="2.2"/><rect x="312" y="36.1" width="4.4" height="31.8" rx="2.2"/><rect x="320" y="37.1" width="4.4" height="29.7" rx="2.2"/><rect x="328" y="40.3" width="4.4" height="23.4" rx="2.2"/><rect x="336" y="41.4" width="4.4" height="21.2" rx="2.2"/><rect x="344" y="39.7" width="4.4" height="24.5" rx="2.2"/><rect x="352" y="41.1" width="4.4" height="21.8" rx="2.2"/><rect x="360" y="40.5" width="4.4" height="22.9" rx="2.2"/><rect x="368" y="41.4" width="4.4" height="21.3" rx="2.2"/><rect x="376" y="41.9" width="4.4" height="20.3" rx="2.2"/><rect x="384" y="43.1" width="4.4" height="17.7" rx="2.2"/><rect x="392" y="42.8" width="4.4" height="18.4" rx="2.2"/><rect x="400" y="41.8" width="4.4" height="20.4" rx="2.2"/><rect x="408" y="40.9" width="4.4" height="22.2" rx="2.2"/><rect x="416" y="41.7" width="4.4" height="20.5" rx="2.2"/><rect x="424" y="40.5" width="4.4" height="23.0" rx="2.2"/><rect x="432" y="40.9" width="4.4" height="22.2" rx="2.2"/><rect x="440" y="39.4" width="4.4" height="25.3" rx="2.2"/><rect x="448" y="39.8" width="4.4" height="24.5" rx="2.2"/><rect x="456" y="40.6" width="4.4" height="22.7" rx="2.2"/><rect x="464" y="41.0" width="4.4" height="22.1" rx="2.2"/><rect x="472" y="40.8" width="4.4" height="22.3" rx="2.2"/><rect x="480" y="40.5" width="4.4" height="23.1" rx="2.2"/><rect x="488" y="35.3" width="4.4" height="33.4" rx="2.2"/><rect x="496" y="34.2" width="4.4" height="35.6" rx="2.2"/><rect x="504" y="33.9" width="4.4" height="36.2" rx="2.2"/><rect x="512" y="37.4" width="4.4" height="29.2" rx="2.2"/><rect x="520" y="32.3" width="4.4" height="39.4" rx="2.2"/><rect x="528" y="35.6" width="4.4" height="32.9" rx="2.2"/><rect x="536" y="27.7" width="4.4" height="48.7" rx="2.2"/><rect x="544" y="28.5" width="4.4" height="47.1" rx="2.2"/><rect x="552" y="26.1" width="4.4" height="51.9" rx="2.2"/><rect x="560" y="26.2" width="4.4" height="51.6" rx="2.2"/><rect x="568" y="27.1" width="4.4" height="49.8" rx="2.2"/><rect x="576" y="20.3" width="4.4" height="63.5" rx="2.2"/><rect x="584" y="17.1" width="4.4" height="69.7" rx="2.2"/><rect x="592" y="25.9" width="4.4" height="52.2" rx="2.2"/><rect x="600" y="21.9" width="4.4" height="60.3" rx="2.2"/><rect x="608" y="16.0" width="4.4" height="72.0" rx="2.2"/><rect x="616" y="15.6" width="4.4" height="72.8" rx="2.2"/><rect x="624" y="19.1" width="4.4" height="65.8" rx="2.2"/><rect x="632" y="17.5" width="4.4" height="69.0" rx="2.2"/></g>
-        </svg>
-        <div class="long-player-times"><span>1:58:34</span><span>−15:33</span></div>
-        <div class="long-progress" role="presentation"><span style="width:88%"></span></div>
-        <div class="watch-handoff">
-          <div class="watch-frame"><img src="assets/watch-dark-player.webp" alt="Platterhead spielt auf der Apple Watch" width="416" height="496" loading="lazy"></div>
-          <div>
-            <strong>Dann ab aufs Handgelenk.</strong>
-            <p>Platterhead erstellt eine watch-gerechte Kopie, prüft den freien Speicher und überträgt eine verifizierte Datei. Das Original bleibt unberührt.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <div class="section-head">
-      <p class="kicker">Jenseits des Telefons</p>
-      <h2>Deine Musik folgt dir.</h2>
-    </div>
-    <div class="devices">
-      <article class="device-card">
-        <div class="watch-frame"><img src="assets/watch-dark-player.webp" alt="Platterhead spielt Musik auf der Apple Watch" width="416" height="496" loading="lazy"></div>
-        <h3>Apple Watch</h3>
-        <p>Lade Titel herunter und spiele komplett offline. Dein Handgelenk wird zum eigenständigen Musikplayer.</p>
-      </article>
-      <article class="device-card">
-        <div class="carplay-frame"><img src="assets/carplay-dark.webp" alt="Platterhead auf CarPlay" width="1280" height="720" loading="lazy"></div>
-        <h3>CarPlay</h3>
-        <p>Deine Bibliothek und Sprachsuche im Dashboard, mit derselben Privatsphäre wie auf dem Telefon.</p>
-      </article>
-      <article class="device-card">
-        <div class="device-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-        <h3>Siri, Kurzbefehle & Widgets</h3>
-        <p>Starte die richtige Musik, ohne die App zu öffnen. Frag Siri, führe einen Kurzbefehl aus oder tippe ein Widget an.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section sound-section" id="sound-index">
-    <div class="wrap sound-grid">
-      <div>
-        <p class="kicker">Sound Index</p>
-        <h2>Jeder Titel,<br>verstanden.</h2>
-        <p class="section-sub">Platterhead analysiert deine Musik auf dem Gerät und baut eine private Karte aus Tempo, Tonart und Energie. Sie treibt BPM- und Tonartensuche, erklärbare DJ-Mixes und eine Keep-Playing-Warteschlange an, die den nächsten Titel nach klanglicher Nähe wählt – nicht nach einem Cloud-Profil.</p>
-        <div class="sound-points">
-          <div><strong>BPM</strong><span>Tempo für jeden analysierten Titel, durchsuchbar und sortierbar.</span></div>
-          <div><strong>Tonart</strong><span>Camelot-kompatible harmonische Übergänge für weichere Blends.</span></div>
-          <div><strong>Energie</strong><span>Eine numerische Kurve für Warm-up, Peak oder Ausklang.</span></div>
-        </div>
-        <p class="sound-history"><strong>Dein Verlauf, deine Warteschlange.</strong> Keep Playing merkt sich, was du gerade gehört hast, vermeidet Wiederholungen und bleibt in derselben klanglichen Nachbarschaft. Dieser Hörverlauf verlässt das iPhone nie.</p>
-        <div class="sound-privacy">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
-          <p><strong>Bleibt auf deinem Gerät.</strong> Index, Hörverlauf und jede Entscheidung der Warteschlange sind lokal. Kein Audio, keine Analyse und keine Nutzungsdaten werden hochgeladen.</p>
-        </div>
-      </div>
-      <div class="analysis-panel" role="group" aria-label="Beispiel für Platterheads Sound Index auf dem Gerät">
-        <div class="analysis-top"><span>Sound Index</span><span class="analysis-status">Auf dem Gerät</span></div>
-        <div class="analysis-track">
-          <span class="analysis-art" aria-hidden="true">ND</span>
-          <div><strong>Night Drive</strong><span>Mira Vale · 2026</span></div>
-        </div>
-        <div class="analysis-metrics">
-          <div><span>BPM</span><strong>124</strong></div>
-          <div><span>Tonart</span><strong>8A</strong></div>
-          <div><span>Energie</span><strong>7,6</strong></div>
-        </div>
-        <div class="energy-bars" aria-hidden="true">
-          <i style="height:22%"></i><i style="height:29%"></i><i style="height:34%"></i><i style="height:31%"></i>
-          <i style="height:44%"></i><i style="height:41%"></i><i style="height:52%"></i><i style="height:48%"></i>
-          <i style="height:61%"></i><i style="height:58%"></i><i style="height:69%"></i><i style="height:66%"></i>
-          <i style="height:78%"></i><i style="height:73%"></i><i style="height:86%"></i><i style="height:82%"></i>
-        </div>
-        <div class="analysis-legend"><span>Ruhig</span><span>Peak</span></div>
-        <div class="analysis-reason">
-          <span class="reason-label">Keep Playing</span>
-          <p><strong>Warum dieser Titel?</strong> Gleiche Tonartfamilie, 1,5 % Tempo-Unterschied, Energie 7,1 – gewählt aus analysierten Titeln deiner eigenen Bibliothek.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="playlists">
-    <div class="playlist-grid">
-      <div>
-        <p class="kicker">Keine Bibliotheksgrenzen</p>
-        <h2>Eine Playlist.<br>Jede Quelle.</h2>
-        <p class="section-sub">Zieh einen lokalen FLAC, ein archive.org-Live-Set, einen Plex-Geheimtipp und eine Dropbox-Demo in dieselbe Playlist. Platterhead hält eine Warteschlange über alle Quellen und löst jeden Titel erst beim Abspielen auf.</p>
-        <ul class="checks">
-          <li>Lokale und Remote-Titel in einer Playlist oder Warteschlange mischen</li>
-          <li>Umsortieren, favorisieren, herunterladen und einzelne Titel an die Watch senden</li>
-          <li>Nichts wird in eine Platterhead-Bibliothek kopiert</li>
-        </ul>
-      </div>
-      <div class="playlist-panel" role="group" aria-label="Beispiel-Playlist mit Titeln aus fünf Bibliotheken">
-        <div class="playlist-head">
-          <div><strong>Sonntagnachmittag</strong><span>18 Titel · 5 Bibliotheken</span></div>
-          <span class="playlist-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        </div>
-        <div class="playlist-track">
-          <span class="mini-art mini-art--a" aria-hidden="true">MD</span>
-          <span class="playlist-track-copy"><strong>So What</strong><span>Miles Davis · Kind of Blue</span></span>
-          <span class="playlist-source playlist-source--local">Lokal</span>
-        </div>
-        <div class="playlist-track">
-          <span class="mini-art mini-art--b" aria-hidden="true">KI</span>
-          <span class="playlist-track-copy"><strong>Aria &amp; Variations</strong><span>Kimiko Ishizaka · Goldberg</span></span>
-          <span class="playlist-source">archive.org</span>
-        </div>
-        <div class="playlist-track">
-          <span class="mini-art mini-art--c" aria-hidden="true">LW</span>
-          <span class="playlist-track-copy"><strong>Nightfall</strong><span>The Long Way · Plex-Mix</span></span>
-          <span class="playlist-source">Plex</span>
-        </div>
-        <div class="playlist-track">
-          <span class="mini-art mini-art--d" aria-hidden="true">SS</span>
-          <span class="playlist-track-copy"><strong>Tiny Desk, 2019</strong><span>Sessa · Live-Session</span></span>
-          <span class="playlist-source">Dropbox</span>
-        </div>
-        <div class="playlist-track">
-          <span class="mini-art mini-art--e" aria-hidden="true">NF</span>
-          <span class="playlist-track-copy"><strong>Says</strong><span>Nils Frahm · Spaces</span></span>
-          <span class="playlist-source">Jellyfin</span>
-        </div>
-        <div class="playlist-footer">Jede Zeile streamt aus ihrer eigenen Quelle. Eine Warteschlange, ein Scrubber, ein Ort zum Umsortieren.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="more">
-    <div class="section-head">
-      <p class="kicker">Der Rest der guten Dinge</p>
-      <h2>Kleine App. Lange Liste.</h2>
-      <p class="section-sub">Die Details, die Platterhead nach deinem Player klingen lassen – nicht nach einem Abo-Dienst.</p>
-    </div>
-    <div class="cards cards--four">
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/><path d="M12 13v6M9.5 16.5 12 19l2.5-2.5"/></svg></span>
-        <h3>Offline, ohne Nachdenken</h3>
-        <p>Alles, was du streamst, wird beim Abspielen zwischengespeichert. Lade Alben oder einzelne lange Sets herunter; der Cache darf so groß werden wie dein Speicher.</p>
-      </article>
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/><path d="M9 13h6M12 10v6"/></svg></span>
-        <h3>Ordner beobachten</h3>
-        <p>Zeige Platterhead einmal auf einen Ordner. Neue Dateien erscheinen automatisch – kein erneuter Import, keine doppelte Bibliothek.</p>
-      </article>
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.7"/><path d="M10.5 18.5h3"/><path d="M4 7v2M2 8h4M20 15v2M18 16h4"/></svg></span>
-        <h3>Jede Oberfläche</h3>
-        <p>CarPlay, Apple Watch, Sperrbildschirm-Widgets, Siri, Kurzbefehle und eine Teilen-Erweiterung. Starte die richtige Musik, ohne die App zu öffnen.</p>
-      </article>
-      <article class="card">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.8a4.1 4.1 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg></span>
-        <h3>Kostenlos. Wirklich.</h3>
-        <p>Alle Funktionen, alle 12 Bibliotheken und alle 7 Sprachen. Kein Abo, keine Funktionssperre, keine Werbung. Open Source unter GPLv3; ein optionales Supporter-Abzeichen schaltet nichts frei.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="privacy-wrap" id="privacy">
-    <div class="wrap privacy">
-      <div>
-        <p class="kicker">Datenschutz durch Architektur</p>
-        <h2>Es sammelt nichts.</h2>
-        <p>Kein Konto. Keine Analyse. Keine Werbung. Kein Platterhead-Server. Deine Bibliothek, Playlists, dein Verlauf und deine Einstellungen bleiben auf deinem Gerät.</p>
-        <p>OAuth-Token für verbundene Dienste bleiben im Apple Keychain, und Netzwerkanfragen gehen nur an die Dienste, die du auswählst.</p>
-        <div class="privacy-links">
-          <a href="privacy.html">Datenschutzerklärung</a>
-          <a href="terms.html">Nutzungsbedingungen</a>
-        </div>
-      </div>
-      <div class="privacy-grid" aria-label="Privacy at a glance">
-        <div><strong>0</strong><span>Konten</span></div>
-        <div><strong>0</strong><span>Tracker</span></div>
-        <div><strong>0</strong><span>Platterhead-Server</span></div>
-        <div><strong>∞</strong><span>lokale Kontrolle</span></div>
-      </div>
-    </div>
-  </section>
+<section class="hero" id="top">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Für Menschen, die ihre Musik besitzen</p>
+<h1>Deine Musik,<br/><span class="shine">schön gespielt.</span></h1>
+<p class="lede">Ein datenschutzfreundlicher Player für die Musik, die dir gehört. Behalte lokale Ordner an Ort und Stelle und streame aus <strong>12 Remote-Bibliotheken</strong> – archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby und Plex. Kein Konto. Keine Werbung. Kein Tracking.</p>
+<div class="hero-actions">
+<span class="store">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"></path></svg>
+<span><small>Bald im</small><strong>App Store</strong></span>
+</span>
+<a class="ghost" href="#screens">Screenshots ansehen <span aria-hidden="true">→</span></a>
+</div>
+<ul aria-label="At a glance" class="meta">
+<li>Kostenlos</li>
+<li>iPhone · iPad · Watch · CarPlay</li>
+<li>Kein Tracking</li>
+<li>7 Sprachen</li>
+</ul>
+<div aria-label="Remote-Bibliotheken: archive.org, Jamendo, Dropbox, Google Drive, OneDrive, Plex und sechs weitere" class="hero-proof" role="group">
+<span class="hero-proof-label">12 Remote-Bibliotheken · ein Player</span>
+<div aria-hidden="true" class="hero-logos">
+<span><img alt="" height="256" src="assets/providers/archive.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/jamendo.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/dropbox.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/google-drive.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/onedrive.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/plex.webp" width="256"/></span>
+<span class="more">+6</span>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="hero-art">
+<div class="glow"></div>
+<div class="phone side left"><img alt="" height="1955" src="assets/iphone-dark-listen.webp" width="900"/></div>
+<div class="phone main"><img alt="" height="1955" src="assets/iphone-dark-now-playing.webp" width="900"/></div>
+<div class="phone side right"><img alt="" height="1955" src="assets/iphone-dark-my-music.webp" width="900"/></div>
+</div>
+</div>
+</section>
+<section aria-label="Platterhead at a glance" class="wrap stats">
+<div><strong>12</strong><span>Remote-Bibliotheken</span></div>
+<div><strong>7</strong><span>Audioformate</span></div>
+<div><strong>0</strong><span>Konten, Werbung oder Tracker</span></div>
+<div><strong>∞</strong><span>Cache, nur durch deinen Speicher begrenzt</span></div>
+</section>
+<section class="section wrap" id="features">
+<div class="section-head">
+<p class="kicker">Alles in einem Player</p>
+<h2>Besitze deine Bibliothek.<br/>Miete sie nicht zurück.</h2>
+<p class="section-sub">Platterhead baut auf den Dateien auf, die du bereits hast, und den Diensten, die du bereits nutzt – nicht auf einem Katalog, der mit dem Abo verschwindet.</p>
+</div>
+<div class="cards">
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg></span>
+<h3>Deine Dateien bleiben deine</h3>
+<p>Importiere einen Ordner, und Platterhead referenziert ihn an Ort und Stelle. Nichts wird kopiert, hochgeladen oder neu codiert.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"></path></svg></span>
+<h3>12 Remote-Bibliotheken</h3>
+<p><em>archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby und Plex.</em> Jede Verbindung geht direkt von deinem Gerät zum Anbieter.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"></path></svg></span>
+<h3>Für Qualität gebaut</h3>
+<p>FLAC, Opus, ALAC, MP3, AAC, WAV und AIFF. Gapless, 10-Band- und parametrischer EQ, ReplayGain, Crossfeed, Convolution, Crossfade und bit-perfekte Ausgabe.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="16" rx="2.5" width="16" x="4" y="4"></rect><path d="M8 4v16M12 8h5M12 12h5M12 16h3"></path></svg></span>
+<h3>Eine echte Musikbibliothek</h3>
+<p>Stöbere nach Künstler:in, Album und Genre. Warteschlange und Playlists bearbeiten, Hörstatistiken und erklärbare Mixes.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="19" rx="2.7" width="10" x="7" y="2.5"></rect><path d="M10.5 18.5h3"></path></svg></span>
+<h3>Jeder Bildschirm</h3>
+<p>iPhone, iPad, Apple Watch und CarPlay. Widgets, Siri und Kurzbefehle halten die richtige Musik nur einen Tipp entfernt.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg></span>
+<h3>Leise by Design</h3>
+<p>Kein Konto, keine Werbung, keine Analyse, kein Platterhead-Server. Zugangsdaten und OAuth-Token bleiben im Apple Keychain.</p>
+</article>
+</div>
+</section>
+<section class="section libraries-section" id="libraries">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Ein Player, jedes Regal</p>
+<h2>Deine Bibliotheken.<br/>Nicht unsere.</h2>
+<p class="section-sub">Lokale Ordner bleiben lokal. Zwölf Remote-Bibliotheken verbinden sich direkt von deinem iPhone oder iPad mit dem Dienst, den du bereits nutzt – kein Platterhead-Konto, kein Proxy, kein erneutes Hochladen.</p>
+</div>
+<div aria-label="Jede Bibliothek, die Platterhead abspielen kann" class="library-grid">
+<article class="library-card library-card--local">
+<span aria-hidden="true" class="library-logo library-logo--glyph">
+<svg viewbox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg>
+</span>
+<span class="library-copy"><strong>Lokale Dateien</strong><span>Ordner auf iPhone, iPad oder iCloud Drive – an Ort und Stelle referenziert, nie kopiert oder hochgeladen.</span></span>
+<span class="library-tag">Kein Upload</span>
+</article>
+<a class="library-card" href="https://archive.org/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/archive.webp" width="256"/></span>
+<span class="library-copy"><strong>archive.org</strong><span>Öffentliche Items, Listen, Sammlungen &amp; Favoriten</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.jamendo.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/jamendo.webp" width="256"/></span>
+<span class="library-copy"><strong>Jamendo</strong><span>Creative-Commons-Genres · ohne Anmeldung</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.dropbox.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/dropbox.webp" width="256"/></span>
+<span class="library-copy"><strong>Dropbox</strong><span>OAuth · Ordner direkt durchsuchen</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://drive.google.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/google-drive.webp" width="256"/></span>
+<span class="library-copy"><strong>Google Drive</strong><span>Picker-Auswahl · nur <code>drive.file</code></span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://onedrive.live.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/onedrive.webp" width="256"/></span>
+<span class="library-copy"><strong>OneDrive</strong><span>OAuth · Lesezugriff auf Dateien</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.pcloud.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/pcloud.webp" width="256"/></span>
+<span class="library-copy"><strong>pCloud</strong><span>OAuth · automatischer US- oder EU-Host</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.box.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/box.webp" width="256"/></span>
+<span class="library-copy"><strong>Box</strong><span>OAuth · Lesezugriff auf Dateien</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.subsonic.org/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/subsonic.webp" width="256"/></span>
+<span class="library-copy"><strong>Subsonic / Navidrome</strong><span>Subsonic-API · auch Ampache &amp; Funkwhale</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://en.wikipedia.org/wiki/WebDAV" rel="noopener" target="_blank">
+<span aria-hidden="true" class="library-logo library-logo--glyph">
+<svg viewbox="0 0 24 24"><rect height="6" rx="2" width="16" x="4" y="4"></rect><rect height="6" rx="2" width="16" x="4" y="14"></rect><path d="M8 7h.01M8 17h.01"></path></svg>
+</span>
+<span class="library-copy"><strong>WebDAV</strong><span>Nextcloud, ownCloud, rclone oder NAS</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://jellyfin.org/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/jellyfin.webp" width="256"/></span>
+<span class="library-copy"><strong>Jellyfin</strong><span>Dein Server, deine Bibliothek</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://emby.media/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/emby.webp" width="256"/></span>
+<span class="library-copy"><strong>Emby</strong><span>Dein Server, deine Bibliothek</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.plex.tv/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/plex.webp" width="256"/></span>
+<span class="library-copy"><strong>Plex</strong><span>Direkte Server-URL + Plex-Token</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+</div>
+<p class="library-footnote">Anbieternamen und -logos gehören ihren jeweiligen Inhabern; Platterhead ist nicht mit ihnen verbunden. Verbindungen sind optional. Lokale Wiedergabe, Jamendo und archive.org-URL-Bibliotheken funktionieren ohne Platterhead-Konto, und jede Verbindung geht direkt von deinem Gerät zum Anbieter.</p>
+<div class="ia-guide">
+<article class="ia-card">
+<div class="ia-head">
+<span aria-hidden="true" class="ia-icon"><svg viewbox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-2 2a5 5 0 0 0 7.07 7.07l1.15-1.15"></path></svg></span>
+<div><span class="ia-label">Öffentlich · nur URL</span><h3>Eine öffentliche archive.org-Liste hinzufügen</h3></div>
+</div>
+<p>Öffne ein öffentliches Item, eine Liste, eine Favoritenseite oder eine Sammlung, kopiere die URL und füge sie in Platterhead hinzu. Ein archive.org-Konto ist nicht nötig.</p>
+<ol class="ia-steps">
+<li>Tippe in Platterhead auf <strong>Hinzufügen</strong> → <strong>Remote-Bibliothek</strong> → <strong>archive.org</strong>.</li>
+<li>Füge eine URL wie <code>archive.org/details/@name/lists/12345/title</code> oder <code>archive.org/details/fav-name</code> ein.</li>
+<li>Hinzufügen. Titel werden direkt gestreamt; Sammlungen sind auf 100 Mitglieder begrenzt.</li>
+</ol>
+<a class="ia-link" href="https://archive.org/" rel="noopener" target="_blank">archive.org durchsuchen <span aria-hidden="true">→</span></a>
+</article>
+<article class="ia-card ia-card--private">
+<div class="ia-head">
+<span aria-hidden="true" class="ia-icon"><svg viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg></span>
+<div><span class="ia-label">Privat · URL + Anmeldung</span><h3>Eine private archive.org-Liste hinzufügen</h3></div>
+</div>
+<p>Private Listen nutzen dieselbe URL-Form, zusätzlich den archive.org-Benutzernamen und das Passwort, mit dem sie sich öffnen lassen. Platterhead prüft den Zugriff vor dem Speichern.</p>
+<ol class="ia-steps">
+<li>Erstelle oder öffne die Liste auf archive.org und kopiere ihre URL aus der Adressleiste.</li>
+<li>Wähle in Platterhead <strong>Hinzufügen</strong> → <strong>Remote-Bibliothek</strong> → <strong>archive.org (Private List)</strong>.</li>
+<li>Füge die URL ein und gib archive.org-Benutzername und Passwort ein. Sie bleiben im Apple Keychain und werden nur an archive.org gesendet.</li>
+</ol>
+<a class="ia-link" href="https://archive.org/account/login" rel="noopener" target="_blank">Bei archive.org anmelden <span aria-hidden="true">→</span></a>
+</article>
+</div>
+</div>
+</section>
+<section class="section music-section" id="collections">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Freie Musik, integriert</p>
+<h2>Starte mit etwas Schönem.</h2>
+<p class="section-sub">Kuratierte Public-Domain- und Creative-Commons-Aufnahmen, schon beim ersten Start bereit. Tippe in Finden auf eine Pille und höre zu – ohne Anmeldung, ohne Testphase, ohne Katalog, der verschwindet.</p>
+</div>
+<div class="music-grid">
+<article class="collection-card">
+<div class="collection-cover"><img alt="Wellenform-Cover für Bachs Wohltemperiertes Klavier, Buch 1" height="512" loading="lazy" src="assets/collections/bach-wtc.webp" width="512"/></div>
+<span class="license">Gemeinfrei</span>
+<h3>Bach: Wohltemperiertes Klavier, Buch 1</h3>
+<p class="performer">Kimiko Ishizaka · Klavier</p>
+<div class="collection-actions">
+<span class="find-pill">Bach: WTC</span>
+<a class="collection-link" href="https://archive.org/details/bach-well-tempered-clavier-book-1" rel="noopener" target="_blank">archive.org ↗</a>
+</div>
+</article>
+<article class="collection-card">
+<div class="collection-cover"><img alt="Wellenform-Cover für Platterheads Chopin-Sammlung" height="512" loading="lazy" src="assets/collections/chopin.webp" width="512"/></div>
+<span class="license">Gemeinfrei</span>
+<h3>Chopin: Gesamtaufnahme</h3>
+<p class="performer">Musopen · Klavieraufnahmen</p>
+<div class="collection-actions">
+<span class="find-pill">Chopin</span>
+<a class="collection-link" href="https://archive.org/details/musopen-chopin" rel="noopener" target="_blank">archive.org ↗</a>
+</div>
+</article>
+<article class="collection-card">
+<div class="collection-cover"><img alt="Wellenform-Cover für Beethovens Sämtliche Klaviersonaten" height="512" loading="lazy" src="assets/collections/beethoven.webp" width="512"/></div>
+<span class="license">Gemeinfrei</span>
+<h3>Beethoven: Sämtliche Klaviersonaten</h3>
+<p class="performer">Artur Schnabel · Klavier</p>
+<div class="collection-actions">
+<span class="find-pill">Beethoven</span>
+<a class="collection-link" href="https://archive.org/details/lp_the-complete-piano-sonatas-on-thirteen-dis_ludwig-van-beethoven-artur-schnabel_0" rel="noopener" target="_blank">archive.org ↗</a>
+</div>
+</article>
+<article class="collection-card">
+<div class="collection-cover"><img alt="Wellenform-Cover für Bachs Offene Goldberg-Variationen" height="512" loading="lazy" src="assets/collections/goldberg.webp" width="512"/></div>
+<span class="license">CC0</span>
+<h3>Bach: Offene Goldberg-Variationen</h3>
+<p class="performer">Kimiko Ishizaka · Klavier</p>
+<div class="collection-actions">
+<span class="find-pill">Goldbergs</span>
+<a class="collection-link" href="https://archive.org/details/The_Open_Goldberg_Variations-11823" rel="noopener" target="_blank">archive.org ↗</a>
+</div>
+</article>
+</div>
+<div class="jamendo-band">
+<span class="jamendo-logo"><img alt="" height="256" loading="lazy" src="assets/providers/jamendo.webp" width="256"/></span>
+<div>
+<h3>Jamendo, nach Genre.</h3>
+<p>Wähle ein Genre und streame freie, legale Creative-Commons-Musik. Keine Anmeldung, kein Konto; die Attribution bleibt bei jedem Titel.</p>
+</div>
+<a class="ia-link" href="https://www.jamendo.com/" rel="noopener" target="_blank">Jamendo entdecken <span aria-hidden="true">→</span></a>
+</div>
+<p class="music-note">Kuratierte Sammlungen erscheinen als Pillen in <strong>Finden</strong>. Sie streamen direkt von archive.org und werden deiner Bibliothek nur hinzugefügt, wenn du sie speicherst.</p>
+</div>
+</section>
+<section class="split-wrap">
+<div class="wrap split">
+<div class="split-copy">
+<p class="kicker">Für eine echte Sammlung gemacht</p>
+<h2>Groß genug für deine Bibliothek. Leise genug, um zu verschwinden.</h2>
+<p class="section-sub">Ein Player sollte aus dem Weg gehen. Platterhead bietet schnelles Stöbern, ehrliche Metadaten und Werkzeuge, um eine große Sammlung ordentlich zu halten – ohne das Hören in einen Feed zu verwandeln.</p>
+<ul class="checks">
+<li>Künstler:innen, Alben, Genres, Titel und Ordner</li>
+<li>Warteschlange und Playlists für große Sammlungen bearbeiten</li>
+<li>Hörstatistiken und Mixes aus deiner eigenen Musik</li>
+<li>Gestreamte Musik für Offline-Hören zwischengespeichert</li>
+</ul>
+</div>
+<div class="tablet-stage">
+<div class="tablet"><img alt="Platterhead auf dem iPad mit dem Tab Hören, Hörstatistiken und zuletzt gehörten Alben" height="1600" loading="lazy" src="assets/ipad-dark-listen.webp" width="1200"/></div>
+</div>
+</div>
+</section>
+<section class="section wrap" id="screens">
+<div class="section-head">
+<p class="kicker">Screenshots · Dunkelmodus</p>
+<h2>Für das Dunkel gemacht.</h2>
+<p class="section-sub">Player, Bibliothek, Suche und Einstellungen sind dunkel-first gestaltet – mit vollständiger Hellmodus-Unterstützung unten.</p>
+</div>
+<div aria-label="Platterhead dark mode screenshots" class="shot-rail" tabindex="0">
+<figure class="shot">
+<div class="phone"><img alt="Tab Hören mit „Album fortsetzen“, Hörstatistiken und zuletzt gehörten Titeln" height="1955" loading="lazy" src="assets/iphone-dark-listen.webp" width="900"/></div>
+<figcaption><strong>Hören</strong><span>Deine Woche, deine Alben, deine Musik.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Jetzt läuft mit Cover, Wiedergabesteuerung und Warteschlange" height="1955" loading="lazy" src="assets/iphone-dark-now-playing.webp" width="900"/></div>
+<figcaption><strong>Jetzt läuft</strong><span>Cover, Warteschlange und Steuerung, für das Album gestaltet.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Meine Musik mit Künstler:innen, Alben, Titeln, Ambient und Genres" height="1955" loading="lazy" src="assets/iphone-dark-my-music.webp" width="900"/></div>
+<figcaption><strong>Meine Musik</strong><span>Künstler:innen, Alben, Titel und Genres – mit BPM und Tonart.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Finden-Suche über Titel, Künstler:innen, Alben und Creative Commons" height="1955" loading="lazy" src="assets/iphone-dark-find.webp" width="900"/></div>
+<figcaption><strong>Finden</strong><span>Überall suchen, auch in Creative Commons.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Creative-Commons-Suchergebnisse in Platterhead" height="1955" loading="lazy" src="assets/iphone-dark-find-creative-commons.webp" width="900"/></div>
+<figcaption><strong>Creative Commons</strong><span>Freie, legale Musik von Jamendo, integriert.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Platterhead-Einstellungen für Darstellung, Wiedergabe und Datenschutz" height="1955" loading="lazy" src="assets/iphone-dark-settings.webp" width="900"/></div>
+<figcaption><strong>Einstellungen</strong><span>Darstellung, Wiedergabe und Datenschutz – alles lokal.</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="section wrap" id="light">
+<div class="light-band">
+<div class="section-head">
+<p class="kicker">Hellmodus</p>
+<h2>Dieselbe App. Hellerer Raum.</h2>
+<p class="section-sub">Platterhead folgt der Darstellung deines iPhone oder iPad. Alle Bildschirme wechseln gemeinsam.</p>
+</div>
+<div aria-label="Platterhead light mode screenshots" class="shot-rail" tabindex="0">
+<figure class="shot">
+<div class="phone"><img alt="Tab Hören mit „Album fortsetzen“, Hörstatistiken und zuletzt gehörten Titeln" height="1955" loading="lazy" src="assets/iphone-light-listen.webp" width="900"/></div>
+<figcaption><strong>Hören</strong><span>Deine Woche, deine Alben, deine Musik.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Jetzt läuft mit Cover, Wiedergabesteuerung und Warteschlange" height="1955" loading="lazy" src="assets/iphone-light-now-playing.webp" width="900"/></div>
+<figcaption><strong>Jetzt läuft</strong><span>Cover, Warteschlange und Steuerung, für das Album gestaltet.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Meine Musik mit Künstler:innen, Alben, Titeln, Ambient und Genres" height="1955" loading="lazy" src="assets/iphone-light-my-music.webp" width="900"/></div>
+<figcaption><strong>Meine Musik</strong><span>Künstler:innen, Alben, Titel und Genres – mit BPM und Tonart.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Finden-Suche über Titel, Künstler:innen, Alben und Creative Commons" height="1955" loading="lazy" src="assets/iphone-light-find.webp" width="900"/></div>
+<figcaption><strong>Finden</strong><span>Überall suchen, auch in Creative Commons.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Creative-Commons-Suchergebnisse in Platterhead" height="1955" loading="lazy" src="assets/iphone-light-find-creative-commons.webp" width="900"/></div>
+<figcaption><strong>Creative Commons</strong><span>Freie, legale Musik von Jamendo, integriert.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Platterhead-Einstellungen für Darstellung, Wiedergabe und Datenschutz" height="1955" loading="lazy" src="assets/iphone-light-settings.webp" width="900"/></div>
+<figcaption><strong>Einstellungen</strong><span>Darstellung, Wiedergabe und Datenschutz – alles lokal.</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="formats">
+<div class="wrap formats-inner">
+<div>
+<p class="kicker">Formate</p>
+<h2>Spielt, was du hast.</h2>
+<p>Keine Konvertierung. Keine „nicht unterstützte Datei“. Gapless-Wiedergabe, 10-Band- und parametrischer EQ, ReplayGain, Crossfeed, Convolution, Crossfade und bit-perfekte Ausgabe inklusive.</p>
+</div>
+<div aria-label="Supported formats" class="chips">
+<span>FLAC</span><span>Opus</span><span>ALAC</span><span>MP3</span><span>AAC</span><span>WAV</span><span>AIFF</span>
+</div>
+</div>
+</section>
+<section class="longform-section" id="long-tracks">
+<div class="wrap longform-grid">
+<div>
+<p class="kicker">Langform, ganz ohne Zeremonie</p>
+<h2>Stundenlange Sets.<br/>Kein Sondermodus.</h2>
+<p class="longform-lead">Ein zweistündiges DJ-Set, ein Live-Konzert, ein Hörbuch, eine ganze Oper. Platterhead behandelt lange Audioinhalte wie jeden anderen Titel: eine scrubbbare Zeitleiste, sofortiges Fortsetzen, Hintergrund-Caching und kein verstecktes Längenlimit.</p>
+<ul class="checks checks--light">
+<li>Stundenlange Dateien scrubben, pausieren, fortsetzen und cachen, ohne sie zu teilen</li>
+<li>Ein ganzes Set einmal herunterladen und dann offline auf dem Telefon hören</li>
+<li>Einen Titel auf die Apple Watch senden und das Telefon zu Hause lassen</li>
+<li>Watch-gerechte AAC-Kopie, Speicherplatzprüfung und verifizierter Transfer</li>
+</ul>
+<div aria-label="Für lange Audioinhalte gemacht" class="longform-tags">
+<span>DJ-Sets</span><span>Live-Shows</span><span>Oper</span><span>Hörbücher</span><span>Hörspiele</span>
+</div>
+</div>
+<div aria-label="Illustration eines zweistündigen Titels in Platterhead" class="long-player">
+<div class="long-player-head">
+<div aria-hidden="true" class="long-player-art">LIVE</div>
+<div class="long-player-meta"><strong>Live at the Planetarium</strong><span>Night Shift · 2004</span></div>
+<span class="long-player-duration">2:14:07</span>
+</div>
+<svg aria-hidden="true" class="long-waveform" preserveaspectratio="none" viewbox="0 0 640 104">
+<defs>
+<lineargradient id="longWave" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#f1c184"></stop>
+<stop offset="1" stop-color="#a5682b"></stop>
+</lineargradient>
+</defs>
+<g fill="url(#longWave)"><rect height="48.4" rx="2.2" width="4.4" x="0" y="27.8"></rect><rect height="46.9" rx="2.2" width="4.4" x="8" y="28.5"></rect><rect height="47.4" rx="2.2" width="4.4" x="16" y="28.3"></rect><rect height="70.6" rx="2.2" width="4.4" x="24" y="16.7"></rect><rect height="63.6" rx="2.2" width="4.4" x="32" y="20.2"></rect><rect height="69.5" rx="2.2" width="4.4" x="40" y="17.2"></rect><rect height="67.5" rx="2.2" width="4.4" x="48" y="18.2"></rect><rect height="63.9" rx="2.2" width="4.4" x="56" y="20.0"></rect><rect height="77.7" rx="2.2" width="4.4" x="64" y="13.2"></rect><rect height="74.0" rx="2.2" width="4.4" x="72" y="15.0"></rect><rect height="82.8" rx="2.2" width="4.4" x="80" y="10.6"></rect><rect height="79.7" rx="2.2" width="4.4" x="88" y="12.2"></rect><rect height="87.2" rx="2.2" width="4.4" x="96" y="8.4"></rect><rect height="72.7" rx="2.2" width="4.4" x="104" y="15.6"></rect><rect height="62.2" rx="2.2" width="4.4" x="112" y="20.9"></rect><rect height="61.9" rx="2.2" width="4.4" x="120" y="21.1"></rect><rect height="83.1" rx="2.2" width="4.4" x="128" y="10.4"></rect><rect height="61.7" rx="2.2" width="4.4" x="136" y="21.2"></rect><rect height="78.7" rx="2.2" width="4.4" x="144" y="12.7"></rect><rect height="76.1" rx="2.2" width="4.4" x="152" y="14.0"></rect><rect height="54.8" rx="2.2" width="4.4" x="160" y="24.6"></rect><rect height="78.1" rx="2.2" width="4.4" x="168" y="12.9"></rect><rect height="51.2" rx="2.2" width="4.4" x="176" y="26.4"></rect><rect height="75.9" rx="2.2" width="4.4" x="184" y="14.0"></rect><rect height="72.3" rx="2.2" width="4.4" x="192" y="15.8"></rect><rect height="51.4" rx="2.2" width="4.4" x="200" y="26.3"></rect><rect height="63.2" rx="2.2" width="4.4" x="208" y="20.4"></rect><rect height="60.5" rx="2.2" width="4.4" x="216" y="21.8"></rect><rect height="42.7" rx="2.2" width="4.4" x="224" y="30.6"></rect><rect height="53.1" rx="2.2" width="4.4" x="232" y="25.5"></rect><rect height="38.6" rx="2.2" width="4.4" x="240" y="32.7"></rect><rect height="52.2" rx="2.2" width="4.4" x="248" y="25.9"></rect><rect height="45.1" rx="2.2" width="4.4" x="256" y="29.5"></rect><rect height="47.4" rx="2.2" width="4.4" x="264" y="28.3"></rect><rect height="30.0" rx="2.2" width="4.4" x="272" y="37.0"></rect><rect height="32.2" rx="2.2" width="4.4" x="280" y="35.9"></rect><rect height="34.4" rx="2.2" width="4.4" x="288" y="34.8"></rect><rect height="32.3" rx="2.2" width="4.4" x="296" y="35.8"></rect><rect height="25.7" rx="2.2" width="4.4" x="304" y="39.1"></rect><rect height="31.8" rx="2.2" width="4.4" x="312" y="36.1"></rect><rect height="29.7" rx="2.2" width="4.4" x="320" y="37.1"></rect><rect height="23.4" rx="2.2" width="4.4" x="328" y="40.3"></rect><rect height="21.2" rx="2.2" width="4.4" x="336" y="41.4"></rect><rect height="24.5" rx="2.2" width="4.4" x="344" y="39.7"></rect><rect height="21.8" rx="2.2" width="4.4" x="352" y="41.1"></rect><rect height="22.9" rx="2.2" width="4.4" x="360" y="40.5"></rect><rect height="21.3" rx="2.2" width="4.4" x="368" y="41.4"></rect><rect height="20.3" rx="2.2" width="4.4" x="376" y="41.9"></rect><rect height="17.7" rx="2.2" width="4.4" x="384" y="43.1"></rect><rect height="18.4" rx="2.2" width="4.4" x="392" y="42.8"></rect><rect height="20.4" rx="2.2" width="4.4" x="400" y="41.8"></rect><rect height="22.2" rx="2.2" width="4.4" x="408" y="40.9"></rect><rect height="20.5" rx="2.2" width="4.4" x="416" y="41.7"></rect><rect height="23.0" rx="2.2" width="4.4" x="424" y="40.5"></rect><rect height="22.2" rx="2.2" width="4.4" x="432" y="40.9"></rect><rect height="25.3" rx="2.2" width="4.4" x="440" y="39.4"></rect><rect height="24.5" rx="2.2" width="4.4" x="448" y="39.8"></rect><rect height="22.7" rx="2.2" width="4.4" x="456" y="40.6"></rect><rect height="22.1" rx="2.2" width="4.4" x="464" y="41.0"></rect><rect height="22.3" rx="2.2" width="4.4" x="472" y="40.8"></rect><rect height="23.1" rx="2.2" width="4.4" x="480" y="40.5"></rect><rect height="33.4" rx="2.2" width="4.4" x="488" y="35.3"></rect><rect height="35.6" rx="2.2" width="4.4" x="496" y="34.2"></rect><rect height="36.2" rx="2.2" width="4.4" x="504" y="33.9"></rect><rect height="29.2" rx="2.2" width="4.4" x="512" y="37.4"></rect><rect height="39.4" rx="2.2" width="4.4" x="520" y="32.3"></rect><rect height="32.9" rx="2.2" width="4.4" x="528" y="35.6"></rect><rect height="48.7" rx="2.2" width="4.4" x="536" y="27.7"></rect><rect height="47.1" rx="2.2" width="4.4" x="544" y="28.5"></rect><rect height="51.9" rx="2.2" width="4.4" x="552" y="26.1"></rect><rect height="51.6" rx="2.2" width="4.4" x="560" y="26.2"></rect><rect height="49.8" rx="2.2" width="4.4" x="568" y="27.1"></rect><rect height="63.5" rx="2.2" width="4.4" x="576" y="20.3"></rect><rect height="69.7" rx="2.2" width="4.4" x="584" y="17.1"></rect><rect height="52.2" rx="2.2" width="4.4" x="592" y="25.9"></rect><rect height="60.3" rx="2.2" width="4.4" x="600" y="21.9"></rect><rect height="72.0" rx="2.2" width="4.4" x="608" y="16.0"></rect><rect height="72.8" rx="2.2" width="4.4" x="616" y="15.6"></rect><rect height="65.8" rx="2.2" width="4.4" x="624" y="19.1"></rect><rect height="69.0" rx="2.2" width="4.4" x="632" y="17.5"></rect></g>
+</svg>
+<div class="long-player-times"><span>1:58:34</span><span>−15:33</span></div>
+<div class="long-progress" role="presentation"><span style="width:88%"></span></div>
+<div class="watch-handoff">
+<div class="watch-frame"><img alt="Platterhead spielt auf der Apple Watch" height="496" loading="lazy" src="assets/watch-dark-player.webp" width="416"/></div>
+<div>
+<strong>Dann ab aufs Handgelenk.</strong>
+<p>Platterhead erstellt eine watch-gerechte Kopie, prüft den freien Speicher und überträgt eine verifizierte Datei. Das Original bleibt unberührt.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section wrap">
+<div class="section-head">
+<p class="kicker">Jenseits des Telefons</p>
+<h2>Deine Musik folgt dir.</h2>
+</div>
+<div class="devices">
+<article class="device-card">
+<div class="watch-frame"><img alt="Platterhead spielt Musik auf der Apple Watch" height="496" loading="lazy" src="assets/watch-dark-player.webp" width="416"/></div>
+<h3>Apple Watch</h3>
+<p>Lade Titel herunter und spiele komplett offline. Dein Handgelenk wird zum eigenständigen Musikplayer.</p>
+</article>
+<article class="device-card">
+<div class="carplay-frame"><img alt="Platterhead auf CarPlay" height="720" loading="lazy" src="assets/carplay-dark.webp" width="1280"/></div>
+<h3>CarPlay</h3>
+<p>Deine Bibliothek und Sprachsuche im Dashboard, mit derselben Privatsphäre wie auf dem Telefon.</p>
+</article>
+<article class="device-card">
+<div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path><circle cx="12" cy="12" r="3.2"></circle></svg></div>
+<h3>Siri, Kurzbefehle &amp; Widgets</h3>
+<p>Starte die richtige Musik, ohne die App zu öffnen. Frag Siri, führe einen Kurzbefehl aus oder tippe ein Widget an.</p>
+</article>
+</div>
+</section>
+<section class="section sound-section" id="sound-index">
+<div class="wrap sound-grid">
+<div>
+<p class="kicker">Sound Index</p>
+<h2>Jeder Titel,<br/>verstanden.</h2>
+<p class="section-sub">Platterhead analysiert deine Musik auf dem Gerät und baut eine private Karte aus Tempo, Tonart und Energie. Sie treibt BPM- und Tonartensuche, erklärbare DJ-Mixes und eine Keep-Playing-Warteschlange an, die den nächsten Titel nach klanglicher Nähe wählt – nicht nach einem Cloud-Profil.</p>
+<div class="sound-points">
+<div><strong>BPM</strong><span>Tempo für jeden analysierten Titel, durchsuchbar und sortierbar.</span></div>
+<div><strong>Tonart</strong><span>Camelot-kompatible harmonische Übergänge für weichere Blends.</span></div>
+<div><strong>Energie</strong><span>Eine numerische Kurve für Warm-up, Peak oder Ausklang.</span></div>
+</div>
+<p class="sound-history"><strong>Dein Verlauf, deine Warteschlange.</strong> Keep Playing merkt sich, was du gerade gehört hast, vermeidet Wiederholungen und bleibt in derselben klanglichen Nachbarschaft. Dieser Hörverlauf verlässt das iPhone nie.</p>
+<div class="sound-privacy">
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg>
+<p><strong>Bleibt auf deinem Gerät.</strong> Index, Hörverlauf und jede Entscheidung der Warteschlange sind lokal. Kein Audio, keine Analyse und keine Nutzungsdaten werden hochgeladen.</p>
+</div>
+</div>
+<div aria-label="Beispiel für Platterheads Sound Index auf dem Gerät" class="analysis-panel" role="group">
+<div class="analysis-top"><span>Sound Index</span><span class="analysis-status">Auf dem Gerät</span></div>
+<div class="analysis-track">
+<span aria-hidden="true" class="analysis-art">ND</span>
+<div><strong>Night Drive</strong><span>Mira Vale · 2026</span></div>
+</div>
+<div class="analysis-metrics">
+<div><span>BPM</span><strong>124</strong></div>
+<div><span>Tonart</span><strong>8A</strong></div>
+<div><span>Energie</span><strong>7,6</strong></div>
+</div>
+<div aria-hidden="true" class="energy-bars">
+<i style="height:22%"></i><i style="height:29%"></i><i style="height:34%"></i><i style="height:31%"></i>
+<i style="height:44%"></i><i style="height:41%"></i><i style="height:52%"></i><i style="height:48%"></i>
+<i style="height:61%"></i><i style="height:58%"></i><i style="height:69%"></i><i style="height:66%"></i>
+<i style="height:78%"></i><i style="height:73%"></i><i style="height:86%"></i><i style="height:82%"></i>
+</div>
+<div class="analysis-legend"><span>Ruhig</span><span>Peak</span></div>
+<div class="analysis-reason">
+<span class="reason-label">Keep Playing</span>
+<p><strong>Warum dieser Titel?</strong> Gleiche Tonartfamilie, 1,5 % Tempo-Unterschied, Energie 7,1 – gewählt aus analysierten Titeln deiner eigenen Bibliothek.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section wrap" id="playlists">
+<div class="playlist-grid">
+<div>
+<p class="kicker">Keine Bibliotheksgrenzen</p>
+<h2>Eine Playlist.<br/>Jede Quelle.</h2>
+<p class="section-sub">Zieh einen lokalen FLAC, ein archive.org-Live-Set, einen Plex-Geheimtipp und eine Dropbox-Demo in dieselbe Playlist. Platterhead hält eine Warteschlange über alle Quellen und löst jeden Titel erst beim Abspielen auf.</p>
+<ul class="checks">
+<li>Lokale und Remote-Titel in einer Playlist oder Warteschlange mischen</li>
+<li>Umsortieren, favorisieren, herunterladen und einzelne Titel an die Watch senden</li>
+<li>Nichts wird in eine Platterhead-Bibliothek kopiert</li>
+</ul>
+</div>
+<div aria-label="Beispiel-Playlist mit Titeln aus fünf Bibliotheken" class="playlist-panel" role="group">
+<div class="playlist-head">
+<div><strong>Sonntagnachmittag</strong><span>18 Titel · 5 Bibliotheken</span></div>
+<span aria-hidden="true" class="playlist-play"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--a">MD</span>
+<span class="playlist-track-copy"><strong>So What</strong><span>Miles Davis · Kind of Blue</span></span>
+<span class="playlist-source playlist-source--local">Lokal</span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--b">KI</span>
+<span class="playlist-track-copy"><strong>Aria &amp; Variations</strong><span>Kimiko Ishizaka · Goldberg</span></span>
+<span class="playlist-source">archive.org</span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--c">LW</span>
+<span class="playlist-track-copy"><strong>Nightfall</strong><span>The Long Way · Plex-Mix</span></span>
+<span class="playlist-source">Plex</span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--d">SS</span>
+<span class="playlist-track-copy"><strong>Tiny Desk, 2019</strong><span>Sessa · Live-Session</span></span>
+<span class="playlist-source">Dropbox</span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--e">NF</span>
+<span class="playlist-track-copy"><strong>Says</strong><span>Nils Frahm · Spaces</span></span>
+<span class="playlist-source">Jellyfin</span>
+</div>
+<div class="playlist-footer">Jede Zeile streamt aus ihrer eigenen Quelle. Eine Warteschlange, ein Scrubber, ein Ort zum Umsortieren.</div>
+</div>
+</div>
+</section>
+<section class="section wrap" id="more">
+<div class="section-head">
+<p class="kicker">Der Rest der guten Dinge</p>
+<h2>Kleine App. Lange Liste.</h2>
+<p class="section-sub">Die Details, die Platterhead nach deinem Player klingen lassen – nicht nach einem Abo-Dienst.</p>
+</div>
+<div class="cards cards--four">
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"></path><path d="M12 13v6M9.5 16.5 12 19l2.5-2.5"></path></svg></span>
+<h3>Offline, ohne Nachdenken</h3>
+<p>Alles, was du streamst, wird beim Abspielen zwischengespeichert. Lade Alben oder einzelne lange Sets herunter; der Cache darf so groß werden wie dein Speicher.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"></path><path d="M9 13h6M12 10v6"></path></svg></span>
+<h3>Ordner beobachten</h3>
+<p>Zeige Platterhead einmal auf einen Ordner. Neue Dateien erscheinen automatisch – kein erneuter Import, keine doppelte Bibliothek.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="19" rx="2.7" width="10" x="7" y="2.5"></rect><path d="M10.5 18.5h3"></path><path d="M4 7v2M2 8h4M20 15v2M18 16h4"></path></svg></span>
+<h3>Jede Oberfläche</h3>
+<p>CarPlay, Apple Watch, Sperrbildschirm-Widgets, Siri, Kurzbefehle und eine Teilen-Erweiterung. Starte die richtige Musik, ohne die App zu öffnen.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.8a4.1 4.1 0 0 1 7 2.8C19 15.6 12 20 12 20z"></path></svg></span>
+<h3>Kostenlos. Wirklich.</h3>
+<p>Alle Funktionen, alle 12 Bibliotheken und alle 7 Sprachen. Kein Abo, keine Funktionssperre, keine Werbung. Open Source unter GPLv3; ein optionales Supporter-Abzeichen schaltet nichts frei.</p>
+</article>
+</div>
+</section>
+<section class="privacy-wrap" id="privacy">
+<div class="wrap privacy">
+<div>
+<p class="kicker">Datenschutz durch Architektur</p>
+<h2>Es sammelt nichts.</h2>
+<p>Kein Konto. Keine Analyse. Keine Werbung. Kein Platterhead-Server. Deine Bibliothek, Playlists, dein Verlauf und deine Einstellungen bleiben auf deinem Gerät.</p>
+<p>OAuth-Token für verbundene Dienste bleiben im Apple Keychain, und Netzwerkanfragen gehen nur an die Dienste, die du auswählst.</p>
+<div class="privacy-links">
+<a href="privacy.html">Datenschutzerklärung</a>
+<a href="terms.html">Nutzungsbedingungen</a>
+</div>
+</div>
+<div aria-label="Privacy at a glance" class="privacy-grid">
+<div><strong>0</strong><span>Konten</span></div>
+<div><strong>0</strong><span>Tracker</span></div>
+<div><strong>0</strong><span>Platterhead-Server</span></div>
+<div><strong>∞</strong><span>lokale Kontrolle</span></div>
+</div>
+</div>
+</section>
 </main>
-
 <footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <img src="assets/icon-180.png" alt="" width="42" height="42">
-      <div>
-        <strong>Platterhead</strong>
-        <span>Deine Musik, schön gespielt.</span>
-      </div>
-    </div>
-    <nav aria-label="Footer">
-      <a href="#libraries">Bibliotheken</a>
-      <a href="#sound-index">Sound Index</a>
-      <a href="#screens">Screenshots</a>
-      <a href="privacy.html">Datenschutz</a>
-      <a href="terms.html">Bedingungen</a>
-      <a href="../" hreflang="en" lang="en">English</a>
-      <a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
-      <a href="mailto:contact@parso.guru">Kontakt</a>
-    </nav>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>© 2026 Parso. Platterhead ist kostenlos und Open Source unter GPLv3.</span>
-    <span>Gemacht für iPhone, iPad, Apple Watch und CarPlay.</span>
-  </div>
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="assets/icon-180.png" width="42"/>
+<div>
+<strong>Platterhead</strong>
+<span>Deine Musik, schön gespielt.</span>
+</div>
+</div>
+<nav aria-label="Footer">
+<a href="#libraries">Bibliotheken</a>
+<a href="#sound-index">Sound Index</a>
+<a href="#screens">Screenshots</a>
+<a href="privacy.html">Datenschutz</a>
+<a href="terms.html">Bedingungen</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
+<a href="mailto:contact@parso.guru">Kontakt</a>
+<span aria-label="Language" class="lang-switch"><a href="../" hreflang="en" lang="en">English</a><a class="current" href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span></nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Parso. Platterhead ist kostenlos und Open Source unter GPLv3.</span>
+<span>Gemacht für iPhone, iPad, Apple Watch und CarPlay.</span>
+</div>
 </footer>
-
-
 </body>
 </html>

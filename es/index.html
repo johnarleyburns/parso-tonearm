@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Platterhead — Tu música, bellamente reproducida</title>
+<meta content="Un reproductor de música centrado en la privacidad para iPhone, iPad, Apple Watch y CarPlay. Archivos locales, 12 bibliotecas remotas, FLAC a AAC, reproducción sin pausas, EQ, Índice de sonido, audio de larga duración y sin telemetría." name="description"/>
+<meta content="#f4efe7" name="theme-color"/>
+<link href="assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/icon-180.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="Platterhead — Tu música, bellamente reproducida" property="og:title"/>
+<meta content="Un reproductor de música centrado en la privacidad para quienes son dueños de su música. Archivos locales, 12 bibliotecas remotas, Índice de sonido en el dispositivo, sin cuenta, sin anuncios y sin telemetría." property="og:description"/>
+<meta content="https://johnarleyburns.github.io/parso-tonearm/es/" property="og:url"/>
+<meta content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+  :root {
+    --bg: #f4efe7;
+    --bg-deep: #ebe2d6;
+    --surface: #fffaf3;
+    --surface-2: #fbf5ec;
+    --ink: #171412;
+    --muted: #6c6258;
+    --line: rgba(23, 20, 18, 0.12);
+    --accent: #a5682b;
+    --accent-2: #d49a57;
+    --dark: #151311;
+    --dark-2: #211d19;
+    --shadow: 0 30px 70px rgba(35, 25, 16, 0.22);
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; }
+  a { color: inherit; }
+  ::selection { background: rgba(165, 104, 43, 0.22); }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 0 0 10px 0;
+  }
+  .skip:focus { left: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: rgba(244, 239, 231, 0.82);
+    backdrop-filter: blur(18px) saturate(1.25);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  }
+  .nav-inner {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    font-size: 16px;
+  }
+  .brand img { border-radius: 8px; display: block; }
+  .nav nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    margin-left: auto;
+  }
+  .nav nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 180ms ease;
+  }
+  .nav nav a:hover { color: var(--ink); }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--line);
+    background: rgba(255, 250, 243, 0.7);
+    border-radius: 999px;
+    padding: 7px 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(165, 104, 43, 0.12);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(58px, 8vw, 104px) 0 clamp(42px, 6vw, 72px);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 820px;
+    background:
+      radial-gradient(58% 58% at 78% 18%, rgba(212, 154, 87, 0.28), transparent 68%),
+      radial-gradient(46% 46% at 12% 28%, rgba(96, 132, 128, 0.13), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    gap: clamp(30px, 5vw, 74px);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  h1 {
+    margin: 18px 0 22px;
+    font-size: clamp(2.9rem, 6.2vw, 5.45rem);
+    line-height: 0.98;
+    letter-spacing: -0.058em;
+    font-weight: 820;
+  }
+  h1 .shine {
+    background: linear-gradient(105deg, #7d481c 0%, #bd7a38 42%, #d9a463 62%, #78685a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lede {
+    max-width: 35rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+    line-height: 1.58;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .store {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 17px;
+    box-shadow: 0 14px 30px rgba(23, 20, 18, 0.18);
+  }
+  .store svg { width: 25px; height: 25px; fill: currentColor; flex: none; }
+  .store small {
+    display: block;
+    font-size: 9px;
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.62;
+  }
+  .store strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+    padding: 12px 4px;
+    border-bottom: 1px solid rgba(23, 20, 18, 0.28);
+    transition: gap 180ms ease, border-color 180ms ease;
+  }
+  .ghost:hover { gap: 13px; border-color: var(--ink); }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 20px;
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .meta li { display: flex; align-items: center; gap: 8px; }
+  .meta li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  .hero-art {
+    position: relative;
+    min-height: 630px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-art .glow {
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(203, 141, 79, 0.3), transparent 66%);
+    filter: blur(18px);
+  }
+  .phone {
+    position: relative;
+    padding: 7px;
+    border-radius: 41px;
+    background: linear-gradient(148deg, #4c463f 0%, #0d0c0b 52%, #2b2621 100%);
+    box-shadow:
+      0 36px 72px rgba(20, 16, 12, 0.32),
+      0 9px 22px rgba(20, 16, 12, 0.18),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 34px;
+    background: #000;
+  }
+  .hero-art .main { width: min(318px, 60%); z-index: 3; }
+  .hero-art .side { position: absolute; width: 224px; opacity: 0.97; }
+  .hero-art .left { left: 0; top: 70px; transform: rotate(-8deg); z-index: 1; }
+  .hero-art .right { right: 0; top: 104px; transform: rotate(8deg); z-index: 2; }
+  .hero-art .side::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 41px;
+    background: linear-gradient(180deg, transparent 55%, rgba(244, 239, 231, 0.12));
+    pointer-events: none;
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+    margin-top: 8px;
+  }
+  .stats > div { padding: 0 26px; border-left: 1px solid var(--line); }
+  .stats > div:first-child { border-left: 0; padding-left: 0; }
+  .stats strong {
+    display: block;
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 800;
+  }
+  .stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+
+  /* Shared sections */
+  .section { padding: clamp(70px, 9vw, 116px) 0; }
+  .section-head { max-width: 760px; margin-bottom: 42px; }
+  .kicker {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 0 0 16px;
+    font-size: clamp(2.1rem, 4vw, 3.45rem);
+    line-height: 1.04;
+    letter-spacing: -0.048em;
+    font-weight: 810;
+  }
+  .section-sub {
+    max-width: 620px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.04rem;
+    line-height: 1.58;
+  }
+
+  /* Feature cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(255, 250, 243, 0.78);
+    padding: 26px;
+    box-shadow: 0 12px 34px rgba(35, 25, 16, 0.045);
+    transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    background: var(--surface);
+    box-shadow: 0 20px 44px rgba(35, 25, 16, 0.08);
+  }
+  .card .icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 18px;
+    border-radius: 13px;
+    background: rgba(165, 104, 43, 0.11);
+    color: var(--accent);
+  }
+  .card .icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    letter-spacing: -0.022em;
+  }
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.56;
+  }
+  .card p em { color: var(--ink); font-style: normal; font-weight: 600; }
+
+  /* iPad split */
+  .split-wrap {
+    border-block: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 250, 243, 0.18), rgba(255, 250, 243, 0.72));
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(34px, 6vw, 82px);
+    padding: clamp(68px, 8vw, 108px) 0;
+  }
+  .checks {
+    display: grid;
+    gap: 13px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .checks li {
+    position: relative;
+    padding-left: 31px;
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+  .checks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: rgba(165, 104, 43, 0.13);
+  }
+  .checks li::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    width: 7px;
+    height: 4px;
+    border-left: 1.8px solid var(--accent);
+    border-bottom: 1.8px solid var(--accent);
+    transform: rotate(-45deg);
+  }
+  .tablet-stage { display: flex; justify-content: center; }
+  .tablet {
+    width: min(100%, 540px);
+    padding: 13px;
+    border-radius: 34px;
+    background: linear-gradient(148deg, #4c463f 0%, #0d0c0b 54%, #2b2621 100%);
+    box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    transform: perspective(1400px) rotateY(-5deg) rotateX(2deg);
+  }
+  .tablet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 23px;
+    background: #000;
+  }
+
+  /* Screenshots */
+  .section-head.row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: none;
+  }
+  .switch {
+    display: inline-flex;
+    flex: none;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 250, 243, 0.8);
+  }
+  .switch button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease;
+  }
+  .switch button.active { background: var(--ink); color: #fff; }
+  .shot-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(230px, 286px);
+    gap: 26px;
+    overflow-x: auto;
+    padding: 10px 4px 30px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+  }
+  .shot { margin: 0; scroll-snap-align: center; }
+  .shot .phone { width: 100%; }
+  .shot figcaption { display: grid; gap: 4px; padding: 16px 4px 0; }
+  .shot figcaption strong { font-size: 0.98rem; letter-spacing: -0.015em; }
+  .shot figcaption span { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+
+
+  .light-band {
+    padding: 30px 26px 4px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface);
+  }
+  .light-band .section-head { margin-bottom: 10px; }
+
+  /* Formats */
+  .formats {
+    background:
+      radial-gradient(60% 80% at 90% 20%, rgba(165, 104, 43, 0.22), transparent 70%),
+      var(--dark);
+    color: #f8f2e8;
+    padding: clamp(60px, 8vw, 92px) 0;
+  }
+  .formats-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 42px;
+  }
+  .formats .kicker { color: var(--accent-2); }
+  .formats h2 { color: #fff; }
+  .formats p { margin: 0; color: rgba(248, 242, 232, 0.68); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; max-width: 570px; }
+  .chips span {
+    border: 1px solid rgba(248, 242, 232, 0.18);
+    background: rgba(248, 242, 232, 0.055);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.025em;
+  }
+
+  /* Devices */
+  .devices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .device-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: rgba(255, 250, 243, 0.8);
+    padding: 24px;
+  }
+  .device-card h3 { margin: 20px 0 7px; font-size: 1.08rem; letter-spacing: -0.02em; }
+  .device-card p { margin: 0; color: var(--muted); font-size: 0.93rem; line-height: 1.52; }
+  .watch-frame {
+    width: 140px;
+    margin: 4px auto 0;
+    padding: 7px;
+    border-radius: 36px;
+    background: linear-gradient(148deg, #4c463f 0%, #0d0c0b 54%, #2b2621 100%);
+    box-shadow: 0 18px 34px rgba(20, 16, 12, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .watch-frame img { display: block; width: 100%; height: auto; border-radius: 29px; background: #000; }
+  .carplay-frame {
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 8px;
+    border-radius: 18px;
+    background: #0d0c0b;
+    box-shadow: 0 18px 34px rgba(20, 16, 12, 0.23), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .carplay-frame img { display: block; width: 100%; height: auto; border-radius: 11px; }
+  .device-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 4px 0 0;
+    border-radius: 23px;
+    background: linear-gradient(145deg, rgba(212, 154, 87, 0.2), rgba(165, 104, 43, 0.08));
+    color: var(--accent);
+    border: 1px solid rgba(165, 104, 43, 0.16);
+  }
+  .device-icon svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Privacy */
+  .privacy-wrap {
+    position: relative;
+    overflow: hidden;
+    margin-top: clamp(40px, 6vw, 80px);
+    background: var(--dark);
+    color: #f8f2e8;
+    padding: clamp(72px, 9vw, 118px) 0;
+  }
+  .privacy-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto auto;
+    width: 720px;
+    height: 720px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(165, 104, 43, 0.28), transparent 65%);
+    pointer-events: none;
+  }
+  .privacy {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    align-items: center;
+    gap: clamp(36px, 6vw, 72px);
+  }
+  .privacy .kicker { color: var(--accent-2); }
+  .privacy h2 { color: #fff; font-size: clamp(2.6rem, 5vw, 4.25rem); }
+  .privacy p { max-width: 36rem; margin: 0 0 16px; color: rgba(248, 242, 232, 0.7); }
+  .privacy-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px; }
+  .privacy-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 3px;
+  }
+  .privacy-links a:hover { border-color: #fff; }
+  .privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .privacy-grid div {
+    border: 1px solid rgba(248, 242, 232, 0.14);
+    border-radius: 18px;
+    background: rgba(248, 242, 232, 0.055);
+    padding: 22px;
+  }
+  .privacy-grid strong { display: block; font-size: 2.3rem; line-height: 1; letter-spacing: -0.055em; }
+  .privacy-grid span { display: block; margin-top: 8px; color: rgba(248, 242, 232, 0.6); font-size: 0.82rem; }
+
+  /* Footer */
+  .footer { padding: 44px 0 28px; border-top: 1px solid var(--line); background: var(--bg); }
+  .footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; }
+  .footer-brand { display: flex; align-items: center; gap: 12px; }
+  .footer-brand img { border-radius: 11px; }
+  .footer-brand strong { display: block; font-size: 15px; letter-spacing: -0.02em; }
+  .footer-brand span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+  .footer nav { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+  .footer nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .footer nav a:hover { color: var(--ink); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+
+  /* 2026-12 selling-point sections */
+  .lede strong { color: var(--ink); font-weight: 650; }
+  .hero-proof {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .hero-proof-label {
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-logos { display: flex; align-items: center; gap: 6px; }
+  .hero-logos span {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 3px 8px rgba(35, 25, 16, 0.05);
+  }
+  .hero-logos img { width: 21px; height: 21px; object-fit: contain; }
+  .hero-logos .more {
+    width: auto;
+    padding: 0 9px;
+    color: var(--muted);
+    background: rgba(255, 250, 243, 0.75);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .libraries-section {
+    border-block: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 250, 243, 0.18), rgba(255, 250, 243, 0.76));
+  }
+  .library-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .library-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 88px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 250, 243, 0.8);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+  .library-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(165, 104, 43, 0.34);
+    box-shadow: 0 16px 34px rgba(35, 25, 16, 0.09);
+  }
+  .library-card--local {
+    grid-column: 1 / -1;
+    border-style: dashed;
+    background: linear-gradient(100deg, rgba(165, 104, 43, 0.1), rgba(255, 250, 243, 0.8) 55%);
+  }
+  .library-card--local:hover { transform: none; box-shadow: none; }
+  .library-logo {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fff;
+  }
+  .library-logo img { width: 34px; height: 34px; object-fit: contain; }
+  .library-logo--glyph {
+    background: linear-gradient(145deg, rgba(212, 154, 87, 0.22), rgba(165, 104, 43, 0.08));
+    color: var(--accent);
+    border-color: rgba(165, 104, 43, 0.16);
+  }
+  .library-logo--glyph svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .library-copy { min-width: 0; }
+  .library-copy strong {
+    display: block;
+    font-size: 0.94rem;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+  }
+  .library-copy span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .library-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 14px;
+    opacity: 0.55;
+    transition: color 180ms ease, opacity 180ms ease, transform 180ms ease;
+  }
+  .library-card:hover .library-arrow {
+    color: var(--accent);
+    opacity: 1;
+    transform: translate(1px, -1px);
+  }
+  .library-tag {
+    margin-left: auto;
+    flex: none;
+    border: 1px solid rgba(165, 104, 43, 0.2);
+    border-radius: 999px;
+    padding: 4px 9px;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+  }
+  .library-footnote {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  .ia-guide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .ia-card {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    padding: 24px;
+    box-shadow: 0 14px 34px rgba(35, 25, 16, 0.05);
+  }
+  .ia-card--private {
+    background:
+      radial-gradient(80% 120% at 100% 0%, rgba(165, 104, 43, 0.12), transparent 65%),
+      var(--surface);
+  }
+  .ia-head { display: flex; align-items: flex-start; gap: 12px; }
+  .ia-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 12px;
+    color: var(--accent);
+    background: rgba(165, 104, 43, 0.11);
+  }
+  .ia-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ia-label {
+    display: block;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  .ia-card h3 {
+    margin: 3px 0 0;
+    font-size: 1.16rem;
+    line-height: 1.25;
+    letter-spacing: -0.026em;
+  }
+  .ia-card p {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .ia-card p strong { color: var(--ink); font-weight: 650; }
+  .ia-steps {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ia-step;
+    display: grid;
+    gap: 10px;
+  }
+  .ia-steps li {
+    position: relative;
+    padding-left: 30px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+  .ia-steps li::before {
+    counter-increment: ia-step;
+    content: counter(ia-step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(165, 104, 43, 0.12);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .ia-steps code {
+    padding: 2px 5px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: rgba(23, 20, 18, 0.035);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    overflow-wrap: anywhere;
+  }
+  .ia-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 750;
+    border-bottom: 1px solid rgba(23, 20, 18, 0.26);
+    padding-bottom: 2px;
+  }
+  .ia-link:hover { border-color: var(--ink); }
+
+  .music-section {
+    border-block: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+  .music-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .collection-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    padding: 12px 13px 15px;
+    box-shadow: 0 14px 34px rgba(35, 25, 16, 0.055);
+  }
+  .collection-cover {
+    overflow: hidden;
+    border-radius: 15px;
+    aspect-ratio: 1;
+    background: #111;
+  }
+  .collection-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .license {
+    display: inline-flex;
+    align-self: flex-start;
+    margin: 13px 3px 0;
+    border: 1px solid rgba(165, 104, 43, 0.2);
+    border-radius: 999px;
+    padding: 3px 8px;
+    color: var(--accent);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .collection-card h3 {
+    margin: 8px 3px 0;
+    font-size: 1rem;
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+  }
+  .collection-card .performer {
+    margin: 4px 3px 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .collection-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: auto 3px 0;
+    padding-top: 15px;
+  }
+  .find-pill {
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .find-pill::before { content: "Find · "; color: var(--accent); font-weight: 800; }
+  .collection-link {
+    flex: none;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 10.5px;
+    font-weight: 750;
+    border-bottom: 1px solid rgba(23, 20, 18, 0.25);
+    padding-bottom: 1px;
+  }
+  .collection-link:hover { border-color: var(--ink); }
+  .jamendo-band {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 18px;
+    padding: 22px 24px;
+    border: 1px solid rgba(0, 150, 136, 0.2);
+    border-radius: 22px;
+    background:
+      radial-gradient(70% 130% at 100% 0%, rgba(0, 166, 156, 0.13), transparent 65%),
+      rgba(255, 250, 243, 0.8);
+  }
+  .jamendo-logo {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+  }
+  .jamendo-logo img { width: 36px; height: 36px; object-fit: contain; }
+  .jamendo-band h3 {
+    margin: 0;
+    font-size: 1.04rem;
+    letter-spacing: -0.022em;
+  }
+  .jamendo-band p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .jamendo-band .ia-link { margin: 0 0 0 auto; flex: none; }
+  .music-note {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .music-note strong { color: var(--ink); font-weight: 650; }
+
+  .longform-section {
+    background:
+      radial-gradient(72% 92% at 92% 10%, rgba(212, 154, 87, 0.22), transparent 68%),
+      var(--dark);
+    color: #f8f2e8;
+    padding: clamp(70px, 9vw, 116px) 0;
+  }
+  .longform-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    align-items: center;
+    gap: clamp(36px, 6vw, 74px);
+  }
+  .longform-section .kicker { color: var(--accent-2); }
+  .longform-section h2 { color: #fff; }
+  .longform-lead {
+    max-width: 36rem;
+    margin: 0;
+    color: rgba(248, 242, 232, 0.72);
+    font-size: 1.02rem;
+    line-height: 1.58;
+  }
+  .checks--light li { color: rgba(248, 242, 232, 0.9); }
+  .checks--light li::before { background: rgba(212, 154, 87, 0.2); }
+  .checks--light li::after { border-color: var(--accent-2); }
+  .longform-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 24px; }
+  .longform-tags span {
+    border: 1px solid rgba(248, 242, 232, 0.16);
+    border-radius: 999px;
+    background: rgba(248, 242, 232, 0.045);
+    padding: 6px 11px;
+    color: rgba(248, 242, 232, 0.74);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .long-player {
+    border: 1px solid rgba(248, 242, 232, 0.16);
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(48, 40, 33, 0.96), rgba(23, 20, 17, 0.98));
+    padding: clamp(20px, 3vw, 30px);
+    box-shadow: 0 32px 74px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+  }
+  .long-player-head { display: flex; align-items: center; gap: 13px; }
+  .long-player-art {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 14px;
+    background:
+      radial-gradient(80% 80% at 70% 20%, rgba(255, 213, 160, 0.72), transparent 60%),
+      linear-gradient(145deg, #8d4f1f, #2a1811);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 0.13em;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.3);
+  }
+  .long-player-meta { min-width: 0; display: flex; flex-direction: column; }
+  .long-player-meta strong {
+    color: #fff;
+    font-size: 0.95rem;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .long-player-meta span { margin-top: 3px; color: rgba(248, 242, 232, 0.55); font-size: 0.76rem; }
+  .long-player-duration {
+    margin-left: auto;
+    flex: none;
+    border: 1px solid rgba(212, 154, 87, 0.26);
+    border-radius: 8px;
+    background: rgba(212, 154, 87, 0.1);
+    padding: 6px 8px;
+    color: var(--accent-2);
+    font-size: 0.75rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  .long-waveform { display: block; width: 100%; height: 104px; margin: 16px 0 2px; opacity: 0.92; }
+  .long-player-times {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(248, 242, 232, 0.52);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .long-progress {
+    overflow: hidden;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: rgba(248, 242, 232, 0.13);
+  }
+  .long-progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent-2); }
+  .watch-handoff {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(248, 242, 232, 0.12);
+  }
+  .watch-handoff .watch-frame {
+    width: 72px;
+    margin: 0;
+    padding: 4px;
+    flex: none;
+    border-radius: 22px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .watch-handoff .watch-frame img { border-radius: 17px; }
+  .watch-handoff strong { display: block; color: #fff; font-size: 0.91rem; letter-spacing: -0.012em; }
+  .watch-handoff p {
+    margin: 4px 0 0;
+    color: rgba(248, 242, 232, 0.62);
+    font-size: 0.79rem;
+    line-height: 1.46;
+  }
+
+  .sound-section {
+    border-block: 1px solid var(--line);
+    background:
+      radial-gradient(60% 100% at 0% 20%, rgba(212, 154, 87, 0.11), transparent 68%),
+      var(--bg);
+  }
+  .sound-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    align-items: center;
+    gap: clamp(34px, 6vw, 70px);
+  }
+  .sound-points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 24px;
+  }
+  .sound-points div {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 250, 243, 0.72);
+    padding: 14px;
+  }
+  .sound-points strong {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .sound-points span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.73rem;
+    line-height: 1.38;
+  }
+  .sound-history {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.52;
+  }
+  .sound-history strong { color: var(--ink); font-weight: 700; }
+  .library-copy code {
+    padding: 1px 4px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: rgba(23, 20, 18, 0.035);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.69rem;
+  }
+  .sound-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid rgba(165, 104, 43, 0.18);
+    border-radius: 17px;
+    background: rgba(165, 104, 43, 0.07);
+  }
+  .sound-privacy svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sound-privacy p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+  .sound-privacy strong { color: var(--ink); font-weight: 700; }
+  .analysis-panel {
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 26px;
+    background:
+      radial-gradient(90% 80% at 100% 0%, rgba(212, 154, 87, 0.18), transparent 60%),
+      var(--dark-2);
+    color: #f8f2e8;
+    padding: clamp(20px, 3vw, 28px);
+    box-shadow: 0 30px 66px rgba(35, 25, 16, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+  }
+  .analysis-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: rgba(248, 242, 232, 0.62);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .analysis-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #a9d8c5;
+  }
+  .analysis-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6ac7a4;
+    box-shadow: 0 0 0 3px rgba(106, 199, 164, 0.13);
+  }
+  .analysis-track { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+  .analysis-art {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    flex: none;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #cf8a49, #5a2e1e);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 850;
+    letter-spacing: 0.05em;
+  }
+  .analysis-track strong { display: block; color: #fff; font-size: 0.98rem; letter-spacing: -0.018em; }
+  .analysis-track span { display: block; margin-top: 2px; color: rgba(248, 242, 232, 0.5); font-size: 0.76rem; }
+  .analysis-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .analysis-metrics div {
+    border: 1px solid rgba(248, 242, 232, 0.12);
+    border-radius: 13px;
+    background: rgba(248, 242, 232, 0.045);
+    padding: 12px;
+  }
+  .analysis-metrics span {
+    display: block;
+    color: rgba(248, 242, 232, 0.5);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .analysis-metrics strong {
+    display: block;
+    margin-top: 4px;
+    color: #fff;
+    font-size: 1.55rem;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+  .energy-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 52px;
+    margin-top: 18px;
+  }
+  .energy-bars i {
+    flex: 1;
+    border-radius: 999px 999px 2px 2px;
+    background: linear-gradient(180deg, var(--accent-2), rgba(165, 104, 43, 0.35));
+  }
+  .analysis-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    color: rgba(248, 242, 232, 0.4);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .analysis-reason {
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(248, 242, 232, 0.11);
+  }
+  .reason-label {
+    display: inline-block;
+    border-radius: 999px;
+    background: rgba(212, 154, 87, 0.14);
+    padding: 3px 8px;
+    color: var(--accent-2);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .analysis-reason p {
+    margin: 7px 0 0;
+    color: rgba(248, 242, 232, 0.65);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .playlist-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+    align-items: center;
+    gap: clamp(34px, 6vw, 72px);
+  }
+  .playlist-panel {
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: var(--surface);
+    padding: 18px 18px 13px;
+    box-shadow: 0 26px 58px rgba(35, 25, 16, 0.12);
+  }
+  .playlist-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 4px 14px;
+  }
+  .playlist-head > div > strong { display: block; font-size: 1.06rem; letter-spacing: -0.025em; }
+  .playlist-head > div > span { display: block; margin-top: 2px; color: var(--muted); font-size: 0.75rem; }
+  .playlist-play {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+    flex: none;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 8px 18px rgba(165, 104, 43, 0.3);
+  }
+  .playlist-play svg { width: 14px; height: 14px; fill: #fff; margin-left: 2px; }
+  .playlist-track {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 4px;
+    border-top: 1px solid var(--line);
+  }
+  .mini-art {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex: none;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 0.03em;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+  .mini-art--a { background: linear-gradient(145deg, #6d3f26, #23160f); }
+  .mini-art--b { background: linear-gradient(145deg, #29456f, #111c2d); }
+  .mini-art--c { background: linear-gradient(145deg, #6a2f54, #24101e); }
+  .mini-art--d { background: linear-gradient(145deg, #2f6257, #10221e); }
+  .mini-art--e { background: linear-gradient(145deg, #6a5a24, #241f0d); }
+  .playlist-track-copy { min-width: 0; flex: 1; }
+  .playlist-track-copy strong {
+    display: block;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 0.82rem;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .playlist-track-copy span {
+    display: block;
+    margin-top: 2px;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .playlist-source {
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 7px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+  }
+  .playlist-source--local { border-color: rgba(165, 104, 43, 0.24); color: var(--accent); background: rgba(165, 104, 43, 0.06); }
+  .playlist-footer {
+    margin-top: 4px;
+    padding: 12px 4px 3px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+  .cards--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  @media (max-width: 1100px) {
+    .library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 980px) {
+    .longform-grid, .sound-grid, .playlist-grid { grid-template-columns: 1fr; }
+    .ia-guide { grid-template-columns: 1fr; }
+    .music-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .library-card--local { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .library-card--local { grid-column: 1 / -1; }
+    .hero-proof { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .sound-points { grid-template-columns: 1fr; }
+    .long-player-head { flex-wrap: wrap; }
+    .long-player-duration { margin-left: 0; }
+    .watch-handoff { align-items: flex-start; }
+    .jamendo-band { align-items: flex-start; flex-wrap: wrap; }
+    .jamendo-band .ia-link { margin-left: 0; }
+    .cards--four { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .library-grid { grid-template-columns: 1fr; }
+    .music-grid { grid-template-columns: 1fr; }
+    .library-tag { display: none; }
+    .long-player-times { font-size: 0.66rem; }
+    .watch-handoff .watch-frame { width: 62px; }
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { min-height: 560px; margin-top: 12px; }
+    .hero-art .main { width: min(300px, 58vw); }
+    .hero-art .side { width: min(190px, 32vw); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split { grid-template-columns: 1fr; }
+    .tablet { transform: none; width: min(100%, 560px); }
+    .devices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .privacy { grid-template-columns: 1fr; gap: 42px; }
+    .formats-inner { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 720px) {
+    .wrap { width: min(var(--max), calc(100% - 32px)); }
+    .nav nav { display: none; }
+    .nav-inner { justify-content: space-between; }
+    .hero { padding-top: 48px; }
+    .hero-art { min-height: 0; padding: 18px 0 6px; }
+    .hero-art .side { display: none; }
+    .hero-art .main { width: min(282px, 76vw); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; }
+    .stats > div { padding: 0 18px; }
+    .stats > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .cards { grid-template-columns: 1fr; }
+    .section-head.row { flex-direction: column; align-items: flex-start; }
+    .devices { grid-template-columns: 1fr; }
+    .privacy-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner, .footer-bottom { flex-direction: column; }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 2.65rem; }
+    .meta { gap: 6px 14px; }
+    .shot-rail { grid-auto-columns: minmax(214px, 82vw); }
+    .privacy-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+
+
+
+  /* locale typography */
+  html[lang="ja"] h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  html[lang="ja"] .lede { line-height: 1.85; }
+  html[lang="zh-Hans"] h1 { letter-spacing: -0.035em; }
+
+  /* locale mobile nav */
+  @media (max-width: 720px) {
+    .site-nav-inner { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav nav { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav .lang-switch { width: 100%; margin-left: 0; }
+    .site-nav .lang-switch a { padding: 3px 4px !important; }
+  }
+
+  /* language switcher */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .lang-switch a {
+    padding: 4px 6px !important;
+    border-bottom: 0 !important;
+    border-radius: 7px;
+    color: var(--muted, var(--ink-secondary));
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .lang-switch a:hover { color: var(--ink); background: rgba(23, 20, 18, 0.05); }
+  .lang-switch a.current { color: var(--accent); background: rgba(165, 104, 43, 0.1); }
+</style>
+<link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/es/" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/fr/" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/ja/" hreflang="ja" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/pt/" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a aria-label="Inicio de Platterhead" class="brand" href="#top">
+<img alt="" height="30" src="assets/icon-32.png" width="30"/>
+<span>Platterhead</span>
+</a>
+<nav aria-label="Principal">
+<a href="#libraries">Bibliotecas</a>
+<a href="#sound-index">Índice de sonido</a>
+<a href="#screens">Capturas de pantalla</a>
+<a href="#privacy">Privacidad</a>
+<span aria-label="Language" class="lang-switch"><a href="../" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a class="current" href="../es/" hreflang="es" lang="es">ES</a><a href="../fr/" hreflang="fr" lang="fr">FR</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../pt/" hreflang="pt-BR" lang="pt-BR">PT</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></span></nav>
+<span class="pill">Próximamente</span>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Para quienes son dueños de su música</p>
+<h1>Tu música,<br/><span class="shine">bellamente reproducida.</span></h1>
+<p class="lede">Un reproductor centrado en la privacidad para la música que posees. Mantén tus carpetas locales en su sitio y reproduce desde <strong>12 bibliotecas remotas</strong> — archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby y Plex. Sin cuenta. Sin anuncios. Sin telemetría.</p>
+<div class="hero-actions">
+<span class="store">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.18-.99 1.16-2.19 1.83-3.47 1.73-.02-.14-.04-.33-.04-.57 0-1.09.47-2.26 1.3-3.18.42-.48.95-.88 1.6-1.2.64-.31 1.25-.48 1.82-.5.02.18.04.36.04.54zM20.5 17.2c-.36.83-.79 1.6-1.29 2.3-.68.97-1.24 1.64-1.68 2.01-.67.61-1.39.93-2.16.95-.55 0-1.22-.16-1.99-.48-.78-.32-1.49-.48-2.15-.48-.69 0-1.42.16-2.19.48-.77.32-1.4.49-1.9.5-.74.03-1.48-.3-2.2-.99-.48-.4-1.07-1.1-1.76-2.1-.74-1.07-1.35-2.31-1.83-3.73-.51-1.53-.77-3.01-.77-4.44 0-1.64.35-3.05 1.06-4.23A6.25 6.25 0 0 1 6.4 4.79c.76 0 1.65.24 2.67.7 1.02.47 1.68.7 1.97.7.22 0 .95-.27 2.19-.81 1.17-.5 2.16-.7 2.97-.62 2.2.18 3.85 1.04 4.94 2.6-1.97 1.2-2.94 2.87-2.92 5.01.02 1.67.63 3.06 1.83 4.16.54.52 1.15.92 1.82 1.2-.15.43-.31.84-.5 1.24z"></path></svg>
+<span><small>Próximamente en la</small><strong>App Store</strong></span>
+</span>
+<a class="ghost" href="#screens">Ver las capturas <span aria-hidden="true">→</span></a>
+</div>
+<ul aria-label="De un vistazo" class="meta">
+<li>Gratis</li>
+<li>iPhone · iPad · Apple Watch · CarPlay</li>
+<li>Sin rastreo</li>
+<li>7 idiomas</li>
+</ul>
+<div aria-label="Bibliotecas remotas: archive.org, Jamendo, Dropbox, Google Drive, OneDrive, Plex y seis más" class="hero-proof" role="group">
+<span class="hero-proof-label">12 bibliotecas remotas · un reproductor</span>
+<div aria-hidden="true" class="hero-logos">
+<span><img alt="" height="256" src="assets/providers/archive.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/jamendo.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/dropbox.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/google-drive.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/onedrive.webp" width="256"/></span>
+<span><img alt="" height="256" src="assets/providers/plex.webp" width="256"/></span>
+<span class="more">+6</span>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="hero-art">
+<div class="glow"></div>
+<div class="phone side left"><img alt="" height="1955" src="assets/iphone-dark-listen.webp" width="900"/></div>
+<div class="phone main"><img alt="" height="1955" src="assets/iphone-dark-now-playing.webp" width="900"/></div>
+<div class="phone side right"><img alt="" height="1955" src="assets/iphone-dark-my-music.webp" width="900"/></div>
+</div>
+</div>
+</section>
+<section aria-label="Platterhead de un vistazo" class="wrap stats">
+<div><strong>12</strong><span>bibliotecas remotas</span></div>
+<div><strong>7</strong><span>formatos de audio</span></div>
+<div><strong>0</strong><span>cuentas, anuncios o rastreadores</span></div>
+<div><strong>∞</strong><span>caché, limitada solo por tu almacenamiento</span></div>
+</section>
+<section class="section wrap" id="features">
+<div class="section-head">
+<p class="kicker">Todo, en un solo reproductor</p>
+<h2>Tu biblioteca es tuya.<br/>No la alquiles.</h2>
+<p class="section-sub">Platterhead se construye alrededor de los archivos que ya tienes y los servicios que ya usas, no de un catálogo que desaparece cuando lo hace una suscripción.</p>
+</div>
+<div class="cards">
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg></span>
+<h3>Tus archivos siguen siendo tuyos</h3>
+<p>Importa una carpeta y Platterhead la referencia en su sitio. Nada se copia, se sube ni se recodifica.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"></path></svg></span>
+<h3>12 bibliotecas remotas</h3>
+<p><em>archive.org, Jamendo, Dropbox, Google Drive, OneDrive, pCloud, Box, Subsonic/Navidrome, WebDAV, Jellyfin, Emby y Plex.</em> Cada conexión va directamente de tu dispositivo al proveedor.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"></path></svg></span>
+<h3>Hecho para la calidad</h3>
+<p>FLAC, Opus, ALAC, MP3, AAC, WAV y AIFF. Reproducción sin pausas, EQ de 10 bandas y paramétrico, ReplayGain, crossfeed, convolución, crossfade y salida bit-perfect.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="16" rx="2.5" width="16" x="4" y="4"></rect><path d="M8 4v16M12 8h5M12 12h5M12 16h3"></path></svg></span>
+<h3>Una biblioteca musical de verdad</h3>
+<p>Navega por artista, álbum y género. Edición de colas y listas, estadísticas de escucha y mixes explicables.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="19" rx="2.7" width="10" x="7" y="2.5"></rect><path d="M10.5 18.5h3"></path></svg></span>
+<h3>Todas las pantallas</h3>
+<p>iPhone, iPad, Apple Watch y CarPlay. Widgets, Siri y Atajos mantienen la música adecuada a un toque.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg></span>
+<h3>Silencioso por diseño</h3>
+<p>Sin cuenta, sin anuncios, sin analítica, sin servidor de Platterhead. Las credenciales y tokens OAuth se quedan en el Llavero de Apple.</p>
+</article>
+</div>
+</section>
+<section class="section libraries-section" id="libraries">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Un reproductor, cada estantería</p>
+<h2>Tus bibliotecas.<br/>No las nuestras.</h2>
+<p class="section-sub">Las carpetas locales se quedan locales. Doce bibliotecas remotas se conectan directamente desde tu iPhone o iPad al servicio que ya usas: sin cuenta de Platterhead, sin proxy y sin volver a subir nada.</p>
+</div>
+<div aria-label="Todas las bibliotecas que Platterhead puede reproducir" class="library-grid">
+<article class="library-card library-card--local">
+<span aria-hidden="true" class="library-logo library-logo--glyph">
+<svg viewbox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg>
+</span>
+<span class="library-copy"><strong>Archivos locales</strong><span>Carpetas en tu iPhone, iPad o iCloud Drive, referenciadas en su sitio: nunca copiadas ni subidas.</span></span>
+<span class="library-tag">Sin subidas</span>
+</article>
+<a class="library-card" href="https://archive.org/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/archive.webp" width="256"/></span>
+<span class="library-copy"><strong>archive.org</strong><span>Elementos públicos, listas, colecciones y favoritos</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.jamendo.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/jamendo.webp" width="256"/></span>
+<span class="library-copy"><strong>Jamendo</strong><span>Bibliotecas de géneros Creative Commons · sin inicio de sesión</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.dropbox.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/dropbox.webp" width="256"/></span>
+<span class="library-copy"><strong>Dropbox</strong><span>OAuth · explora carpetas directamente</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://drive.google.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/google-drive.webp" width="256"/></span>
+<span class="library-copy"><strong>Google Drive</strong><span>Archivos elegidos con el selector · <code>drive.file</code> solo</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://onedrive.live.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/onedrive.webp" width="256"/></span>
+<span class="library-copy"><strong>OneDrive</strong><span>OAuth · acceso de solo lectura a archivos</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.pcloud.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/pcloud.webp" width="256"/></span>
+<span class="library-copy"><strong>pCloud</strong><span>OAuth · host automático en EE. UU. o la UE</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.box.com/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/box.webp" width="256"/></span>
+<span class="library-copy"><strong>Box</strong><span>OAuth · acceso de solo lectura a archivos</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.subsonic.org/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/subsonic.webp" width="256"/></span>
+<span class="library-copy"><strong>Subsonic / Navidrome</strong><span>API Subsonic · también Ampache y Funkwhale</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://en.wikipedia.org/wiki/WebDAV" rel="noopener" target="_blank">
+<span aria-hidden="true" class="library-logo library-logo--glyph">
+<svg viewbox="0 0 24 24"><rect height="6" rx="2" width="16" x="4" y="4"></rect><rect height="6" rx="2" width="16" x="4" y="14"></rect><path d="M8 7h.01M8 17h.01"></path></svg>
+</span>
+<span class="library-copy"><strong>WebDAV</strong><span>Nextcloud, ownCloud, rclone o un NAS</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://jellyfin.org/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/jellyfin.webp" width="256"/></span>
+<span class="library-copy"><strong>Jellyfin</strong><span>Tu servidor, tu biblioteca</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://emby.media/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/emby.webp" width="256"/></span>
+<span class="library-copy"><strong>Emby</strong><span>Tu servidor, tu biblioteca</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+<a class="library-card" href="https://www.plex.tv/" rel="noopener" target="_blank">
+<span class="library-logo"><img alt="" height="256" loading="lazy" src="assets/providers/plex.webp" width="256"/></span>
+<span class="library-copy"><strong>Plex</strong><span>URL directa del servidor + token de Plex</span></span>
+<span aria-hidden="true" class="library-arrow">↗</span>
+</a>
+</div>
+<p class="library-footnote">Los nombres y logotipos de los proveedores pertenecen a sus titulares; Platterhead no está afiliado a ellos. Las conexiones son opcionales. La reproducción local, Jamendo y las bibliotecas de URL de archive.org funcionan sin cuenta de Platterhead, y cada conexión va directamente de tu dispositivo al proveedor.</p>
+<div class="ia-guide">
+<article class="ia-card">
+<div class="ia-head">
+<span aria-hidden="true" class="ia-icon"><svg viewbox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-2 2a5 5 0 0 0 7.07 7.07l1.15-1.15"></path></svg></span>
+<div><span class="ia-label">Público · solo URL</span><h3>Añadir una lista pública de archive.org</h3></div>
+</div>
+<p>Abre un elemento, lista, página de favoritos o colección públicos, copia su URL y añádela en Platterhead. No hace falta una cuenta de archive.org.</p>
+<ol class="ia-steps">
+<li>En Platterhead toca <strong>Añadir</strong> → <strong>Biblioteca remota</strong> → <strong>archive.org</strong>.</li>
+<li>Pega una URL como <code>archive.org/details/@name/lists/12345/title</code> o <code>archive.org/details/fav-name</code>.</li>
+<li>Añádela. Las pistas se reproducen en streaming; las colecciones se limitan a 100 miembros.</li>
+</ol>
+<a class="ia-link" href="https://archive.org/" rel="noopener" target="_blank">Explorar archive.org <span aria-hidden="true">→</span></a>
+</article>
+<article class="ia-card ia-card--private">
+<div class="ia-head">
+<span aria-hidden="true" class="ia-icon"><svg viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg></span>
+<div><span class="ia-label">Privado · URL + inicio de sesión</span><h3>Añadir una lista privada de archive.org</h3></div>
+</div>
+<p>Las listas privadas usan la misma forma de URL, más el usuario y la contraseña de archive.org que permiten abrirlas. Platterhead valida el acceso antes de guardar.</p>
+<ol class="ia-steps">
+<li>Crea o abre la lista en archive.org y copia su URL desde la barra de direcciones.</li>
+<li>En Platterhead elige <strong>Añadir</strong> → <strong>Biblioteca remota</strong> → <strong>archive.org (Lista privada)</strong>.</li>
+<li>Pega la URL e introduce tu usuario y contraseña de archive.org. Se quedan en el Llavero de Apple y solo se envían a archive.org.</li>
+</ol>
+<a class="ia-link" href="https://archive.org/account/login" rel="noopener" target="_blank">Iniciar sesión en archive.org <span aria-hidden="true">→</span></a>
+</article>
+</div>
+</div>
+</section>
+<section class="section music-section" id="collections">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Música gratis, integrada</p>
+<h2>Empieza con algo bello.</h2>
+<p class="section-sub">Grabaciones de dominio público y Creative Commons seleccionadas, listas desde el primer inicio. Toca una píldora en Buscar y escucha: sin registro, sin prueba, sin catálogo que desaparece.</p>
+</div>
+<div class="music-grid">
+<article class="collection-card">
+<div class="collection-cover"><img alt="Carátula de onda para El clave bien temperado, Libro 1, de Bach" height="512" loading="lazy" src="assets/collections/bach-wtc.webp" width="512"/></div>
+<span class="license">Dominio público</span>
+<h3>Bach: El clave bien temperado, Libro 1</h3>
+<p class="performer">Kimiko Ishizaka · piano</p>
+<div class="collection-actions">
+<span class="find-pill">Bach: WTC</span>
+<a class="collection-link" href="https://archive.org/details/bach-well-tempered-clavier-book-1" rel="noopener" target="_blank">archive.org ↗</a>
+</div>
+</article>
+<article class="collection-card">
+<div class="collection-cover"><img alt="Carátula de onda para la colección Chopin de Platterhead" height="512" loading="lazy" src="assets/collections/chopin.webp" width="512"/></div>
+<span class="license">Dominio público</span>
+<h3>Chopin: Colección completa</h3>
+<p class="performer">Musopen · grabaciones de piano</p>
+<div class="collection-actions">
+<span class="find-pill">Chopin</span>
+<a class="collection-link" href="https://archive.org/details/musopen-chopin" rel="noopener" target="_blank">archive.org ↗</a>
+</div>
+</article>
+<article class="collection-card">
+<div class="collection-cover"><img alt="Carátula de onda para las Sonatas completas para piano de Beethoven" height="512" loading="lazy" src="assets/collections/beethoven.webp" width="512"/></div>
+<span class="license">Dominio público</span>
+<h3>Beethoven: Sonatas completas para piano</h3>
+<p class="performer">Artur Schnabel · piano</p>
+<div class="collection-actions">
+<span class="find-pill">Beethoven</span>
+<a class="collection-link" href="https://archive.org/details/lp_the-complete-piano-sonatas-on-thirteen-dis_ludwig-van-beethoven-artur-schnabel_0" rel="noopener" target="_blank">archive.org ↗</a>
+</div>
+</article>
+<article class="collection-card">
+<div class="collection-cover"><img alt="Carátula de onda para las Variaciones Goldberg abiertas de Bach" height="512" loading="lazy" src="assets/collections/goldberg.webp" width="512"/></div>
+<span class="license">CC0</span>
+<h3>Bach: Variaciones Goldberg abiertas</h3>
+<p class="performer">Kimiko Ishizaka · piano</p>
+<div class="collection-actions">
+<span class="find-pill">Goldberg</span>
+<a class="collection-link" href="https://archive.org/details/The_Open_Goldberg_Variations-11823" rel="noopener" target="_blank">archive.org ↗</a>
+</div>
+</article>
+</div>
+<div class="jamendo-band">
+<span class="jamendo-logo"><img alt="" height="256" loading="lazy" src="assets/providers/jamendo.webp" width="256"/></span>
+<div>
+<h3>Jamendo, por género.</h3>
+<p>Elige un género y reproduce música Creative Commons gratis y legal. Sin inicio de sesión, sin cuenta; la atribución acompaña a cada pista.</p>
+</div>
+<a class="ia-link" href="https://www.jamendo.com/" rel="noopener" target="_blank">Explorar Jamendo <span aria-hidden="true">→</span></a>
+</div>
+<p class="music-note">Las colecciones seleccionadas aparecen como píldoras en <strong>Buscar</strong>. Se reproducen directamente desde archive.org y no se añaden a tu biblioteca a menos que elijas guardarlas.</p>
+</div>
+</section>
+<section class="split-wrap">
+<div class="wrap split">
+<div class="split-copy">
+<p class="kicker">Hecho para una colección real</p>
+<h2>Tan grande como tu biblioteca. Tan discreto como para desaparecer.</h2>
+<p class="section-sub">Un reproductor debe quitarse de en medio. Platterhead ofrece navegación rápida, metadatos honestos y herramientas para mantener ordenada una colección grande, sin convertir la escucha en un feed.</p>
+<ul class="checks">
+<li>Artistas, álbumes, géneros, canciones y carpetas</li>
+<li>Edición de colas y listas para colecciones grandes</li>
+<li>Estadísticas de escucha y mixes creados con tu propia música</li>
+<li>Música en streaming guardada para escuchar sin conexión</li>
+</ul>
+</div>
+<div class="tablet-stage">
+<div class="tablet"><img alt="Platterhead en iPad mostrando la pestaña Escuchar, estadísticas y álbumes recientes" height="1600" loading="lazy" src="assets/ipad-dark-listen.webp" width="1200"/></div>
+</div>
+</div>
+</section>
+<section class="section wrap" id="screens">
+<div class="section-head">
+<p class="kicker">Capturas · Modo oscuro</p>
+<h2>Hecho para la oscuridad.</h2>
+<p class="section-sub">El reproductor, la biblioteca, la búsqueda y los ajustes están diseñados primero para oscuro, con compatibilidad total con el modo claro a continuación.</p>
+</div>
+<div aria-label="Capturas de Platterhead en modo oscuro" class="shot-rail" tabindex="0">
+<figure class="shot">
+<div class="phone"><img alt="Pestaña Escuchar con Continúa tu álbum, estadísticas y canciones recientes" height="1955" loading="lazy" src="assets/iphone-dark-listen.webp" width="900"/></div>
+<figcaption><strong>Escuchar</strong><span>Tu semana, tus álbumes, tu música.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Ahora suena con carátula, controles de reproducción y cola" height="1955" loading="lazy" src="assets/iphone-dark-now-playing.webp" width="900"/></div>
+<figcaption><strong>Ahora suena</strong><span>Carátula, cola y controles, diseñados para el álbum.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Biblioteca Mi música con artistas, álbumes, canciones, ambient y géneros" height="1955" loading="lazy" src="assets/iphone-dark-my-music.webp" width="900"/></div>
+<figcaption><strong>Mi música</strong><span>Artistas, álbumes, canciones y géneros, con BPM y tonalidad.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Búsqueda en canciones, artistas, álbumes y Creative Commons" height="1955" loading="lazy" src="assets/iphone-dark-find.webp" width="900"/></div>
+<figcaption><strong>Buscar</strong><span>Busca en todo, incluido Creative Commons.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Resultados de búsqueda de Creative Commons en Platterhead" height="1955" loading="lazy" src="assets/iphone-dark-find-creative-commons.webp" width="900"/></div>
+<figcaption><strong>Creative Commons</strong><span>Música gratis y legal de Jamendo, integrada.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Ajustes de Platterhead para apariencia, reproducción y privacidad" height="1955" loading="lazy" src="assets/iphone-dark-settings.webp" width="900"/></div>
+<figcaption><strong>Ajustes</strong><span>Apariencia, reproducción y privacidad: todo local.</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="section wrap" id="light">
+<div class="light-band">
+<div class="section-head">
+<p class="kicker">Modo claro</p>
+<h2>La misma app. Una sala más luminosa.</h2>
+<p class="section-sub">Platterhead sigue la apariencia de tu iPhone o iPad. Todas las pantallas cambian a la vez.</p>
+</div>
+<div aria-label="Capturas de Platterhead en modo claro" class="shot-rail" tabindex="0">
+<figure class="shot">
+<div class="phone"><img alt="Pestaña Escuchar con Continúa tu álbum, estadísticas y canciones recientes" height="1955" loading="lazy" src="assets/iphone-light-listen.webp" width="900"/></div>
+<figcaption><strong>Escuchar</strong><span>Tu semana, tus álbumes, tu música.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Ahora suena con carátula, controles de reproducción y cola" height="1955" loading="lazy" src="assets/iphone-light-now-playing.webp" width="900"/></div>
+<figcaption><strong>Ahora suena</strong><span>Carátula, cola y controles, diseñados para el álbum.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Biblioteca Mi música con artistas, álbumes, canciones, ambient y géneros" height="1955" loading="lazy" src="assets/iphone-light-my-music.webp" width="900"/></div>
+<figcaption><strong>Mi música</strong><span>Artistas, álbumes, canciones y géneros, con BPM y tonalidad.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Búsqueda en canciones, artistas, álbumes y Creative Commons" height="1955" loading="lazy" src="assets/iphone-light-find.webp" width="900"/></div>
+<figcaption><strong>Buscar</strong><span>Busca en todo, incluido Creative Commons.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Resultados de búsqueda de Creative Commons en Platterhead" height="1955" loading="lazy" src="assets/iphone-light-find-creative-commons.webp" width="900"/></div>
+<figcaption><strong>Creative Commons</strong><span>Música gratis y legal de Jamendo, integrada.</span></figcaption>
+</figure>
+<figure class="shot">
+<div class="phone"><img alt="Ajustes de Platterhead para apariencia, reproducción y privacidad" height="1955" loading="lazy" src="assets/iphone-light-settings.webp" width="900"/></div>
+<figcaption><strong>Ajustes</strong><span>Apariencia, reproducción y privacidad: todo local.</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="formats">
+<div class="wrap formats-inner">
+<div>
+<p class="kicker">Formatos</p>
+<h2>Reproduce lo que tienes.</h2>
+<p>Sin conversión. Sin «archivo no compatible». Se incluyen reproducción sin pausas, EQ de 10 bandas y paramétrico, ReplayGain, crossfeed, convolución, crossfade y salida bit-perfect.</p>
+</div>
+<div aria-label="Formatos compatibles" class="chips">
+<span>FLAC</span><span>Opus</span><span>ALAC</span><span>MP3</span><span>AAC</span><span>WAV</span><span>AIFF</span>
+</div>
+</div>
+</section>
+<section class="longform-section" id="long-tracks">
+<div class="wrap longform-grid">
+<div>
+<p class="kicker">Larga duración, sin ceremonias</p>
+<h2>Sets de una hora.<br/>Sin modo especial.</h2>
+<p class="longform-lead">Un set de DJ de dos horas, un concierto en directo, un audiolibro, una ópera completa. Platterhead trata el audio largo como cualquier otra pista: una línea de tiempo arrastrable, reanudación instantánea, caché en segundo plano y ningún límite de duración oculto.</p>
+<ul class="checks checks--light">
+<li>Busca, pausa, reanuda y almacena archivos de más de una hora sin dividirlos</li>
+<li>Descarga un set completo una vez y reprodúcelo sin conexión en el teléfono</li>
+<li>Envía una pista al Apple Watch y deja el teléfono en casa</li>
+<li>Copia AAC del tamaño del reloj, comprobación de espacio y transferencia verificada</li>
+</ul>
+<div aria-label="Hecho para audio largo" class="longform-tags">
+<span>Sesiones de DJ</span><span>Directos</span><span>Ópera</span><span>Audiolibros</span><span>Radioteatros</span>
+</div>
+</div>
+<div aria-label="Ilustración de una pista de dos horas en Platterhead" class="long-player">
+<div class="long-player-head">
+<div aria-hidden="true" class="long-player-art">EN VIVO</div>
+<div class="long-player-meta"><strong>En vivo en el Planetario</strong><span>Night Shift · 2004</span></div>
+<span class="long-player-duration">2:14:07</span>
+</div>
+<svg aria-hidden="true" class="long-waveform" preserveaspectratio="none" viewbox="0 0 640 104">
+<defs>
+<lineargradient id="longWave" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#f1c184"></stop>
+<stop offset="1" stop-color="#a5682b"></stop>
+</lineargradient>
+</defs>
+<g fill="url(#longWave)"><rect height="48.4" rx="2.2" width="4.4" x="0" y="27.8"></rect><rect height="46.9" rx="2.2" width="4.4" x="8" y="28.5"></rect><rect height="47.4" rx="2.2" width="4.4" x="16" y="28.3"></rect><rect height="70.6" rx="2.2" width="4.4" x="24" y="16.7"></rect><rect height="63.6" rx="2.2" width="4.4" x="32" y="20.2"></rect><rect height="69.5" rx="2.2" width="4.4" x="40" y="17.2"></rect><rect height="67.5" rx="2.2" width="4.4" x="48" y="18.2"></rect><rect height="63.9" rx="2.2" width="4.4" x="56" y="20.0"></rect><rect height="77.7" rx="2.2" width="4.4" x="64" y="13.2"></rect><rect height="74.0" rx="2.2" width="4.4" x="72" y="15.0"></rect><rect height="82.8" rx="2.2" width="4.4" x="80" y="10.6"></rect><rect height="79.7" rx="2.2" width="4.4" x="88" y="12.2"></rect><rect height="87.2" rx="2.2" width="4.4" x="96" y="8.4"></rect><rect height="72.7" rx="2.2" width="4.4" x="104" y="15.6"></rect><rect height="62.2" rx="2.2" width="4.4" x="112" y="20.9"></rect><rect height="61.9" rx="2.2" width="4.4" x="120" y="21.1"></rect><rect height="83.1" rx="2.2" width="4.4" x="128" y="10.4"></rect><rect height="61.7" rx="2.2" width="4.4" x="136" y="21.2"></rect><rect height="78.7" rx="2.2" width="4.4" x="144" y="12.7"></rect><rect height="76.1" rx="2.2" width="4.4" x="152" y="14.0"></rect><rect height="54.8" rx="2.2" width="4.4" x="160" y="24.6"></rect><rect height="78.1" rx="2.2" width="4.4" x="168" y="12.9"></rect><rect height="51.2" rx="2.2" width="4.4" x="176" y="26.4"></rect><rect height="75.9" rx="2.2" width="4.4" x="184" y="14.0"></rect><rect height="72.3" rx="2.2" width="4.4" x="192" y="15.8"></rect><rect height="51.4" rx="2.2" width="4.4" x="200" y="26.3"></rect><rect height="63.2" rx="2.2" width="4.4" x="208" y="20.4"></rect><rect height="60.5" rx="2.2" width="4.4" x="216" y="21.8"></rect><rect height="42.7" rx="2.2" width="4.4" x="224" y="30.6"></rect><rect height="53.1" rx="2.2" width="4.4" x="232" y="25.5"></rect><rect height="38.6" rx="2.2" width="4.4" x="240" y="32.7"></rect><rect height="52.2" rx="2.2" width="4.4" x="248" y="25.9"></rect><rect height="45.1" rx="2.2" width="4.4" x="256" y="29.5"></rect><rect height="47.4" rx="2.2" width="4.4" x="264" y="28.3"></rect><rect height="30.0" rx="2.2" width="4.4" x="272" y="37.0"></rect><rect height="32.2" rx="2.2" width="4.4" x="280" y="35.9"></rect><rect height="34.4" rx="2.2" width="4.4" x="288" y="34.8"></rect><rect height="32.3" rx="2.2" width="4.4" x="296" y="35.8"></rect><rect height="25.7" rx="2.2" width="4.4" x="304" y="39.1"></rect><rect height="31.8" rx="2.2" width="4.4" x="312" y="36.1"></rect><rect height="29.7" rx="2.2" width="4.4" x="320" y="37.1"></rect><rect height="23.4" rx="2.2" width="4.4" x="328" y="40.3"></rect><rect height="21.2" rx="2.2" width="4.4" x="336" y="41.4"></rect><rect height="24.5" rx="2.2" width="4.4" x="344" y="39.7"></rect><rect height="21.8" rx="2.2" width="4.4" x="352" y="41.1"></rect><rect height="22.9" rx="2.2" width="4.4" x="360" y="40.5"></rect><rect height="21.3" rx="2.2" width="4.4" x="368" y="41.4"></rect><rect height="20.3" rx="2.2" width="4.4" x="376" y="41.9"></rect><rect height="17.7" rx="2.2" width="4.4" x="384" y="43.1"></rect><rect height="18.4" rx="2.2" width="4.4" x="392" y="42.8"></rect><rect height="20.4" rx="2.2" width="4.4" x="400" y="41.8"></rect><rect height="22.2" rx="2.2" width="4.4" x="408" y="40.9"></rect><rect height="20.5" rx="2.2" width="4.4" x="416" y="41.7"></rect><rect height="23.0" rx="2.2" width="4.4" x="424" y="40.5"></rect><rect height="22.2" rx="2.2" width="4.4" x="432" y="40.9"></rect><rect height="25.3" rx="2.2" width="4.4" x="440" y="39.4"></rect><rect height="24.5" rx="2.2" width="4.4" x="448" y="39.8"></rect><rect height="22.7" rx="2.2" width="4.4" x="456" y="40.6"></rect><rect height="22.1" rx="2.2" width="4.4" x="464" y="41.0"></rect><rect height="22.3" rx="2.2" width="4.4" x="472" y="40.8"></rect><rect height="23.1" rx="2.2" width="4.4" x="480" y="40.5"></rect><rect height="33.4" rx="2.2" width="4.4" x="488" y="35.3"></rect><rect height="35.6" rx="2.2" width="4.4" x="496" y="34.2"></rect><rect height="36.2" rx="2.2" width="4.4" x="504" y="33.9"></rect><rect height="29.2" rx="2.2" width="4.4" x="512" y="37.4"></rect><rect height="39.4" rx="2.2" width="4.4" x="520" y="32.3"></rect><rect height="32.9" rx="2.2" width="4.4" x="528" y="35.6"></rect><rect height="48.7" rx="2.2" width="4.4" x="536" y="27.7"></rect><rect height="47.1" rx="2.2" width="4.4" x="544" y="28.5"></rect><rect height="51.9" rx="2.2" width="4.4" x="552" y="26.1"></rect><rect height="51.6" rx="2.2" width="4.4" x="560" y="26.2"></rect><rect height="49.8" rx="2.2" width="4.4" x="568" y="27.1"></rect><rect height="63.5" rx="2.2" width="4.4" x="576" y="20.3"></rect><rect height="69.7" rx="2.2" width="4.4" x="584" y="17.1"></rect><rect height="52.2" rx="2.2" width="4.4" x="592" y="25.9"></rect><rect height="60.3" rx="2.2" width="4.4" x="600" y="21.9"></rect><rect height="72.0" rx="2.2" width="4.4" x="608" y="16.0"></rect><rect height="72.8" rx="2.2" width="4.4" x="616" y="15.6"></rect><rect height="65.8" rx="2.2" width="4.4" x="624" y="19.1"></rect><rect height="69.0" rx="2.2" width="4.4" x="632" y="17.5"></rect></g>
+</svg>
+<div class="long-player-times"><span>1:58:34</span><span>−15:33</span></div>
+<div class="long-progress" role="presentation"><span style="width:88%"></span></div>
+<div class="watch-handoff">
+<div class="watch-frame"><img alt="Platterhead reproduciendo en Apple Watch" height="496" loading="lazy" src="assets/watch-dark-player.webp" width="416"/></div>
+<div>
+<strong>Llévatelo a la muñeca.</strong>
+<p>Platterhead prepara una copia del tamaño del reloj, comprueba el espacio libre y transfiere un archivo verificado. El original queda intacto.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section wrap">
+<div class="section-head">
+<p class="kicker">Más allá del teléfono</p>
+<h2>Tu música te sigue.</h2>
+</div>
+<div class="devices">
+<article class="device-card">
+<div class="watch-frame"><img alt="Platterhead reproduciendo música en Apple Watch" height="496" loading="lazy" src="assets/watch-dark-player.webp" width="416"/></div>
+<h3>Apple Watch</h3>
+<p>Descarga pistas y reproduce totalmente sin conexión. Tu muñeca se convierte en un reproductor independiente.</p>
+</article>
+<article class="device-card">
+<div class="carplay-frame"><img alt="Platterhead en CarPlay" height="720" loading="lazy" src="assets/carplay-dark.webp" width="1280"/></div>
+<h3>CarPlay</h3>
+<p>Tu biblioteca y la búsqueda por voz en el salpicadero, con la misma privacidad que el teléfono.</p>
+</article>
+<article class="device-card">
+<div aria-hidden="true" class="device-icon"><svg viewbox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path><circle cx="12" cy="12" r="3.2"></circle></svg></div>
+<h3>Siri, Atajos y widgets</h3>
+<p>Empieza la música adecuada sin abrir la app. Pide a Siri, ejecuta un atajo o toca un widget.</p>
+</article>
+</div>
+</section>
+<section class="section sound-section" id="sound-index">
+<div class="wrap sound-grid">
+<div>
+<p class="kicker">Índice de sonido</p>
+<h2>Cada pista,<br/>comprendida.</h2>
+<p class="section-sub">Platterhead analiza tu música en el dispositivo y crea un mapa privado de tempo, tonalidad y energía. Impulsa la búsqueda por BPM y tonalidad, mixes de DJ explicables y una cola de Seguir reproduciendo que elige la siguiente pista por afinidad sonora, no por un perfil en la nube.</p>
+<div class="sound-points">
+<div><strong>BPM</strong><span>Tempo para cada pista analizada, con búsqueda y orden.</span></div>
+<div><strong>Tonalidad</strong><span>Coincidencia armónica compatible con Camelot para mezclas más suaves.</span></div>
+<div><strong>Energía</strong><span>Una curva numérica para dar forma a un calentamiento, un pico o un cierre.</span></div>
+</div>
+<p class="sound-history"><strong>Tu historial, tu cola.</strong> Seguir reproduciendo recuerda lo que acabas de oír, evita repeticiones y se mantiene en el mismo barrio sonoro. Ese historial de escucha nunca sale del iPhone.</p>
+<div class="sound-privacy">
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="10" rx="2.5" width="14" x="5" y="10"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg>
+<p><strong>Se queda en tu dispositivo.</strong> El índice, tu historial de escucha y cada decisión de la cola son locales. No se sube audio, análisis ni datos de uso.</p>
+</div>
+</div>
+<div aria-label="Ejemplo del Índice de sonido en el dispositivo de Platterhead" class="analysis-panel" role="group">
+<div class="analysis-top"><span>Índice de sonido</span><span class="analysis-status">En el dispositivo</span></div>
+<div class="analysis-track">
+<span aria-hidden="true" class="analysis-art">ND</span>
+<div><strong>Night Drive</strong><span>Mira Vale · 2026</span></div>
+</div>
+<div class="analysis-metrics">
+<div><span>BPM</span><strong>124</strong></div>
+<div><span>Tonalidad</span><strong>8A</strong></div>
+<div><span>Energía</span><strong>7.6</strong></div>
+</div>
+<div aria-hidden="true" class="energy-bars">
+<i style="height:22%"></i><i style="height:29%"></i><i style="height:34%"></i><i style="height:31%"></i>
+<i style="height:44%"></i><i style="height:41%"></i><i style="height:52%"></i><i style="height:48%"></i>
+<i style="height:61%"></i><i style="height:58%"></i><i style="height:69%"></i><i style="height:66%"></i>
+<i style="height:78%"></i><i style="height:73%"></i><i style="height:86%"></i><i style="height:82%"></i>
+</div>
+<div class="analysis-legend"><span>Calma</span><span>Pico</span></div>
+<div class="analysis-reason">
+<span class="reason-label">Seguir reproduciendo</span>
+<p><strong>¿Por qué esta pista?</strong> Misma familia tonal, 1,5 % de cambio de tempo, energía 7,1: elegida entre las pistas analizadas de tu propia biblioteca.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section wrap" id="playlists">
+<div class="playlist-grid">
+<div>
+<p class="kicker">Sin silos de bibliotecas</p>
+<h2>Una lista.<br/>Todas las fuentes.</h2>
+<p class="section-sub">Reúne un FLAC local, un directo de archive.org, una joya oculta de Plex y una demo de Dropbox en la misma lista. Platterhead mantiene una cola entre todas las fuentes y resuelve cada pista solo cuando suena.</p>
+<ul class="checks">
+<li>Mezcla pistas locales y remotas en una lista o cola</li>
+<li>Reordena, marca como favoritas, descarga y envía pistas individuales al Watch</li>
+<li>Nada se copia a una biblioteca de Platterhead</li>
+</ul>
+</div>
+<div aria-label="Lista de ejemplo con pistas de cinco bibliotecas" class="playlist-panel" role="group">
+<div class="playlist-head">
+<div><strong>Domingo por la tarde</strong><span>18 pistas · 5 bibliotecas</span></div>
+<span aria-hidden="true" class="playlist-play"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--a">MD</span>
+<span class="playlist-track-copy"><strong>So What</strong><span>Miles Davis · Kind of Blue</span></span>
+<span class="playlist-source playlist-source--local">Local</span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--b">KI</span>
+<span class="playlist-track-copy"><strong>Aria y variaciones</strong><span>Kimiko Ishizaka · Goldberg</span></span>
+<span class="playlist-source">archive.org</span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--c">LW</span>
+<span class="playlist-track-copy"><strong>Nightfall</strong><span>The Long Way · mix de Plex</span></span>
+<span class="playlist-source">Plex</span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--d">SS</span>
+<span class="playlist-track-copy"><strong>Tiny Desk, 2019</strong><span>Sessa · sesión en directo</span></span>
+<span class="playlist-source">Dropbox</span>
+</div>
+<div class="playlist-track">
+<span aria-hidden="true" class="mini-art mini-art--e">NF</span>
+<span class="playlist-track-copy"><strong>Says</strong><span>Nils Frahm · Spaces</span></span>
+<span class="playlist-source">Jellyfin</span>
+</div>
+<div class="playlist-footer">Cada fila se reproduce desde su propia fuente. Una cola, una barra de progreso y un solo lugar para reordenar.</div>
+</div>
+</div>
+</section>
+<section class="section wrap" id="more">
+<div class="section-head">
+<p class="kicker">El resto de las cosas buenas</p>
+<h2>App pequeña. Lista larga.</h2>
+<p class="section-sub">Los detalles que hacen que Platterhead se sienta tuyo, no de un servicio de suscripción.</p>
+</div>
+<div class="cards cards--four">
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"></path><path d="M12 13v6M9.5 16.5 12 19l2.5-2.5"></path></svg></span>
+<h3>Sin conexión, sin pensar</h3>
+<p>Todo lo que reproduces se guarda a medida que suena. Descarga álbumes o sets largos; la caché puede crecer tanto como tu almacenamiento permita.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"></path><path d="M9 13h6M12 10v6"></path></svg></span>
+<h3>Vigilancia de carpetas</h3>
+<p>Señala una carpeta una vez. Los archivos nuevos aparecen automáticamente: sin importaciones repetidas ni bibliotecas duplicadas que gestionar.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><rect height="19" rx="2.7" width="10" x="7" y="2.5"></rect><path d="M10.5 18.5h3"></path><path d="M4 7v2M2 8h4M20 15v2M18 16h4"></path></svg></span>
+<h3>Todas las superficies</h3>
+<p>CarPlay, Apple Watch, widgets de pantalla bloqueada, Siri, Atajos y una extensión de compartir. Empieza la música adecuada sin abrir la app.</p>
+</article>
+<article class="card">
+<span aria-hidden="true" class="icon"><svg viewbox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.8a4.1 4.1 0 0 1 7 2.8C19 15.6 12 20 12 20z"></path></svg></span>
+<h3>Gratis. De verdad.</h3>
+<p>Todas las funciones, las 12 bibliotecas y los 7 idiomas. Sin suscripción, sin muros de pago, sin anuncios. Código abierto bajo GPLv3; una insignia opcional de colaborador no desbloquea nada.</p>
+</article>
+</div>
+</section>
+<section class="privacy-wrap" id="privacy">
+<div class="wrap privacy">
+<div>
+<p class="kicker">Privacidad por arquitectura</p>
+<h2>No recopila nada.</h2>
+<p>Sin cuenta. Sin analítica. Sin publicidad. Sin servidor de Platterhead. Tu biblioteca, listas, historial y ajustes se quedan en tu dispositivo.</p>
+<p>Los tokens OAuth de los servicios que conectas se quedan en el Llavero de Apple, y las peticiones de red solo van a los servicios que eliges.</p>
+<div class="privacy-links">
+<a href="privacy.html">Política de privacidad</a>
+<a href="terms.html">Términos del servicio</a>
+</div>
+</div>
+<div aria-label="Privacidad de un vistazo" class="privacy-grid">
+<div><strong>0</strong><span>cuentas</span></div>
+<div><strong>0</strong><span>rastreadores</span></div>
+<div><strong>0</strong><span>servidores de Platterhead</span></div>
+<div><strong>∞</strong><span>control local</span></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="assets/icon-180.png" width="42"/>
+<div>
+<strong>Platterhead</strong>
+<span>Tu música, bellamente reproducida.</span>
+</div>
+</div>
+<nav aria-label="Pie de página">
+<a href="#libraries">Bibliotecas</a>
+<a href="#sound-index">Índice de sonido</a>
+<a href="#screens">Capturas de pantalla</a>
+<a href="privacy.html">Privacidad</a>
+<a href="terms.html">Términos</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">Soporte</a>
+<a href="mailto:contact@parso.guru">Contacto</a>
+<span aria-label="Language" class="lang-switch"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a class="current" href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span></nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Parso. Platterhead es gratis y de código abierto bajo GPLv3.</span>
+<span>Hecho para iPhone, iPad, Apple Watch y CarPlay.</span>
+</div>
+</footer>
+</body>
+</html>

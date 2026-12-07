@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>隐私政策 — Platterhead</title>
+<meta content="Platterhead 隐私政策：无账号、无分析、无 Platterhead 服务器，不收集数据。" name="description"/>
+<meta content="#f4efe7" name="theme-color"/>
+<link href="assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/icon-180.png" rel="apple-touch-icon"/>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4efe7;
+    --ink: #171412;
+    --ink-secondary: #6b6157;
+    --accent: #a66a2c;
+    --hairline: rgba(23, 20, 18, 0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141210;
+      --ink: #f6efe5;
+      --ink-secondary: #bdb1a4;
+      --accent: #d9a463;
+      --hairline: rgba(246, 239, 229, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%),
+      var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--hairline);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(16px) saturate(1.2);
+  }
+  .site-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand img { border-radius: 7px; display: block; }
+  .site-nav nav { display: flex; gap: 18px; }
+  .site-nav nav a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .site-nav nav a:hover, .site-nav nav a[aria-current="page"] { color: var(--ink); }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 4px;
+  }
+  .subtitle {
+    color: var(--ink-secondary);
+    margin: 0 0 36px;
+    font-size: 15px;
+  }
+  h2 {
+    font-size: 19px;
+    margin: 40px 0 10px;
+    color: var(--accent);
+  }
+  p, li {
+    color: var(--ink-secondary);
+  }
+  ul {
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+  .lede {
+    font-size: 19px;
+    color: var(--ink);
+    font-weight: 600;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--accent);
+  }
+  hr {
+    border: none;
+    border-top: 1px solid var(--hairline);
+    margin: 40px 0;
+  }
+  footer {
+    color: var(--ink-secondary);
+    font-size: 13px;
+  }
+  code {
+    font-size: 0.92em;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+
+
+
+  /* locale typography */
+  html[lang="ja"] h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  html[lang="ja"] .lede { line-height: 1.85; }
+  html[lang="zh-Hans"] h1 { letter-spacing: -0.035em; }
+
+  /* locale mobile nav */
+  @media (max-width: 720px) {
+    .site-nav-inner { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav nav { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav .lang-switch { width: 100%; margin-left: 0; }
+    .site-nav .lang-switch a { padding: 3px 4px !important; }
+  }
+
+  /* language switcher */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .lang-switch a {
+    padding: 4px 6px !important;
+    border-bottom: 0 !important;
+    border-radius: 7px;
+    color: var(--muted, var(--ink-secondary));
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .lang-switch a:hover { color: var(--ink); background: rgba(23, 20, 18, 0.05); }
+  .lang-switch a.current { color: var(--accent); background: rgba(165, 104, 43, 0.1); }
+</style>
+<link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/es/" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/fr/" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/ja/" hreflang="ja" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/pt/" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<header class="site-nav">
+<div class="site-nav-inner">
+<a class="brand" href="./"><img alt="" height="28" src="assets/icon-32.png" width="28"/><span>Platterhead</span></a>
+<nav aria-label="网站">
+<a href="./">主页</a>
+<a aria-current="page" href="privacy.html">隐私</a>
+<a href="terms.html">条款</a>
+<span aria-label="Language" class="lang-switch"><a href="../privacy.html" hreflang="en" lang="en">EN</a><a href="../de/privacy.html" hreflang="de" lang="de">DE</a><a href="../es/privacy.html" hreflang="es" lang="es">ES</a><a href="../fr/privacy.html" hreflang="fr" lang="fr">FR</a><a href="../ja/privacy.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/privacy.html" hreflang="pt-BR" lang="pt-BR">PT</a><a class="current" href="../zh/privacy.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></span></nav>
+</div>
+</header>
+<main>
+<h1>隐私政策</h1>
+<p class="subtitle">Platterhead（Bundle ID <code>guru.parso.tonearm</code>) · 最后更新：2026 年 12 月 5 日</p>
+<p class="lede">Platterhead 不收集任何东西。没有 Platterhead 服务器、没有账号、没有分析，也没有任何形式的广告。</p>
+<p>Platterhead 是一款免费的开源音乐播放器。本页用直白的语言说明应用存储了什么、与谁通信——除非你明确要求，否则它不与任何人通信。</p>
+<h2>无账号，无 Platterhead 服务器</h2>
+<p>你从不登录 Platterhead 本身。没有任何东西可供 Platterhead 收集，因为不存在属于它的服务器来接收任何数据。</p>
+<h2>留在你设备上的内容</h2>
+<ul>
+<li><strong>你的音乐资料库元数据</strong> （标题、艺人、播放历史、收藏、播放列表）存储在设备上的本地数据库中。</li>
+<li><strong>本地音乐文件</strong> 通过安全、沙盒化的书签原地引用——从不复制进应用，从不上传到任何地方。</li>
+<li><strong>凭据和登录令牌</strong> 你连接的任何远程音乐库的凭据和登录令牌（服务器密码、archive.org 凭据、云盘服务商的 OAuth 令牌）仅存储在设备的钥匙串中，由 iOS 保护。Platterhead 从不会看到或存储在其他任何地方。</li>
+<li><strong>串流音频</strong> 来自远程音乐库的音频保存在临时、自动清除的缓存中，让最近播放的音乐仍可离线使用。你可以随时在设置中清除此缓存。</li>
+</ul>
+<h2>Platterhead 与谁通信——仅在你要求时</h2>
+<p>只有当你使用的功能需要时，Platterhead 才会发出网络请求：</p>
+<ul>
+<li><strong>Jamendo</strong> （jamendo.com）——用于内置的 Creative Commons 入门音乐库和你添加的任何 Jamendo 风格音乐库。无需账号或凭据。</li>
+<li><strong>archive.org</strong> ——用于你粘贴的任何公开条目、列表或合集 URL。私密列表需要你的 archive.org 用户名和密码，如上所述仅存储在钥匙串中。</li>
+<li><strong>Apple 的 iTunes Search API</strong> ——为尚未嵌入封面的曲目查找缺失的封面。</li>
+<li><strong>Apple 的 Speech 框架</strong> ——仅在你启动 CarPlay 语音搜索时，且仅使用设备端识别模型。麦克风音频和转录文本留在你的 iPhone 上；Platterhead 从不存储它们，也从不发送给 Apple。</li>
+<li><strong>你明确连接的任何可选远程音乐库</strong> ——见下方完整列表。每个连接都直接在你的设备与该服务商之间建立；Platterhead 从不是中间人，你的文件从不经过或存储在 Platterhead 服务器上。</li>
+</ul>
+<h2>可选远程音乐库</h2>
+<p>Platterhead 完全无需任何远程音乐库即可使用。如果你选择连接一个，以下是支持的服务商：</p>
+<ul>
+<li><strong>archive.org</strong> ——公开条目、列表和合集，或使用 archive.org 用户名和密码的私密列表。</li>
+<li><strong>Jamendo</strong> ——内置的 Creative Commons 入门音乐库和你添加的任何 Jamendo 风格音乐库。无需账号或凭据。</li>
+<li><strong>Dropbox、Google Drive、OneDrive、pCloud 和 Box</strong> ——OAuth 文件服务商。每个都使用该服务商的标准 OAuth 登录流程，Platterhead 请求对你所选文件的只读访问权限。生成的令牌仅存储在钥匙串中。</li>
+<li><strong>Subsonic/Navidrome、WebDAV、Jellyfin、Emby 和 Plex</strong> ——你自己的服务器。你直接输入服务器地址和凭据；它们仅存储在钥匙串中。</li>
+</ul>
+<p>旧版本中创建的旧版 Yandex.Disk 和 SMB 音乐库会为兼容性保留在本地数据库中；不再提供新连接。</p>
+<p>每个连接都直接在你的设备和你选择的服务商之间建立。Platterhead 从不让你的文件经过 Platterhead 服务器，也不将其存储在那里。</p>
+<h2>Google Drive 数据</h2>
+<p>如果你连接 Google Drive，Platterhead 仅请求
+  <code>https://www.googleapis.com/auth/drive.file</code> 范围并打开 Google Picker。该范围允许 Platterhead 只读取你通过 Picker 明确选择的音频文件；它无法列出或读取你 Drive 的其余内容。Platterhead 不会写入、修改、共享、出售或传输 Google 用户数据；不会将 Google 用户数据用于广告；也不会将 Google 用户数据存储在 Platterhead 服务器上。没有任何人会读取你的 Google 数据。Platterhead 对 Google 用户数据的使用符合 Google API 服务用户数据政策，包括有限使用要求。</p>
+<h2>无广告、无分析、无追踪</h2>
+<p>Platterhead 不包含广告 SDK、分析 SDK 或任何形式的追踪——不追踪你，也不跨其他应用或网站追踪。这与应用发布的 Apple 隐私清单一致：无追踪，不收集任何数据类型。</p>
+<h2>儿童隐私</h2>
+<p>Platterhead 不会有意收集任何人的个人信息，包括儿童，因为它不收集任何人的个人信息。</p>
+<h2>开源</h2>
+<p>Platterhead 的完整源代码——包括本页描述的一切——在 GNU General Public License v3.0 或更高版本下公开，地址为
+  <a href="https://github.com/johnarleyburns/parso-tonearm">github.com/johnarleyburns/parso-tonearm</a>.</p>
+<h2>本政策的变更</h2>
+<p>如果本政策发生变化，上方的“最后更新”日期将改变，新版本将在同一地址发布。</p>
+<hr/>
+<footer>
+    关于本政策的问题： <a href="mailto:contact@parso.guru">contact@parso.guru</a><br/>
+<a href="./">主页</a> · <a href="privacy.html">隐私</a> · <a href="terms.html">条款</a> · <a href="https://github.com/johnarleyburns/parso-tonearm/issues">支持</a>
+</footer>
+</main>
+</body>
+</html>

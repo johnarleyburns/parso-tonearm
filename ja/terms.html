@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>利用規約 — Platterhead</title>
+<meta content="Platterheadの利用規約。iPhone、iPad、Apple Watch、CarPlay向けのプライバシー重視の音楽プレーヤーです。" name="description"/>
+<meta content="#f4efe7" name="theme-color"/>
+<link href="assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/icon-180.png" rel="apple-touch-icon"/>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4efe7;
+    --ink: #171412;
+    --ink-secondary: #6b6157;
+    --accent: #a66a2c;
+    --hairline: rgba(23, 20, 18, 0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141210;
+      --ink: #f6efe5;
+      --ink-secondary: #bdb1a4;
+      --accent: #d9a463;
+      --hairline: rgba(246, 239, 229, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%),
+      var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--hairline);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(16px) saturate(1.2);
+  }
+  .site-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand img { border-radius: 7px; display: block; }
+  .site-nav nav { display: flex; gap: 18px; }
+  .site-nav nav a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .site-nav nav a:hover, .site-nav nav a[aria-current="page"] { color: var(--ink); }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+  }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .subtitle { color: var(--ink-secondary); margin: 0 0 36px; font-size: 15px; }
+  h2 { font-size: 19px; margin: 40px 0 10px; color: var(--accent); }
+  p, li { color: var(--ink-secondary); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .lede { font-size: 19px; color: var(--ink); font-weight: 600; margin: 0 0 24px; }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--hairline); margin: 40px 0; }
+  footer { color: var(--ink-secondary); font-size: 13px; }
+  code {
+    font-size: 0.92em;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+
+
+
+  /* locale typography */
+  html[lang="ja"] h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  html[lang="ja"] .lede { line-height: 1.85; }
+  html[lang="zh-Hans"] h1 { letter-spacing: -0.035em; }
+
+  /* locale mobile nav */
+  @media (max-width: 720px) {
+    .site-nav-inner { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav nav { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav .lang-switch { width: 100%; margin-left: 0; }
+    .site-nav .lang-switch a { padding: 3px 4px !important; }
+  }
+
+  /* language switcher */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .lang-switch a {
+    padding: 4px 6px !important;
+    border-bottom: 0 !important;
+    border-radius: 7px;
+    color: var(--muted, var(--ink-secondary));
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .lang-switch a:hover { color: var(--ink); background: rgba(23, 20, 18, 0.05); }
+  .lang-switch a.current { color: var(--accent); background: rgba(165, 104, 43, 0.1); }
+</style>
+<link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/es/" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/fr/" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/ja/" hreflang="ja" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/pt/" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<header class="site-nav">
+<div class="site-nav-inner">
+<a class="brand" href="./"><img alt="" height="28" src="assets/icon-32.png" width="28"/><span>Platterhead</span></a>
+<nav aria-label="サイト">
+<a href="./">ホーム</a>
+<a href="privacy.html">プライバシー</a>
+<a aria-current="page" href="terms.html">規約</a>
+<span aria-label="Language" class="lang-switch"><a href="../terms.html" hreflang="en" lang="en">EN</a><a href="../de/terms.html" hreflang="de" lang="de">DE</a><a href="../es/terms.html" hreflang="es" lang="es">ES</a><a href="../fr/terms.html" hreflang="fr" lang="fr">FR</a><a class="current" href="../ja/terms.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/terms.html" hreflang="pt-BR" lang="pt-BR">PT</a><a href="../zh/terms.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></span></nav>
+</div>
+</header>
+<main>
+<h1>利用規約</h1>
+<p class="subtitle">Platterhead（バンドルID <code>guru.parso.tonearm</code>) · 最終更新：2026年12月5日</p>
+<p class="lede">これらの規約は、Platterheadおよびこのウェブサイトの使用に適用されます。アプリを使用することで、規約に同意したものとみなされます。</p>
+<h2>Platterheadとは</h2>
+<p>Platterheadは、iPhone、iPad、Apple Watch、CarPlay向けの無料音楽プレーヤーです。所有する音楽を再生し、明示的に選択したライブラリとサービスにのみ接続します。PlatterheadアカウントもPlatterheadサーバーもありません。</p>
+<h2>オープンソースライセンス</h2>
+<p>Platterheadは、GNU General Public License v3.0以降でライセンスされた無料のオープンソースソフトウェアです。このライセンスがソフトウェアの複製、変更、配布を規定します。これらの規約は、そのライセンスの下であなたが持つ権利を制限しません。</p>
+<h2>あなたのコンテンツとアカウント</h2>
+<p>あなたの音楽とファイルに関するすべての権利はあなたに帰属します。接続するコンテンツへのアクセスと再生に必要な許可を得ること、および自身の認証情報を安全に保つことはあなたの責任です。認証情報とOAuthトークンは、Appleキーチェーン内のデバイスに保存されます。Platterheadはファイルを受け取らず、それらを保存するサーバーも運営しません。</p>
+<h2>第三者サービス</h2>
+<p>Platterheadは、Google Drive、Dropbox、OneDrive、pCloud、Box、archive.org、Jamendo、Subsonic/Navidrome、WebDAV、Jellyfin、Emby、Plexなど、選択した第三者サービスに接続できます。これらのサービスの使用は、各社の規約とプライバシーポリシーに従います。PlatterheadはGoogleその他のプロバイダーと提携しておらず、承認も受けていません。</p>
+<h2>Google Driveのデータ</h2>
+<p>Google Driveを接続すると、Platterheadは次のスコープのみを要求し、 <code>drive.file</code> Google Pickerを開きます。このスコープでは、Pickerで明示的に選択した音声ファイルのみを読み取れ、Driveの他の部分を一覧表示したり読み取ったりすることはできません。PlatterheadはGoogleユーザーデータを書き込み、変更、共有、販売、転送せず、広告に使用せず、Platterheadサーバーに保存しません。人間がGoogleデータを読むこともありません。</p>
+<h2>Appleとアプリ内課金</h2>
+<p>App StoreからPlatterheadをダウンロードした場合、Appleの標準エンドユーザーライセンス条項も適用されます。任意の「開発を支援」チップはAppleがアプリ内課金として処理し、何も解除しません。その取引にはAppleの条項が適用されます。</p>
+<h2>許容される使用</h2>
+<p>法律や他者の権利に違反するため、またはアクセス権限のないコンテンツにアクセスするためにPlatterheadを使用しないでください。</p>
+<h2>保証なし</h2>
+<p>Platterheadは「現状のまま」かつ「提供可能な範囲で」提供され、明示または黙示を問わず、法律で許容される最大限の範囲でいかなる保証も行いません。作者は、アプリまたはこのウェブサイトの使用に起因する損失や損害について責任を負いません。</p>
+<h2>プライバシー</h2>
+<p>詳細は <a href="privacy.html">プライバシーポリシー</a> をご覧ください。デバイス上に残るものと、Platterheadが通信する相手を平易に説明しています。</p>
+<h2>これらの規約の変更</h2>
+<p>これらの規約は更新される場合があります。最新版は常にこのURLに掲載され、「最終更新」日が新しくなります。</p>
+<hr/>
+<footer>
+    これらの規約に関する質問： <a href="mailto:contact@parso.guru">contact@parso.guru</a><br/>
+<a href="./">ホーム</a> · <a href="privacy.html">プライバシー</a> · <a href="terms.html">規約</a> · <a href="https://github.com/johnarleyburns/parso-tonearm/issues">サポート</a>
+</footer>
+</main>
+</body>
+</html>

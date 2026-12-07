@@ -1,13 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Datenschutzerklärung — Platterhead</title>
-<meta name="description" content="Platterhead's privacy policy: no account, no analytics, no Platterhead server, and no data collection.">
-<meta name="theme-color" content="#f4efe7">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta content="Platterhead's privacy policy: no account, no analytics, no Platterhead server, and no data collection." name="description"/>
+<meta content="#f4efe7" name="theme-color"/>
+<link href="../assets/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/icon-180.png" rel="apple-touch-icon"/>
 <style>
   :root {
     color-scheme: light dark;
@@ -122,83 +123,109 @@
     padding: 1px 5px;
     border-radius: 4px;
   }
+
+
+
+
+  /* locale typography */
+  html[lang="ja"] h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  html[lang="ja"] .lede { line-height: 1.85; }
+  html[lang="zh-Hans"] h1 { letter-spacing: -0.035em; }
+
+  /* locale mobile nav */
+  @media (max-width: 720px) {
+    .site-nav-inner { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav nav { flex-wrap: wrap; gap: 8px 14px; }
+    .site-nav .lang-switch { width: 100%; margin-left: 0; }
+    .site-nav .lang-switch a { padding: 3px 4px !important; }
+  }
+
+  /* language switcher */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .lang-switch a {
+    padding: 4px 6px !important;
+    border-bottom: 0 !important;
+    border-radius: 7px;
+    color: var(--muted, var(--ink-secondary));
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .lang-switch a:hover { color: var(--ink); background: rgba(23, 20, 18, 0.05); }
+  .lang-switch a.current { color: var(--accent); background: rgba(165, 104, 43, 0.1); }
 </style>
-<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/privacy.html">
-<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/privacy.html">
-</head>
+<link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="en" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/de/" hreflang="de" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/es/" hreflang="es" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/fr/" hreflang="fr" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/ja/" hreflang="ja" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/pt/" hreflang="pt-BR" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://johnarleyburns.github.io/parso-tonearm/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <header class="site-nav">
-  <div class="site-nav-inner">
-    <a class="brand" href="./"><img src="../assets/icon-32.png" alt="" width="28" height="28"><span>Platterhead</span></a>
-    <nav aria-label="Site">
-      <a href="./">Start</a>
-      <a href="privacy.html" aria-current="page">Datenschutz</a>
-      <a href="terms.html">Bedingungen</a>
-      <a href="/privacy.html" hreflang="en" lang="en">English</a>
-    </nav>
-  </div>
+<div class="site-nav-inner">
+<a class="brand" href="./"><img alt="" height="28" src="../assets/icon-32.png" width="28"/><span>Platterhead</span></a>
+<nav aria-label="Site">
+<a href="./">Start</a>
+<a aria-current="page" href="privacy.html">Datenschutz</a>
+<a href="terms.html">Bedingungen</a>
+<span aria-label="Language" class="lang-switch"><a href="../privacy.html" hreflang="en" lang="en">EN</a><a class="current" href="../de/privacy.html" hreflang="de" lang="de">DE</a><a href="../es/privacy.html" hreflang="es" lang="es">ES</a><a href="../fr/privacy.html" hreflang="fr" lang="fr">FR</a><a href="../ja/privacy.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/privacy.html" hreflang="pt-BR" lang="pt-BR">PT</a><a href="../zh/privacy.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></span></nav>
+</div>
 </header>
 <main>
-  <h1>Datenschutzerklärung</h1>
-  <p class="subtitle">Dies ist eine Übersetzung zur Information. Die englische Fassung ist maßgeblich.</p>
-  <p class="subtitle">Platterhead (Bundle-ID <code>guru.parso.tonearm</code>) &middot; Zuletzt aktualisiert am 5. Dezember 2026</p>
-
-  <p class="lede">Platterhead sammelt nichts. Es gibt keinen Platterhead-Server, kein Konto, keine Analyse und keine Werbung jeglicher Art.</p>
-
-  <p>Platterhead ist ein kostenloser Open-Source-Musikplayer. Diese Seite erklärt verständlich, was die App speichert und mit wem sie spricht – und sie spricht mit niemandem, solange du es nicht ausdrücklich verlangst.</p>
-
-  <h2>Kein Konto, kein Platterhead-Server</h2>
-  <p>Du meldest dich nie bei Platterhead selbst an. Es gibt nichts, was Platterhead sammeln könnte, denn es gibt keinen Server, zu dem die Daten gehören.</p>
-
-  <h2>Was auf deinem Gerät bleibt</h2>
-  <ul>
-    <li><strong>Deine Musikbibliotheks-Metadaten</strong> (Titel, Künstler:innen, Hörverlauf, Favoriten, Playlists) werden in einer lokalen Datenbank auf deinem Gerät gespeichert.</li>
-    <li><strong>Lokale Musikdateien</strong> werden an Ort und Stelle über ein sicheres, sandboxed Bookmark referenziert – nie in die App kopiert, nie irgendwo hochgeladen.</li>
-    <li><strong>Zugangsdaten und Anmelde-Token</strong> für jede Remote-Bibliothek, die du verbindest (Server-Passwörter, archive.org-Zugangsdaten, OAuth-Token für Cloud-Anbieter), werden nur im Keychain deines Geräts gespeichert und von iOS geschützt. Platterhead sieht oder speichert sie nirgendwo sonst.</li>
-    <li><strong>Gestreamtes Audio</strong> aus einer Remote-Bibliothek wird in einem temporären, automatisch bereinigten Cache gehalten, damit zuletzt gespielte Musik auch offline funktioniert. Du kannst diesen Cache jederzeit in den Einstellungen leeren.</li>
-  </ul>
-
-  <h2>Mit wem Platterhead spricht – nur wenn du es verlangst</h2>
-  <p>Platterhead stellt nur dann eine Netzwerkanfrage, wenn eine von dir genutzte Funktion sie benötigt:</p>
-  <ul>
-    <li><strong>Jamendo</strong> (jamendo.com) – für die integrierte Creative-Commons-Stimmungsbibliothek und jede Jamendo-Genrebibliothek, die du hinzufügst. Kein Konto und keine Zugangsdaten erforderlich.</li>
-    <li><strong>archive.org</strong> – für jede öffentliche Item-, Listen- oder Sammlungs-URL, die du einfügst. Private Listen benötigen deinen archive.org-Benutzernamen und dein Passwort, die wie oben nur im Keychain gespeichert werden.</li>
-    <li><strong>Apples iTunes-Search-API</strong> – um fehlende Cover für Titel zu suchen, die noch kein eingebettetes Artwork haben.</li>
-    <li><strong>Apples Speech-Framework</strong> – nur wenn du die CarPlay-Sprachsuche startest, und nur mit einem On-Device-Erkennungsmodell. Mikrofon-Audio und Transkript bleiben auf deinem iPhone; Platterhead speichert sie nie und sendet sie nie an Apple.</li>
-    <li><strong>Jede optionale Remote-Bibliothek, die du ausdrücklich verbindest</strong> – siehe die vollständige Liste unten. Jede Verbindung wird direkt zwischen deinem Gerät und dem Anbieter hergestellt; Platterhead ist nie ein Vermittler, und deine Dateien werden nie über einen Platterhead-Server geleitet oder dort gespeichert.</li>
-  </ul>
-
-  <h2>Optionale Remote-Bibliotheken</h2>
-  <p>Platterhead ist ohne jede Remote-Bibliothek vollständig nutzbar. Wenn du eine verbinden möchtest, sind dies die unterstützten Anbieter:</p>
-  <ul>
-    <li><strong>archive.org</strong> – öffentliche Items, Listen und Sammlungen oder private Listen mit deinem archive.org-Benutzernamen und Passwort.</li>
-    <li><strong>Jamendo</strong> – die integrierte Creative-Commons-Stimmungsbibliothek und jede Jamendo-Genrebibliothek, die du hinzufügst. Kein Konto und keine Zugangsdaten erforderlich.</li>
-    <li><strong>Dropbox, Google Drive, OneDrive, pCloud und Box</strong> – OAuth-Dateianbieter. Jeder verwendet den standardmäßigen OAuth-Anmeldeablauf des Anbieters, und Platterhead fordert Nur-Lese-Zugriff auf die von dir ausgewählten Dateien an. Die Token werden nur im Keychain gespeichert.</li>
-    <li><strong>Subsonic/Navidrome, WebDAV, Jellyfin, Emby und Plex</strong> – deine eigenen Server. Du gibst Serveradresse und Zugangsdaten direkt ein; sie werden nur im Keychain gespeichert.</li>
-  </ul>
-  <p>Ältere Yandex.Disk- und SMB-Bibliotheken aus früheren Builds bleiben aus Kompatibilitätsgründen in der lokalen Bibliotheksdatenbank; neue Verbindungen werden nicht angeboten.</p>
-  <p>Jede Verbindung wird direkt zwischen deinem Gerät und dem gewählten Anbieter hergestellt. Platterhead leitet deine Dateien nie über einen Platterhead-Server und speichert sie dort nicht.</p>
-
-  <h2>Google-Drive-Daten</h2>
-  <p>Wenn du Google Drive verbindest, fordert Platterhead nur den Scope <code>https://www.googleapis.com/auth/drive.file</code> an und öffnet Google Picker. Dieser Scope erlaubt Platterhead, nur die Audiodateien zu lesen, die du ausdrücklich mit Picker auswählst; Platterhead kann den Rest deines Drive weder auflisten noch lesen. Platterhead schreibt, ändert, teilt, verkauft oder überträgt keine Google-Nutzerdaten; verwendet Google-Nutzerdaten nicht für Werbung und speichert sie nicht auf einem Platterhead-Server. Kein Mensch liest deine Google-Daten. Die Verwendung von Google-Nutzerdaten durch Platterhead entspricht der Google API Services User Data Policy, einschließlich der Limited-Use-Anforderungen.</p>
-
-  <h2>Keine Werbung, keine Analyse, kein Tracking</h2>
-  <p>Platterhead enthält keine Werbe-SDKs, keine Analyse-SDKs und kein Tracking jeglicher Art – weder von dir noch über andere Apps oder Websites hinweg. Das entspricht dem veröffentlichten Apple-Datenschutzmanifest der App: kein Tracking und keine gesammelten Datentypen.</p>
-
-  <h2>Datenschutz von Kindern</h2>
-  <p>Platterhead sammelt wissentlich keine personenbezogenen Daten von irgendjemandem, auch nicht von Kindern, da es von niemandem personenbezogene Daten sammelt.</p>
-
-  <h2>Open Source</h2>
-  <p>Der vollständige Quellcode von Platterhead – einschließlich aller auf dieser Seite beschriebenen Funktionen – ist öffentlich, unter der GNU General Public License v3.0 oder später, unter <a href="https://github.com/johnarleyburns/parso-tonearm">github.com/johnarleyburns/parso-tonearm</a>.</p>
-
-  <h2>Änderungen dieser Richtlinie</h2>
-  <p>Wenn sich diese Richtlinie ändert, ändert sich das oben genannte Datum „Zuletzt aktualisiert“ und die neue Version wird unter derselben Adresse veröffentlicht.</p>
-
-  <hr>
-  <footer>
-    Fragen zu dieser Richtlinie: <a href="mailto:contact@parso.guru">contact@parso.guru</a><br>
-    <a href="./">Start</a> · <a href="privacy.html">Datenschutz</a> · <a href="terms.html">Bedingungen</a> · <a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
-  </footer>
+<h1>Datenschutzerklärung</h1>
+<p class="subtitle">Dies ist eine Übersetzung zur Information. Die englische Fassung ist maßgeblich.</p>
+<p class="subtitle">Platterhead (Bundle-ID <code>guru.parso.tonearm</code>) · Zuletzt aktualisiert am 5. Dezember 2026</p>
+<p class="lede">Platterhead sammelt nichts. Es gibt keinen Platterhead-Server, kein Konto, keine Analyse und keine Werbung jeglicher Art.</p>
+<p>Platterhead ist ein kostenloser Open-Source-Musikplayer. Diese Seite erklärt verständlich, was die App speichert und mit wem sie spricht – und sie spricht mit niemandem, solange du es nicht ausdrücklich verlangst.</p>
+<h2>Kein Konto, kein Platterhead-Server</h2>
+<p>Du meldest dich nie bei Platterhead selbst an. Es gibt nichts, was Platterhead sammeln könnte, denn es gibt keinen Server, zu dem die Daten gehören.</p>
+<h2>Was auf deinem Gerät bleibt</h2>
+<ul>
+<li><strong>Deine Musikbibliotheks-Metadaten</strong> (Titel, Künstler:innen, Hörverlauf, Favoriten, Playlists) werden in einer lokalen Datenbank auf deinem Gerät gespeichert.</li>
+<li><strong>Lokale Musikdateien</strong> werden an Ort und Stelle über ein sicheres, sandboxed Bookmark referenziert – nie in die App kopiert, nie irgendwo hochgeladen.</li>
+<li><strong>Zugangsdaten und Anmelde-Token</strong> für jede Remote-Bibliothek, die du verbindest (Server-Passwörter, archive.org-Zugangsdaten, OAuth-Token für Cloud-Anbieter), werden nur im Keychain deines Geräts gespeichert und von iOS geschützt. Platterhead sieht oder speichert sie nirgendwo sonst.</li>
+<li><strong>Gestreamtes Audio</strong> aus einer Remote-Bibliothek wird in einem temporären, automatisch bereinigten Cache gehalten, damit zuletzt gespielte Musik auch offline funktioniert. Du kannst diesen Cache jederzeit in den Einstellungen leeren.</li>
+</ul>
+<h2>Mit wem Platterhead spricht – nur wenn du es verlangst</h2>
+<p>Platterhead stellt nur dann eine Netzwerkanfrage, wenn eine von dir genutzte Funktion sie benötigt:</p>
+<ul>
+<li><strong>Jamendo</strong> (jamendo.com) – für die integrierte Creative-Commons-Stimmungsbibliothek und jede Jamendo-Genrebibliothek, die du hinzufügst. Kein Konto und keine Zugangsdaten erforderlich.</li>
+<li><strong>archive.org</strong> – für jede öffentliche Item-, Listen- oder Sammlungs-URL, die du einfügst. Private Listen benötigen deinen archive.org-Benutzernamen und dein Passwort, die wie oben nur im Keychain gespeichert werden.</li>
+<li><strong>Apples iTunes-Search-API</strong> – um fehlende Cover für Titel zu suchen, die noch kein eingebettetes Artwork haben.</li>
+<li><strong>Apples Speech-Framework</strong> – nur wenn du die CarPlay-Sprachsuche startest, und nur mit einem On-Device-Erkennungsmodell. Mikrofon-Audio und Transkript bleiben auf deinem iPhone; Platterhead speichert sie nie und sendet sie nie an Apple.</li>
+<li><strong>Jede optionale Remote-Bibliothek, die du ausdrücklich verbindest</strong> – siehe die vollständige Liste unten. Jede Verbindung wird direkt zwischen deinem Gerät und dem Anbieter hergestellt; Platterhead ist nie ein Vermittler, und deine Dateien werden nie über einen Platterhead-Server geleitet oder dort gespeichert.</li>
+</ul>
+<h2>Optionale Remote-Bibliotheken</h2>
+<p>Platterhead ist ohne jede Remote-Bibliothek vollständig nutzbar. Wenn du eine verbinden möchtest, sind dies die unterstützten Anbieter:</p>
+<ul>
+<li><strong>archive.org</strong> – öffentliche Items, Listen und Sammlungen oder private Listen mit deinem archive.org-Benutzernamen und Passwort.</li>
+<li><strong>Jamendo</strong> – die integrierte Creative-Commons-Stimmungsbibliothek und jede Jamendo-Genrebibliothek, die du hinzufügst. Kein Konto und keine Zugangsdaten erforderlich.</li>
+<li><strong>Dropbox, Google Drive, OneDrive, pCloud und Box</strong> – OAuth-Dateianbieter. Jeder verwendet den standardmäßigen OAuth-Anmeldeablauf des Anbieters, und Platterhead fordert Nur-Lese-Zugriff auf die von dir ausgewählten Dateien an. Die Token werden nur im Keychain gespeichert.</li>
+<li><strong>Subsonic/Navidrome, WebDAV, Jellyfin, Emby und Plex</strong> – deine eigenen Server. Du gibst Serveradresse und Zugangsdaten direkt ein; sie werden nur im Keychain gespeichert.</li>
+</ul>
+<p>Ältere Yandex.Disk- und SMB-Bibliotheken aus früheren Builds bleiben aus Kompatibilitätsgründen in der lokalen Bibliotheksdatenbank; neue Verbindungen werden nicht angeboten.</p>
+<p>Jede Verbindung wird direkt zwischen deinem Gerät und dem gewählten Anbieter hergestellt. Platterhead leitet deine Dateien nie über einen Platterhead-Server und speichert sie dort nicht.</p>
+<h2>Google-Drive-Daten</h2>
+<p>Wenn du Google Drive verbindest, fordert Platterhead nur den Scope <code>https://www.googleapis.com/auth/drive.file</code> an und öffnet Google Picker. Dieser Scope erlaubt Platterhead, nur die Audiodateien zu lesen, die du ausdrücklich mit Picker auswählst; Platterhead kann den Rest deines Drive weder auflisten noch lesen. Platterhead schreibt, ändert, teilt, verkauft oder überträgt keine Google-Nutzerdaten; verwendet Google-Nutzerdaten nicht für Werbung und speichert sie nicht auf einem Platterhead-Server. Kein Mensch liest deine Google-Daten. Die Verwendung von Google-Nutzerdaten durch Platterhead entspricht der Google API Services User Data Policy, einschließlich der Limited-Use-Anforderungen.</p>
+<h2>Keine Werbung, keine Analyse, kein Tracking</h2>
+<p>Platterhead enthält keine Werbe-SDKs, keine Analyse-SDKs und kein Tracking jeglicher Art – weder von dir noch über andere Apps oder Websites hinweg. Das entspricht dem veröffentlichten Apple-Datenschutzmanifest der App: kein Tracking und keine gesammelten Datentypen.</p>
+<h2>Datenschutz von Kindern</h2>
+<p>Platterhead sammelt wissentlich keine personenbezogenen Daten von irgendjemandem, auch nicht von Kindern, da es von niemandem personenbezogene Daten sammelt.</p>
+<h2>Open Source</h2>
+<p>Der vollständige Quellcode von Platterhead – einschließlich aller auf dieser Seite beschriebenen Funktionen – ist öffentlich, unter der GNU General Public License v3.0 oder später, unter <a href="https://github.com/johnarleyburns/parso-tonearm">github.com/johnarleyburns/parso-tonearm</a>.</p>
+<h2>Änderungen dieser Richtlinie</h2>
+<p>Wenn sich diese Richtlinie ändert, ändert sich das oben genannte Datum „Zuletzt aktualisiert“ und die neue Version wird unter derselben Adresse veröffentlicht.</p>
+<hr/>
+<footer>
+    Fragen zu dieser Richtlinie: <a href="mailto:contact@parso.guru">contact@parso.guru</a><br/>
+<a href="./">Start</a> · <a href="privacy.html">Datenschutz</a> · <a href="terms.html">Bedingungen</a> · <a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
+</footer>
 </main>
 </body>
 </html>
