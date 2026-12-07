@@ -72,6 +72,8 @@ import Testing
         #expect(appState.contains("screenshot-music-de-allerseelen"))
         #expect(appState.contains("National Jukebox"))
         #expect(appState.contains("screenshot-art-en-st-louis-blues"))
+        #expect(script.contains("screenshot-art-en-st-louis-blues"),
+                "the real English fallback cover must be staged for every language")
         #expect(appState.contains("albumImage?.isEmpty == false"),
                 "screenshot seeds must prefer Jamendo rows that carry real album art")
         let englishArt = URL(fileURLWithPath: #filePath)

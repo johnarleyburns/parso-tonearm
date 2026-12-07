@@ -226,6 +226,12 @@ prepare_ios_music() {
   for fixture in "$ROOT"/Tests/Fixtures/screenshot-art-"$language"-*.jpg; do
     if [ -f "$fixture" ]; then cp "$fixture" "$app/"; fi
   done
+  # Non-English runs fall back to the English St. Louis Blues fixture when
+  # Jamendo has no language-matched track. Stage its real 1914 cover for every
+  # language so that fallback never captures the keyword-art placeholder.
+  if [ -f "$ROOT/Tests/Fixtures/screenshot-art-en-st-louis-blues.jpg" ]; then
+    cp "$ROOT/Tests/Fixtures/screenshot-art-en-st-louis-blues.jpg" "$app/"
+  fi
 }
 
 # The watch has no network. For a German watch screenshot, use the bundled
