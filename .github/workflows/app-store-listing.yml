@@ -19,6 +19,11 @@ on:
         options:
           - en-US
           - de-DE
+          - es-ES
+          - fr-FR
+          - ja
+          - pt-BR
+          - zh-Hans
       version:
         description: App Store version to edit (for example 1.1)
         required: false

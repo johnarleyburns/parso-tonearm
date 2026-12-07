@@ -11,8 +11,9 @@
 #     [--version 1.1] [--build 1112] [--create-version 1.1] [--metadata FILE]
 #
 # Apply replaces the iPhone, iPad and Apple Watch screenshot sets and, when a
-# metadata file is supplied, updates the localized listing. German screenshots
-# are read from a `de/` subdirectory of --screenshots.
+# metadata file is supplied, updates the localized listing. Non-English
+# screenshots are read from a subdirectory named for the app locale's language
+# (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`).
 
 require "base64"
 require "digest"
@@ -372,6 +373,18 @@ def attach_build(api, app, version, build_version)
   puts "Attached build #{build_version} (#{build.fetch('id')})"
 end
 
+def screenshot_prefix(locale)
+  dir = {
+    "de-DE" => "de",
+    "es-ES" => "es",
+    "fr-FR" => "fr",
+    "ja" => "ja",
+    "pt-BR" => "pt-BR",
+    "zh-Hans" => "zh-Hans"
+  }[locale]
+  dir ? "#{dir}/" : ""
+end
+
 def apply_listing(
   api,
   screenshots_dir,
@@ -381,7 +394,7 @@ def apply_listing(
   metadata,
   build_number
 )
-  prefix = locale.start_with?("de") ? "de/" : ""
+  prefix = screenshot_prefix(locale)
   file_list = SCREENSHOT_FILES.transform_values { |files| files.map { |name| "#{prefix}#{name}" } }
   required = file_list.values.flatten
   missing = required.reject { |name| File.file?(File.join(screenshots_dir, name)) }

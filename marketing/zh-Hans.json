@@ -1,0 +1,14 @@
+{
+  "language": "zh-Hans",
+  "locale": "zh-Hans",
+  "slug": "zh",
+  "name": "Platterhead",
+  "subtitle": "让音乐，尽善尽美",
+  "description": "Platterhead 是一款注重隐私的音乐播放器，专为拥有自己音乐的人打造。无账号、无广告、无分析、无追踪。\n\n• 本地文件原地引用，绝不上传\n• 12 个远程音乐库：archive.org、Jamendo、Dropbox、Google Drive、OneDrive、pCloud、Box、Subsonic/Navidrome、WebDAV、Jellyfin、Emby 和 Plex\n• 跨音乐库播放列表与队列：混合本地和远程曲目，自由排序并下载\n• 设备端声音索引：BPM、调性和能量，用于搜索、可解释的混音和 Keep Playing。收听历史永不离开你的设备。\n• Find 内置精选 archive.org 公有领域合集，以及 Jamendo 的 Creative Commons 音乐\n• FLAC、Opus、ALAC、MP3、AAC、WAV 和 AIFF；无缝播放、10 段及参数均衡器、ReplayGain、交叉馈送、卷积、交叉淡入淡出和位完美输出\n• 长音频没有隐藏时长限制：一小时以上的演出、音乐会、歌剧和有声书\n• Apple Watch 下载与独立播放；小组件、Siri、快捷指令、分享扩展和 CarPlay\n• 流媒体音频自动缓存，可离线收听；缓存无上限\n• 按艺术家、专辑、流派、歌曲和文件夹浏览；收听统计\n• 文件夹监控自动发现新文件\n\n所有功能均免费。唯一的内购是可选的单次支持，不会解锁任何内容。\n\n你的音乐库、播放列表、历史和设置都留在设备上。Platterhead 只会联系你明确连接的服务。支持七种语言。",
+  "keywords": "音乐播放器,离线,FLAC,Opus,ALAC,MP3,均衡器,CarPlay,Watch,Subsonic,WebDAV,Jellyfin,Plex",
+  "promotionalText": "本地文件、12 个远程音乐库，以及设备端声音索引。无账号、无广告、无追踪。",
+  "supportUrl": "https://github.com/johnarleyburns/parso-tonearm/issues",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-tonearm/zh/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-tonearm/zh/privacy.html",
+  "search": "a"
+}
