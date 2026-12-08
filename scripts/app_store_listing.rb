@@ -212,6 +212,10 @@ def audit_listing(api, app)
       %w[primaryCategory secondaryCategory].each do |relationship|
         category_id = info.dig("relationships", relationship, "data", "id")
         category = included[category_id]
+        if category.nil?
+          response = api.safe_get("/appInfos/#{info.fetch('id')}", { "include" => relationship })
+          category = included_by_id(response).values.first
+        end
         puts "  #{relationship}: #{category&.dig('attributes', 'name') || 'unknown'}"
       end
       declaration = included[info.dig("relationships", "ageRatingDeclaration", "data", "id")]
@@ -285,7 +289,13 @@ def audit_listing(api, app)
     prices = price.dig("data", "relationships", "manualPrices", "data") || []
     puts "Price schedule: baseTerritory=#{base&.dig('attributes', 'countryCode') || 'unknown'} manualPrices=#{prices.length}"
   else
-    puts "Price schedule: unavailable through API"
+    details = api.safe_get("/apps/#{app.fetch('id')}", { "include" => "appPriceSchedule" })
+    schedule = included_by_id(details)[details&.dig("data", "relationships", "appPriceSchedule", "data", "id")]
+    if schedule
+      puts "Price schedule: baseTerritory=#{schedule.dig('attributes', 'baseTerritory').inspect} included=present"
+    else
+      puts "Price schedule: unavailable through API (verify the free price in App Store Connect)"
+    end
   end
 
   if (availability = api.safe_get("/apps/#{app.fetch('id')}/appAvailability", {
@@ -296,11 +306,21 @@ def audit_listing(api, app)
     territories = availability.dig("data", "relationships", "territoryAvailabilities", "data") || []
     puts "Availability: newTerritories=#{attrs['availableInNewTerritories'].inspect} territoryAvailabilities=#{territories.length}"
   else
-    puts "Availability: unavailable through API"
+    details = api.safe_get("/apps/#{app.fetch('id')}", { "include" => "appAvailability" })
+    availability = included_by_id(details)[details&.dig("data", "relationships", "appAvailability", "data", "id")]
+    if availability
+      puts "Availability: newTerritories=#{availability.dig('attributes', 'availableInNewTerritories').inspect} included=present"
+    else
+      puts "Availability: unavailable through API (verify in App Store Connect)"
+    end
   end
 
-  iaps = api.safe_get("/apps/#{app.fetch('id')}/inAppPurchasesV2", { "limit" => 50 })
+  iaps = api.safe_get("/apps/#{app.fetch('id')}/inAppPurchasesV2", {
+                        "limit" => 50,
+                        "include" => "appStoreReviewScreenshot,inAppPurchasePriceSchedule"
+                      }) || api.safe_get("/apps/#{app.fetch('id')}/inAppPurchasesV2", { "limit" => 50 })
   if iaps && iaps.fetch("data", []).any?
+    iap_included = included_by_id(iaps)
     iaps.fetch("data", []).each do |iap|
       attributes = iap.fetch("attributes", {})
       puts "IAP: #{attributes['productId']} type=#{attributes['inAppPurchaseType'].inspect} state=#{attributes['state'].inspect} name=#{attributes['name'].inspect} note=#{attributes['reviewNote'].to_s.length} chars"
@@ -310,29 +330,52 @@ def audit_listing(api, app)
         la = localization.fetch("attributes", {})
         puts "  IAP #{la['locale']}: name=#{la['name'].inspect} description=#{la['description'].to_s.length} chars"
       end
-      screenshot = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/appStoreReviewScreenshot") ||
-                   api.safe_get("/inAppPurchases/#{iap.fetch('id')}/appStoreReviewScreenshot")
-      puts "  IAP review screenshot: #{screenshot && screenshot.dig('data') ? 'present' : 'missing or unavailable'}"
-      iap_price = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/inAppPurchasePriceSchedule", {
-                                 "limit" => 50,
-                                 "include" => "baseTerritory,manualPrices"
-                               }) || api.safe_get("/inAppPurchases/#{iap.fetch('id')}/inAppPurchasePriceSchedule", {
-                                                   "limit" => 50,
-                                                   "include" => "baseTerritory,manualPrices"
-                                                 })
+      screenshot_id = iap.dig("relationships", "appStoreReviewScreenshot", "data", "id")
+      screenshot = iap_included[screenshot_id]
+      unless screenshot
+        direct = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/appStoreReviewScreenshot") ||
+                 api.safe_get("/inAppPurchases/#{iap.fetch('id')}/appStoreReviewScreenshot")
+        screenshot = direct&.dig("data")
+      end
+      puts "  IAP review screenshot: #{screenshot ? "present (#{screenshot.dig('attributes', 'fileName') || 'uploaded'})" : 'not returned by API (verify in App Store Connect)'}"
+      price_schedule_id = iap.dig("relationships", "inAppPurchasePriceSchedule", "data", "id")
+      iap_price = iap_included[price_schedule_id]
+      unless iap_price
+        iap_price = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/inAppPurchasePriceSchedule", {
+                                   "limit" => 50,
+                                   "include" => "baseTerritory,manualPrices"
+                                 })&.dig("data") || api.safe_get("/inAppPurchases/#{iap.fetch('id')}/inAppPurchasePriceSchedule", {
+                                                                   "limit" => 50,
+                                                                   "include" => "baseTerritory,manualPrices"
+                                                                 })&.dig("data")
+      end
       if iap_price
-        base = included_by_id(iap_price)[iap_price.dig("data", "relationships", "baseTerritory", "data", "id")]
-        prices = iap_price.dig("data", "relationships", "manualPrices", "data") || []
-        puts "  IAP price: baseTerritory=#{base&.dig('attributes', 'countryCode') || 'unknown'} manualPrices=#{prices.length}"
+        prices = iap_price.dig("relationships", "manualPrices", "data") || []
+        puts "  IAP price schedule: id=#{iap_price['id']} manualPrices=#{prices.length} (verify the $19.99 tier in App Store Connect)"
       else
-        puts "  IAP price: unavailable through API"
+        points = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/pricePoints", { "filter[territory]" => "USA", "limit" => 10 })
+        if points && (point = points.fetch("data", []).first)
+          puts "  IAP price point (USA): #{point.dig('attributes', 'customerPrice').inspect}"
+        else
+          puts "  IAP price: unavailable through API (verify $19.99 in App Store Connect)"
+        end
       end
     end
   else
     puts "IAP: none found or unavailable through API"
   end
 
-  privacy = api.safe_get("/apps/#{app.fetch('id')}/appDataUsages", { "limit" => 50 })
+  version_iaps = api.safe_get("/appStoreVersions/#{version.fetch('id')}/inAppPurchases", { "limit" => 50 }) ||
+                 api.safe_get("/appStoreVersions/#{version.fetch('id')}/relationships/inAppPurchases", { "limit" => 50 })
+  if version_iaps
+    count = version_iaps.fetch("data", []).length
+    puts "IAP attached to version: #{count.positive? ? count : 'none returned (attach the first IAP in the web UI)'}"
+  else
+    puts "IAP attached to version: unavailable through API (verify in the version's In-App Purchases section)"
+  end
+
+  privacy = api.safe_get("/apps/#{app.fetch('id')}/appDataUsages", { "limit" => 50 }) ||
+            api.safe_get("/appDataUsages", { "filter[app]" => app.fetch('id'), "limit" => 50 })
   if privacy
     puts "App privacy data usages: #{privacy.fetch('data', []).length}"
   else
@@ -341,7 +384,13 @@ def audit_listing(api, app)
 
   accessibility = api.safe_get("/apps/#{app.fetch('id')}/accessibilityDeclarations", { "limit" => 50 })
   if accessibility
-    puts "Accessibility declarations: #{accessibility.fetch('data', []).length}"
+    declarations = accessibility.fetch("data", [])
+    puts "Accessibility declarations: #{declarations.length}"
+    declarations.each do |declaration|
+      attributes = declaration.fetch("attributes", {})
+      enabled = attributes.select { |key, value| key.start_with?("supports") && value == true }.keys
+      puts "  #{attributes['deviceFamily'].inspect} state=#{attributes['state'].inspect} published=#{attributes['publish'].inspect} supports=#{enabled.join(',')}"
+    end
   else
     puts "Accessibility declarations: unavailable through API (verify in App Store Connect)"
   end
