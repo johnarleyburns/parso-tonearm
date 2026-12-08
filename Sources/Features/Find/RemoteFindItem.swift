@@ -4,7 +4,7 @@ import TonearmCore
 /// One remote Find row selected for the Save / Add to playlist / Not
 /// interested dialog. Shared by Jamendo, archive.org collections, and remote
 /// library search hits so all three behave the same way.
-struct RemoteFindItem: Identifiable, Equatable {
+struct RemoteFindItem: Identifiable, Equatable, Sendable {
     var source: Source
     var node: RemoteNode
     var title: String
