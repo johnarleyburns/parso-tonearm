@@ -46,13 +46,19 @@ struct UnifiedSearchResultsView: View {
                     .padding(.vertical, 8)
                 }
                 if remoteFailureCount > 0 {
-                    Text(remoteFailureCount == 1
-                         ? "One remote library couldn't be searched."
-                         : "\(remoteFailureCount) remote libraries couldn't be searched.")
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .padding(.vertical, 4)
-                        .accessibilityIdentifier("\(identifier).remoteFailure")
+                    if remoteFailureCount == 1 {
+                        Text("One remote library couldn't be searched.")
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkTertiary)
+                            .padding(.vertical, 4)
+                            .accessibilityIdentifier("\(identifier).remoteFailure")
+                    } else {
+                        Text("\(remoteFailureCount) remote libraries couldn't be searched.")
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkTertiary)
+                            .padding(.vertical, 4)
+                            .accessibilityIdentifier("\(identifier).remoteFailure")
+                    }
                 }
 
                 if results.isEmpty, !isSearching {
@@ -192,11 +198,15 @@ struct UnifiedSearchResultsView: View {
 
     private func remoteHint(_ result: UnifiedSearchResult) -> String {
         guard result.remoteHit != nil else {
-            return result.kind == .song ? "Plays this song" : "Opens this \(result.kind.rawValue)"
+            switch result.kind {
+            case .song: return String(localized: "Plays this track")
+            case .artist: return String(localized: "Opens this artist")
+            case .album: return String(localized: "Opens this album")
+            }
         }
         switch remoteTap {
-        case .actions: return "Shows save, playlist, and not interested actions"
-        case .play: return "Plays this remote track"
+        case .actions: return String(localized: "Shows save, playlist, and not interested actions")
+        case .play: return String(localized: "Plays this remote track")
         }
     }
 

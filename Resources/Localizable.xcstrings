@@ -20736,6 +20736,150 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Buscar por BPM, tom e energia" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "按 BPM、调性和能量搜索" } }
       }
+    },
+    "Switch to BPM, key, and energy search" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zu BPM, Tonart und Energie wechseln" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Switch to BPM, key, and energy search" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cambiar a búsqueda por BPM, tonalidad y energía" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Passer à la recherche par BPM, tonalité et énergie" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "BPM、キー、エネルギー検索に切り替える" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mudar para busca por BPM, tom e energia" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换到 BPM、调性和能量搜索" } }
+      }
+    },
+    "Switch to name search" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zur Namenssuche wechseln" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Switch to name search" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cambiar a búsqueda por nombre" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Passer à la recherche par nom" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "名前検索に切り替える" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mudar para busca por nome" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换到名称搜索" } }
+      }
+    },
+    "One remote library couldn't be searched." : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Eine Remote-Bibliothek konnte nicht durchsucht werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "One remote library couldn't be searched." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo buscar en una biblioteca remota." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de rechercher dans une bibliothèque distante." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "リモートライブラリを1つ検索できませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível buscar em uma biblioteca remota." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法搜索一个远程音乐库。" } }
+      }
+    },
+    "%lld remote libraries couldn't be searched." : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Remote-Bibliotheken konnten nicht durchsucht werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld remote libraries couldn't be searched." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo buscar en %lld bibliotecas remotas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de rechercher dans %lld bibliothèques distantes." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld個のリモートライブラリを検索できませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível buscar em %lld bibliotecas remotas." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法搜索 %lld 个远程音乐库。" } }
+      }
+    },
+    "Plays this remote track" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Spielt diesen Remote-Titel ab" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this remote track" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproduce esta pista remota" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lit ce morceau distant" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このリモートトラックを再生します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reproduz esta faixa remota" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播放此远程曲目" } }
+      }
+    },
+    "Opens this artist" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffnet diesen Interpreten" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens this artist" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre este artista" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvre cet artiste" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアーティストを開きます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre este artista" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开此艺术家" } }
+      }
+    },
+    "Opens this album" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffnet dieses Album" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens this album" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre este álbum" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvre cet album" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアルバムを開きます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre este álbum" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开此专辑" } }
+      }
+    },
+    "Loading collection…" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Sammlung wird geladen…" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading collection…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando colección…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Chargement de la collection…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コレクションを読み込み中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carregando coleção…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在加载合集…" } }
+      }
+    },
+    "Loading tracks…" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Titel werden geladen…" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading tracks…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando pistas…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Chargement des morceaux…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "トラックを読み込み中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carregando faixas…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在加载曲目…" } }
+      }
+    },
+    "Searching Jamendo…" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Jamendo wird durchsucht…" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Searching Jamendo…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscando en Jamendo…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherche dans Jamendo…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Jamendoを検索中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Buscando no Jamendo…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在搜索 Jamendo…" } }
+      }
+    },
+    "No recordings match your search." : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine Aufnahmen entsprechen deiner Suche." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No recordings match your search." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ninguna grabación coincide con tu búsqueda." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun enregistrement ne correspond à votre recherche." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索に一致する録音はありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma gravação corresponde à sua busca." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "没有与搜索匹配的录音。" } }
+      }
+    },
+    "No blocked tracks" : {
+      "comment" : "Unified search and Find remote actions",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine blockierten Titel" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No blocked tracks" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay pistas bloqueadas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun morceau bloqué" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ブロックしたトラックはありません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma faixa bloqueada" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "没有已屏蔽的曲目" } }
+      }
     }
   },
   "version" : "1.0"

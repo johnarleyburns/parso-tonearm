@@ -272,8 +272,8 @@ struct MyMusicView: View {
                             .foregroundStyle(searchMode == .mix ? Palette.accent : Palette.ink)
                     }
                     .accessibilityLabel(searchMode == .all
-                                        ? "Switch to BPM, key, and energy search"
-                                        : "Switch to name search")
+                                        ? String(localized: "Switch to BPM, key, and energy search")
+                                        : String(localized: "Switch to name search"))
                     .accessibilityIdentifier("mymusic.search.mode")
                     .accessibilityValue(searchMode.rawValue)
 
