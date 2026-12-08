@@ -56,6 +56,9 @@ struct SourceDetailView: View {
         .background(Palette.sourcesBackground.ignoresSafeArea())
         .foregroundStyle(Palette.ink)
         .navigationBarBackButtonHidden()
+        .refreshable {
+            await refreshRemote()
+        }
         .task {
             await load()
         }
@@ -122,13 +125,19 @@ struct SourceDetailView: View {
 
     private var remoteBrowser: some View {
         VStack(spacing: 0) {
-            if !remoteBackStack.isEmpty {
+            if !remoteBackStack.isEmpty || !remotePath.isEmpty {
                 Button {
                     Task { await goBackRemote() }
                 } label: {
-                    RemoteNodeRow(icon: "chevron.left", title: String(localized: "Back"), subtitle: nil)
+                    RemoteNodeRow(
+                        icon: "chevron.left",
+                        title: remoteBackStack.isEmpty
+                            ? String(localized: "Back to library")
+                            : String(localized: "Back"),
+                        subtitle: nil)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("source.remoteBack")
                 Divider().overlay(Palette.hairline)
             }
 
@@ -183,9 +192,23 @@ struct SourceDetailView: View {
             BackChevronButton(identifier: "source.back") { dismiss() }
             Spacer()
             if isRemoteLibrary {
-                // Two actions in the same corner share one bordered group;
-                // neither icon gets its own circle.
+                // The header actions share one bordered group; no icon gets
+                // its own circle. Remote server browses get an explicit
+                // refresh because their listings are live queries (Plex,
+                // Jellyfin, Emby) rather than an indexed local cache.
                 HeaderIconGroup {
+                    if isBrowseableServer {
+                        Button {
+                            Task { await refreshRemote() }
+                        } label: {
+                            Image(systemName: "arrow.clockwise")
+                                .font(Typography.body).foregroundStyle(Palette.accent)
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .accessibilityLabel("Refresh library")
+                        .accessibilityIdentifier("source.refresh")
+                    }
                     Button { showAddToPlaylist = true } label: {
                         Image(systemName: "plus")
                             .font(Typography.body).foregroundStyle(Palette.accent)

@@ -591,8 +591,9 @@ final class AppState: ObservableObject {
     }
 
     private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], failures: Int) {
-        let searchableKinds: Set<SourceKind> = [.subsonic, .jellyfin, .emby, .plex]
-        let candidates = sources.filter { searchableKinds.contains($0.kind) }
+        let candidates = sources.filter {
+            RemoteSearchPolicy.searchableSourceKinds.contains($0.kind)
+        }
         guard !candidates.isEmpty else { return ([], 0) }
 
         isUnifiedSearching = true

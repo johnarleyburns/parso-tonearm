@@ -35,6 +35,15 @@ public struct RemoteSearchHit: Identifiable, Equatable, Sendable {
     }
 }
 
+/// The server kinds that participate in My Music/Find unified search. These
+/// providers expose a true server-side search that covers the whole library,
+/// not just the album/folder currently being browsed.
+public enum RemoteSearchPolicy {
+    public static let searchableSourceKinds: Set<SourceKind> = [
+        .subsonic, .jellyfin, .emby, .plex,
+    ]
+}
+
 /// Providers that expose a server-side search API. Subsonic, Jellyfin, Emby
 /// and Plex implement this; browse-only providers simply do not conform.
 public protocol RemoteSearchProviding: Sendable {

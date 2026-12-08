@@ -2198,6 +2198,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "返回" } }
       }
     },
+    "Back to library" : {
+      "comment" : "UI text shown in: Source Detail (Sources/Features/Sources/SourceDetailView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zurück zur Bibliothek" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Back to library" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Volver a la biblioteca" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Retour à la bibliothèque" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライブラリに戻る" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Voltar à biblioteca" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "返回音乐库" } }
+      }
+    },
     "Background" : {
       "comment" : "UI text shown in: Mood Pill (Sources/Domain/MoodPill.swift)",
       "localizations" : {
@@ -9910,6 +9922,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "archive.org以外のホストへの接続を拒否します：%@" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Recusando contato com host fora do archive.org: %@" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "拒绝连接非 archive.org 主机：%@" } }
+      }
+    },
+    "Refresh library" : {
+      "comment" : "UI text shown in: Source Detail (Sources/Features/Sources/SourceDetailView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bibliothek aktualisieren" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Refresh library" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Actualizar biblioteca" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Actualiser la bibliothèque" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライブラリを更新" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Atualizar biblioteca" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "刷新音乐库" } }
       }
     },
     "Regenerate" : {
