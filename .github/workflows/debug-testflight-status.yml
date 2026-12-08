@@ -32,15 +32,14 @@ jobs:
             print "#{h}.#{p}.#{Base64.urlsafe_encode64(raw,padding:false)}"')
           AUTH=(-H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json')
           APP_JSON=$(curl -sS "${AUTH[@]}" --get --data-urlencode 'filter[bundleId]=guru.parso.tonearm' 'https://api.appstoreconnect.apple.com/v1/apps')
-          echo "$APP_JSON" | jq '{apps: [.data[] | {id, name: .attributes.name, bundleId: .attributes.bundleId}]}'
           APP_ID=$(echo "$APP_JSON" | jq -r '.data[0].id // empty')
-          echo "APP_ID=$APP_ID"
-          BUILDS=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'sort=-uploadedDate' --data-urlencode 'limit=10' 'https://api.appstoreconnect.apple.com/v1/builds')
-          echo "$BUILDS" | jq '{builds: [.data[] | {id, version: .attributes.version, processingState: .attributes.processingState, uploadedDate: .attributes.uploadedDate, expirationDate: .attributes.expirationDate, usesNonExemptEncryption: .attributes.usesNonExemptEncryption, minOsVersion: .attributes.minOsVersion}]}'
-          echo '--- exact 1132 lookup'
-          curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'filter[version]=1132' 'https://api.appstoreconnect.apple.com/v1/builds' | jq .
-          echo '--- build uploads'
-          curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'sort=-uploadedDate' --data-urlencode 'limit=10' 'https://api.appstoreconnect.apple.com/v1/buildUploads' | jq .
-          echo '--- beta groups'
-          GROUPS=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" 'https://api.appstoreconnect.apple.com/v1/betaGroups')
-          echo "$GROUPS" | jq '{groups: [.data[]? | {id, name: .attributes.name, isInternalGroup: .attributes.isInternalGroup}]}'
+          BUILD_ID=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'filter[version]=1132' 'https://api.appstoreconnect.apple.com/v1/builds' | jq -r '.data[0].id // empty')
+          echo "APP_ID=$APP_ID BUILD_ID=$BUILD_ID"
+          echo '--- buildBetaDetail'
+          curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/builds/$BUILD_ID/buildBetaDetail" | jq .
+          echo '--- build betaGroups relationship'
+          curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/builds/$BUILD_ID/betaGroups" | jq .
+          echo '--- beta groups for app'
+          curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" 'https://api.appstoreconnect.apple.com/v1/betaGroups' | jq .
+          echo '--- beta groups named Internal QA'
+          curl -sS "${AUTH[@]}" --get --data-urlencode 'filter[name]=Internal QA' 'https://api.appstoreconnect.apple.com/v1/betaGroups' | jq .
