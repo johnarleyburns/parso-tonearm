@@ -202,7 +202,7 @@ public struct SubsonicProvider: RemoteLibraryProvider, RemoteSearchProviding {
                     metadata: artwork.map { RemoteTrackMetadata(artwork: $0) }),
                 artwork: artwork))
         }
-        return Array(hits.prefix(limit))
+        return hits
     }
 
     public static func from(source: Source,

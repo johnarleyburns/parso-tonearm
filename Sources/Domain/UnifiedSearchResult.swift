@@ -59,7 +59,7 @@ public enum UnifiedSearchBuilder {
             .flatMap(\.entries)
             .filter { matches($0.title, terms: terms) }
             .prefix(20)
-        let songEntries = LibraryBrowse.sections(for: .songs, rows: matchedTracks)
+        let songEntries = LibraryBrowse.sections(for: .songs, rows: Array(matchedTracks.prefix(300)))
             .flatMap(\.entries)
             .prefix(max(1, limit - artistEntries.count - albumEntries.count))
 
