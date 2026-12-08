@@ -80,6 +80,29 @@ class Api
     request(Net::HTTP::Get.new(uri))
   end
 
+  # Best-effort GET for optional audit fields. App Store Connect exposes some
+  # submission checks only to newer API versions, so a missing endpoint must not
+  # turn a read-only audit into a failed job.
+  def safe_get(path, params = {})
+    body, _status = safe_get_with_status(path, params)
+    body
+  end
+
+  def safe_get_with_status(path, params = {})
+    uri = URI("#{API}#{path}")
+    uri.query = URI.encode_www_form(params) unless params.empty?
+    req = Net::HTTP::Get.new(uri)
+    req["Authorization"] = "Bearer #{@token}"
+    req["Content-Type"] = "application/json"
+    response = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |http| http.request(req) }
+    return [nil, response.code.to_i] unless response.is_a?(Net::HTTPSuccess)
+
+    body = response.body.to_s.empty? ? {} : JSON.parse(response.body)
+    [body, response.code.to_i]
+  rescue StandardError => e
+    [nil, e.message]
+  end
+
   def post(path, body)
     uri = URI("#{API}#{path}")
     req = Net::HTTP::Post.new(uri)
@@ -165,6 +188,233 @@ def inspect_listing(api)
         puts "      #{set.dig('attributes', 'screenshotDisplayType')} (#{names.length}): #{names.join(' | ')}"
       end
     end
+  end
+  audit_listing(api, app)
+end
+
+def included_by_id(response)
+  (response&.fetch("included", []) || []).to_h { |item| [item.fetch("id"), item] }
+end
+
+# Read-only submission audit. Every optional endpoint is best-effort: the
+# human-facing App Store Connect UI remains authoritative for anything the
+# public API does not expose.
+def audit_listing(api, app)
+  puts "\n=== Submission audit ==="
+  app_attrs = app.fetch("attributes", {})
+  puts "App SKU: #{app_attrs['sku'].inspect} primary locale: #{app_attrs['primaryLocale'].inspect}"
+  puts "Content rights: #{app_attrs['contentRightsDeclaration'].inspect}"
+
+  infos = api.safe_get("/apps/#{app.fetch('id')}/appInfos", {
+    "limit" => 50,
+    "include" => "appInfoLocalizations,ageRatingDeclaration,primaryCategory,secondaryCategory"
+  }) || api.safe_get("/apps/#{app.fetch('id')}/appInfos", { "limit" => 50 })
+  if infos
+    included = included_by_id(infos)
+    infos.fetch("data", []).each do |info|
+      ia = info.fetch("attributes", {})
+      puts "App info: state=#{ia['state'].inspect} ageRating=#{ia['appStoreAgeRating'].inspect} brazil=#{ia['brazilAgeRating'].inspect}"
+      %w[primaryCategory secondaryCategory].each do |relationship|
+        category_id = info.dig("relationships", relationship, "data", "id")
+        category = included[category_id]
+        status = "included"
+        if category.nil?
+          body, status = api.safe_get_with_status("/appInfos/#{info.fetch('id')}/#{relationship}")
+          category = body&.dig("data")
+        end
+        if category.nil?
+          app_categories, status = api.safe_get_with_status("/apps/#{app.fetch('id')}", { "include" => relationship })
+          category = included_by_id(app_categories)[app_categories&.dig("data", "relationships", relationship, "data", "id")]
+        end
+        label = category&.dig("attributes", "name") || category&.fetch("id", nil) || "unknown"
+        puts "  #{relationship}: #{label} (HTTP #{status})"
+      end
+      declaration = included[info.dig("relationships", "ageRatingDeclaration", "data", "id")]
+      if declaration.nil?
+        response = api.safe_get("/appInfos/#{info.fetch('id')}/ageRatingDeclaration")
+        declaration = response&.dig("data")
+      end
+      if declaration
+        answered = declaration.fetch("attributes", {}).select { |key, value| !value.nil? && key != "kidsAgeBand" }
+        puts "  age declaration: #{answered.map { |key, value| "#{key}=#{value}" }.join(', ')}"
+      else
+        puts "  age declaration: unavailable through API"
+      end
+      localizations = info.dig("relationships", "appInfoLocalizations", "data")
+      if localizations.nil? || localizations.empty?
+        response = api.safe_get("/appInfos/#{info.fetch('id')}/appInfoLocalizations", { "limit" => 50 })
+        localizations = response&.fetch("data", [])&.map { |item| { "id" => item.fetch("id") } } || []
+        included = included.merge(included_by_id(response))
+      end
+      localizations.each do |reference|
+        localization = included[reference["id"]]
+        next unless localization
+
+        la = localization.fetch("attributes", {})
+        puts "  #{la['locale']}: name=#{la['name'].inspect} subtitle=#{la['subtitle'].inspect} privacy=#{la['privacyPolicyUrl'].inspect}"
+      end
+    end
+  else
+    puts "App info: unavailable through API"
+  end
+
+  version = editable_version(api, app, "1.1") || versions(api, app).first
+  if version.nil?
+    puts "No App Store version found"
+    return
+  end
+  va = version.fetch("attributes", {})
+  puts "Version #{va['versionString']} state=#{va['appStoreState'].inspect} releaseType=#{va['releaseType'].inspect} copyright=#{va['copyright'].inspect}"
+
+  build = api.safe_get("/appStoreVersions/#{version.fetch('id')}/build")
+  if build && (attributes = build.dig("data", "attributes"))
+    puts "Build attached: #{attributes['version']} processing=#{attributes['processingState'].inspect} expired=#{attributes['expired'].inspect} encryption=#{attributes['usesNonExemptEncryption'].inspect} uploaded=#{attributes['uploadedDate']}"
+  else
+    puts "Build attached: NONE or unavailable"
+  end
+
+  review = api.safe_get("/appStoreVersions/#{version.fetch('id')}/appStoreReviewDetail")
+  if review && (attributes = review.dig("data", "attributes"))
+    attachment = attributes["attachment"]
+    puts "Review detail: demoRequired=#{attributes['demoAccountRequired'].inspect} contact=#{attributes['contactFirstName']} #{attributes['contactLastName']} <#{attributes['contactEmail']}> #{attributes['contactPhone']} notes=#{attributes['notes'].to_s.length} chars attachment=#{attachment.is_a?(Hash) ? attachment['fileName'] : 'none'}"
+    notes = attributes["notes"].to_s
+    checks = {
+      "no-sign-in" => notes.include?("Skip for now"),
+      "demo-servers" => notes.include?("demo.navidrome.org") && notes.include?("demo.jellyfin.org"),
+      "iap" => notes.include?("Contribute to Development"),
+      "privacy" => notes.include?("Data Not Collected"),
+      "content-rights" => notes.include?("Content rights"),
+      "oauth" => notes.include?("OAuth"),
+      "recording-attachment" => notes.downcase.include?("recording")
+    }
+    puts "Review notes checks: #{checks.map { |key, value| "#{key}=#{value}" }.join(', ')}"
+  else
+    puts "Review detail: unavailable through API"
+  end
+
+  localizations = api.get("/appStoreVersions/#{version.fetch('id')}/appStoreVersionLocalizations", { "limit" => 50 })
+  localizations.fetch("data", []).each do |localization|
+    attributes = localization.fetch("attributes", {})
+    description = attributes["description"].to_s
+    keywords = attributes["keywords"].to_s
+    promotional = attributes["promotionalText"].to_s
+    whats_new = attributes["whatsNew"].to_s
+    missing = %w[description keywords supportUrl].select { |key| attributes[key].to_s.strip.empty? }
+    puts "  #{attributes['locale']}: description=#{description.length}/4000 keywords=#{keywords.length}/100 promo=#{promotional.length}/170 whatsNew=#{whats_new.length} support=#{attributes['supportUrl'].inspect} marketing=#{attributes['marketingUrl'].inspect} missing=#{missing.join(',')}"
+  end
+
+  if (price = api.safe_get("/apps/#{app.fetch('id')}/appPriceSchedule", {
+                            "limit" => 50,
+                            "include" => "baseTerritory,manualPrices"
+                          }))
+    base = included_by_id(price)[price.dig("data", "relationships", "baseTerritory", "data", "id")]
+    prices = price.dig("data", "relationships", "manualPrices", "data") || []
+    puts "Price schedule: baseTerritory=#{base&.dig('attributes', 'countryCode') || 'unknown'} manualPrices=#{prices.length}"
+  else
+    details = api.safe_get("/apps/#{app.fetch('id')}", { "include" => "appPriceSchedule" })
+    schedule = included_by_id(details)[details&.dig("data", "relationships", "appPriceSchedule", "data", "id")]
+    if schedule
+      puts "Price schedule: baseTerritory=#{schedule.dig('attributes', 'baseTerritory').inspect} included=present"
+    else
+      puts "Price schedule: unavailable through API (verify the free price in App Store Connect)"
+    end
+  end
+
+  if (availability = api.safe_get("/apps/#{app.fetch('id')}/appAvailability", {
+                                   "limit" => 50,
+                                   "include" => "territoryAvailabilities"
+                                 }))
+    attrs = availability.dig("data", "attributes") || {}
+    territories = availability.dig("data", "relationships", "territoryAvailabilities", "data") || []
+    puts "Availability: newTerritories=#{attrs['availableInNewTerritories'].inspect} territoryAvailabilities=#{territories.length}"
+  else
+    details = api.safe_get("/apps/#{app.fetch('id')}", { "include" => "appAvailability" })
+    availability = included_by_id(details)[details&.dig("data", "relationships", "appAvailability", "data", "id")]
+    if availability
+      puts "Availability: newTerritories=#{availability.dig('attributes', 'availableInNewTerritories').inspect} included=present"
+    else
+      puts "Availability: unavailable through API (verify in App Store Connect)"
+    end
+  end
+
+  iaps = api.safe_get("/apps/#{app.fetch('id')}/inAppPurchasesV2", {
+                        "limit" => 50,
+                        "include" => "appStoreReviewScreenshot,inAppPurchasePriceSchedule"
+                      }) || api.safe_get("/apps/#{app.fetch('id')}/inAppPurchasesV2", { "limit" => 50 })
+  if iaps && iaps.fetch("data", []).any?
+    iap_included = included_by_id(iaps)
+    iaps.fetch("data", []).each do |iap|
+      attributes = iap.fetch("attributes", {})
+      puts "IAP: #{attributes['productId']} type=#{attributes['inAppPurchaseType'].inspect} state=#{attributes['state'].inspect} name=#{attributes['name'].inspect} note=#{attributes['reviewNote'].to_s.length} chars"
+      localizations = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/inAppPurchaseLocalizations", { "limit" => 50 }) ||
+                      api.safe_get("/inAppPurchases/#{iap.fetch('id')}/inAppPurchaseLocalizations", { "limit" => 50 })
+      localizations&.fetch("data", [])&.each do |localization|
+        la = localization.fetch("attributes", {})
+        puts "  IAP #{la['locale']}: name=#{la['name'].inspect} description=#{la['description'].to_s.length} chars"
+      end
+      screenshot_id = iap.dig("relationships", "appStoreReviewScreenshot", "data", "id")
+      screenshot = iap_included[screenshot_id]
+      unless screenshot
+        direct = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/appStoreReviewScreenshot") ||
+                 api.safe_get("/inAppPurchases/#{iap.fetch('id')}/appStoreReviewScreenshot")
+        screenshot = direct&.dig("data")
+      end
+      puts "  IAP review screenshot: #{screenshot ? "present (#{screenshot.dig('attributes', 'fileName') || 'uploaded'})" : 'not returned by API (verify in App Store Connect)'}"
+      price_schedule_id = iap.dig("relationships", "inAppPurchasePriceSchedule", "data", "id")
+      iap_price = iap_included[price_schedule_id]
+      unless iap_price
+        iap_price = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/inAppPurchasePriceSchedule", {
+                                   "limit" => 50,
+                                   "include" => "baseTerritory,manualPrices"
+                                 })&.dig("data") || api.safe_get("/inAppPurchases/#{iap.fetch('id')}/inAppPurchasePriceSchedule", {
+                                                                   "limit" => 50,
+                                                                   "include" => "baseTerritory,manualPrices"
+                                                                 })&.dig("data")
+      end
+      if iap_price
+        prices = iap_price.dig("relationships", "manualPrices", "data") || []
+        puts "  IAP price schedule: id=#{iap_price['id']} manualPrices=#{prices.length} (verify the $19.99 tier in App Store Connect)"
+      else
+        points = api.safe_get("/inAppPurchasesV2/#{iap.fetch('id')}/pricePoints", { "filter[territory]" => "USA", "limit" => 10 })
+        if points && (point = points.fetch("data", []).first)
+          puts "  IAP price point (USA): #{point.dig('attributes', 'customerPrice').inspect}"
+        else
+          puts "  IAP price: unavailable through API (verify $19.99 in App Store Connect)"
+        end
+      end
+    end
+  else
+    puts "IAP: none found or unavailable through API"
+  end
+
+  version_iaps = api.safe_get("/appStoreVersions/#{version.fetch('id')}/inAppPurchases", { "limit" => 50 }) ||
+                 api.safe_get("/appStoreVersions/#{version.fetch('id')}/relationships/inAppPurchases", { "limit" => 50 })
+  if version_iaps
+    count = version_iaps.fetch("data", []).length
+    puts "IAP attached to version: #{count.positive? ? count : 'none returned (attach the first IAP in the web UI)'}"
+  else
+    puts "IAP attached to version: unavailable through API (verify in the version's In-App Purchases section)"
+  end
+
+  privacy = api.safe_get("/apps/#{app.fetch('id')}/appDataUsages", { "limit" => 50 }) ||
+            api.safe_get("/appDataUsages", { "filter[app]" => app.fetch('id'), "limit" => 50 })
+  if privacy
+    puts "App privacy data usages: #{privacy.fetch('data', []).length}"
+  else
+    puts "App privacy data usages: unavailable through API (verify in App Store Connect)"
+  end
+
+  accessibility = api.safe_get("/apps/#{app.fetch('id')}/accessibilityDeclarations", { "limit" => 50 })
+  if accessibility
+    declarations = accessibility.fetch("data", [])
+    puts "Accessibility declarations: #{declarations.length}"
+    declarations.each do |declaration|
+      attributes = declaration.fetch("attributes", {})
+      enabled = attributes.select { |key, value| key.start_with?("supports") && value == true }.keys
+      puts "  #{attributes['deviceFamily'].inspect} state=#{attributes['state'].inspect} published=#{attributes['publish'].inspect} supports=#{enabled.join(',')}"
+    end
+  else
+    puts "Accessibility declarations: unavailable through API (verify in App Store Connect)"
   end
 end
 

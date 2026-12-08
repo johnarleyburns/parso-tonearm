@@ -1,6 +1,6 @@
 # App Store review readiness — Platterhead
 
-Audit date: 2026-12-06 · Build source: `main` after PR #519 (`1.1.1114` uploaded and attached to iOS 1.1)
+Audit date: 2026-12-07 · Build source: `main` after PR #530 (`1.1.1126` uploaded and attached to iOS 1.1)
 
 This is the submit/review checklist for the iPhone app plus its Watch, widget,
 Share, Siri and CarPlay surfaces. Code-side findings are fixed in the associated
@@ -10,8 +10,9 @@ PR; owner/App Store Connect actions are listed separately.
 found. Submission is still gated by owner actions in App Store Connect and by
 physical-device evidence, listed below. The latest CI run passed the full Swift
 suite, structural guards, iOS/watchOS builds and the TestFlight upload
-(`1.1.1114`, accepted 2026-12-06). App Store version **1.1** now has build 1114
-attached and both the English and German screenshot sets uploaded.
+(`1.1.1126`, accepted 2026-12-07). App Store version **1.1** now has build 1126
+attached and all seven localized screenshot sets uploaded, with real artwork
+throughout.
 
 ## Verified in the repository
 
@@ -114,21 +115,19 @@ TestFlight` run and uploads the per-mode and combined artifact bundles. Review
 the generated images for accidental explicit Jamendo chart titles/artwork
 before uploading them to App Store Connect.
 
-As of 2026-12-01, the uploaded `en-US` localization has 10 iPhone 6.9"
+As of 2026-12-07, every localization has 10 iPhone 6.9"
 (`APP_IPHONE_67`), 10 iPad 13" (`APP_IPAD_PRO_3GEN_129`) and 4 Apple Watch 46mm
 (`APP_WATCH_SERIES_10`) screenshots, all `COMPLETE`. App Store Connect has no
-CarPlay screenshot display type, so the two CarPlay captures remain local; use
-them in review notes/support material if useful. The 10-per-set limit also
-leaves `find-creative-commons` and `support-purchase` local-only.
+CarPlay screenshot display type, so the CarPlay captures remain local; use them
+in review notes/support material if useful. The 10-per-set limit also leaves
+`find-creative-commons` and `support-purchase` local-only.
 
-The 2026-12-06 English pair run
-([47612045403](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47612045403))
-and German pair run
-([47612635825](https://github.com/johnarleyburns/parso-tonearm/actions/runs/47612635825))
-produced the current local sets in `../tonearm-screenshots` (34 PNGs per
-language) and refreshed the English and German site assets. Both sets are
-uploaded to the iOS 1.1 App Store localizations. The file list is in
-`../tonearm-screenshots/PAIR-RUN-2026-12-06.md`.
+The 2026-12-07 runs regenerated the English, German, Spanish, French, Japanese,
+Portuguese and Chinese sets after the Jamendo artwork fix. Every captured
+library row now shows real album art; the fallback Now Playing capture uses the
+public-domain 1914 "St. Louis Blues" sheet-music cover, and the German captures
+use the original 78 rpm label scans. The same assets refresh the localized
+website screenshot sections.
 
 The attempted-purchase capture must never start StoreKit. Like
 `../parso-voxglass`, the app first shows its own `PurchaseConfirmationSheet`
@@ -138,6 +137,32 @@ Apple Account prompt begin only after Continue. Capturing after a direct
 The Now Playing capture starts a bundled CC0 track so its timer and
 progress are genuinely moving even when a live Jamendo stream is still
 resolving; every other screen keeps the live Creative Commons chart content.
+
+## Live App Store Connect audit (2026-12-07)
+
+The read-only `scripts/app_store_listing.rb` audit reports:
+
+- App record: SKU `Platterhead`, primary locale `en-US`, content rights
+  `USES_THIRD_PARTY_CONTENT`.
+- Version **1.1** is `PREPARE_FOR_SUBMISSION`, release type `AFTER_APPROVAL`,
+  copyright “2026 John Arley Burns”.
+- Build **1126** is attached, `VALID`, not expired, and declares
+  `usesNonExemptEncryption=false`.
+- Age rating **FOUR_PLUS**; categories **MUSIC** and **ENTERTAINMENT**.
+- All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
+  `zh-Hans`) have complete description, keywords, promotional text, support URL
+  and marketing URL fields within App Store limits.
+- Review notes are 3817 characters and pass the no-sign-in, demo-server, IAP,
+  privacy, content-rights and OAuth checks. The review attachment is absent.
+- `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
+  279-character review note.
+- Accessibility declarations for iPhone, iPad and Apple Watch exist but are all
+  `DRAFT`.
+- Every public listing URL returns HTTP 200: the seven marketing, privacy and
+  terms pages, the GitHub support page, and <https://parso.guru/>.
+
+The public API does not expose App Privacy answers, pricing/availability, the
+IAP review screenshot, or the IAP-to-version link. Those remain web-UI checks.
 
 ## Owner actions before submission
 
@@ -149,17 +174,18 @@ current state:
    App Store Connect.
 2. Confirm App Privacy answers are **Data Not Collected** and tracking is off.
 3. Confirm `guru.parso.tonearm.support.dev` is a **Consumable** IAP at **$19.99**
-   and still `READY_TO_SUBMIT`; it has its review screenshot and review note. The
-   first IAP must be added in the version's **In-App Purchases and Subscriptions**
-   section in the App Store Connect web UI before the version is submitted.
-4. Build `1.1.1114` (accepted 2026-12-06) is attached to the **iOS 1.1**
-   version. Confirm it is still `VALID`; attach a newer main build if one exists.
-   App Store Connect requires the build's `CFBundleShortVersionString` (`1.1...`)
-   to match the App Store version.
-5. The 2026-12-06 light/dark screenshot sets are uploaded to both the `en-US`
-   and `de-DE` 1.1 localizations (10 iPhone 6.9", 10 iPad 13", 4 Apple Watch
-   46mm each; CarPlay and the two 11th/12th extras stay local). Re-check the
-   Jamendo artwork only if a later run replaces this set.
+   and still `READY_TO_SUBMIT`; its 279-character review note is set. Confirm the
+   App Review screenshot in the web UI, then add the IAP in the version's
+   **In-App Purchases and Subscriptions** section before the version is
+   submitted.
+4. Build `1.1.1126` (accepted 2026-12-07) is attached to the **iOS 1.1**
+   version and is `VALID`. Confirm it is still attached immediately before
+   submission. App Store Connect requires the build's
+   `CFBundleShortVersionString` (`1.1...`) to match the App Store version.
+5. The 2026-12-07 light/dark screenshot sets are uploaded to all seven 1.1
+   localizations (10 iPhone 6.9", 10 iPad 13", 4 Apple Watch 46mm each; CarPlay
+   and the two 11th/12th extras stay local). Re-check the Jamendo artwork only if
+   a later run replaces this set.
 6. Add the Platterhead physical-device review recording and finish the
    Guideline 2.1 packet. The generic `app-review-recording.mp4` currently in the
    workspace is a Voxglass recording, not Platterhead.
@@ -210,9 +236,10 @@ current state:
   must be kept in sync with the English feature set; do not translate claims that
   the app does not ship.
 - The screenshots seed live Jamendo chart tracks. Their album artwork can change
-  between runs and is third-party content; inspect the final set before upload
-  (the 2026-12-06 set includes a Jamendo cover that references Madonna's
-  *Rebel Heart*). The offline fallback uses only the bundled CC0 ambient tracks.
+  between runs and is third-party content; inspect any replacement set before
+  upload. The 2026-12-07 sets were regenerated and verified with real album
+  artwork in every library row. The offline fallback uses only the bundled CC0
+  ambient tracks.
 - The Settings capture shows the **$19.99** tip price. Prices vary by storefront
   and some reviewers prefer screenshots without them; if that becomes a problem,
   swap in the local `find-creative-commons` capture or a Settings section
