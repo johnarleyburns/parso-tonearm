@@ -12,6 +12,7 @@ jobs:
       ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
       ASC_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+      ASC_KEY_PATH: ${{ runner.temp }}/key.p8
     steps:
       - uses: actions/checkout@v4
       - name: Inspect builds
