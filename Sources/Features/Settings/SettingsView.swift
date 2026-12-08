@@ -68,7 +68,7 @@ struct SettingsView: View {
                         RecommendationBlocklistView()
                     } label: {
                         SettingsRow(icon: "hand.raised", title: "Find blocklist",
-                                    detail: Text("Tracks marked Not interested"))
+                                    detail: Text("Tracks hidden from Find and recommendations"))
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)

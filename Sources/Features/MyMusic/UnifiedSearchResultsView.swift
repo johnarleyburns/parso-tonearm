@@ -153,11 +153,9 @@ struct UnifiedSearchResultsView: View {
                 }
             }
             Spacer(minLength: 8)
-            Image(systemName: remoteTap == .actions && result.remoteHit != nil
-                  ? "ellipsis.circle"
-                  : "chevron.right")
+            Image(systemName: trailingIcon(result))
                 .font(Typography.caption)
-                .foregroundStyle(Palette.inkTertiary)
+                .foregroundStyle(result.kind == .song ? Palette.accent : Palette.inkTertiary)
                 .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
@@ -197,6 +195,13 @@ struct UnifiedSearchResultsView: View {
         case .actions: return "Shows save, playlist, and not interested actions"
         case .play: return "Plays this remote track"
         }
+    }
+
+    private func trailingIcon(_ result: UnifiedSearchResult) -> String {
+        if result.remoteHit != nil, remoteTap == .actions {
+            return "ellipsis.circle"
+        }
+        return result.kind == .song ? "play.circle.fill" : "chevron.right"
     }
 
     private func remoteItem(_ result: UnifiedSearchResult) -> RemoteFindItem? {

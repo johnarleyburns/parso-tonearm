@@ -108,9 +108,7 @@ struct RecommendationBlocklistView: View {
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(1)
                 }
-                Text(exclusion.reason == "notInterested"
-                     ? String(localized: "Not interested")
-                     : String(localized: "Removed from library"))
+                Text(reasonText(exclusion.reason))
                     .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
             }
@@ -137,5 +135,13 @@ struct RecommendationBlocklistView: View {
     private func reload() async {
         exclusions = (try? await appState.store.recommendationExclusions()) ?? []
         isLoading = false
+    }
+
+    private func reasonText(_ reason: String) -> String {
+        switch reason {
+        case "notInterested": String(localized: "Not interested")
+        case "removedFromLibrary": String(localized: "Removed from library")
+        default: String(localized: "Never recommend")
+        }
     }
 }
