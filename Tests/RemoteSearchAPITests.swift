@@ -83,6 +83,8 @@ import Testing
         #expect(request.url?.path == "/search")
         let query = query(request)
         #expect(query["query"] == "night")
+        #expect(query["type"] == "8,9,10",
+                "Plex omits tracks from global search unless all three music types are requested")
         #expect(query["limit"] == "20")
 
         let items = try PlexAPI.decodeItems(data("""

@@ -1,6 +1,6 @@
 import Foundation
 
-public struct IAMember: Equatable {
+public struct IAMember: Equatable, Sendable {
     public let identifier: String
     public let title: String?
     public let mediatype: String?
@@ -25,7 +25,7 @@ public struct IAMember: Equatable {
 
 /// archive.org returns `year` as a string from the scrape endpoint and as a
 /// number from advanced search. Accept either so the display year survives.
-private enum StringOrNumber: Decodable {
+enum StringOrNumber: Decodable {
     case string(String)
     case number(Int)
 

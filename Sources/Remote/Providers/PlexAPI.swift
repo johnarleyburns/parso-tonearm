@@ -134,6 +134,9 @@ public enum PlexAPI {
         case .search(let query, let limit):
             return [
                 URLQueryItem(name: "query", value: query),
+                // Plex's global search hides tracks unless the type filter
+                // explicitly includes them: 8 = artist, 9 = album, 10 = track.
+                URLQueryItem(name: "type", value: "8,9,10"),
                 URLQueryItem(name: "limit", value: String(max(1, min(limit, 100)))),
             ]
         case .sections, .children, .metadata:

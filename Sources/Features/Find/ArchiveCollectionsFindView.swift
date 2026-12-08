@@ -247,7 +247,13 @@ struct ArchiveItemFindView: View {
         .navigationTitle(itemTitle ?? SourceService.prettify(identifier))
         .compactNavigationTitle()
         .task { await reload() }
-        .remoteFindActionDialog(item: $selectedItem)
+        .remoteFindActionDialog(
+            item: $selectedItem,
+            onSaved: { item in _ = existingNodeIDs.insert(item.node.id) },
+            onNotInterested: { item in
+                nodes.removeAll { $0.id == item.node.id }
+                if nodes.isEmpty { state = .empty }
+            })
     }
 
     private var header: some View {
