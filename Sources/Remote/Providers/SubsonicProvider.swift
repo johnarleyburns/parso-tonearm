@@ -185,7 +185,7 @@ public struct SubsonicProvider: RemoteLibraryProvider, RemoteSearchProviding {
             let artwork = artist.coverArt.map(subsonicArtwork(id:))
             let subtitle: String?
             if let count = artist.albumCount {
-                subtitle = "\(count) albums"
+                subtitle = String(localized: "\(count) albums", bundle: .module)
             } else {
                 subtitle = nil
             }
