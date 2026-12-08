@@ -126,7 +126,7 @@ struct MyMusicView: View {
     }
 
     private var searchTaskKey: String {
-        "\(searchMode.rawValue)|\(appState.searchText)|\(searchActive)"
+        "\(searchMode.rawValue)|\(appState.searchText)|\(searchActive)|\(appState.libraryRevision)"
     }
 
     var body: some View {

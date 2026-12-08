@@ -43,7 +43,7 @@ struct FindView: View {
     }
 
     private var searchTaskKey: String {
-        "\(mode.rawValue)|\(appState.searchText)|\(jamendoActive)|\(selectedArchiveCollection?.id ?? "")|\(selectedCollection?.id ?? "")"
+        "\(mode.rawValue)|\(appState.searchText)|\(jamendoActive)|\(selectedArchiveCollection?.id ?? "")|\(selectedCollection?.id ?? "")|\(appState.libraryRevision)"
     }
 
     var body: some View {
