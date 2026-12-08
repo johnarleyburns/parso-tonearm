@@ -21,10 +21,10 @@ cannot be completed through the App Store Connect API. It complements
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
   `READY_TO_SUBMIT`, and has a 279-character review note. Confirm its App Review
   screenshot in the web UI; the public API does not return it.
-- App Review notes are 3703 characters and contain the purpose/audience, setup
+- App Review notes are 3466 characters and contain the purpose/audience, setup
   instructions, exactly the 12 shipped remote libraries, external services,
-  regional consistency, content rights and the OAuth approval disclosure. They
-  no longer mention Yandex.Disk or SMB.
+  regional consistency, content rights and the OAuth provider details. They no
+  longer mention Yandex.Disk or SMB.
 - Accessibility nutrition-label drafts exist for iPhone, iPad and Apple Watch.
   They cover VoiceOver, Larger Text, Reduce Motion, Dark Interface and
   Sufficient Contrast. Do not publish them until the device QA below passes.
@@ -108,108 +108,24 @@ After step 5 passes:
    `accessibilityDeclarations` resources and are published with
    `attributes.publish = true`.
 
-## 7. OAuth provider production approval
+## 7. OAuth providers
 
-The exact console paths, fields and reviewer-evidence steps for all five OAuth
-providers are in [`oauth-production-approval.md`](oauth-production-approval.md).
+Status: Google Drive, Dropbox, OneDrive, pCloud and Box are configured and
+working. No provider production approval is pending. The review notes describe
+the optional libraries and state that each connection is made directly between
+the device and the provider.
 
+If a client ID or secret changes:
 
-The cloud-drive integrations are optional. Google Drive now uses the
-non-sensitive `drive.file` scope with Google Picker and does not need
-restricted-scope verification or CASA. Until another provider approves the app,
-only accounts explicitly allowlisted in that provider's developer console can
-sign in. The app remains fully usable with local files, bundled CC0 tracks,
-archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby and Plex.
+1. Update the matching GitHub Actions secret (`TONEARM_*_CLIENT_ID` /
+   `TONEARM_*_CLIENT_SECRET`).
+2. Rebuild and upload a new build, then reconnect-test each affected provider.
+3. Use [`oauth-production-approval.md`](oauth-production-approval.md) as the
+   configuration and troubleshooting reference.
 
-**Short answer:** Google Drive's `drive.file` Picker flow can be published
-without restricted-scope review or CASA. You can pursue production approval
-before launch for Dropbox (with an early-review request), Microsoft OneDrive,
-pCloud and Box. None of those require the app to be live on the App Store.
-
-### Can approval happen before the App Store release?
-
-| Provider | Before App Store release? | App Store URL required? | What to do |
-| --- | --- | --- | --- |
-| Google Drive | **Yes** | No | Publish the OAuth app to production. `drive.file` is non-sensitive, so no restricted-scope verification or CASA is required. Add the Picker API, select files rather than folders, and test the published consent screen. |
-| Dropbox | **Yes, with early review** | No | Apply for production in the App Console and use the **Request early review** field. Standard review otherwise waits for 50 linked users. |
-| Microsoft OneDrive | **Yes** | No | No review for delegated `Files.Read`; publisher verification is optional and needs an MPN ID. |
-| pCloud | **Yes** | No | Register the app in My Apps; pCloud does not document a separate production-review gate. Confirm limits with pCloud support. |
-| Box | **Yes** | No | Free developer OAuth apps are authorized automatically; enterprise admins may need to enable the app. Listing in Box Integrations is optional. |
-
-**Bottom line:** Apple App Store release is not an official prerequisite for
-Google, Dropbox, Microsoft, pCloud or Box. You can pursue production approval
-before launch.
-
-### Exact console steps and links
-
-**Google Drive**
-
-1. Google Cloud Console → APIs & Services → OAuth consent screen.
-2. User type **External**; fill app name, support email, app homepage, privacy
-   policy and authorized domains. Use only `johnarleyburns.github.io` URLs:
-   - Home page: <https://johnarleyburns.github.io/parso-tonearm/>
-   - Privacy policy: <https://johnarleyburns.github.io/parso-tonearm/privacy.html>
-   - Terms of service: <https://johnarleyburns.github.io/parso-tonearm/terms.html>
-   - Authorized domain: `johnarleyburns.github.io`
-
-   Do not use a `github.com` URL on the consent screen. You cannot verify
-   ownership of `github.com`, so Google will refuse to save the page with
-   “Missing domain: github.com.”
-3. Enable both the **Google Drive API** and **Google Picker API**
-   (`picker.googleapis.com`).
-4. Add only the non-sensitive Picker scope used by the app
-   (`https://www.googleapis.com/auth/drive.file`). Do not add
-   `drive.readonly`; Platterhead no longer asks for folder-wide Drive access.
-5. Confirm the iOS OAuth client uses bundle ID `guru.parso.tonearm` and team ID
-   `3264Y8YUGV`, and that the reversed redirect scheme matches
-   `com.googleusercontent.apps.723924666588-gnff0cec7i2vkqr01jheppjhi2mmkbnl`.
-6. Publish the app to production, then click **Prepare for Verification**.
-7. Provide the scope justification and a demo video showing the Google Picker
-   file selection and playback flow.
-8. Because `drive.file` is non-sensitive, no restricted-scope review or CASA
-   assessment is required. Submit. Reference:
-   <https://support.google.com/cloud/answer/13461325>.
-
-**Dropbox**
-
-1. Dropbox App Console → the Platterhead app → **Settings**.
-2. Confirm the app icon, branding, scopes and redirect URI.
-3. Click **Apply for production**.
-4. Complete the production form and put the pre-launch explanation and demo
-   evidence in **Request early review**.
-5. Reference:
-   <https://www.dropbox.com/developers/reference/developer-guide#app-permissions>.
-
-**Microsoft OneDrive**
-
-1. Microsoft Entra admin center → App registrations → Platterhead.
-2. Confirm the delegated Microsoft Graph permission `Files.Read`.
-3. For the verified-publisher badge, add the Microsoft Partner Network ID under
-   **Branding & properties**. This is optional; without it users see
-   “Unverified” on consent.
-4. Reference:
-   <https://learn.microsoft.com/entra/identity-platform/publisher-verification-overview>.
-
-**pCloud**
-
-1. pCloud App Console → **My Apps** → Platterhead.
-2. Confirm the app key, redirect URIs and permissions.
-3. Contact pCloud developer support if the app is limited or you need a
-   production review; pCloud's public documentation does not describe a
-   separate review queue.
-4. Reference: <https://docs.pcloud.com/>.
-
-**Box**
-
-1. Box Developer Console → Platterhead → **Configuration** → OAuth 2.0
-   credentials.
-2. Free developer accounts are authorized automatically. If an enterprise
-   admin has disabled unpublished apps, use the **Enablement** tab to request
-   approval from that Box admin.
-3. Listing in Box Integrations is optional; use the **Publishing** tab if you
-   want a public Box listing.
-4. Reference:
-   <https://developer.box.com/guides/authorization/platform-app-approval>.
+The integrations remain optional; the app is fully usable with local files,
+bundled CC0 tracks, archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin,
+Emby and Plex without signing in to any cloud drive.
 
 ## 8. Screenshots
 
@@ -245,6 +161,7 @@ replaced.
      localized captures
    - IAP is attached
    - review attachment is present
-   - review notes still say **$19.99** and disclose the OAuth status
+   - review notes still say **$19.99** and describe the optional OAuth
+     libraries accurately
 3. Click **Add for Review** / **Submit**.
 4. Do not submit the stale macOS 1.0 version.
