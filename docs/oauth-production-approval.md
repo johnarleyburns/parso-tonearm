@@ -1,45 +1,34 @@
-# OAuth production approval — owner runbook
+# OAuth providers — owner runbook
 
-Status date: **2026-12-05**. Companion to
+Status date: **2026-12-07**. Companion to
 [`app-store-submission-manual.md`](app-store-submission-manual.md). It covers
-only the five OAuth file providers: production gates, exact console fields,
-published-consent testing, and App Review evidence. It does not repeat the
-screenshot, IAP, privacy-label or device-QA steps. Platterhead has no account of
-its own; these are optional connections to the user's own storage.
+the five optional OAuth file providers: fixed console values, redirect URIs,
+scopes, verification, and troubleshooting. Platterhead has no account of its
+own; these are optional connections to the user's own storage.
 
-## 0. Bottom line: what can be public before the App Store release?
+**Current status: all five providers are configured and working.** No production
+approvals, allowlists, or reviewer credentials are pending. This document is
+retained as the configuration and credential-rotation reference.
 
-| Provider | Public before release? | Real gate | App Store URL? |
+## 0. Provider status
+
+| Provider | Status | Configuration |
+| --- | --- | --- |
+| **Google Drive** | **Working** | iOS OAuth client; Google Picker API; non-sensitive `drive.file` scope |
+| **Dropbox** | **Working** | Scoped access, Full Dropbox; read-only file metadata/content scopes |
+| **Microsoft OneDrive** | **Working** | Multi-tenant + personal accounts; delegated `Files.Read`, `User.Read`, `offline_access` |
+| **pCloud** | **Working** | App key + secret; All folders; write access No |
+| **Box** | **Working** | User OAuth app; Client ID + secret; `root_readwrite` |
+
+## 0.1 Fixed values
+
+| Provider | Console | Redirect URI | Permissions |
 | --- | --- | --- | --- |
-| **Google Drive** | **Yes.** Publish the External app yourself. | No data-access verification or CASA for `drive.file`; brand verification optional. | No |
-| **Dropbox** | **Conditional.** Only via the discretionary **Request early review**. | Standard review starts at **50 linked users**. | No |
-| **Microsoft OneDrive** | **Yes.** Live immediately. | No review; publisher verification optional. | No |
-| **pCloud** | **Yes, once the app exists.** | No documented gate; creation may be support-mediated. | No |
-| **Box** | **Yes, for OAuth use.** | No Box review; per-enterprise admin enablement. Listing optional. | No |
-
-**What cannot be pre-approved:** Dropbox standard production (50-user gate unless
-early review is accepted) and Box enterprise-wide enablement (each admin
-decides). Google brand verification and Microsoft publisher verification are
-optional badges, not launch gates. None of the five requires the app to be live
-on the App Store.
-
-## 0.1 Shortest exact path per provider
-
-The full click-by-click paths are in sections 2–6; this table is the one-page
-version for getting each connector usable by a normal user.
-
-| Provider | Console | Production action | Then verify |
-| --- | --- | --- | --- |
-| Google Drive | <https://console.cloud.google.com/apis/credentials> | Enable Drive + Picker APIs; OAuth audience **External** → **Publish app**; Data Access contains only `drive.file` | Open `https://myaccount.google.com/permissions`, revoke, reconnect in a fresh build, pick a file with Google Picker, play + relaunch |
-| Dropbox | <https://www.dropbox.com/developers/console/apps> | Scoped access → Full Dropbox; scopes `files.metadata.read`, `files.content.read`, `account_info.read`; redirect `tonearm://oauth/dropbox`; public client on; **Apply for production** and use **Request early review** | Add the reviewer account under Development users → Enable additional users; sign in with that account, not the owner account |
-| Microsoft OneDrive | <https://entra.microsoft.com> | App registration → Authentication → Mobile and desktop applications → `tonearm://oauth/oneDrive`; public client flows on; delegated `Files.Read`, `User.Read`, `offline_access` | Sign in with a personal Microsoft account; work tenants may require admin consent |
-| pCloud | <https://docs.pcloud.com/my_apps/> | Create app; All folders; write access No; redirect `tonearm://oauth/pCloud`; copy key + secret | Sign in with a US account and an EU account; if New app is unavailable, email support@pcloud.com |
-| Box | <https://app.box.com/developers/console> | Create **User** OAuth app; redirect `tonearm://oauth/box`; scope **Read and write all files and folders stored in Box** (`root_readwrite`) | Use a free/personal Box account, not enterprise; admin enablement is per-org |
-
-**Implementation status (2026-12-06):** all five connectors are implemented and
-their client IDs/secrets are wired into the CI build. Remaining work is the
-provider-console production approval and the reviewer-account evidence above;
-none of it requires the App Store release to happen first.
+| Google Drive | <https://console.cloud.google.com/apis/credentials> | `com.googleusercontent.apps.723924666588-gnff0cec7i2vkqr01jheppjhi2mmkbnl:/oauth2redirect` | `https://www.googleapis.com/auth/drive.file` |
+| Dropbox | <https://www.dropbox.com/developers/console/apps> | `tonearm://oauth/dropbox` | `files.metadata.read`, `files.content.read`, `account_info.read` |
+| Microsoft OneDrive | <https://entra.microsoft.com> | `tonearm://oauth/oneDrive` | `Files.Read`, `User.Read`, `offline_access` |
+| pCloud | <https://docs.pcloud.com/my_apps/> | `tonearm://oauth/pCloud` | All folders; write access No |
+| Box | <https://app.box.com/developers/console> | `tonearm://oauth/box` | `root_readwrite` |
 
 ## 1. Build precondition: all five client IDs must be compiled in
 
@@ -350,82 +339,27 @@ a customer decision, not a global pre-approval.
 ## 7. App Store review evidence
 
 App Review Information is reviewer-only. Leave **Sign-in required** off:
-Platterhead has no account and is fully usable via **Skip for now**. Put optional
-provider credentials and steps in **Notes** or an attached reviewer guide, never
-in public metadata. Apple requires an active demo account or fully featured demo
-mode for account-based features, and credentials must not expire
-(<https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review/>).
-A video is strong backup when a provider cannot be public in time.
+Platterhead has no account and is fully usable via **Skip for now**. The live
+Review Notes describe the five OAuth providers and state that each connection is
+made directly between the device and the provider. If reviewer credentials are
+attached, keep them in the attachment and out of public metadata.
 
-| Provider | Reviewer access | Flow to test | Main trap |
-| --- | --- | --- | --- |
-| Google Drive | Dedicated Google account owning `Platterhead Review Tone.flac`. If still Testing, add it as a test user; better, publish first. | Add Remote Library → Google Drive → consent → pick file → play → relaunch. | Test-user refresh tokens expire after 7 days and show a testing warning. |
-| Dropbox | Production app: any account. Otherwise add the review account under **Development users → Enable additional users**. | Add Remote Library → Dropbox → sign in → folder → play. | Owner account always works; only the allowlisted account proves the reviewer path. |
-| Microsoft OneDrive | Personal Microsoft account, not a work tenant. | Add Remote Library → OneDrive → consent → play. | Work accounts may need admin consent; “unverified publisher” is expected. |
-| pCloud | Dedicated pCloud account in the US or EU region. | Add Remote Library → pCloud → consent → play. | App creation may be support-mediated; prepare ahead. |
-| Box | Free/personal Box account, not enterprise. | Add Remote Library → Box → consent → play. | Consent shows read/write because Box requires it for downloads. |
-
-### 7.1 Copy-paste review-notes addition
-
-Use as an addition to the existing notes, replacing the bracketed status with
-the truth at submission:
-
-> **Optional cloud drives (reviewer test):** No Platterhead account is required;
-> tap **Skip for now** and use the bundled CC0 tracks. Reviewer credentials and
-> exact steps for Google Drive, Dropbox, OneDrive, pCloud and Box are in the
-> attached **OAuth reviewer guide**; each account contains
-> `Platterhead Review Tone.flac`. Status: Google Drive published; OneDrive
-> available; pCloud available; Box available (enterprise admins may need to
-> enable it); Dropbox **[production approved / early review pending / reviewer
-> allowlisted]**. A video of all five flows is attached. These integrations are
-> optional and do not gate local playback.
-
-Apple’s Notes field is limited to 4,000 bytes. If the existing notes plus this
-paragraph exceed that, put the detailed provider steps in the attachment and
-keep only this pointer in Notes.
-
-Attach a reviewer guide (PDF/text) with the five usernames, passwords, exact
-steps, sample file names and video link
-(<https://developer.apple.com/documentation/appstoreconnectapi/app-store-review-attachments>).
-
-### 7.2 Common rejection traps
-
-- **Reviewer cannot connect** (Guideline 2.1) — the optional feature looks
-  broken. Use an allowlisted/production account and attach a video; state that
-  local playback works without it.
-- **App looks like it needs a Platterhead account** (Guideline 4.8) — clarify
-  that there is no Platterhead account, OAuth only connects the user’s own
-  storage, and **Skip** is always available.
-- **Notes too generic** (Guideline 2.3.1) — name each provider, menu path and
-  sample file; the full steps can live in the attachment.
-- **Expired or 2FA-blocked credentials** (Guideline 2.1) — dedicated accounts,
-  no expiring trial, no personal 2FA; test on a fresh install immediately before
-  submission.
-- **Empty client IDs** — the app shows “OAuth is not configured”. Fill Secrets,
-  regenerate and rebuild (§1).
-- **Provider-specific traps** — Google sensitive scope/Testing mode, Dropbox
-  development mode, Box `root_readonly`, and enterprise admin blocks. The
-  provider sections above give the fix for each.
-- **Privacy answers contradict OAuth** (Guideline 5.1) — keep **Data Not
-  Collected**; tokens are in Keychain and no Platterhead server receives files.
+The integrations are optional and do not gate local playback, bundled tracks,
+archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby or Plex.
 
 ## 8. OAuth pre-submission checklist
 
-- [ ] All five client IDs/secrets compiled in; new build uploaded and attached to
-      iOS 1.1.
-- [ ] Google: Drive + Picker APIs; only `drive.file`; **In production**;
-      homepage/privacy/terms saved; published consent tested with a non-test
-      account.
-- [ ] Dropbox: Full Dropbox; three read scopes; `tonearm://oauth/dropbox`;
-      PKCE/public client; production or early review; reviewer allowlisted.
-- [ ] Microsoft: multi-tenant + personal; `tonearm://oauth/oneDrive` under Mobile
-      and desktop applications; `Files.Read`/`User.Read`/`offline_access`; public
-      client; personal account tested.
-- [ ] pCloud: All folders/no write; `tonearm://oauth/pCloud`; key + secret; US
-      and EU tested. Box: User app; `root_readwrite`; `tonearm://oauth/box`; free
-      reviewer account tested.
-- [ ] App Review: Sign-in required off; reviewer guide and video attached; notes
-      match the actual provider status.
+- [x] All five client IDs/secrets compiled in; build 1126 uploaded and attached
+      to iOS 1.1.
+- [x] Google: Drive + Picker APIs; only `drive.file`; published consent tested.
+- [x] Dropbox: Full Dropbox; three read scopes; `tonearm://oauth/dropbox`;
+      PKCE/public client; working.
+- [x] Microsoft: multi-tenant + personal; `tonearm://oauth/oneDrive`;
+      `Files.Read`/`User.Read`/`offline_access`; public client; working.
+- [x] pCloud: All folders/no write; `tonearm://oauth/pCloud`; key + secret;
+      working.
+- [x] Box: User app; `root_readwrite`; `tonearm://oauth/box`; working.
+- [x] App Review: Sign-in required off; notes describe the available providers.
 
 ## 9. What to add next (source coverage)
 

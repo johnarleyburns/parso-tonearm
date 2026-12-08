@@ -152,7 +152,7 @@ The read-only `scripts/app_store_listing.rb` audit reports:
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
   `zh-Hans`) have complete description, keywords, promotional text, support URL
   and marketing URL fields within App Store limits.
-- Review notes are 3703 characters, name only the 12 shipped remote libraries,
+- Review notes are 3466 characters, name only the 12 shipped remote libraries,
   and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
   stale-provider checks. The review attachment is absent.
 - `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
@@ -194,10 +194,9 @@ current state:
    Dynamic Type size, Reduce Motion on, and CarPlay if available.
 8. Publish the accessibility nutrition declarations after that device QA
    (drafts exist for iPhone, iPad and Apple Watch).
-9. Publish the Google Drive OAuth app and test its `drive.file` Picker flow
-   (no restricted-scope review or CASA). Submit Dropbox, OneDrive, pCloud and Box
-   for production approval; until then only allowlisted
-   accounts can connect those providers. Exact console steps are in
+9. OAuth: Google Drive, Dropbox, OneDrive, pCloud and Box are configured and
+   working. No provider production approval is pending. Re-test the connections
+   after any credential rotation; configuration reference is in
    [`oauth-production-approval.md`](oauth-production-approval.md).
 10. Verify the Support URL and Privacy Policy URL in App Store Connect; both are
     live, but confirm they are the values saved on the version.
@@ -205,11 +204,11 @@ current state:
 ## Review Notes
 
 The canonical App Review notes are in
-[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3703
+[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3466
 characters). They name only the 12 shipped remote libraries (no Yandex.Disk or
 SMB), and cover no-sign-in, the demo servers, IAP, privacy, content rights,
-external services, regional consistency and the OAuth status. The live App Store
-Connect text was updated from this file on 2026-12-07.
+external services, regional consistency and the OAuth provider sign-in. The live
+App Store Connect text was updated from this file on 2026-12-07.
 
 Update the live text from that file with:
 
@@ -223,9 +222,8 @@ or run the **App Store Listing** workflow with `command=notes` and
 
 ## Residual review risks
 
-- Third-party demo servers and OAuth provider review status are outside the app
-  binary. Review notes name the demos and make clear the bundled content works
-  without them.
+- Third-party demo servers are outside the app binary. Review notes name the
+  demos and make clear the bundled content works without them.
 - The German site (`/de/`) and German App Store metadata (`marketing/de-DE.json`)
   must be kept in sync with the English feature set; do not translate claims that
   the app does not ship.
