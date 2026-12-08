@@ -213,8 +213,12 @@ def audit_listing(api, app)
         category_id = info.dig("relationships", relationship, "data", "id")
         category = included[category_id]
         if category.nil?
-          response = api.safe_get("/appInfos/#{info.fetch('id')}", { "include" => relationship })
-          category = included_by_id(response).values.first
+          response = api.safe_get("/appInfos/#{info.fetch('id')}/#{relationship}")
+          category = response&.dig("data")
+        end
+        if category.nil?
+          app_categories = api.safe_get("/apps/#{app.fetch('id')}", { "include" => relationship })
+          category = included_by_id(app_categories)[app_categories&.dig("data", "relationships", relationship, "data", "id")]
         end
         puts "  #{relationship}: #{category&.dig('attributes', 'name') || 'unknown'}"
       end
