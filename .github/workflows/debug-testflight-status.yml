@@ -18,7 +18,6 @@ jobs:
         run: |
           set -Eeuo pipefail
           test -n "$ASC_KEY"
-          echo "ASC_KEY_PATH=$RUNNER_TEMP/key.p8" >> "$GITHUB_ENV"
           export ASC_KEY_PATH="$RUNNER_TEMP/key.p8"
           printf '%s\n' "$ASC_KEY" > "$ASC_KEY_PATH"
           chmod 600 "$ASC_KEY_PATH"
@@ -31,16 +30,19 @@ jobs:
             raw=values.map { |n| [n.to_s(16).rjust(64,"0")].pack("H*") }.join
             print "#{h}.#{p}.#{Base64.urlsafe_encode64(raw,padding:false)}"')
           AUTH=(-H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json')
-          APP_JSON=$(curl -sS "${AUTH[@]}" --get --data-urlencode 'filter[bundleId]=guru.parso.tonearm' 'https://api.appstoreconnect.apple.com/v1/apps')
-          APP_ID=$(echo "$APP_JSON" | jq -r '.data[0].id // empty')
-          BUILD_ID=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'filter[version]=1132' 'https://api.appstoreconnect.apple.com/v1/builds' | jq -r '.data[0].id // empty')
-          echo "APP_ID=$APP_ID BUILD_ID=$BUILD_ID"
-          GROUPS=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" 'https://api.appstoreconnect.apple.com/v1/betaGroups')
-          echo "$GROUPS" | jq '{groups: [.data[] | {id, name: .attributes.name, isInternalGroup: .attributes.isInternalGroup, hasAccessToAllBuilds: .attributes.hasAccessToAllBuilds}]}'
-          while IFS=$'\t' read -r GID GNAME; do
-            echo "--- group $GNAME ($GID)"
-            BUILDS=$(curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/betaGroups/$GID/builds?limit=200")
-            echo "$BUILDS" | jq --arg bid "$BUILD_ID" '{contains1132: ([.data[]?.id] | index($bid) != null), recent: [.data[]? | {id, version: .attributes.version, processingState: .attributes.processingState, uploadedDate: .attributes.uploadedDate}][0:5]}'
-            TESTERS=$(curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/betaGroups/$GID/betaTesters?limit=200")
-            echo "$TESTERS" | jq '{testerCount: (.data | length), testers: [.data[]? | {id, email: .attributes.email, firstName: .attributes.firstName, lastName: .attributes.lastName, state: .attributes.state}]}'
-          done < <(echo "$GROUPS" | jq -r '.data[] | [.id, .attributes.name] | @tsv')
+          BUILD_ID=0fdd80c6-c327-4767-b46c-5d26b74ffab5
+          for PAIR in 'e8d1b9c1-a4bf-42f5-978f-bbc92a90e374:Platterhead Internal Testers' 'f97499ad-102d-42f6-a122-37e0875bbf29:Internal QA'; do
+            GID=${PAIR%%:*}; GNAME=${PAIR#*:}
+            echo "=== $GNAME ($GID)"
+            echo '--- group builds'
+            curl -sS -w '\nHTTP %{http_code}\n' "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/betaGroups/$GID/builds?limit=200" | jq -c '.data[]? | {id, version: .attributes.version, processingState: .attributes.processingState, uploadedDate: .attributes.uploadedDate}' || true
+            echo '--- group testers'
+            curl -sS -w '\nHTTP %{http_code}\n' "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/betaGroups/$GID/betaTesters?limit=200" | jq -c '.data[]? | {id, email: .attributes.email, state: .attributes.state}' || true
+            echo '--- assign build'
+            CODE=$(curl -sS -o "$RUNNER_TEMP/assign-$GID.json" -w '%{http_code}' "${AUTH[@]}" -X POST \
+              --data "{\"data\":[{\"type\":\"builds\",\"id\":\"$BUILD_ID\"}]}" \
+              "https://api.appstoreconnect.apple.com/v1/betaGroups/$GID/relationships/builds" || true)
+            echo "HTTP $CODE"
+            cat "$RUNNER_TEMP/assign-$GID.json" || true
+            echo
+          done
