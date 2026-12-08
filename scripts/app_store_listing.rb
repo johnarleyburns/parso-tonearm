@@ -277,6 +277,17 @@ def audit_listing(api, app)
   if review && (attributes = review.dig("data", "attributes"))
     attachment = attributes["attachment"]
     puts "Review detail: demoRequired=#{attributes['demoAccountRequired'].inspect} contact=#{attributes['contactFirstName']} #{attributes['contactLastName']} <#{attributes['contactEmail']}> #{attributes['contactPhone']} notes=#{attributes['notes'].to_s.length} chars attachment=#{attachment.is_a?(Hash) ? attachment['fileName'] : 'none'}"
+    notes = attributes["notes"].to_s
+    checks = {
+      "no-sign-in" => notes.include?("Skip for now"),
+      "demo-servers" => notes.include?("demo.navidrome.org") && notes.include?("demo.jellyfin.org"),
+      "iap" => notes.include?("Contribute to Development"),
+      "privacy" => notes.include?("Data Not Collected"),
+      "content-rights" => notes.include?("Content rights"),
+      "oauth" => notes.include?("OAuth"),
+      "recording-attachment" => notes.downcase.include?("recording")
+    }
+    puts "Review notes checks: #{checks.map { |key, value| "#{key}=#{value}" }.join(', ')}"
   else
     puts "Review detail: unavailable through API"
   end
