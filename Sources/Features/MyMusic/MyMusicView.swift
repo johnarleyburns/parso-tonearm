@@ -290,10 +290,9 @@ struct MyMusicView: View {
         }
         .task {
             // On Mac the search field is the window toolbar's, and typing in
-            // it is what brings My Music forward — keep what was typed.
-            #if os(iOS)
-            appState.searchText = ""
-            #endif
+            // it is what brings My Music forward — keep what was typed. The
+            // iPhone search field is likewise persistent now that My Music is
+            // a real search surface.
             #if DEBUG
             if ScreenshotAutomation.myMusicSongsRequested {
                 scope = .songs

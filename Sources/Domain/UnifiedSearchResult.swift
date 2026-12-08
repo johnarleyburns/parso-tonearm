@@ -65,9 +65,9 @@ public enum UnifiedSearchBuilder {
 
         var results: [UnifiedSearchResult] = []
         results.reserveCapacity(artistEntries.count + albumEntries.count + songEntries.count)
-        results.append(contentsOf: artistEntries.map(localResult(entry:)))
-        results.append(contentsOf: albumEntries.map(localResult(entry:)))
-        results.append(contentsOf: songEntries.map(localResult(entry:)))
+        results.append(contentsOf: artistEntries.map { localResult(entry: $0) })
+        results.append(contentsOf: albumEntries.map { localResult(entry: $0) })
+        results.append(contentsOf: songEntries.map { localResult(entry: $0) })
 
         let foldedQuery = query.folding(options: [.caseInsensitive, .diacriticInsensitive],
                                         locale: .current)

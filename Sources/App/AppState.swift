@@ -565,7 +565,8 @@ final class AppState: ObservableObject {
         async let local: Void = refreshLocalUnifiedResults(for: query)
         let remote = await searchRemoteLibraries(query: query)
         await local
-        guard generation == unifiedSearchGeneration else { return }
+        guard generation == unifiedSearchGeneration,
+              searchText.trimmingCharacters(in: .whitespacesAndNewlines) == query else { return }
         remoteSearchFailureCount = remote.failures
         unifiedSearchResults = mergedResults(local: unifiedSearchResults,
                                              remote: remote.results)

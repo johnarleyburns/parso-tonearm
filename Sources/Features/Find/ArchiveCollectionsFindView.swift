@@ -11,7 +11,7 @@ struct ArchiveCollection: Identifiable, Equatable, Sendable {
     let subtitle: String
     let collectionIdentifier: String
     let systemImage: String
-    let sort: String
+    let mediatype: String
 
     var url: String { "https://archive.org/details/\(collectionIdentifier)" }
 
@@ -22,14 +22,14 @@ struct ArchiveCollection: Identifiable, Equatable, Sendable {
               subtitle: "Concert recordings · non-commercial",
               collectionIdentifier: "etree",
               systemImage: "music.mic",
-              sort: "downloads desc"),
+              mediatype: "etree"),
         .init(id: "78rpm",
               pillTitle: "78 RPM",
               title: "78 RPM Records",
               subtitle: "Historical recordings · rights vary",
               collectionIdentifier: "78rpm",
               systemImage: "opticaldisc",
-              sort: "downloads desc"),
+              mediatype: "audio"),
     ]
 }
 
@@ -193,10 +193,10 @@ struct ArchiveCollectionFindView: View {
     private func reload() async {
         state = .loading
         do {
-            let page = try await CollectionResolver().resolve(
+            let page = try await CollectionResolver().resolvePopular(
                 collection: collection.collectionIdentifier,
-                limit: 120,
-                sort: collection.sort)
+                limit: 100,
+                mediatype: collection.mediatype)
             members = page.members
             state = members.isEmpty ? .empty : .loaded
         } catch {

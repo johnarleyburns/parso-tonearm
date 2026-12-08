@@ -21,8 +21,17 @@ struct RemoteFindItem: Identifiable, Equatable {
             .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
             .joined(separator: " · ")
-        self.artworkURL = artworkURL
-            ?? node.metadata?.artwork?.url?.absoluteString
+        // Only persist artwork URLs that are public and durable. Subsonic's
+        // cover-art URL embeds its auth token in the query string, and Plex/
+        // Jellyfin URLs need transient headers; those must never be written to
+        // the local blocklist database.
+        if let artworkURL {
+            self.artworkURL = artworkURL
+        } else if source.kind == .jamendoGenre || source.kind == .iaItem {
+            self.artworkURL = node.metadata?.artwork?.url?.absoluteString
+        } else {
+            self.artworkURL = nil
+        }
     }
 }
 

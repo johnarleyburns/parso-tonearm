@@ -32,6 +32,61 @@ public struct CollectionResolver {
 
     public init() {}
 
+    /// Popularity-sorted members for the Find collection pills. archive.org's
+    /// scrape endpoint rejects a `sort` parameter, so this uses the
+    /// advanced-search endpoint (which supports `sort[]=downloads desc`) and
+    /// maps the same `IAMember` shape.
+    public func resolvePopular(collection identifier: String,
+                               limit: Int = 100,
+                               mediatype: String? = nil) async throws -> (members: [IAMember], total: Int) {
+        let rows = min(max(limit, 1), 100)
+        var query = "collection:\(identifier)"
+        if let mediatype, !mediatype.isEmpty {
+            query += " AND mediatype:\(mediatype)"
+        }
+        var comps = URLComponents(string: "https://archive.org/advancedsearch.php")!
+        comps.queryItems = [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "fl[]", value: "identifier"),
+            URLQueryItem(name: "fl[]", value: "title"),
+            URLQueryItem(name: "fl[]", value: "mediatype"),
+            URLQueryItem(name: "fl[]", value: "creator"),
+            URLQueryItem(name: "fl[]", value: "year"),
+            URLQueryItem(name: "rows", value: String(rows)),
+            URLQueryItem(name: "page", value: "1"),
+            URLQueryItem(name: "output", value: "json"),
+            URLQueryItem(name: "sort[]", value: "downloads desc"),
+        ]
+        let data = try await IAClient.shared.data(from: comps.url!)
+        let page = try JSONDecoder().decode(AdvancedSearchPage.self, from: data)
+        let members = (page.response?.docs ?? []).compactMap { doc -> IAMember? in
+            guard let mt = doc.mediatype,
+                  Self.audioMediatypes.contains(mt) else { return nil }
+            return IAMember(
+                identifier: doc.identifier,
+                title: doc.title?.first,
+                mediatype: mt,
+                creator: doc.creator?.first,
+                year: doc.year?.first)
+        }
+        return (members, page.response?.numFound ?? members.count)
+    }
+
+    private struct AdvancedSearchPage: Decodable {
+        struct Response: Decodable {
+            struct Doc: Decodable {
+                let identifier: String
+                let title: StringOrArray?
+                let mediatype: String?
+                let creator: StringOrArray?
+                let year: StringOrArray?
+            }
+            let docs: [Doc]?
+            let numFound: Int?
+        }
+        let response: Response?
+    }
+
     public struct Page: Decodable {
         struct Doc: Decodable {
             let identifier: String
@@ -47,9 +102,8 @@ public struct CollectionResolver {
 
     /// Returns members (capped) and the true total count.
     public func resolve(collection identifier: String,
-                        limit: Int? = nil,
-                        sort: String? = nil) async throws -> (members: [IAMember], total: Int, capHit: Bool) {
-        try await resolve(query: "collection:\(identifier)", limit: limit, sort: sort)
+                        limit: Int? = nil) async throws -> (members: [IAMember], total: Int, capHit: Bool) {
+        try await resolve(query: "collection:\(identifier)", limit: limit)
     }
 
     public func resolveFavorites(screenname: String) async throws -> (members: [IAMember], total: Int, capHit: Bool) {
@@ -58,8 +112,7 @@ public struct CollectionResolver {
     }
 
     private func resolve(query: String,
-                         limit: Int? = nil,
-                         sort: String? = nil) async throws -> (members: [IAMember], total: Int, capHit: Bool) {
+                         limit: Int? = nil) async throws -> (members: [IAMember], total: Int, capHit: Bool) {
         var members: [IAMember] = []
         var cursor: String?
         var total = 0
@@ -72,9 +125,6 @@ public struct CollectionResolver {
                 URLQueryItem(name: "fields", value: "identifier,title,mediatype,creator,year"),
                 URLQueryItem(name: "count", value: String(min(cap, 100)))
             ]
-            if let sort, !sort.isEmpty {
-                qi.append(URLQueryItem(name: "sort", value: sort))
-            }
             if let cursor { qi.append(URLQueryItem(name: "cursor", value: cursor)) }
             comps.queryItems = qi
 

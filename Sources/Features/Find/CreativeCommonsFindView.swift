@@ -52,7 +52,7 @@ struct CreativeCommonsFindView: View {
         }
         .remoteFindActionDialog(
             item: $selectedItem,
-            onSaved: { item in existingNodeIDs.insert(item.node.id) },
+            onSaved: { item in _ = existingNodeIDs.insert(item.node.id) },
             onNotInterested: { item in
                 nodes.removeAll { $0.id == item.node.id }
                 if nodes.isEmpty { state = .empty }
