@@ -20880,6 +20880,30 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma faixa bloqueada" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "没有已屏蔽的曲目" } }
       }
+    },
+    "Discovery" : {
+      "comment" : "Settings Find blocklist section",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Entdecken" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Discovery" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Descubrir" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Découvrir" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "見つける" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Descobrir" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "发现" } }
+      }
+    },
+    "Find results you never want recommended" : {
+      "comment" : "Settings Find blocklist section",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Find-Ergebnisse, die nie empfohlen werden sollen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Find results you never want recommended" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Resultados de Buscar que nunca quieres que se recomienden" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Résultats de Rechercher que vous ne voulez jamais voir recommandés" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "おすすめに表示したくない検索結果" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Resultados do Descobrir que você nunca quer que sejam recomendados" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "你永远不想被推荐的“发现”结果" } }
+      }
     }
   },
   "version" : "1.0"

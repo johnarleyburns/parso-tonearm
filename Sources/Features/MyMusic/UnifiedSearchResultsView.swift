@@ -197,21 +197,28 @@ struct UnifiedSearchResultsView: View {
     }
 
     private func remoteHint(_ result: UnifiedSearchResult) -> String {
-        guard result.remoteHit != nil else {
+        if result.remoteHit != nil {
             switch result.kind {
-            case .song: return String(localized: "Plays this track")
+            case .song:
+                switch remoteTap {
+                case .actions:
+                    return String(localized: "Shows save, playlist, and not interested actions")
+                case .play:
+                    return String(localized: "Plays this remote track")
+                }
             case .artist: return String(localized: "Opens this artist")
             case .album: return String(localized: "Opens this album")
             }
         }
-        switch remoteTap {
-        case .actions: return String(localized: "Shows save, playlist, and not interested actions")
-        case .play: return String(localized: "Plays this remote track")
+        switch result.kind {
+        case .song: return String(localized: "Plays this track")
+        case .artist: return String(localized: "Opens this artist")
+        case .album: return String(localized: "Opens this album")
         }
     }
 
     private func trailingIcon(_ result: UnifiedSearchResult) -> String {
-        if result.remoteHit != nil, remoteTap == .actions {
+        if result.remoteHit != nil, remoteTap == .actions, result.kind == .song {
             return "ellipsis.circle"
         }
         return result.kind == .song ? "play.circle.fill" : "chevron.right"
@@ -231,8 +238,14 @@ struct UnifiedSearchResultsView: View {
         guard let source = result.remoteSource, let hit = result.remoteHit,
               let provider = try? appState.remoteProvider(for: source),
               let resolved = try? await provider.resolve(node: hit.node) else { return }
-        let row = RemoteTrackRowFactory.row(
+        var row = RemoteTrackRowFactory.row(
             source: source, node: hit.node, resolved: resolved, index: 0)
+        // Same reason as browsing a remote library: a transient negative id
+        // can't record play history or favorites. Persist the DB row without
+        // waiting for the full download.
+        if let persisted = await appState.persistRemoteTrack(row, prefetchBytes: false) {
+            row = persisted
+        }
         player.play(tracks: [row], startAt: 0, source: .source(source))
     }
 }
