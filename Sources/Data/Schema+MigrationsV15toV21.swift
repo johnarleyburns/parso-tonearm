@@ -783,5 +783,22 @@ extension Schema {
             }
         }
 
+        if shouldRegister("v60", upTo: target) {
+            migrator.registerMigration("v60") { db in
+                // The Find "Not interested" blocklist reuses
+                // recommendation_exclusion instead of adding a parallel table.
+                // These nullable snapshot columns let Settings show a human
+                // name for the blocked identity while older, metadata-less
+                // exclusions keep working and display their node ID.
+                try db.alter(table: "recommendation_exclusion") { t in
+                    t.add(column: "displayTitle", .text)
+                    t.add(column: "displayArtist", .text)
+                    t.add(column: "displayAlbum", .text)
+                    t.add(column: "sourceTitle", .text)
+                    t.add(column: "artworkURL", .text)
+                }
+            }
+        }
+
     }
 }

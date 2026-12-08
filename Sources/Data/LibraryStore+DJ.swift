@@ -63,6 +63,7 @@ extension LibraryStore {
                        analysis.assetId AS analysisAssetID,
                        analysis.bpm AS analysisBPM,
                        analysis.key AS analysisKey,
+                       analysis.energy AS analysisEnergy,
                        prep.bpmOverride AS bpmOverride,
                        prep.bpm AS prepBPM,
                        prep.camelotKey AS prepKey
@@ -87,12 +88,14 @@ extension LibraryStore {
                 let analysisIsCurrent = assetID != nil && assetID == analysisAssetID
                 let analysisBPM: Double? = row["analysisBPM"]
                 let analysisKey: String? = row["analysisKey"]
+                let analysisEnergy: Double? = row["analysisEnergy"]
                 let bpmOverride: Double? = row["bpmOverride"]
                 let prepBPM: Double? = row["prepBPM"]
                 let prepKey: String? = row["prepKey"]
                 result[id] = DJLoadTrackInfo(
                     bpm: bpmOverride ?? (analysisIsCurrent ? analysisBPM : nil) ?? prepBPM,
-                    camelotKey: (analysisIsCurrent ? analysisKey : nil) ?? prepKey)
+                    camelotKey: (analysisIsCurrent ? analysisKey : nil) ?? prepKey,
+                    energy: analysisIsCurrent ? analysisEnergy : nil)
             }
             return result
         }

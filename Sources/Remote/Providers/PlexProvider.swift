@@ -19,7 +19,7 @@ public struct PlexServerPolicy {
     }
 }
 
-public struct PlexProvider: RemoteLibraryProvider {
+public struct PlexProvider: RemoteLibraryProvider, RemoteSearchProviding {
     public var baseURL: URL
     public var token: String
     public var session: URLSession = .shared
@@ -118,6 +118,75 @@ public struct PlexProvider: RemoteLibraryProvider {
         _ = try await plexItems(for: .sections)
     }
 
+    public func search(query rawQuery: String, limit: Int = 40) async throws -> [RemoteSearchHit] {
+        let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return [] }
+        let items = try await plexItems(for: .search(query: query, limit: limit))
+        var seen: Set<String> = []
+        var hits: [RemoteSearchHit] = []
+        for item in items {
+            guard let ratingKey = item.ratingKey else { continue }
+            switch item.kind {
+            case .track:
+                let id = "track:\(ratingKey)"
+                guard seen.insert(id).inserted else { continue }
+                let artwork = artwork(for: item)
+                hits.append(RemoteSearchHit(
+                    id: id,
+                    kind: .song,
+                    title: item.title,
+                    subtitle: [item.artistTitle, item.albumTitle]
+                        .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+                        .filter { !$0.isEmpty }
+                        .joined(separator: " · "),
+                    node: RemoteNode(
+                        id: id,
+                        title: item.title,
+                        path: "track/\(pathComponent(ratingKey))",
+                        kind: .audio,
+                        sizeBytes: item.sizeBytes,
+                        durationSec: item.durationSec,
+                        metadata: metadata(for: item)),
+                    artwork: artwork))
+            case .album:
+                let id = "album:\(ratingKey)"
+                guard seen.insert(id).inserted else { continue }
+                let artwork = artwork(for: item)
+                hits.append(RemoteSearchHit(
+                    id: id,
+                    kind: .album,
+                    title: item.title,
+                    subtitle: item.artistTitle,
+                    node: RemoteNode(
+                        id: id,
+                        title: item.title,
+                        path: "album/\(pathComponent(ratingKey))",
+                        kind: .collection,
+                        durationSec: item.durationSec,
+                        metadata: artwork.map { RemoteTrackMetadata(artwork: $0) }),
+                    artwork: artwork))
+            case .artist:
+                let id = "artist:\(ratingKey)"
+                guard seen.insert(id).inserted else { continue }
+                let artwork = artwork(for: item)
+                hits.append(RemoteSearchHit(
+                    id: id,
+                    kind: .artist,
+                    title: item.title,
+                    node: RemoteNode(
+                        id: id,
+                        title: item.title,
+                        path: "artist/\(pathComponent(ratingKey))",
+                        kind: .directory,
+                        metadata: artwork.map { RemoteTrackMetadata(artwork: $0) }),
+                    artwork: artwork))
+            case .section, .unknown:
+                continue
+            }
+        }
+        return Array(hits.prefix(limit))
+    }
+
     public static func from(source: Source,
                      credentialStore: CredentialStore = CredentialStore()) throws -> PlexProvider {
         guard source.kind == .plex,
@@ -140,7 +209,7 @@ public struct PlexProvider: RemoteLibraryProvider {
         switch endpoint {
         case .sections:
             return try PlexAPI.decodeSections(data)
-        case .artists, .children, .metadata:
+        case .artists, .children, .metadata, .search:
             return try PlexAPI.decodeItems(data)
         }
     }

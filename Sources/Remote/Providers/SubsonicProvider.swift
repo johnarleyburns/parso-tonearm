@@ -20,7 +20,7 @@ public struct SubsonicServerPolicy {
     }
 }
 
-public struct SubsonicProvider: RemoteLibraryProvider {
+public struct SubsonicProvider: RemoteLibraryProvider, RemoteSearchProviding {
     public var baseURL: URL
     public var username: String
     public var password: String
@@ -120,6 +120,89 @@ public struct SubsonicProvider: RemoteLibraryProvider {
     public func refresh() async throws {
         let data = try await data(for: .ping)
         try SubsonicAPI.decodePing(data, format: format)
+    }
+
+    public func search(query rawQuery: String, limit: Int = 40) async throws -> [RemoteSearchHit] {
+        let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return [] }
+        let perType = max(1, min(limit, 100))
+        let data = try await data(for: .search3(
+            query: query, songCount: perType, albumCount: perType, artistCount: perType))
+        let result = try SubsonicAPI.decodeSearch(data, format: format)
+
+        var hits: [RemoteSearchHit] = []
+        hits.reserveCapacity(result.songs.count + result.albums.count + result.artists.count)
+        for song in result.songs {
+            let artwork = song.coverArt.map(subsonicArtwork(id:))
+            hits.append(RemoteSearchHit(
+                id: "song:\(song.id)",
+                kind: .song,
+                title: song.title,
+                subtitle: [song.artist, song.album]
+                    .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+                    .filter { !$0.isEmpty }
+                    .joined(separator: " · "),
+                node: RemoteNode(
+                    id: "song:\(song.id)",
+                    title: song.title,
+                    path: "song/\(pathComponent(song.id))",
+                    kind: .audio,
+                    sizeBytes: song.size,
+                    durationSec: song.duration,
+                    metadata: RemoteTrackMetadata(
+                        title: song.title,
+                        artist: song.artist,
+                        album: song.album,
+                        albumArtist: song.artist,
+                        trackNumber: song.track,
+                        discNumber: song.discNumber,
+                        durationSec: song.duration,
+                        codec: codec(suffix: song.suffix, contentType: song.contentType),
+                        sampleRate: song.samplingRate,
+                        bitRateKbps: song.bitRate,
+                        genre: nil,
+                        artwork: artwork)),
+                artwork: artwork))
+        }
+        for album in result.albums {
+            let artwork = album.coverArt.map(subsonicArtwork(id:))
+            hits.append(RemoteSearchHit(
+                id: "album:\(album.id)",
+                kind: .album,
+                title: album.name,
+                subtitle: [album.artist, album.year.map(String.init)]
+                    .compactMap { $0 }
+                    .joined(separator: " · "),
+                node: RemoteNode(
+                    id: "album:\(album.id)",
+                    title: album.name,
+                    path: "album/\(pathComponent(album.id))",
+                    kind: .collection,
+                    metadata: artwork.map { RemoteTrackMetadata(artwork: $0) }),
+                artwork: artwork))
+        }
+        for artist in result.artists {
+            let artwork = artist.coverArt.map(subsonicArtwork(id:))
+            let subtitle: String?
+            if let count = artist.albumCount {
+                subtitle = "\(count) albums"
+            } else {
+                subtitle = nil
+            }
+            hits.append(RemoteSearchHit(
+                id: "artist:\(artist.id)",
+                kind: .artist,
+                title: artist.name,
+                subtitle: subtitle,
+                node: RemoteNode(
+                    id: "artist:\(artist.id)",
+                    title: artist.name,
+                    path: "artist/\(pathComponent(artist.id))",
+                    kind: .directory,
+                    metadata: artwork.map { RemoteTrackMetadata(artwork: $0) }),
+                artwork: artwork))
+        }
+        return Array(hits.prefix(limit))
     }
 
     public static func from(source: Source,

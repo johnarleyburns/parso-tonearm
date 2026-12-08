@@ -33,36 +33,39 @@ import Testing
         #expect(LibraryBrowse.sections(for: .artists, rows: rows).flatMap(\.entries).count == 1)
     }
 
-    @Test func testFindViewConsumesPolicyAndExposesSelectedState() throws {
+    @Test func testFindViewUsesUnifiedSearchInsteadOfLocalScopePills() throws {
         let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let s = try String(contentsOf: repo.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                            encoding: .utf8)
-        #expect(s.contains("browseMode: LibraryBrowseMode = FindResultScopePolicy.initialMode"))
-        #expect(s.contains("accessibilityValue(selected ? \"selected\" : \"not selected\")"))
+        #expect(s.contains("UnifiedSearchResultsView("))
+        #expect(s.contains("remoteTap: .actions"))
+        #expect(!s.contains("findScopeOptions"))
+        #expect(!s.contains("browseMode"))
     }
 
-    /// BPM/Key search results are always flat songs — its own controls select a BPM/key,
-    /// not a result shape. Grouping them into albums/artists/genres would scatter them across
-    /// unrelated groups.
-    @Test func testMixModeHidesTheScopePickerAndForcesSongs() throws {
+    /// BPM/key/energy search results are always flat songs — its own controls
+    /// select metadata, not a result shape. Grouping them into albums/artists
+    /// would scatter them across unrelated groups.
+    @Test func testMixModeHidesDiscoveryPillsAndForcesFlatSongs() throws {
         let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let s = try String(contentsOf: repo.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                            encoding: .utf8)
         #expect(s.contains("if mode == .all {"))
         #expect(s.contains("if newMode == .mix {"))
-        #expect(s.contains("browseMode = .songs"))
-        #expect(s.contains("creativeCommonsActive = false"),
-                "switching to BPM/Key must also leave the Creative Commons scope")
+        #expect(s.contains("FilteredMusicResultsView("))
+        #expect(s.contains("jamendoActive = false"))
     }
 
-    /// Genres isn't a useful Find result type; My Music's own Genres browsing is untouched.
-    @Test func testFindExcludesGenresFromItsResultTypeOptions() throws {
+    /// Local Artists/Albums/Songs scope pills are gone: name search is one
+    /// unified list, and the pill rail is now discovery-only.
+    @Test func testFindHasNoLocalResultScopePills() throws {
         let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let s = try String(contentsOf: repo.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                            encoding: .utf8)
-        #expect(s.contains("LibraryBrowseMode.allCases.filter { $0 != .genres }"))
-        #expect(s.contains("ForEach(findScopeOptions)"),
-                "findScopePicker must iterate the filtered options, not allCases directly")
+        #expect(!s.contains("LibraryBrowseMode.allCases.filter { $0 != .genres }"))
+        #expect(!s.contains("ForEach(findScopeOptions)"))
+        #expect(s.contains("ForEach(ArchiveCollection.all)"))
+        #expect(s.contains("ForEach(CuratedCollection.all)"))
     }
 
     /// The old inline Name/Mood/BPM-Key row is gone; Name and BPM/Key are

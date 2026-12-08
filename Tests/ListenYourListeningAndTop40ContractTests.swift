@@ -94,8 +94,8 @@ import Testing
         #expect(appState.contains("func openFindCreativeCommons()"))
         let find = try source("Sources/Features/Find/FindView.swift")
         #expect(find.contains("appState.pendingFindCreativeCommons = false"))
-        #expect(find.contains("creativeCommonsSession = UUID()"),
-                "More must reset the Creative Commons browser to All genres")
+        #expect(find.contains("jamendoSession = UUID()"),
+                "More must reset the Jamendo browser to All genres")
 
         let store = try source("Sources/Remote/JamendoTopTracksStore.swift")
         #expect(store.contains("inSameDayAs"))

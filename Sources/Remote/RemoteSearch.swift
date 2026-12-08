@@ -1,0 +1,48 @@
+import Foundation
+
+/// A provider-native search result. Providers return these without knowing
+/// which persisted `Source` row they belong to; `AppState` attaches the source
+/// when it builds the app-wide unified list.
+public struct RemoteSearchHit: Identifiable, Equatable, Sendable {
+    public enum Kind: String, Sendable {
+        case song
+        case artist
+        case album
+    }
+
+    /// The provider-native node identity (`track:123`, `artist:9`, `album:4`,
+    /// or a provider-specific equivalent). Stable within a source.
+    public var id: String
+    public var kind: Kind
+    public var title: String
+    public var subtitle: String?
+    /// The node to resolve for playback, or to browse for artist/album hits.
+    public var node: RemoteNode
+    public var artwork: RemoteArtwork?
+
+    public init(id: String,
+                kind: Kind,
+                title: String,
+                subtitle: String? = nil,
+                node: RemoteNode,
+                artwork: RemoteArtwork? = nil) {
+        self.id = id
+        self.kind = kind
+        self.title = title
+        self.subtitle = subtitle
+        self.node = node
+        self.artwork = artwork
+    }
+}
+
+/// Providers that expose a server-side search API. Subsonic, Jellyfin, Emby
+/// and Plex implement this; browse-only providers simply do not conform.
+public protocol RemoteSearchProviding: Sendable {
+    func search(query: String, limit: Int) async throws -> [RemoteSearchHit]
+}
+
+public extension RemoteSearchProviding {
+    func search(query: String) async throws -> [RemoteSearchHit] {
+        try await search(query: query, limit: 40)
+    }
+}

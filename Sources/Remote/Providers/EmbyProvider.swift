@@ -21,7 +21,7 @@ public struct EmbyServerPolicy {
     }
 }
 
-public struct EmbyProvider: RemoteLibraryProvider {
+public struct EmbyProvider: RemoteLibraryProvider, RemoteSearchProviding {
     public var baseURL: URL
     public var userID: String
     public var accessToken: String
@@ -109,6 +109,70 @@ public struct EmbyProvider: RemoteLibraryProvider {
 
     public func refresh() async throws {
         _ = try await itemPage(for: .albumArtists(userID: userID))
+    }
+
+    public func search(query rawQuery: String, limit: Int = 40) async throws -> [RemoteSearchHit] {
+        let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return [] }
+        let page = try await itemPage(for: .search(userID: userID, query: query, limit: limit))
+        var hits: [RemoteSearchHit] = []
+        hits.reserveCapacity(page.items.count)
+        for item in page.items {
+            switch item.type {
+            case .audio:
+                let artwork = artwork(for: item)
+                hits.append(RemoteSearchHit(
+                    id: "track:\(item.id)",
+                    kind: .song,
+                    title: item.name,
+                    subtitle: [item.artists.first ?? item.albumArtist, item.album]
+                        .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+                        .filter { !$0.isEmpty }
+                        .joined(separator: " · "),
+                    node: RemoteNode(
+                        id: "track:\(item.id)",
+                        title: item.name,
+                        path: "track/\(pathComponent(item.id))",
+                        kind: .audio,
+                        sizeBytes: item.sizeBytes,
+                        durationSec: item.durationSec,
+                        metadata: metadata(for: item)),
+                    artwork: artwork))
+            case .album:
+                let artwork = artwork(for: item)
+                hits.append(RemoteSearchHit(
+                    id: "album:\(item.id)",
+                    kind: .album,
+                    title: item.name,
+                    subtitle: [item.albumArtist, item.productionYear.map(String.init)]
+                        .compactMap { $0 }
+                        .joined(separator: " · "),
+                    node: RemoteNode(
+                        id: "album:\(item.id)",
+                        title: item.name,
+                        path: "album/\(pathComponent(item.id))",
+                        kind: .collection,
+                        durationSec: item.durationSec,
+                        metadata: artwork.map { RemoteTrackMetadata(artwork: $0) }),
+                    artwork: artwork))
+            case .artist:
+                let artwork = artwork(for: item)
+                hits.append(RemoteSearchHit(
+                    id: "artist:\(item.id)",
+                    kind: .artist,
+                    title: item.name,
+                    node: RemoteNode(
+                        id: "artist:\(item.id)",
+                        title: item.name,
+                        path: "artist/\(pathComponent(item.id))",
+                        kind: .directory,
+                        metadata: artwork.map { RemoteTrackMetadata(artwork: $0) }),
+                    artwork: artwork))
+            case .folder, .unknown:
+                continue
+            }
+        }
+        return Array(hits.prefix(limit))
     }
 
     public static func from(source: Source,

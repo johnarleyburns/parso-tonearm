@@ -20,6 +20,7 @@ public enum PlexAPI {
         case artists(sectionKey: String)
         case children(ratingKey: String)
         case metadata(ratingKey: String)
+        case search(query: String, limit: Int)
     }
 
     public enum Error: Swift.Error, Equatable {
@@ -117,6 +118,9 @@ public enum PlexAPI {
                 .appendingPathComponent("library", isDirectory: true)
                 .appendingPathComponent("metadata", isDirectory: true)
                 .appendingPathComponent(ratingKey)
+        case .search:
+            return baseURL
+                .appendingPathComponent("search")
         }
     }
 
@@ -126,6 +130,11 @@ public enum PlexAPI {
             return [
                 URLQueryItem(name: "type", value: "8"),
                 URLQueryItem(name: "includeFields", value: "title,type,ratingKey,key"),
+            ]
+        case .search(let query, let limit):
+            return [
+                URLQueryItem(name: "query", value: query),
+                URLQueryItem(name: "limit", value: String(max(1, min(limit, 100)))),
             ]
         case .sections, .children, .metadata:
             return nil
@@ -187,6 +196,10 @@ private final class PlexXMLCollector: NSObject, XMLParserDelegate {
         case "MediaContainer":
             sawMediaContainer = true
         case "Directory":
+            items.append(Self.item(from: attributeDict, elementName: elementName))
+        case "Metadata":
+            // Plex's global /search response nests result rows as
+            // <Metadata> inside <Hub> elements rather than <Directory>.
             items.append(Self.item(from: attributeDict, elementName: elementName))
         case "Track":
             currentTrack = Self.item(from: attributeDict, elementName: elementName)

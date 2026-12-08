@@ -21,6 +21,7 @@ struct SourceDetailView: View {
     @State var remoteBackStack: [String] = []
     @State var remoteError: String?
     @State var isLoadingRemote = false
+    @State var didUseInitialRemotePath = false
     @State var showRename = false
     @State var renameText = ""
     @State var showCredentialEdit = false
@@ -33,9 +34,13 @@ struct SourceDetailView: View {
     @State private var showRemoveArtworkAlert = false
     @State var showLibrarySettings = false
     @State private var showAddFolderToLibrary = false
+    /// When a search hit targets a specific remote artist/album node, open
+    /// there rather than at the source's remembered root path.
+    let initialRemotePath: String?
 
-    init(source: Source) {
+    init(source: Source, initialRemotePath: String? = nil) {
         _source = State(initialValue: source)
+        self.initialRemotePath = initialRemotePath
     }
 
     var body: some View {

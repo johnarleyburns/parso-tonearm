@@ -5,10 +5,13 @@ import Foundation
 public struct DJLoadTrackInfo: Equatable, Sendable {
     public var bpm: Double?
     public var camelotKey: String?
+    /// Normalized 0…1 energy from the shared discovery analysis, when present.
+    public var energy: Double?
 
-    public init(bpm: Double? = nil, camelotKey: String? = nil) {
+    public init(bpm: Double? = nil, camelotKey: String? = nil, energy: Double? = nil) {
         self.bpm = bpm
         self.camelotKey = camelotKey
+        self.energy = energy
     }
 
     public var bpmLabel: String {

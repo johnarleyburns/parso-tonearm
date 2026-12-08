@@ -18,6 +18,7 @@ public enum SubsonicAPI {
         case getAlbum(id: String)
         case stream(id: String)
         case coverArt(id: String)
+        case search3(query: String, songCount: Int, albumCount: Int, artistCount: Int)
 
         var method: String {
             switch self {
@@ -28,6 +29,7 @@ public enum SubsonicAPI {
             case .getAlbum: return "getAlbum.view"
             case .stream: return "stream.view"
             case .coverArt: return "getCoverArt.view"
+            case .search3: return "search3.view"
             }
         }
 
@@ -37,6 +39,13 @@ public enum SubsonicAPI {
                 return []
             case .getArtist(let id), .getAlbum(let id), .stream(let id), .coverArt(let id):
                 return [URLQueryItem(name: "id", value: id)]
+            case .search3(let query, let songCount, let albumCount, let artistCount):
+                return [
+                    URLQueryItem(name: "query", value: query),
+                    URLQueryItem(name: "songCount", value: String(songCount)),
+                    URLQueryItem(name: "albumCount", value: String(albumCount)),
+                    URLQueryItem(name: "artistCount", value: String(artistCount)),
+                ]
             }
         }
     }
@@ -160,6 +169,28 @@ public enum SubsonicAPI {
             guard var album = collector.album else { throw Error.missingField("album") }
             album.songs = collector.songs
             return album
+        }
+    }
+
+    public static func decodeSearch(_ data: Data,
+                                    format: Format) throws -> SubsonicSearchResult {
+        switch format {
+        case .json:
+            let root = try responseRoot(data, format: format).json
+            let container = dictionary(root["searchResult3"]) ?? dictionary(root["searchResult2"])
+            guard let container else {
+                return SubsonicSearchResult(artists: [], albums: [], songs: [])
+            }
+            return SubsonicSearchResult(
+                artists: dictionaries(container["artist"]).map(decodeArtist),
+                albums: dictionaries(container["album"]).map(decodeAlbumSummary),
+                songs: dictionaries(container["song"]).map(decodeSong))
+        case .xml:
+            let collector = try responseRoot(data, format: format).xml
+            return SubsonicSearchResult(
+                artists: collector.searchArtists,
+                albums: collector.searchAlbums,
+                songs: collector.searchSongs)
         }
     }
 
@@ -353,6 +384,20 @@ public struct SubsonicSong: Equatable {
     public var coverArt: String? = nil
 }
 
+public struct SubsonicSearchResult: Equatable {
+    public var artists: [SubsonicArtist]
+    public var albums: [SubsonicAlbumSummary]
+    public var songs: [SubsonicSong]
+
+    public init(artists: [SubsonicArtist],
+                albums: [SubsonicAlbumSummary],
+                songs: [SubsonicSong]) {
+        self.artists = artists
+        self.albums = albums
+        self.songs = songs
+    }
+}
+
 private final class XMLCollector: NSObject, XMLParserDelegate {
     public var sawResponse = false
     public var status: String?
@@ -362,6 +407,9 @@ private final class XMLCollector: NSObject, XMLParserDelegate {
     public var albumSummaries: [SubsonicAlbumSummary] = []
     public var album: SubsonicAlbum?
     public var songs: [SubsonicSong] = []
+    public var searchArtists: [SubsonicArtist] = []
+    public var searchAlbums: [SubsonicAlbumSummary] = []
+    public var searchSongs: [SubsonicSong] = []
     private var stack: [String] = []
 
     public func parser(_ parser: XMLParser,
@@ -386,7 +434,9 @@ private final class XMLCollector: NSObject, XMLParserDelegate {
                 albumCount: Int(attributeDict["albumCount"] ?? ""),
                 coverArt: attributeDict["coverArt"]
             )
-            if stack.last == "subsonic-response" {
+            if stack.contains("searchResult3") || stack.contains("searchResult2") {
+                searchArtists.append(artist)
+            } else if stack.last == "subsonic-response" {
                 artistDetail = SubsonicArtistDetail(id: artist.id, name: artist.name, albums: [])
             } else {
                 artists.append(artist)
@@ -402,7 +452,9 @@ private final class XMLCollector: NSObject, XMLParserDelegate {
                 genre: attributeDict["genre"],
                 coverArt: attributeDict["coverArt"]
             )
-            if stack.contains("artist") {
+            if stack.contains("searchResult3") || stack.contains("searchResult2") {
+                searchAlbums.append(summary)
+            } else if stack.contains("artist") {
                 albumSummaries.append(summary)
             } else {
                 album = SubsonicAlbum(
@@ -417,7 +469,7 @@ private final class XMLCollector: NSObject, XMLParserDelegate {
                 )
             }
         case "song":
-            songs.append(SubsonicSong(
+            let song = SubsonicSong(
                 id: attributeDict["id"] ?? "",
                 title: attributeDict["title"] ?? attributeDict["id"] ?? "",
                 album: attributeDict["album"],
@@ -433,7 +485,12 @@ private final class XMLCollector: NSObject, XMLParserDelegate {
                 bitRate: Int(attributeDict["bitRate"] ?? ""),
                 samplingRate: Int(attributeDict["samplingRate"] ?? ""),
                 coverArt: attributeDict["coverArt"]
-            ))
+            )
+            if stack.contains("searchResult3") || stack.contains("searchResult2") {
+                searchSongs.append(song)
+            } else {
+                songs.append(song)
+            }
         default:
             break
         }
