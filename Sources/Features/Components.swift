@@ -138,6 +138,16 @@ struct SearchField: View {
                 .autocorrectionDisabled()
                 .platformAutocapitalization(.never)
                 .focused($fieldFocused)
+            if !text.isEmpty {
+                Button {
+                    text = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(Palette.inkTertiary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear search")
+            }
         }
         .onChange(of: fieldFocused) { _, focused in
             if isFocused?.wrappedValue != focused { isFocused?.wrappedValue = focused }

@@ -1,0 +1,238 @@
+import SwiftUI
+import TonearmCore
+#if os(iOS)
+import UIKit
+#endif
+
+enum UnifiedSearchRemoteTap {
+    /// My Music's search is a playback surface: tapping a remote song plays it.
+    case play
+    /// Find shows the Save / Add to playlist / Not interested dialog instead.
+    case actions
+}
+
+/// One flat list for local songs/artists/albums and provider search hits. Each
+/// row's subtitle starts with its kind, so mixed results stay understandable.
+struct UnifiedSearchResultsView: View {
+    let query: String
+    let results: [UnifiedSearchResult]
+    let isSearching: Bool
+    let remoteFailureCount: Int
+    var remoteTap: UnifiedSearchRemoteTap = .play
+    var identifier = "unifiedSearch"
+
+    @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var player: AudioPlayer
+    @State private var selectedRemote: RemoteFindItem?
+
+    private var usesTwoColumns: Bool {
+        #if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .pad
+        #else
+        false
+        #endif
+    }
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                if isSearching {
+                    HStack(spacing: 8) {
+                        ProgressView().controlSize(.small).tint(Palette.accent)
+                        Text("Searching your libraries…")
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkTertiary)
+                    }
+                    .padding(.vertical, 8)
+                }
+                if remoteFailureCount > 0 {
+                    if remoteFailureCount == 1 {
+                        Text("One remote library couldn't be searched.")
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkTertiary)
+                            .padding(.vertical, 4)
+                            .accessibilityIdentifier("\(identifier).remoteFailure")
+                    } else {
+                        Text("\(remoteFailureCount) remote libraries couldn't be searched.")
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkTertiary)
+                            .padding(.vertical, 4)
+                            .accessibilityIdentifier("\(identifier).remoteFailure")
+                    }
+                }
+
+                if results.isEmpty, !isSearching {
+                    ContentUnavailableView.search(text: query)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 24)
+                        .accessibilityIdentifier("\(identifier).noResults")
+                } else if usesTwoColumns {
+                    LazyVGrid(
+                        columns: [
+                            GridItem(.flexible(), spacing: 12),
+                            GridItem(.flexible(), spacing: 12),
+                        ],
+                        alignment: .leading,
+                        spacing: 6
+                    ) {
+                        ForEach(results) { result in
+                            row(result)
+                                .padding(.vertical, 4)
+                                .padding(.horizontal, 6)
+                                .background(Palette.surface.opacity(0.55),
+                                            in: RoundedRectangle(cornerRadius: 10))
+                        }
+                    }
+                } else {
+                    ForEach(results) { result in
+                        row(result)
+                        Divider().overlay(Palette.hairline)
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 4)
+            .padding(.bottom, 160)
+        }
+        .accessibilityIdentifier(identifier)
+        .remoteFindActionDialog(item: $selectedRemote)
+    }
+
+    @ViewBuilder
+    private func row(_ result: UnifiedSearchResult) -> some View {
+        switch result.kind {
+        case .song:
+            if result.remoteHit != nil {
+                Button {
+                    switch remoteTap {
+                    case .actions:
+                        selectedRemote = remoteItem(result)
+                    case .play:
+                        Task { await playRemote(result) }
+                    }
+                } label: {
+                    rowLabel(result)
+                }
+                .buttonStyle(.plain)
+            } else if let row = result.localEntry?.rows.first {
+                Button {
+                    Task { await playLocal(row) }
+                } label: {
+                    rowLabel(result)
+                }
+                .buttonStyle(.plain)
+            } else {
+                rowLabel(result)
+            }
+        case .artist, .album:
+            if result.remoteHit != nil, let source = result.remoteSource,
+               let hit = result.remoteHit {
+                NavigationLink(value: RemoteBrowseRoute(source: source, path: hit.node.path)) {
+                    rowLabel(result)
+                }
+                .buttonStyle(.plain)
+            } else if let entry = result.localEntry {
+                NavigationLink(value: LocalBrowseRoute(entry: entry)) {
+                    rowLabel(result)
+                }
+                .buttonStyle(.plain)
+            } else {
+                rowLabel(result)
+            }
+        }
+    }
+
+    private func rowLabel(_ result: UnifiedSearchResult) -> some View {
+        HStack(spacing: 10) {
+            artwork(result)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(result.title)
+                    .font(.footnote)
+                    .foregroundStyle(Palette.ink)
+                    .lineLimit(1)
+                Text(result.subtitle)
+                    .font(.caption2)
+                    .foregroundStyle(Palette.inkTertiary)
+                    .lineLimit(1)
+                if result.isInLibrary, result.remoteHit != nil {
+                    Text("Already in library")
+                        .font(.caption2)
+                        .foregroundStyle(Palette.accent)
+                        .accessibilityIdentifier("\(identifier).alreadyInLibrary.\(result.id)")
+                }
+            }
+            Spacer(minLength: 8)
+            Image(systemName: trailingIcon(result))
+                .font(Typography.caption)
+                .foregroundStyle(result.kind == .song ? Palette.accent : Palette.inkTertiary)
+                .accessibilityHidden(true)
+        }
+        .padding(.vertical, 6)
+        .frame(minHeight: 48, alignment: .leading)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("\(identifier).result.\(result.id)")
+        .accessibilityLabel(Text(verbatim: "\(result.title), \(result.subtitle)"))
+        .accessibilityHint(Text(remoteHint(result)))
+    }
+
+    @ViewBuilder
+    private func artwork(_ result: UnifiedSearchResult) -> some View {
+        if let remote = result.remoteHit, let artwork = remote.artwork {
+            RemoteArtworkImageView(artwork: artwork, seed: result.title, cornerRadius: 6)
+                .frame(width: 36, height: 36)
+        } else if let row = result.localEntry?.rows.first {
+            ArtworkView(trackRow: row, seed: result.title,
+                        cornerRadius: 6, thumbnailMaxDimension: 36)
+                .frame(width: 36, height: 36)
+        } else {
+            Image(systemName: result.kind == .artist ? "person.fill" : "square.stack")
+                .font(Typography.callout)
+                .foregroundStyle(Palette.accent)
+                .frame(width: 36, height: 36)
+                .background(Palette.accent.opacity(0.12),
+                            in: RoundedRectangle(cornerRadius: 6))
+                .accessibilityHidden(true)
+        }
+    }
+
+    private func remoteHint(_ result: UnifiedSearchResult) -> String {
+        guard result.remoteHit != nil else {
+            switch result.kind {
+            case .song: return String(localized: "Plays this track")
+            case .artist: return String(localized: "Opens this artist")
+            case .album: return String(localized: "Opens this album")
+            }
+        }
+        switch remoteTap {
+        case .actions: return String(localized: "Shows save, playlist, and not interested actions")
+        case .play: return String(localized: "Plays this remote track")
+        }
+    }
+
+    private func trailingIcon(_ result: UnifiedSearchResult) -> String {
+        if result.remoteHit != nil, remoteTap == .actions {
+            return "ellipsis.circle"
+        }
+        return result.kind == .song ? "play.circle.fill" : "chevron.right"
+    }
+
+    private func remoteItem(_ result: UnifiedSearchResult) -> RemoteFindItem? {
+        guard let source = result.remoteSource, let hit = result.remoteHit else { return nil }
+        return RemoteFindItem(source: source, node: hit.node)
+    }
+
+    private func playLocal(_ row: TrackRow) async {
+        let fresh = await appState.freshenedQueueStart([row], startAt: 0)
+        player.play(tracks: fresh, startAt: 0, source: .library)
+    }
+
+    private func playRemote(_ result: UnifiedSearchResult) async {
+        guard let source = result.remoteSource, let hit = result.remoteHit,
+              let provider = try? appState.remoteProvider(for: source),
+              let resolved = try? await provider.resolve(node: hit.node) else { return }
+        let row = RemoteTrackRowFactory.row(
+            source: source, node: hit.node, resolved: resolved, index: 0)
+        player.play(tracks: [row], startAt: 0, source: .source(source))
+    }
+}

@@ -54,6 +54,45 @@ import GRDB
         #expect(ids == [newId])
     }
 
+    @Test func testFindBlocklistStoresMetadataAndCanBeEdited() async throws {
+        let store = try LibraryStore(inMemory: true)
+        try await store.excludeFromRecommendations(
+            sourceKind: .jamendoGenre, remoteNodeID: "track-9", reason: "notInterested",
+            displayTitle: "Night Drive", displayArtist: "Nova", displayAlbum: "Neon",
+            sourceTitle: "Jamendo", artworkURL: "https://img.example/neon.jpg")
+
+        let entries = try await store.recommendationExclusions()
+        #expect(entries.count == 1)
+        #expect(entries.first?.displayTitle == "Night Drive")
+        #expect(entries.first?.displayArtist == "Nova")
+        #expect(entries.first?.sourceTitle == "Jamendo")
+        #expect(entries.first?.reason == "notInterested")
+
+        let exclusion = try #require(entries.first)
+        try await store.removeRecommendationExclusion(
+            sourceKind: exclusion.sourceKind, remoteNodeID: exclusion.remoteNodeID)
+        let remaining = try await store.recommendationExclusions()
+        #expect(remaining.isEmpty)
+
+        try await store.excludeFromRecommendations(
+            sourceKind: .jamendoGenre, remoteNodeID: "track-9", reason: "notInterested")
+        try await store.clearRecommendationExclusions()
+        let cleared = try await store.recommendationExclusions()
+        #expect(cleared.isEmpty)
+    }
+
+    @Test func testRemoteNodeIDsInLibraryAreSourceScoped() async throws {
+        let store = try LibraryStore(inMemory: true)
+        _ = try await seed(store, nodeID: "track-1")
+        _ = try await seed(store, nodeID: "track-2")
+        let found = try await store.remoteNodeIDsInLibrary(
+            sourceKind: .jamendoGenre, nodeIDs: ["track-1", "track-2", "track-3"])
+        #expect(found == ["track-1", "track-2"])
+        let other = try await store.remoteNodeIDsInLibrary(
+            sourceKind: .plex, nodeIDs: ["track-1"])
+        #expect(other.isEmpty)
+    }
+
     @Test func testViewWiringIsPinned() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let comps = try String(contentsOf: root.appendingPathComponent("Sources/Features/Components.swift"))

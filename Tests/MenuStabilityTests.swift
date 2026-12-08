@@ -59,7 +59,9 @@ import Testing
 
     @Test func testLibraryAlbumMenuIsExtractedAndDetailDoesNotObservePlayback() throws {
         let text = try source("Sources/Features/Library/LibraryView.swift")
-        let detail = try block(text, from: "private struct LibraryGroupDetailView: View {",
+        // Internal, not private: unified search's navigation destination
+        // constructs this from Find and My Music.
+        let detail = try block(text, from: "struct LibraryGroupDetailView: View {",
                                to: "struct SectionHeader: View {")
         #expect(!detail.contains("@EnvironmentObject var player: AudioPlayer"),
                 "the album detail only performs playback actions; observing currentTime rebuilt its menu")
@@ -67,7 +69,7 @@ import Testing
         #expect(detail.contains("LibraryAlbumActionsMenu("))
 
         let menu = try block(text, from: "private struct LibraryAlbumActionsMenu: View",
-                             to: "private struct LibraryGroupDetailView: View {")
+                             to: "struct LibraryGroupDetailView: View {")
         expectNonObserving(menu)
     }
 

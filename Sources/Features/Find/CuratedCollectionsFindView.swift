@@ -57,9 +57,11 @@ struct CuratedCollectionsFindView: View {
     let collection: CuratedCollection
     let query: String
 
-    @EnvironmentObject private var player: AudioPlayer
+    @EnvironmentObject private var appState: AppState
     @State private var nodes: [RemoteNode] = []
     @State private var source: Source?
+    @State private var existingNodeIDs: Set<String> = []
+    @State private var selectedItem: RemoteFindItem?
     @State private var state: LoadState = .idle
 
     private enum LoadState: Equatable {
@@ -85,6 +87,13 @@ struct CuratedCollectionsFindView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: collection.id) { await reload() }
+        .remoteFindActionDialog(
+            item: $selectedItem,
+            onSaved: { item in _ = existingNodeIDs.insert(item.node.id) },
+            onNotInterested: { item in
+                nodes.removeAll { $0.id == item.node.id }
+                if nodes.isEmpty { state = .empty }
+            })
     }
 
     private var header: some View {
@@ -153,13 +162,16 @@ struct CuratedCollectionsFindView: View {
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(Array(visibleNodes.enumerated()), id: \.element.id) { index, node in
-                            let isLoading = player.isLoadingCurrentTrack
-                                && player.currentTrack?.asset?.remoteNodeID == node.id
-                            Button { Task { await play(node: node, at: index) } } label: {
-                                CuratedCollectionTrackRow(node: node,
-                                                          artworkAsset: collection.artworkAsset,
-                                                          isLoading: isLoading)
+                        ForEach(Array(visibleNodes.enumerated()), id: \.element.id) { _, node in
+                            Button {
+                                guard let source else { return }
+                                selectedItem = RemoteFindItem(source: source, node: node)
+                            } label: {
+                                CuratedCollectionTrackRow(
+                                    node: node,
+                                    artworkAsset: collection.artworkAsset,
+                                    isLoading: false,
+                                    isInLibrary: existingNodeIDs.contains(node.id))
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("find.collection.\(collection.id).track.\(node.id)")
@@ -213,6 +225,11 @@ struct CuratedCollectionsFindView: View {
                     durationSec: track.durationSec,
                     metadata: metadata)
             }
+            let excluded = (try? await appState.store.excludedRemoteNodeIDs(
+                sourceKind: .iaItem)) ?? []
+            nodes.removeAll { excluded.contains($0.id) }
+            existingNodeIDs = (try? await appState.store.remoteNodeIDsInLibrary(
+                sourceKind: .iaItem, nodeIDs: nodes.map(\.id))) ?? []
             self.source = source
             state = nodes.isEmpty ? .empty : .loaded
         } catch {
@@ -221,31 +238,13 @@ struct CuratedCollectionsFindView: View {
             state = .failed
         }
     }
-
-    private func play(node: RemoteNode, at index: Int) async {
-        guard let source else { return }
-        var rows: [TrackRow] = []
-        rows.reserveCapacity(visibleNodes.count)
-        for (offset, candidate) in visibleNodes.enumerated() {
-            // The archive.org provider's resolve is pure URL wrapping: the
-            // preview already gave us each track's stream URL, so no network
-            // call or provider re-instantiation is needed here.
-            guard let url = URL(string: candidate.path) else { continue }
-            let resolved = ResolvedAsset(
-                url: url, headers: [:], supportsByteRanges: true,
-                sizeBytes: candidate.sizeBytes)
-            rows.append(RemoteTrackRowFactory.row(
-                source: source, node: candidate, resolved: resolved, index: offset))
-        }
-        guard !rows.isEmpty else { return }
-        player.play(tracks: rows, startAt: min(index, rows.count - 1), source: .source(source))
-    }
 }
 
 private struct CuratedCollectionTrackRow: View {
     let node: RemoteNode
     let artworkAsset: String
     let isLoading: Bool
+    var isInLibrary = false
 
     var body: some View {
         HStack(spacing: 9) {
@@ -264,6 +263,11 @@ private struct CuratedCollectionTrackRow: View {
                     .font(.caption2)
                     .foregroundStyle(Palette.inkTertiary)
                     .lineLimit(1)
+                if isInLibrary {
+                    Text("Already in library")
+                        .font(.caption2)
+                        .foregroundStyle(Palette.accent)
+                }
             }
             Spacer(minLength: 8)
             if isLoading {
@@ -272,18 +276,18 @@ private struct CuratedCollectionTrackRow: View {
                     .tint(Palette.accent)
                     .accessibilityLabel(Text("Starting track"))
             } else {
-                Image(systemName: "play.circle.fill")
+                Image(systemName: "ellipsis.circle")
                     .font(Typography.headline)
-                    .foregroundStyle(Palette.accent)
+                    .foregroundStyle(Palette.inkTertiary)
                     .accessibilityHidden(true)
             }
         }
         .padding(.vertical, 6)
-        .frame(minHeight: 44, alignment: .leading)
+        .frame(minHeight: 48, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
-            "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))"))
-        .accessibilityHint(Text("Plays this track"))
+            "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))\(isInLibrary ? String(localized: ", Already in library") : "")"))
+        .accessibilityHint(Text("Shows save, playlist, and not interested actions"))
     }
 }

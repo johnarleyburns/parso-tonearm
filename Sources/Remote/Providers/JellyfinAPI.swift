@@ -20,13 +20,14 @@ public enum JellyfinAPI {
         case albumArtists(userID: String)
         case albums(userID: String, artistID: String)
         case albumSongs(userID: String, albumID: String)
+        case search(userID: String, query: String, limit: Int)
         case stream(itemID: String)
 
         var method: String {
             switch self {
             case .authenticate:
                 return "POST"
-            case .albumArtists, .albums, .albumSongs, .stream:
+            case .albumArtists, .albums, .albumSongs, .search, .stream:
                 return "GET"
             }
         }
@@ -144,7 +145,7 @@ public enum JellyfinAPI {
             return baseURL
                 .appendingPathComponent("Artists", isDirectory: true)
                 .appendingPathComponent("AlbumArtists")
-        case .albums(let userID, _), .albumSongs(let userID, _):
+        case .albums(let userID, _), .albumSongs(let userID, _), .search(let userID, _, _):
             return baseURL
                 .appendingPathComponent("Users", isDirectory: true)
                 .appendingPathComponent(userID, isDirectory: true)
@@ -189,6 +190,14 @@ public enum JellyfinAPI {
                 URLQueryItem(name: "SortBy", value: "ParentIndexNumber,IndexNumber,SortName"),
                 URLQueryItem(name: "SortOrder", value: "Ascending"),
                 URLQueryItem(name: "Fields", value: "MediaSources,Genres,AudioInfo,ImageTags"),
+            ]
+        case .search(_, let query, let limit):
+            return [
+                URLQueryItem(name: "searchTerm", value: query),
+                URLQueryItem(name: "Recursive", value: "true"),
+                URLQueryItem(name: "IncludeItemTypes", value: "Audio,MusicAlbum,MusicArtist"),
+                URLQueryItem(name: "Limit", value: String(max(1, min(limit, 100)))),
+                URLQueryItem(name: "Fields", value: "MediaSources,Genres,AudioInfo,ImageTags,AlbumPrimaryImageTag"),
             ]
         }
     }

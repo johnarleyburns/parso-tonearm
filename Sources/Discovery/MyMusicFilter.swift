@@ -12,26 +12,32 @@ public struct MyMusicFilter: Equatable, Sendable {
     public var mixBPM: Double?
     public var mixBPMRange: ClosedRange<Double>?
     public var mixKey: String?
+    public var energyRange: ClosedRange<Double>?
 
     public init(bpmMin: Double? = nil, bpmMax: Double? = nil, key: String? = nil,
                 mixBPM: Double? = nil, mixBPMRange: ClosedRange<Double>? = nil,
-                mixKey: String? = nil) {
+                mixKey: String? = nil, energyRange: ClosedRange<Double>? = nil) {
         self.bpmMin = bpmMin
         self.bpmMax = bpmMax
         self.key = key
         self.mixBPM = mixBPM
         self.mixBPMRange = mixBPMRange
         self.mixKey = mixKey
+        self.energyRange = energyRange
     }
 
     public var isEmpty: Bool {
         bpmMin == nil && bpmMax == nil && key == nil && mixBPM == nil
-            && mixBPMRange == nil && mixKey == nil
+            && mixBPMRange == nil && mixKey == nil && energyRange == nil
     }
 
     public func matches(_ info: DJLoadTrackInfo) -> Bool {
         guard DJLoadTrackFilter(bpmMin: bpmMin, bpmMax: bpmMax, camelotKey: key).matches(info)
         else { return false }
+
+        if let energyRange {
+            guard let energy = info.energy, energyRange.contains(energy) else { return false }
+        }
 
         guard mixBPM != nil || mixBPMRange != nil || mixKey != nil else { return true }
 

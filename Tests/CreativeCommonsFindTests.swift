@@ -60,18 +60,33 @@ import Testing
             untagged, query: "", genre: electronic))
     }
 
-    @Test func testFindHostsCreativeCommonsAfterAlbums() throws {
+    @Test func testFindOrdersJamendoThenArchiveCollectionsThenCurated() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let find = try String(contentsOf: root.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                               encoding: .utf8)
-        let albums = try #require(find.range(of: "ForEach(findScopeOptions)"))
-        let chip = try #require(find.range(of: "\"Creative Commons\""))
-        #expect(albums.lowerBound < chip.lowerBound, "Creative Commons comes after the Albums scope")
+        let jamendo = try #require(find.range(of: "\"Jamendo\""))
+        let live = try #require(find.range(of: "ForEach(ArchiveCollection.all)"))
+        let curated = try #require(find.range(of: "ForEach(CuratedCollection.all)"))
+        #expect(jamendo.lowerBound < live.lowerBound)
+        #expect(live.lowerBound < curated.lowerBound)
+        #expect(find.contains("find.scope.jamendo"))
+        #expect(find.contains("find.scope.archive.\\(collection.id)"),
+                "archive pill identifiers are built from each collection's stable id")
+
+        let archive = try String(
+            contentsOf: root.appendingPathComponent("Sources/Features/Find/ArchiveCollectionsFindView.swift"),
+            encoding: .utf8)
+        let liveID = try #require(archive.range(of: "id: \"live-music-archive\""))
+        let rpmID = try #require(archive.range(of: "id: \"78rpm\""))
+        #expect(liveID.lowerBound < rpmID.lowerBound,
+                "Live Music Archive is more popular than 78 RPM, so its pill comes first")
         #expect(find.contains("CreativeCommonsFindView(query: appState.searchText)"))
-        #expect(find.contains("\"find.scope.creativecommons\""))
+        #expect(find.contains("ArchiveCollectionFindView("))
+        #expect(find.contains("UnifiedSearchResultsView("))
+        #expect(!find.contains("ForEach(findScopeOptions)"))
         #expect(find.contains("ScrollViewReader"),
                 "the last scope chip must scroll fully into view on a compact iPhone")
-        #expect(find.contains("proxy.scrollTo(\"find.scope.creativecommons\""))
+        #expect(find.contains("proxy.scrollTo(\"find.scope.jamendo\""))
 
         let browser = try String(
             contentsOf: root.appendingPathComponent("Sources/Features/Find/CreativeCommonsFindView.swift"),
@@ -88,7 +103,7 @@ import Testing
                 "a View initializer must not read the Keychain while the sheet renders")
         #expect(!browser.contains("Image(systemName: \"chevron.right\")"),
                 "NavigationLink already draws its chevron; a manual one doubles it")
-        #expect(browser.contains("find.creativeCommons.genre"))
+        #expect(browser.contains("find.jamendo.genre"))
         #expect(browser.contains("Button {\n                select(node)"),
                 "tapping a genre row must select/dismiss immediately, not navigate")
         #expect(browser.contains("NavigationLink(value: node)"),
@@ -97,5 +112,7 @@ import Testing
         #expect(browser.contains("UIDevice.current.userInterfaceIdiom == .pad"),
                 "iPad Find results use two columns")
         #expect(browser.contains("LazyVGrid("))
+        #expect(browser.contains("Already in library"))
+        #expect(browser.contains("remoteFindActionDialog"))
     }
 }

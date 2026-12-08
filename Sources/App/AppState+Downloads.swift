@@ -298,7 +298,13 @@ extension AppState {
     /// its bytes for immediate DJ use, and queue its full analysis.
     @discardableResult
     func importJamendoTrack(node: RemoteNode) async -> Bool {
-        guard node.kind == .audio else { return false }
+        await importJamendoTrackRow(node: node) != nil
+    }
+
+    /// Row-returning variant used by Find's action dialog (Save to library /
+    /// Add to playlist both need the durable row).
+    func importJamendoTrackRow(node: RemoteNode) async -> TrackRow? {
+        guard node.kind == .audio else { return nil }
         let source: Source
         if let existing = (try? await store.allSources())?.first(where: {
             $0.kind == .jamendoGenre && $0.iaIdentifier == JamendoImportPolicy.sourceIdentifier
@@ -310,7 +316,7 @@ extension AppState {
                 originalURL: nil, title: JamendoImportPolicy.sourceTitle, addedAt: Date(),
                 lastResolvedAt: Date(), followUpdates: false,
                 licenseText: String(localized: "Creative Commons — attribution kept"), memberCapHit: false
-            )) else { return false }
+            )) else { return nil }
             source = inserted
         }
 
@@ -320,12 +326,12 @@ extension AppState {
             source: source, store: store)
         guard let trackID = result.trackIDs.first,
               let row = try? await store.tracks(forSource: source.id ?? -1)
-                .first(where: { $0.id == trackID }) else { return false }
+                .first(where: { $0.id == trackID }) else { return nil }
 
         _ = await download(rows: [row])
         await DiscoveryRuntimeController.shared.analyzeTrack(trackID)
         await reload()
-        return true
+        return row
     }
 
     @discardableResult

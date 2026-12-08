@@ -412,7 +412,7 @@ extension LibraryAlbumActionsMenu: @MainActor Equatable {
     }
 }
 
-private struct LibraryGroupDetailView: View {
+struct LibraryGroupDetailView: View {
     @State private var entry: LibraryBrowse.Entry
     @EnvironmentObject var appState: AppState
     @Environment(\.dismiss) private var dismiss

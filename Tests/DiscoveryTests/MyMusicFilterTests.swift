@@ -31,4 +31,18 @@ import TonearmCore
         #expect(filter.matches(DJLoadTrackInfo(bpm: nil, camelotKey: "8B")))
         #expect(!filter.matches(DJLoadTrackInfo(bpm: nil, camelotKey: "2A")))
     }
+
+    @Test func testEnergyFilterRequiresKnownEnergyInRange() {
+        let filter = MyMusicFilter(energyRange: 0.4...0.7)
+        #expect(filter.isEmpty == false)
+        #expect(filter.matches(DJLoadTrackInfo(energy: 0.5)))
+        #expect(!filter.matches(DJLoadTrackInfo(energy: 0.2)))
+        #expect(!filter.matches(DJLoadTrackInfo(energy: nil)))
+    }
+
+    @Test func testBPMKeyAndEnergyCanBeCombined() {
+        let filter = MyMusicFilter(mixBPMRange: 120...130, mixKey: "8A", energyRange: 0.7...1.0)
+        #expect(filter.matches(DJLoadTrackInfo(bpm: 125, camelotKey: "8B", energy: 0.8)))
+        #expect(!filter.matches(DJLoadTrackInfo(bpm: 125, camelotKey: "8B", energy: 0.5)))
+    }
 }

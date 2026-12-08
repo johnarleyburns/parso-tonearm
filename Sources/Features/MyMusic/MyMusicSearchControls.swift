@@ -3,7 +3,7 @@ import TonearmCore
 
 enum MyMusicSearchMode: String, CaseIterable, Identifiable {
     case all = "Name"
-    case mix = "BPM/Key"
+    case mix = "BPM/Key/Energy"
 
     var id: String { rawValue }
 
@@ -57,17 +57,45 @@ enum CamelotSelector {
     }
 }
 
+enum MixEnergyPreset: String, CaseIterable, Identifiable {
+    case low = "Low"
+    case medium = "Medium"
+    case high = "High"
+
+    var id: String { rawValue }
+
+    var range: ClosedRange<Double> {
+        switch self {
+        case .low: 0.0...0.4
+        case .medium: 0.4...0.7
+        case .high: 0.7...1.0
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .low: String(localized: "Low: 0–40%")
+        case .medium: String(localized: "Medium: 40–70%")
+        case .high: String(localized: "High: 70–100%")
+        }
+    }
+}
+
 struct MyMusicSearchControls: View {
     @EnvironmentObject private var appState: AppState
     @Binding var mode: MyMusicSearchMode
     @Binding var bpmPreset: MixBPMPreset?
     @Binding var mixKey: String?
+    @Binding var energyPreset: MixEnergyPreset?
     /// Mirrors keyboard focus of the query field (Name only).
     var isQueryFocused: Binding<Bool> = .constant(false)
+    /// My Music places its own search field above these controls; Find uses
+    /// the field embedded here. Both share the same mode/filter behavior.
+    var showsSearchField: Bool = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if mode == .all { allSearchField }
+            if mode == .all, showsSearchField { allSearchField }
 
             switch mode {
             case .all:
@@ -80,8 +108,8 @@ struct MyMusicSearchControls: View {
         .padding(.vertical, 8)
         .foregroundStyle(Palette.ink)
         .onChange(of: mode) { _, newMode in
-            // The single top text field exists in Name only; BPM/Key has no
-            // free-text input, so a query left behind would filter with
+            // The single top text field exists in Name only; BPM/Key/Energy has
+            // no free-text input, so a query left behind would filter with
             // nothing to clear it.
             if newMode == .mix {
                 appState.searchText = ""
@@ -90,6 +118,7 @@ struct MyMusicSearchControls: View {
             }
             bpmPreset = nil
             mixKey = nil
+            energyPreset = nil
         }
     }
 
@@ -136,6 +165,20 @@ struct MyMusicSearchControls: View {
                 }
             }
             .accessibilityIdentifier("mymusic.mix.key")
+
+            Text("Energy")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkTertiary)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(MixEnergyPreset.allCases) { preset in
+                        chip(preset.label, selected: energyPreset == preset) {
+                            energyPreset = energyPreset == preset ? nil : preset
+                        }
+                    }
+                }
+            }
+            .accessibilityIdentifier("mymusic.mix.energy")
         }
     }
 

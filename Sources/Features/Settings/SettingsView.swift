@@ -63,6 +63,17 @@ struct SettingsView: View {
                     Divider().overlay(Palette.hairline)
                     customArtworkCard
                 }
+                settingsSection("Discovery", identifier: "settings.section.discovery") {
+                    NavigationLink {
+                        RecommendationBlocklistView()
+                    } label: {
+                        SettingsRow(icon: "hand.raised", title: "Find blocklist",
+                                    detail: Text("Tracks hidden from Find and recommendations"))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("settings.blocklist")
+                }
                 // Formerly Advanced › Preparation, now named for its only
                 // remaining row. The Tools menu was removed in the same pass.
                 settingsSection("Jamendo Key", identifier: "settings.section.jamendo") {
@@ -166,6 +177,7 @@ struct SettingsView: View {
         case "settings.section.storage": "Cached audio size and eviction"
         case "settings.section.watch": "Music on your Apple Watch"
         case "settings.section.advanced.storage": "Downloads, repairs and custom artwork"
+        case "settings.section.discovery": "Find results you never want recommended"
         case "settings.section.about": "Appearance, Privacy Policy, license and version"
         case "settings.section.language": "Follows your iPhone or choose a language for Platterhead"
         default: ""

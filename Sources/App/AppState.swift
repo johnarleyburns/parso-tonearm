@@ -99,6 +99,9 @@ final class AppState: ObservableObject {
     /// (`AppState+Downloads.swift`'s `persistRemoteTrack`); a second call for the same identity
     /// awaits the first one's in-flight `Task` instead of starting its own.
     var pendingRemotePersists: [String: Task<TrackRow?, Never>] = [:]
+    /// Guards against an older, slower provider response replacing a newer
+    /// query's unified results. Bumped on every new search.
+    private var unifiedSearchGeneration = 0
     @Published var listeningStats: ListeningStats.Summary = .empty
     /// Rolling seven-day view used by Listen's generated "Your Listening"
     /// blurb. Kept alongside the all-time summary so the copy never mistakes
@@ -109,6 +112,13 @@ final class AppState: ObservableObject {
     /// the active tab (`FindSearchChromeState`) so a stale value can never hide other tabs' chrome.
     @Published var findQueryFocused: Bool = false
     @Published var searchResults: [TrackRow] = []
+    /// App-wide unified search rows: local songs/artists/albums plus provider
+    /// search hits, all in one list (the UI labels each row's kind).
+    @Published private(set) var unifiedSearchResults: [UnifiedSearchResult] = []
+    @Published private(set) var isUnifiedSearching = false
+    /// Number of configured providers whose search API failed for the current
+    /// query. The UI surfaces this as a small caption rather than hiding it.
+    @Published private(set) var remoteSearchFailureCount = 0
     /// Shared musical metadata for My Music and the DJ load browser.  This is
     /// refreshed from the same persisted discovery/DJ-prep records after a
     /// catalog reload, so existing and newly onboarded tracks get BPM and key
@@ -522,10 +532,201 @@ final class AppState: ObservableObject {
     func runSearch() async {
         guard !searchText.trimmingCharacters(in: .whitespaces).isEmpty else {
             searchResults = []
+            unifiedSearchResults = []
             return
         }
         searchResults = (try? await store.search(searchText)) ?? []
+        await refreshLocalUnifiedResults(for: searchText)
         libraryRevision &+= 1
+    }
+
+    /// The full search used by My Music and Find: local catalog rows plus every
+    /// configured provider that exposes a search API. Debouncing belongs to the
+    /// calling view; this method is safe to call repeatedly because a stale
+    /// response can never overwrite a newer query.
+    func runUnifiedSearch() async {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        unifiedSearchGeneration &+= 1
+        let generation = unifiedSearchGeneration
+        guard !query.isEmpty else {
+            searchResults = []
+            unifiedSearchResults = []
+            remoteSearchFailureCount = 0
+            isUnifiedSearching = false
+            return
+        }
+
+        // Never show a previous query's rows under a new query while the
+        // debounced local/remote work is in flight.
+        unifiedSearchResults = []
+        remoteSearchFailureCount = 0
+        isUnifiedSearching = true
+
+        async let local: Void = refreshLocalUnifiedResults(for: query)
+        let remote = await searchRemoteLibraries(query: query)
+        await local
+        guard generation == unifiedSearchGeneration,
+              searchText.trimmingCharacters(in: .whitespacesAndNewlines) == query else { return }
+        remoteSearchFailureCount = remote.failures
+        unifiedSearchResults = mergedResults(local: unifiedSearchResults,
+                                             remote: remote.results)
+        isUnifiedSearching = false
+    }
+
+    /// Search only the local catalog (used when BPM/key/energy filters change,
+    /// so a slider adjustment never re-hits every remote server).
+    func refreshLocalUnifiedResults(for rawQuery: String) async {
+        let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return }
+        let matched = (try? await store.search(query)) ?? []
+        let all = allTracks
+        let local = await Task.detached(priority: .userInitiated) {
+            UnifiedSearchBuilder.localResults(query: query, matchedTracks: matched, allTracks: all)
+        }.value
+        guard searchText.trimmingCharacters(in: .whitespacesAndNewlines) == query else { return }
+        unifiedSearchResults = mergedResults(local: local,
+                                             remote: unifiedSearchResults.filter {
+                                                 $0.remoteHit != nil
+                                             })
+    }
+
+    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], failures: Int) {
+        let searchableKinds: Set<SourceKind> = [.subsonic, .jellyfin, .emby, .plex]
+        let candidates = sources.filter { searchableKinds.contains($0.kind) }
+        guard !candidates.isEmpty else { return ([], 0) }
+
+        isUnifiedSearching = true
+        var providers: [(Source, any RemoteSearchProviding)] = []
+        for source in candidates {
+            guard let provider = try? remoteProvider(for: source),
+                  let searchProvider = provider as? any RemoteSearchProviding else { continue }
+            providers.append((source, searchProvider))
+        }
+        guard !providers.isEmpty else {
+            isUnifiedSearching = false
+            return ([], 0)
+        }
+
+        let outcomes = await withTaskGroup(
+            of: (Source, [RemoteSearchHit], Bool).self,
+            returning: [(Source, [RemoteSearchHit], Bool)].self
+        ) { group in
+            for (source, provider) in providers {
+                group.addTask {
+                    do {
+                        let hits = try await Self.searchWithTimeout(
+                            provider: provider, query: query, limit: 24)
+                        return (source, hits, false)
+                    } catch {
+                        return (source, [], true)
+                    }
+                }
+            }
+            var collected: [(Source, [RemoteSearchHit], Bool)] = []
+            for await outcome in group { collected.append(outcome) }
+            return collected
+        }
+
+        var failureCount = 0
+        var rawHits: [(Source, RemoteSearchHit)] = []
+        for (source, hits, failed) in outcomes {
+            if failed { failureCount += 1 }
+            rawHits.append(contentsOf: hits.map { (source, $0) })
+        }
+        guard !rawHits.isEmpty else { return ([], failureCount) }
+
+        var excludedByKind: [SourceKind: Set<String>] = [:]
+        var existingByKind: [SourceKind: Set<String>] = [:]
+        for kind in Set(rawHits.map { $0.0.kind }) {
+            let ids = rawHits.filter { $0.0.kind == kind }.map { $0.1.id }
+            excludedByKind[kind] = (try? await store.excludedRemoteNodeIDs(sourceKind: kind)) ?? []
+            existingByKind[kind] = (try? await store.remoteNodeIDsInLibrary(
+                sourceKind: kind, nodeIDs: ids)) ?? []
+        }
+
+        var results: [UnifiedSearchResult] = []
+        for (source, hit) in rawHits {
+            if excludedByKind[source.kind]?.contains(hit.id) == true { continue }
+            let kind: UnifiedSearchResult.Kind
+            switch hit.kind {
+            case .song: kind = .song
+            case .artist: kind = .artist
+            case .album: kind = .album
+            }
+            let kindLabel: String
+            switch kind {
+            case .song: kindLabel = String(localized: "Song")
+            case .artist: kindLabel = String(localized: "Artist")
+            case .album: kindLabel = String(localized: "Album")
+            }
+            let detail = hit.subtitle?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let subtitle = [kindLabel, source.title, detail]
+                .compactMap { $0?.isEmpty == false ? $0 : nil }
+                .joined(separator: " · ")
+            results.append(UnifiedSearchResult(
+                id: "remote:\(source.id ?? -1):\(hit.id)",
+                kind: kind,
+                title: hit.title,
+                subtitle: subtitle,
+                remoteHit: hit,
+                remoteSource: source,
+                isInLibrary: existingByKind[source.kind]?.contains(hit.id) == true))
+        }
+        return (results, failureCount)
+    }
+
+    private func mergedResults(local: [UnifiedSearchResult],
+                               remote: [UnifiedSearchResult]) -> [UnifiedSearchResult] {
+        let localOnly = local.filter { $0.remoteHit == nil }
+        let remoteOnly = remote.filter { $0.remoteHit != nil }
+        return localOnly + remoteOnly
+    }
+
+    nonisolated private static func searchWithTimeout(
+        provider: any RemoteSearchProviding,
+        query: String,
+        limit: Int
+    ) async throws -> [RemoteSearchHit] {
+        try await withThrowingTaskGroup(of: [RemoteSearchHit].self) { group in
+            group.addTask {
+                try await provider.search(query: query, limit: limit)
+            }
+            group.addTask {
+                try await Task.sleep(for: .seconds(6))
+                throw URLError(.timedOut)
+            }
+            guard let first = try await group.next() else { return [] }
+            group.cancelAll()
+            return first
+        }
+    }
+
+    /// Persist a Find row's "Not interested" choice with enough display
+    /// metadata to make the Settings blocklist readable and editable.
+    func excludeFromFind(source: Source, node: RemoteNode,
+                         title: String, artist: String? = nil,
+                         album: String? = nil, artworkURL: String? = nil) async {
+        try? await store.excludeFromRecommendations(
+            sourceKind: source.kind,
+            remoteNodeID: node.id,
+            reason: "notInterested",
+            displayTitle: title,
+            displayArtist: artist,
+            displayAlbum: album,
+            sourceTitle: source.title,
+            artworkURL: artworkURL)
+        unifiedSearchResults.removeAll { result in
+            result.remoteSource?.id == source.id && result.remoteHit?.id == node.id
+        }
+    }
+
+    func removeRecommendationExclusion(_ exclusion: RecommendationExclusion) async {
+        try? await store.removeRecommendationExclusion(
+            sourceKind: exclusion.sourceKind, remoteNodeID: exclusion.remoteNodeID)
+    }
+
+    func clearRecommendationExclusions() async {
+        try? await store.clearRecommendationExclusions()
     }
 
     func tracks(for source: Source) async -> [TrackRow] {

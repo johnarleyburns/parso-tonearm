@@ -5,7 +5,7 @@ import TonearmCore
 import UIKit
 #endif
 
-/// Find's inline Creative Commons scope. A selected genre or subgenre is
+/// Find's inline Jamendo scope. A selected genre or subgenre is
 /// fetched through Jamendo's own `tags` filter — the same endpoint the genre
 /// library browser uses — so subgenres return their real catalogue instead of
 /// being filtered out of a narrow chart page. Text search uses the search
@@ -13,9 +13,11 @@ import UIKit
 /// releases when it returns its known zero-row success envelope.
 struct CreativeCommonsFindView: View {
     let query: String
-    @EnvironmentObject private var player: AudioPlayer
+    @EnvironmentObject private var appState: AppState
     @State private var genre: JamendoGenreNode?
     @State private var nodes: [RemoteNode] = []
+    @State private var existingNodeIDs: Set<String> = []
+    @State private var selectedItem: RemoteFindItem?
     @State private var state: LoadState = .idle
     @State private var showGenrePicker = false
     @State private var usedChartFallback = false
@@ -36,6 +38,7 @@ struct CreativeCommonsFindView: View {
                     .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
                     .padding(.horizontal, 16)
+                    .accessibilityIdentifier("find.jamendo.fallback")
             }
             content
         }
@@ -47,6 +50,13 @@ struct CreativeCommonsFindView: View {
                 showGenrePicker = false
             }
         }
+        .remoteFindActionDialog(
+            item: $selectedItem,
+            onSaved: { item in _ = existingNodeIDs.insert(item.node.id) },
+            onNotInterested: { item in
+                nodes.removeAll { $0.id == item.node.id }
+                if nodes.isEmpty { state = .empty }
+            })
     }
 
     private var genreSelector: some View {
@@ -64,9 +74,9 @@ struct CreativeCommonsFindView: View {
                 .glassSurface(cornerRadius: 18)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Creative Commons genre")
+            .accessibilityLabel("Jamendo genre")
             .accessibilityValue(genre?.name ?? String(localized: "All genres"))
-            .accessibilityIdentifier("find.creativeCommons.genre")
+            .accessibilityIdentifier("find.jamendo.genre")
             Spacer()
             if state == .loading {
                 ProgressView().tint(Palette.accent)
@@ -80,7 +90,7 @@ struct CreativeCommonsFindView: View {
     private var content: some View {
         switch state {
         case .idle, .loading:
-            ProgressView("Searching Creative Commons…")
+            ProgressView("Searching Jamendo…")
                 .tint(Palette.accent)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .failed(let message):
@@ -96,7 +106,7 @@ struct CreativeCommonsFindView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(24)
         case .empty:
-            Text("No Creative Commons tracks match.")
+            Text("No Jamendo tracks match.")
                 .font(Typography.callout)
                 .foregroundStyle(Palette.inkTertiary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -124,20 +134,22 @@ struct CreativeCommonsFindView: View {
                     .padding(.bottom, 160)
                 }
             }
-            .accessibilityIdentifier("find.creativeCommons.results")
+            .accessibilityIdentifier("find.jamendo.results")
         }
     }
 
     @ViewBuilder
     private var resultButtons: some View {
-        ForEach(Array(nodes.enumerated()), id: \.element.id) { index, node in
-            let isLoading = player.isLoadingCurrentTrack
-                && player.currentTrack?.asset?.remoteNodeID == node.id
-            Button { Task { await play(at: index) } } label: {
-                CreativeCommonsTrackRow(node: node, isLoading: isLoading)
+        ForEach(nodes, id: \.id) { node in
+            Button {
+                selectedItem = RemoteFindItem(source: Self.source, node: node)
+            } label: {
+                CreativeCommonsTrackRow(node: node,
+                                        isLoading: false,
+                                        isInLibrary: existingNodeIDs.contains(node.id))
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("find.creativeCommons.track.\(node.id)")
+            .accessibilityIdentifier("find.jamendo.track.\(node.id)")
             if !usesTwoColumns {
                 Divider().overlay(Palette.hairline)
             }
@@ -187,12 +199,16 @@ struct CreativeCommonsFindView: View {
         } catch {
             guard !Task.isCancelled else { return }
             state = .failed((error as? LocalizedError)?.errorDescription
-                ?? String(localized: "Couldn't load Creative Commons tracks."))
+                ?? String(localized: "Couldn't load Jamendo tracks."))
             return
         }
 
         guard !Task.isCancelled else { return }
-        nodes = JamendoGenreProvider.nodes(from: tracks)
+        let excluded = (try? await appState.store.excludedRemoteNodeIDs(
+            sourceKind: .jamendoGenre)) ?? []
+        nodes = JamendoGenreProvider.nodes(from: tracks).filter { !excluded.contains($0.id) }
+        existingNodeIDs = (try? await appState.store.remoteNodeIDsInLibrary(
+            sourceKind: .jamendoGenre, nodeIDs: nodes.map(\.id))) ?? []
         state = nodes.isEmpty ? .empty : .loaded
     }
 
@@ -239,30 +255,12 @@ struct CreativeCommonsFindView: View {
         }.value
     }
 
-    private func play(at index: Int) async {
-        guard nodes.indices.contains(index) else { return }
-        // `resolve` is pure URL work; the provider never needs the key here.
-        let provider = JamendoGenreProvider(clientID: "")
-        var rows: [TrackRow] = []
-        rows.reserveCapacity(nodes.count)
-        for (offset, node) in nodes.enumerated() {
-            guard let resolved = try? await provider.resolve(node: node) else { continue }
-            rows.append(RemoteTrackRowFactory.row(
-                source: Self.source, node: node, resolved: resolved, index: offset))
-        }
-        guard !rows.isEmpty else { return }
-        player.play(
-            tracks: rows,
-            startAt: min(index, rows.count - 1),
-            source: .source(Self.source))
-    }
-
     private static let source = Source(
         id: nil,
         kind: .jamendoGenre,
-        iaIdentifier: "find-creative-commons",
+        iaIdentifier: "find-jamendo",
         originalURL: nil,
-        title: "Creative Commons",
+        title: "Jamendo",
         addedAt: Date(),
         lastResolvedAt: nil,
         followUpdates: false,
@@ -273,6 +271,7 @@ struct CreativeCommonsFindView: View {
 private struct CreativeCommonsTrackRow: View {
     let node: RemoteNode
     let isLoading: Bool
+    var isInLibrary = false
 
     var body: some View {
         HStack(spacing: 9) {
@@ -289,6 +288,11 @@ private struct CreativeCommonsTrackRow: View {
                     .font(.caption2)
                     .foregroundStyle(Palette.inkTertiary)
                     .lineLimit(1)
+                if isInLibrary {
+                    Text("Already in library")
+                        .font(.caption2)
+                        .foregroundStyle(Palette.accent)
+                }
             }
             Spacer(minLength: 8)
             if isLoading {
@@ -297,19 +301,19 @@ private struct CreativeCommonsTrackRow: View {
                     .tint(Palette.accent)
                     .accessibilityLabel("Starting track")
             } else {
-                Image(systemName: "play.circle.fill")
+                Image(systemName: "ellipsis.circle")
                     .font(Typography.headline)
-                    .foregroundStyle(Palette.accent)
+                    .foregroundStyle(Palette.inkTertiary)
                     .accessibilityHidden(true)
             }
         }
         .padding(.vertical, 6)
-        .frame(minHeight: 44, alignment: .leading)
+        .frame(minHeight: 48, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
-            "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))"))
-        .accessibilityHint(Text("Plays this track"))
+            "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))\(isInLibrary ? String(localized: ", Already in library") : "")"))
+        .accessibilityHint(Text("Shows save, playlist, and not interested actions"))
     }
 }
 
@@ -331,10 +335,10 @@ private struct CreativeCommonsGenrePicker: View {
                     }
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier("find.creativeCommons.genre.all")
+                .accessibilityIdentifier("find.jamendo.genre.all")
                 genreRows(JamendoGenreTree.roots)
             }
-            .navigationTitle("Creative Commons genre")
+            .navigationTitle("Jamendo genre")
             .compactNavigationTitle()
             .navigationDestination(for: JamendoGenreNode.self) { node in
                 List {
@@ -356,7 +360,7 @@ private struct CreativeCommonsGenrePicker: View {
         if let parent {
             Button("All \(parent.name)") { select(parent) }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier("find.creativeCommons.genre.\(parent.path)")
+                .accessibilityIdentifier("find.jamendo.genre.\(parent.path)")
         }
         ForEach(nodes) { node in
             Button {
@@ -370,18 +374,18 @@ private struct CreativeCommonsGenrePicker: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("find.creativeCommons.genre.\(node.path)")
+            .accessibilityIdentifier("find.jamendo.genre.\(node.path)")
 
             if !node.children.isEmpty {
                 // `NavigationLink` in a List already draws the disclosure
                 // chevron; a manual chevron here produced the double "> >"
-                // seen in the Creative Commons genre sheet.
+                // seen in the Jamendo genre sheet.
                 NavigationLink(value: node) {
                     Text("Subgenres")
                         .font(Typography.caption)
                         .foregroundStyle(Palette.accent)
                 }
-                .accessibilityIdentifier("find.creativeCommons.genre.\(node.path).subgenres")
+                .accessibilityIdentifier("find.jamendo.genre.\(node.path).subgenres")
             }
         }
     }

@@ -24,10 +24,16 @@ extension SourceDetailView {
     func load() async {
         source = latestSourceFromLibrary()
         if isBrowseableServer {
-            // Real report: reopening a remote source always restarted at the root, even for a
-            // drive with the real library several folders deep. Returns to wherever the user
-            // last browsed instead (Source.lastBrowsedPath, schema v45).
-            await loadRemote(path: source.lastBrowsedPath ?? "")
+            // A search hit opens the exact remote artist/album node it
+            // matched. Once that has happened (or for ordinary pushes),
+            // reopening a remote source returns to wherever the user last
+            // browsed (Source.lastBrowsedPath, schema v45).
+            if let initialRemotePath, !didUseInitialRemotePath {
+                didUseInitialRemotePath = true
+                await loadRemote(path: initialRemotePath)
+            } else {
+                await loadRemote(path: source.lastBrowsedPath ?? "")
+            }
         } else {
             tracks = await appState.tracks(for: source)
             heroArtworkId = await appState.firstArtworkId(for: source)
