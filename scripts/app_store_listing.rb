@@ -84,18 +84,23 @@ class Api
   # submission checks only to newer API versions, so a missing endpoint must not
   # turn a read-only audit into a failed job.
   def safe_get(path, params = {})
+    body, _status = safe_get_with_status(path, params)
+    body
+  end
+
+  def safe_get_with_status(path, params = {})
     uri = URI("#{API}#{path}")
     uri.query = URI.encode_www_form(params) unless params.empty?
     req = Net::HTTP::Get.new(uri)
     req["Authorization"] = "Bearer #{@token}"
     req["Content-Type"] = "application/json"
     response = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |http| http.request(req) }
-    return nil unless response.is_a?(Net::HTTPSuccess)
+    return [nil, response.code.to_i] unless response.is_a?(Net::HTTPSuccess)
 
     body = response.body.to_s.empty? ? {} : JSON.parse(response.body)
-    body
-  rescue StandardError
-    nil
+    [body, response.code.to_i]
+  rescue StandardError => e
+    [nil, e.message]
   end
 
   def post(path, body)
@@ -212,15 +217,16 @@ def audit_listing(api, app)
       %w[primaryCategory secondaryCategory].each do |relationship|
         category_id = info.dig("relationships", relationship, "data", "id")
         category = included[category_id]
+        status = "included"
         if category.nil?
-          response = api.safe_get("/appInfos/#{info.fetch('id')}/#{relationship}")
-          category = response&.dig("data")
+          body, status = api.safe_get_with_status("/appInfos/#{info.fetch('id')}/#{relationship}")
+          category = body&.dig("data")
         end
         if category.nil?
-          app_categories = api.safe_get("/apps/#{app.fetch('id')}", { "include" => relationship })
+          app_categories, status = api.safe_get_with_status("/apps/#{app.fetch('id')}", { "include" => relationship })
           category = included_by_id(app_categories)[app_categories&.dig("data", "relationships", relationship, "data", "id")]
         end
-        puts "  #{relationship}: #{category&.dig('attributes', 'name') || 'unknown'}"
+        puts "  #{relationship}: #{category&.dig('attributes', 'name') || 'unknown'} (HTTP #{status})"
       end
       declaration = included[info.dig("relationships", "ageRatingDeclaration", "data", "id")]
       if declaration.nil?
