@@ -152,8 +152,9 @@ The read-only `scripts/app_store_listing.rb` audit reports:
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
   `zh-Hans`) have complete description, keywords, promotional text, support URL
   and marketing URL fields within App Store limits.
-- Review notes are 3817 characters and pass the no-sign-in, demo-server, IAP,
-  privacy, content-rights and OAuth checks. The review attachment is absent.
+- Review notes are 3703 characters, name only the 12 shipped remote libraries,
+  and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
+  stale-provider checks. The review attachment is absent.
 - `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
   279-character review note.
 - Accessibility declarations for iPhone, iPad and Apple Watch exist but are all
@@ -201,31 +202,24 @@ current state:
 10. Verify the Support URL and Privacy Policy URL in App Store Connect; both are
     live, but confirm they are the values saved on the version.
 
-## Review Notes (current App Store Connect text)
+## Review Notes
 
-> Purpose and audience: Platterhead is a privacy-first music player for people who own their music. It plays local files in place and streams public-domain/Creative Commons libraries and the user's own remote servers. No account, ads, analytics, or tracking.
->
-> No sign-in: On first launch tap **Skip for now**. Three CC0 ambient tracks are bundled and playable offline. Onboarding also offers archive.org public-domain items and two demo servers: Navidrome `https://demo.navidrome.org` (demo/demo) and Jellyfin `https://demo.jellyfin.org/stable` (demo, blank password). These third-party demos may be unavailable; bundled and local playback do not depend on them.
->
-> Main features: local file import; playback of FLAC, Opus, ALAC, MP3, AAC, WAV and AIFF; queue and playlists; EQ; Find; My Music; Apple Watch sync and playback; widgets; Siri; CarPlay (optional); and optional remote libraries.
->
-> Optional remote libraries: archive.org; Jamendo genre libraries; Dropbox; Google Drive; OneDrive; pCloud; Box; Subsonic/Navidrome; WebDAV; Jellyfin; Emby; and Plex. Each connection is made directly between the device and the provider; files never pass through a Platterhead server. Credentials and tokens are stored in Keychain.
->
-> **OAuth production approval:** Google Drive uses the non-sensitive `drive.file` scope with Google Picker; no restricted-scope approval or CASA is required. We are awaiting production approval for Dropbox, OneDrive, pCloud and Box. Until each of those providers approves the app, only Apple Accounts explicitly allowlisted in that provider's developer console can complete that provider's sign-in. This does not affect local files, bundled tracks, archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby or Plex. Reviewers can use the demo servers and bundled content.
->
-> In-app purchase: The only IAP is the optional **Contribute to Development** consumable tip (**$19.99**). It unlocks nothing; every feature is free. No restore is needed because nothing is gated by it. It is submitted with this version.
->
-> Privacy: **Data Not Collected**. There is no Platterhead server, account, analytics, advertising or tracking. Privacy Policy: https://johnarleyburns.github.io/parso-tonearm/privacy.html · Support: https://github.com/johnarleyburns/parso-tonearm/issues . Privacy manifests ship in the app, Watch app, widgets and extensions.
->
-> Content rights: Bundled ambient loops are CC0/Freesound; background videos are Mixkit Free License; Jamendo content is covered by the owner's account agreement; archive.org libraries are public-domain/Creative Commons items; imported local files and remote-library files remain the user's own. There is no social feed, public profile or user-generated content shared between users.
->
-> External services: archive.org, Jamendo, Apple's iTunes Search API, Apple's Speech framework (on-device only, used by optional CarPlay voice search), StoreKit, and only the optional remote libraries listed above that the user explicitly connects.
->
-> Regional differences: None; behavior is the same in every region. The interface follows the device language and ships in English, German, Spanish, French, Japanese, Brazilian Portuguese and Simplified Chinese.
->
-> CarPlay and Siri are optional. CarPlay voice search runs only with an on-device Speech model and requests microphone and Speech Recognition permission only when the user starts it.
->
-> Contact: John Burns, johnarleyburns@gmail.com, 7135827183.
+The canonical App Review notes are in
+[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3703
+characters). They name only the 12 shipped remote libraries (no Yandex.Disk or
+SMB), and cover no-sign-in, the demo servers, IAP, privacy, content rights,
+external services, regional consistency and the OAuth status. The live App Store
+Connect text was updated from this file on 2026-12-07.
+
+Update the live text from that file with:
+
+```sh
+scripts/app_store_listing.rb notes --notes docs/app-store-review-notes.txt \
+  --version 1.1 --confirm UPDATE
+```
+
+or run the **App Store Listing** workflow with `command=notes` and
+`confirm=UPDATE`. Do not hand-edit the App Store Connect copy.
 
 ## Residual review risks
 

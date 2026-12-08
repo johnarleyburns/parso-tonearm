@@ -9,11 +9,14 @@
 #   scripts/app_store_listing.rb inspect
 #   scripts/app_store_listing.rb apply --screenshots DIR --locale en-US \
 #     [--version 1.1] [--build 1112] [--create-version 1.1] [--metadata FILE]
+#   scripts/app_store_listing.rb notes --notes FILE [--version 1.1] \
+#     --confirm UPDATE
 #
 # Apply replaces the iPhone, iPad and Apple Watch screenshot sets and, when a
 # metadata file is supplied, updates the localized listing. Non-English
 # screenshots are read from a subdirectory named for the app locale's language
-# (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`).
+# (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`). The notes command replaces
+# the App Review notes and is guarded by `--confirm UPDATE`.
 
 require "base64"
 require "digest"
@@ -285,6 +288,9 @@ def audit_listing(api, app)
       "privacy" => notes.include?("Data Not Collected"),
       "content-rights" => notes.include?("Content rights"),
       "oauth" => notes.include?("OAuth"),
+      "stale-providers" => !notes.match?(/Yandex\.Disk|\bSMB\b/),
+      "repo-copy-match" => File.file?("docs/app-store-review-notes.txt") &&
+        File.read("docs/app-store-review-notes.txt").strip == notes,
       "recording-attachment" => notes.downcase.include?("recording")
     }
     puts "Review notes checks: #{checks.map { |key, value| "#{key}=#{value}" }.join(', ')}"
@@ -725,6 +731,28 @@ def apply_listing(
   attach_build(api, app, version, build_number)
 end
 
+def update_review_notes(api, notes_path, requested_version, confirmation)
+  abort "Type UPDATE in confirm to update App Review notes" unless confirmation == "UPDATE"
+  notes = File.read(notes_path).strip
+  abort "App Review notes are empty" if notes.empty?
+  if notes.length > 4000
+    abort "App Review notes are #{notes.length} characters; App Store Connect allows at most 4000"
+  end
+  app = app_record(api)
+  version = editable_version(api, app, requested_version)
+  abort "No editable App Store version found for #{BUNDLE_ID}" unless version
+  detail = api.get("/appStoreVersions/#{version.fetch('id')}/appStoreReviewDetail")["data"]
+  abort "No App Review detail found for version #{version.dig('attributes', 'versionString')}" unless detail
+  api.patch("/appStoreReviewDetails/#{detail.fetch('id')}", {
+    data: {
+      type: "appStoreReviewDetails",
+      id: detail.fetch("id"),
+      attributes: { notes: notes }
+    }
+  })
+  puts "Updated App Review notes for #{version.dig('attributes', 'versionString')} (#{notes.length} characters)"
+end
+
 def remove_listing(api, locale, confirmation)
   abort "Type UPDATE in confirm to remove a localization" unless confirmation == "UPDATE"
   app = app_record(api)
@@ -757,6 +785,7 @@ options = {
   screenshots: nil,
   create_version: nil,
   metadata: nil,
+  notes: nil,
   build: nil,
   confirm: nil,
   allow_partial_sets: false
@@ -768,6 +797,7 @@ OptionParser.new do |parser|
   parser.on("--version VERSION") { |value| options[:version] = value }
   parser.on("--create-version VERSION") { |value| options[:create_version] = value }
   parser.on("--metadata FILE") { |value| options[:metadata] = value }
+  parser.on("--notes FILE") { |value| options[:notes] = value }
   parser.on("--build VERSION") { |value| options[:build] = value }
   parser.on("--confirm WORD") { |value| options[:confirm] = value }
   parser.on("--allow-partial-sets") { options[:allow_partial_sets] = true }
@@ -791,8 +821,11 @@ when "apply"
     options[:build],
     allow_partial_sets: options[:allow_partial_sets]
   )
+when "notes"
+  abort "--notes is required for notes" unless options[:notes]
+  update_review_notes(api, options[:notes], options[:version], options[:confirm])
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|notes|remove ..."
 end

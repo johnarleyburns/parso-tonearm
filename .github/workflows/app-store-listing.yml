@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: Inspect the listing or apply a localized update
+        description: Inspect the listing, update notes, or apply a localized update
         required: true
         default: inspect
         type: choice
         options:
           - inspect
           - apply
+          - notes
       locale:
         description: App Store locale
         required: true
@@ -38,6 +39,10 @@ on:
         description: Repository path to the locale metadata JSON
         required: false
         default: marketing/en-US.json
+      review_notes:
+        description: Repository path to the App Review notes text (notes command)
+        required: false
+        default: docs/app-store-review-notes.txt
       screenshots_run_id:
         description: Screenshot run ID(s) to download, comma-separated (required for apply)
         required: false
@@ -79,6 +84,19 @@ jobs:
       - name: Inspect App Store listing
         if: inputs.command == 'inspect'
         run: ruby scripts/app_store_listing.rb inspect
+
+      - name: Update App Review notes
+        if: inputs.command == 'notes'
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          VERSION: ${{ inputs.version }}
+          REVIEW_NOTES: ${{ inputs.review_notes }}
+        run: |
+          set -Eeuo pipefail
+          test "$CONFIRM" = "UPDATE" || { echo 'Type UPDATE in confirm to update review notes' >&2; exit 2; }
+          args=(notes --notes "$REVIEW_NOTES" --confirm UPDATE)
+          if [ -n "$VERSION" ]; then args+=(--version "$VERSION"); fi
+          ruby scripts/app_store_listing.rb "${args[@]}"
 
       - name: Download screenshots
         if: inputs.command == 'apply'
