@@ -1,24 +1,29 @@
 # App Store submission — manual steps
 
-Status date: **2026-12-06**. This is the owner checklist for the items that
+Status date: **2026-12-07**. This is the owner checklist for the items that
 cannot be completed through the App Store Connect API. It complements
 [`app-store-review.md`](app-store-review.md).
 
 ## Already completed through the API
 
-- Build **`1.1.1114`** (accepted 2026-12-06) is attached to the **iOS 1.1**
-  version. Confirm it is still `VALID`; attach a newer main build if one exists.
+- Build **`1.1.1126`** (accepted 2026-12-07) is attached to the **iOS 1.1**
+  version and is `VALID` and not expired. Confirm it is still attached
+  immediately before submission; attach a newer main build if one exists.
   App Store Connect requires the build's marketing version (`1.1...`) to match
   the App Store version.
-- iPhone 6.9", iPad 13" and Apple Watch 46mm screenshots from the 2026-12-06
-  light/dark pair runs are uploaded to both `en-US` and `de-DE` on the 1.1
-  version. CarPlay screenshots remain local because App Store Connect has no
-  CarPlay screenshot display type.
+- The 2026-12-07 light/dark screenshot runs regenerated all seven languages.
+  Each 1.1 localization (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
+  `zh-Hans`) has 10 iPhone 6.9", 10 iPad 13" and 4 Apple Watch 46mm screenshots,
+  all `COMPLETE` with real album artwork. CarPlay screenshots remain local
+  because App Store Connect has no CarPlay screenshot display type.
+- The app record has age rating **FOUR_PLUS**, categories **MUSIC** and
+  **ENTERTAINMENT**, and content rights `USES_THIRD_PARTY_CONTENT`.
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
-  `READY_TO_SUBMIT`, and has its App Review screenshot and review note.
-- App Review notes contain the purpose/audience, setup instructions, all 12
-  optional remote libraries, external services, regional consistency, content
-  rights and the OAuth approval disclosure.
+  `READY_TO_SUBMIT`, and has a 279-character review note. Confirm its App Review
+  screenshot in the web UI; the public API does not return it.
+- App Review notes are 3817 characters and contain the purpose/audience, setup
+  instructions, all 12 optional remote libraries, external services, regional
+  consistency, content rights and the OAuth approval disclosure.
 - Accessibility nutrition-label drafts exist for iPhone, iPad and Apple Watch.
   They cover VoiceOver, Larger Text, Reduce Motion, Dark Interface and
   Sufficient Contrast. Do not publish them until the device QA below passes.
@@ -69,16 +74,18 @@ recording (its frames show “My Books”), not Platterhead. Record a new one.
 The first In-App Purchase must be linked in the web UI; the public API has no
 `reviewSubmissionItems` relationship for IAPs.
 
-1. Open the iOS 1.1 version page.
-2. Find **In-App Purchases and Subscriptions**.
-3. Click **Add** (or **Edit**), select **Contribute to Development**
+1. Open **Apps → Platterhead → In-App Purchases** and confirm
+   **Contribute to Development** has its App Review screenshot.
+2. Open the iOS 1.1 version page.
+3. Find **In-App Purchases and Subscriptions**.
+4. Click **Add** (or **Edit**), select **Contribute to Development**
    (`guru.parso.tonearm.support.dev`), and save.
-4. Confirm the IAP shows **Waiting for Review** with the app version.
-5. Do not submit until steps 3, 5 and 6 are complete.
+5. Confirm the IAP shows **Waiting for Review** with the app version.
+6. Do not submit until all owner steps in this manual are complete.
 
 ## 5. Device QA on the exact submitted build
 
-Use the newest `VALID` build (`1.1.1114` is attached; substitute a newer build
+Use the newest `VALID` build (`1.1.1126` is attached; substitute a newer build
 if one exists).
 
 1. Install it on a physical iPhone and iPad.
@@ -203,14 +210,15 @@ before launch.
 4. Reference:
    <https://developer.box.com/guides/authorization/platform-app-approval>.
 
-## 8. Upload the regenerated screenshots
+## 8. Screenshots
 
-The 2026-12-06 English and German pair runs write the local sets outside the
-repository in `../tonearm-screenshots` and refreshed the English/German site
-assets. Both sets are already uploaded. The screenshot workflow supports
-`--language de` / `language: de`, which writes German captures under `de/`.
+The 2026-12-07 runs regenerated all seven language sets outside the repository
+in `../tonearm-screenshots` and refreshed the localized site assets. All seven
+App Store localization sets are already uploaded and `COMPLETE`. The workflow
+supports `--language` / `language:` for each locale; use it only if a set must be
+replaced.
 
-1. Open the iOS 1.1 version → `en-US` → App Store screenshots.
+1. Open the iOS 1.1 version → a localization → App Store screenshots.
 2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`
    `listen`, `now-playing`, `my-music`, `find` and `settings` (10 total).
 3. Replace the iPad 13" set with the matching `ipad-light-`/`ipad-dark-` files
@@ -220,16 +228,20 @@ assets. Both sets are already uploaded. The screenshot workflow supports
 5. Do not upload `find-creative-commons`, `support-purchase` or the CarPlay
    images: the first two would exceed the 10-per-set limit, and App Store
    Connect has no CarPlay display type.
-6. Inspect every image for third-party Jamendo artwork before saving, and
+6. Repeat for `de-DE` (`de/`), `es-ES` (`es/`), `fr-FR` (`fr/`), `ja` (`ja/`),
+   `pt-BR` (`pt/`) and `zh-Hans` (`zh/`).
+7. Inspect every image for third-party Jamendo artwork before saving, and
    confirm each uploaded set reads `COMPLETE`.
 
 ## 9. Final submission order
 
 1. Finish steps 1–8.
 2. In the iOS 1.1 version, confirm:
-   - build 1.1.1114 (or newer) is `VALID` and attached
-   - screenshots are present for iPhone, iPad and Apple Watch, in English and German
-   - the German listing uses `marketing/de-DE.json` and the `de/` captures
+   - build 1.1.1126 (or newer) is `VALID` and attached
+   - screenshots are present for iPhone, iPad and Apple Watch in all seven
+     localizations
+   - each listing uses the matching `marketing/<locale>.json` metadata and its
+     localized captures
    - IAP is attached
    - review attachment is present
    - review notes still say **$19.99** and disclose the OAuth status
