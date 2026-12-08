@@ -78,6 +78,28 @@ extension AppState {
         return created
     }
 
+    /// Find's tap-to-play contract: the first tap on a remote item saves it to
+    /// My Music and puts it in a playlist named after the library/source that
+    /// supplied it. Later taps reuse the same playlist, so the collection
+    /// grows automatically without asking the listener to manage it.
+    @discardableResult
+    func addToAutomaticSourcePlaylist(_ row: TrackRow, sourceName: String) async -> Playlist? {
+        let name = sourceName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard row.id > 0, !name.isEmpty else { return nil }
+        let playlist: Playlist?
+        if let existing = playlists.first(where: {
+            $0.kind == .manual
+                && $0.title.localizedCaseInsensitiveCompare(name) == .orderedSame
+        }) {
+            playlist = existing
+        } else {
+            playlist = await makePlaylist(title: name)
+        }
+        guard let playlist else { return nil }
+        await addToPlaylist(row, playlist: playlist)
+        return playlist
+    }
+
     func addToPlaylist(_ row: TrackRow, playlist: Playlist) async {
         guard let playlistID = playlist.id else { return }
         do {

@@ -258,9 +258,10 @@ extension AppState {
                               path: asset.remoteNodePath ?? rawURL, kind: .audio,
                               sizeBytes: asset.sizeBytes,
                               durationSec: row.track.durationSec,
-                              metadata: asset.transientArtwork.map {
-                                  RemoteTrackMetadata(artwork: $0)
-                              },
+                              metadata: asset.transientMetadata
+                                  ?? asset.transientArtwork.map {
+                                      RemoteTrackMetadata(artwork: $0)
+                                  },
                               contentType: asset.remoteContentType)
         let resolved = ResolvedAsset(url: url, headers: asset.transientRemoteHeaders,
                                      supportsByteRanges: asset.transientRemoteSupportsByteRanges,

@@ -800,5 +800,26 @@ extension Schema {
             }
         }
 
+        if shouldRegister("v61", upTo: target) {
+            migrator.registerMigration("v61") { db in
+                // Repair plays recorded by the early ListeningHistorySession
+                // bug: the session wrote the first eligible tick (~1 s) once
+                // and never updated that row as the track kept playing, so an
+                // hour of listening could display as "0m". Those rows are
+                // identifiable by a tiny non-zero credit. Keep the repair
+                // conservative (30 s, capped by the real duration) rather than
+                // pretending a skipped track was heard in full.
+                try db.execute(sql: """
+                    UPDATE play_history
+                    SET listenedSeconds = MAX(
+                        listenedSeconds,
+                        MIN(30.0, COALESCE(
+                            (SELECT durationSec FROM track WHERE track.id = play_history.trackId),
+                            30.0)))
+                    WHERE listenedSeconds > 0 AND listenedSeconds <= 2.0
+                    """)
+            }
+        }
+
     }
 }

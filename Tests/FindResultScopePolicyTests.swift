@@ -38,7 +38,7 @@ import Testing
         let s = try String(contentsOf: repo.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                            encoding: .utf8)
         #expect(s.contains("UnifiedSearchResultsView("))
-        #expect(s.contains("remoteTap: .actions"))
+        #expect(s.contains("remoteTap: .play"))
         #expect(!s.contains("findScopeOptions"))
         #expect(!s.contains("browseMode"))
     }
@@ -65,7 +65,7 @@ import Testing
         #expect(!s.contains("LibraryBrowseMode.allCases.filter { $0 != .genres }"))
         #expect(!s.contains("ForEach(findScopeOptions)"))
         #expect(s.contains("ForEach(ArchiveCollection.all)"))
-        #expect(s.contains("ForEach(CuratedCollection.all)"))
+        #expect(s.contains("ClassicalFindView("))
     }
 
     /// The old inline Name/Mood/BPM-Key row is gone; Name and BPM/Key are

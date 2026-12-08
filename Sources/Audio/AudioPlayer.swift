@@ -85,6 +85,18 @@ public final class AudioPlayer: ObservableObject {
     /// Credits only elapsed playback, not the track's full duration, and
     /// records a play once the session has been heard long enough.
     var listeningHistorySession: ListeningHistorySession?
+    /// The play_history row created for the current session. As playback
+    /// continues, the row's listenedSeconds is updated in place so listening
+    /// time reflects what was actually heard instead of the first tick.
+    var listeningHistoryPlayEventID: Int64?
+    /// Highest cumulative credit already written for this session's row.
+    var listeningHistoryPersistedSeconds: TimeInterval = 0
+    /// Serializes writes so a background update can never overtake the insert
+    /// that creates the row (which would lose the event ID).
+    var listeningHistoryWriteInFlight = false
+    var listeningHistoryPendingPersist = false
+    /// Distinguishes a session from the next track when an older write lands.
+    var listeningHistorySessionToken = UUID()
     /// Real report: "Keep Playing is on, but after a queue's matches finish,
     /// I get dead air — nothing in the queue." Root cause: `next()`
     /// below permanently pauses when the queue is exhausted, with no path

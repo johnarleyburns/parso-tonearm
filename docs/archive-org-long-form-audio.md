@@ -60,9 +60,19 @@ collections with no clear rights.
 
 ## What this PR ships
 
-The Find pill rail now exposes Jamendo, Live Music Archive (`etree`), and 78 RPM
-(`78rpm`) in that order, followed by the existing curated public-domain albums.
-The two archive collection pills enumerate members with the existing collection
-resolver, sorted by downloads, and label their rights as varying/non-commercial.
-They are intentionally streaming/browse surfaces, not claims that every item is
-cleared for redistribution.
+The Find pill rail exposes Jamendo, **Radio & Talk**, **Classical**, and 78 RPM.
+Live Music Archive (`etree`) is removed.
+
+- **Radio & Talk** groups Radio Ecoshock, Michael Slate, All Things Cage, and
+  Art Waves. A member is listed only when its item-level license is public
+  domain, CC0, or plain CC BY; NC/ND/SA and license-less episodes are dropped
+  (`ArchiveRightsPolicy.publicDomainOrAttribution`).
+- **Classical** is one umbrella over the Bach, Chopin, Beethoven, and Goldberg
+  curated items. Bach/Chopin/etc. are groupings; individual tracks remain
+  searchable within that shelf.
+- **78 RPM** is filtered to US recordings published through 1925 or an explicit
+  public-domain/CC0 tag, and excludes `georgeblood` and `unlockedrecordings`
+  server-side and again in code (`ArchiveRightsPolicy.publicDomainOrPre1926`).
+- Tapping a Find track plays it immediately in the mini player; the first tap
+  saves it to My Music and files it in an automatic playlist named after the
+  source library or show.

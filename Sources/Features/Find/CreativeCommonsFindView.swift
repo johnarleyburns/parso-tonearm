@@ -17,7 +17,7 @@ struct CreativeCommonsFindView: View {
     @State private var genre: JamendoGenreNode?
     @State private var nodes: [RemoteNode] = []
     @State private var existingNodeIDs: Set<String> = []
-    @State private var selectedItem: RemoteFindItem?
+    @State private var startingNodeID: String?
     @State private var state: LoadState = .idle
     @State private var showGenrePicker = false
     @State private var usedChartFallback = false
@@ -50,13 +50,6 @@ struct CreativeCommonsFindView: View {
                 showGenrePicker = false
             }
         }
-        .remoteFindActionDialog(
-            item: $selectedItem,
-            onSaved: { item in _ = existingNodeIDs.insert(item.node.id) },
-            onNotInterested: { item in
-                nodes.removeAll { $0.id == item.node.id }
-                if nodes.isEmpty { state = .empty }
-            })
     }
 
     private var genreSelector: some View {
@@ -142,13 +135,23 @@ struct CreativeCommonsFindView: View {
     private var resultButtons: some View {
         ForEach(nodes, id: \.id) { node in
             Button {
-                selectedItem = RemoteFindItem(source: Self.source, node: node)
+                play(node)
             } label: {
                 CreativeCommonsTrackRow(node: node,
-                                        isLoading: false,
+                                        isLoading: startingNodeID == node.id,
                                         isInLibrary: existingNodeIDs.contains(node.id))
             }
             .buttonStyle(.plain)
+            .contextMenu {
+                Button("Not interested", role: .destructive) {
+                    let item = RemoteFindItem(source: Self.source, node: node)
+                    Task {
+                        await RemoteFindActions.markNotInterested(item, appState: appState)
+                        nodes.removeAll { $0.id == node.id }
+                        if nodes.isEmpty { state = .empty }
+                    }
+                }
+            }
             .accessibilityIdentifier("find.jamendo.track.\(node.id)")
             if !usesTwoColumns {
                 Divider().overlay(Palette.hairline)
@@ -162,6 +165,19 @@ struct CreativeCommonsFindView: View {
         #else
         false
         #endif
+    }
+
+    private func play(_ node: RemoteNode) {
+        guard startingNodeID == nil else { return }
+        startingNodeID = node.id
+        Task {
+            let started = await RemoteFindActions.play(
+                RemoteFindItem(source: Self.source, node: node),
+                appState: appState,
+                playlistName: "Jamendo")
+            if started { _ = existingNodeIDs.insert(node.id) }
+            startingNodeID = nil
+        }
     }
 
     private func reload() async {
@@ -258,13 +274,13 @@ struct CreativeCommonsFindView: View {
     private static let source = Source(
         id: nil,
         kind: .jamendoGenre,
-        iaIdentifier: "find-jamendo",
+        iaIdentifier: JamendoImportPolicy.sourceIdentifier,
         originalURL: nil,
-        title: "Jamendo",
+        title: JamendoImportPolicy.sourceTitle,
         addedAt: Date(),
         lastResolvedAt: nil,
         followUpdates: false,
-        licenseText: nil,
+        licenseText: "Creative Commons — attribution kept",
         memberCapHit: false)
 }
 
@@ -301,9 +317,9 @@ private struct CreativeCommonsTrackRow: View {
                     .tint(Palette.accent)
                     .accessibilityLabel("Starting track")
             } else {
-                Image(systemName: "ellipsis.circle")
+                Image(systemName: "play.circle.fill")
                     .font(Typography.headline)
-                    .foregroundStyle(Palette.inkTertiary)
+                    .foregroundStyle(Palette.accent)
                     .accessibilityHidden(true)
             }
         }
@@ -313,7 +329,7 @@ private struct CreativeCommonsTrackRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
             "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))\(isInLibrary ? String(localized: ", Already in library") : "")"))
-        .accessibilityHint(Text("Shows save, playlist, and not interested actions"))
+        .accessibilityHint(Text("Plays this track and adds it to your Jamendo playlist"))
     }
 }
 

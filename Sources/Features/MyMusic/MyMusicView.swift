@@ -163,7 +163,7 @@ struct MyMusicView: View {
                             query: appState.searchText,
                             results: appState.unifiedSearchResults,
                             isSearching: appState.isUnifiedSearching,
-                            remoteFailureCount: appState.remoteSearchFailureCount,
+                            remoteFailures: appState.remoteSearchFailures,
                             remoteTap: .play,
                             identifier: "mymusic.search.results")
                     }

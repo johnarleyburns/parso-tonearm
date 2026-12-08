@@ -81,6 +81,13 @@ public enum StringOrArray: Decodable {
         case .array(let a): return a.first
         }
     }
+
+    public var values: [String] {
+        switch self {
+        case .string(let s): return s.isEmpty ? [] : [s]
+        case .array(let a): return a
+        }
+    }
 }
 
 public struct ResolvedItem {

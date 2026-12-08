@@ -233,6 +233,7 @@ public struct JellyfinProvider: RemoteLibraryProvider, RemoteSearchProviding {
             sampleRate: item.sampleRate,
             bitRateKbps: item.bitRate.map { max(1, $0 / 1000) },
             genre: nil,
+            year: item.productionYear,
             artwork: artwork(for: item)
         )
     }

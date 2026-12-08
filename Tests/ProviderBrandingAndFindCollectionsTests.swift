@@ -59,9 +59,13 @@ import Testing
         #expect(collections.contains("CuratedCollectionTrackRow("))
 
         let find = try source("Sources/Features/Find/FindView.swift")
-        #expect(find.contains("ForEach(CuratedCollection.all)"))
+        #expect(find.contains("ClassicalFindView("))
         #expect(find.contains("CuratedCollectionsFindView("))
         #expect(find.contains("selectedCollection = nil"))
+
+        let classical = try source("Sources/Features/Find/ClassicalFindView.swift")
+        #expect(classical.contains("CuratedCollection.all"))
+        #expect(classical.contains("playlistName: group.collection.collectionTitle"))
 
         for asset in ["CollectionBachWTC", "CollectionChopin",
                       "CollectionBeethoven", "CollectionGoldberg"] {

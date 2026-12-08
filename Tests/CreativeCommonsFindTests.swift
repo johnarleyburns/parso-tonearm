@@ -60,27 +60,38 @@ import Testing
             untagged, query: "", genre: electronic))
     }
 
-    @Test func testFindOrdersJamendoThenArchiveCollectionsThenCurated() throws {
+    @Test func testFindOrdersJamendoThenRadioClassicalThen78RPM() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let find = try String(contentsOf: root.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                               encoding: .utf8)
         let jamendo = try #require(find.range(of: "\"Jamendo\""))
-        let live = try #require(find.range(of: "ForEach(ArchiveCollection.all)"))
-        let curated = try #require(find.range(of: "ForEach(CuratedCollection.all)"))
-        #expect(jamendo.lowerBound < live.lowerBound)
-        #expect(live.lowerBound < curated.lowerBound)
+        let radio = try #require(find.range(of: "\"Radio & Talk\""))
+        let classical = try #require(find.range(of: "\"Classical\""))
+        let archive = try #require(find.range(of: "ForEach(ArchiveCollection.all)"))
+        #expect(jamendo.lowerBound < radio.lowerBound)
+        #expect(radio.lowerBound < classical.lowerBound)
+        #expect(classical.lowerBound < archive.lowerBound)
         #expect(find.contains("find.scope.jamendo"))
+        #expect(find.contains("find.scope.radioTalk"))
+        #expect(find.contains("find.scope.classical"))
         #expect(find.contains("find.scope.archive.\\(collection.id)"),
                 "archive pill identifiers are built from each collection's stable id")
+        #expect(!find.contains("live-music-archive"))
+        #expect(!find.contains("Live Music Archive"))
 
-        let archive = try String(
+        let archiveSource = try String(
             contentsOf: root.appendingPathComponent("Sources/Features/Find/ArchiveCollectionsFindView.swift"),
             encoding: .utf8)
-        let liveID = try #require(archive.range(of: "id: \"live-music-archive\""))
-        let rpmID = try #require(archive.range(of: "id: \"78rpm\""))
-        #expect(liveID.lowerBound < rpmID.lowerBound,
-                "Live Music Archive is more popular than 78 RPM, so its pill comes first")
+        #expect(!archiveSource.contains("live-music-archive"))
+        #expect(!archiveSource.contains("etree"))
+        #expect(archiveSource.contains("id: \"78rpm\""))
+        #expect(archiveSource.contains("georgeblood"))
+        #expect(archiveSource.contains("unlockedrecordings"))
+        #expect(archiveSource.contains("publicDomainOrPre1926"))
+        #expect(archiveSource.contains("1925-12-31"))
         #expect(find.contains("CreativeCommonsFindView(query: appState.searchText)"))
+        #expect(find.contains("RadioTalkFindView("))
+        #expect(find.contains("ClassicalFindView("))
         #expect(find.contains("ArchiveCollectionFindView("))
         #expect(find.contains("UnifiedSearchResultsView("))
         #expect(!find.contains("ForEach(findScopeOptions)"))
@@ -113,6 +124,8 @@ import Testing
                 "iPad Find results use two columns")
         #expect(browser.contains("LazyVGrid("))
         #expect(browser.contains("Already in library"))
-        #expect(browser.contains("remoteFindActionDialog"))
+        #expect(!browser.contains("remoteFindActionDialog"),
+                "Find taps must play immediately, not open the old action dialog")
+        #expect(browser.contains("RemoteFindActions.play"))
     }
 }

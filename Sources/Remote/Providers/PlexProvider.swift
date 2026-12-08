@@ -271,6 +271,7 @@ public struct PlexProvider: RemoteLibraryProvider, RemoteSearchProviding {
             sampleRate: nil,
             bitRateKbps: nil,
             genre: nil,
+            year: item.year,
             artwork: artwork(for: item)
         )
     }

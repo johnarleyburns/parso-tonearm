@@ -5,9 +5,9 @@ import UIKit
 #endif
 
 enum UnifiedSearchRemoteTap {
-    /// My Music's search is a playback surface: tapping a remote song plays it.
+    /// Both My Music and Find play a remote song immediately on tap.
     case play
-    /// Find shows the Save / Add to playlist / Not interested dialog instead.
+    /// Legacy action-sheet mode, retained for any future non-playback caller.
     case actions
 }
 
@@ -17,7 +17,7 @@ struct UnifiedSearchResultsView: View {
     let query: String
     let results: [UnifiedSearchResult]
     let isSearching: Bool
-    let remoteFailureCount: Int
+    let remoteFailures: [RemoteSearchFailure]
     var remoteTap: UnifiedSearchRemoteTap = .play
     var identifier = "unifiedSearch"
 
@@ -45,20 +45,33 @@ struct UnifiedSearchResultsView: View {
                     }
                     .padding(.vertical, 8)
                 }
-                if remoteFailureCount > 0 {
-                    if remoteFailureCount == 1 {
-                        Text("One remote library couldn't be searched.")
+                if !remoteFailures.isEmpty {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(remoteFailures.count == 1
+                             ? "Connected, but one remote library couldn't be searched."
+                             : "Connected, but \(remoteFailures.count) remote libraries couldn't be searched.")
                             .font(Typography.caption)
-                            .foregroundStyle(Palette.inkTertiary)
-                            .padding(.vertical, 4)
-                            .accessibilityIdentifier("\(identifier).remoteFailure")
-                    } else {
-                        Text("\(remoteFailureCount) remote libraries couldn't be searched.")
-                            .font(Typography.caption)
-                            .foregroundStyle(Palette.inkTertiary)
-                            .padding(.vertical, 4)
-                            .accessibilityIdentifier("\(identifier).remoteFailure")
+                            .foregroundStyle(Palette.inkSecondary)
+                        ForEach(remoteFailures) { failure in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(failure.sourceTitle): \(failure.message)")
+                                    .font(Typography.caption)
+                                    .foregroundStyle(Palette.ink)
+                                Text(failure.recovery)
+                                    .font(Typography.caption)
+                                    .foregroundStyle(Palette.inkTertiary)
+                            }
+                            .padding(.leading, 2)
+                        }
+                        Button("Retry search") {
+                            Task { await appState.runUnifiedSearch() }
+                        }
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.accent)
+                        .accessibilityIdentifier("\(identifier).remoteFailure.retry")
                     }
+                    .padding(.vertical, 6)
+                    .accessibilityIdentifier("\(identifier).remoteFailure")
                 }
 
                 if results.isEmpty, !isSearching {
@@ -246,6 +259,13 @@ struct UnifiedSearchResultsView: View {
         if let persisted = await appState.persistRemoteTrack(row, prefetchBytes: false) {
             row = persisted
         }
-        player.play(tracks: [row], startAt: 0, source: .source(source))
+        // Find/tap-to-play contract: the item lands in My Music under a
+        // playlist named after the source library so a search hit is also a
+        // way to grow a collection, not just a one-off stream.
+        if row.id > 0 {
+            await appState.addToAutomaticSourcePlaylist(row, sourceName: source.title)
+        }
+        let fresh = await appState.freshenedForPlayback(row)
+        player.play(tracks: [fresh], startAt: 0, source: .source(source))
     }
 }

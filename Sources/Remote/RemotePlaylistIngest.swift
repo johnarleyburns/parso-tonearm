@@ -34,12 +34,13 @@ public struct RemotePlaylistIngest: Sendable {
             }
         }
         let oldAssets = Dictionary(existingRows.map { ($0.id, $0.asset) }, uniquingKeysWith: { a, _ in a })
+        let albumYear = nodes.compactMap { $0.metadata?.year }.first
         let album: Album
         if let found = try? await store.firstAlbum(sourceId: sourceID, title: source.title) {
             album = found
         } else if let inserted = try? await store.insertAlbum(Album(
             id: nil, sourceId: sourceID, title: source.title, artist: nil,
-            year: nil, artworkId: nil)) {
+            year: albumYear, artworkId: nil)) {
             album = inserted
         } else {
             return Result(trackIDs: [], skipped: nodes.count)
@@ -122,10 +123,22 @@ public struct RemotePlaylistIngest: Sendable {
                         remoteContentType: node.contentType,
                         persistedArtworkURL: publicArtworkURL?.absoluteString))
                 let trackID = outcome.trackID
-                await applyJamendoArtist(
-                    trackID: trackID,
-                    title: metadata?.title ?? node.title,
-                    artist: metadata?.artist)
+                if source.kind == .jamendoGenre {
+                    await applyJamendoArtist(
+                        trackID: trackID,
+                        title: metadata?.title ?? node.title,
+                        artist: metadata?.artist)
+                } else if outcome.created,
+                          let artist = metadata?.artist?.trimmingCharacters(in: .whitespacesAndNewlines),
+                          !artist.isEmpty {
+                    // The generic remote track/album shape otherwise loses the
+                    // provider's real performer credit for any track imported
+                    // by tap-to-play (About Track, Listen shelves, search).
+                    _ = try? await store.updateTrackMetadata(
+                        trackId: trackID,
+                        title: metadata?.title ?? node.title,
+                        artistName: artist)
+                }
                 if !outcome.created, source.kind != .jamendoGenre {
                     existing[url] = trackID
                     ids.append(trackID)

@@ -61,7 +61,7 @@ struct CuratedCollectionsFindView: View {
     @State private var nodes: [RemoteNode] = []
     @State private var source: Source?
     @State private var existingNodeIDs: Set<String> = []
-    @State private var selectedItem: RemoteFindItem?
+    @State private var startingNodeID: String?
     @State private var state: LoadState = .idle
 
     private enum LoadState: Equatable {
@@ -87,13 +87,6 @@ struct CuratedCollectionsFindView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: collection.id) { await reload() }
-        .remoteFindActionDialog(
-            item: $selectedItem,
-            onSaved: { item in _ = existingNodeIDs.insert(item.node.id) },
-            onNotInterested: { item in
-                nodes.removeAll { $0.id == item.node.id }
-                if nodes.isEmpty { state = .empty }
-            })
     }
 
     private var header: some View {
@@ -165,15 +158,26 @@ struct CuratedCollectionsFindView: View {
                         ForEach(Array(visibleNodes.enumerated()), id: \.element.id) { _, node in
                             Button {
                                 guard let source else { return }
-                                selectedItem = RemoteFindItem(source: source, node: node)
+                                play(RemoteFindItem(source: source, node: node), nodeID: node.id)
                             } label: {
                                 CuratedCollectionTrackRow(
                                     node: node,
                                     artworkAsset: collection.artworkAsset,
-                                    isLoading: false,
+                                    isLoading: startingNodeID == node.id,
                                     isInLibrary: existingNodeIDs.contains(node.id))
                             }
                             .buttonStyle(.plain)
+                            .contextMenu {
+                                Button("Not interested", role: .destructive) {
+                                    guard let source else { return }
+                                    let item = RemoteFindItem(source: source, node: node)
+                                    Task {
+                                        await RemoteFindActions.markNotInterested(item, appState: appState)
+                                        nodes.removeAll { $0.id == node.id }
+                                        if nodes.isEmpty { state = .empty }
+                                    }
+                                }
+                            }
                             .accessibilityIdentifier("find.collection.\(collection.id).track.\(node.id)")
                             Divider().overlay(Palette.hairline)
                         }
@@ -183,6 +187,17 @@ struct CuratedCollectionsFindView: View {
                 }
                 .accessibilityIdentifier("find.collection.\(collection.id).results")
             }
+        }
+    }
+
+    private func play(_ item: RemoteFindItem, nodeID: String) {
+        guard startingNodeID == nil else { return }
+        startingNodeID = nodeID
+        Task {
+            let started = await RemoteFindActions.play(
+                item, appState: appState, playlistName: collection.collectionTitle)
+            if started { _ = existingNodeIDs.insert(nodeID) }
+            startingNodeID = nil
         }
     }
 
@@ -215,6 +230,7 @@ struct CuratedCollectionsFindView: View {
                     codec: track.codec,
                     sampleRate: track.sampleRate,
                     genre: track.genre,
+                    year: track.year ?? item.year,
                     artwork: artwork)
                 return RemoteNode(
                     id: track.remoteURL.absoluteString,
@@ -240,7 +256,7 @@ struct CuratedCollectionsFindView: View {
     }
 }
 
-private struct CuratedCollectionTrackRow: View {
+struct CuratedCollectionTrackRow: View {
     let node: RemoteNode
     let artworkAsset: String
     let isLoading: Bool
@@ -288,6 +304,6 @@ private struct CuratedCollectionTrackRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
             "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))\(isInLibrary ? String(localized: ", Already in library") : "")"))
-        .accessibilityHint(Text("Shows save, playlist, and not interested actions"))
+        .accessibilityHint(Text("Plays this track and adds it to your Classical playlist"))
     }
 }

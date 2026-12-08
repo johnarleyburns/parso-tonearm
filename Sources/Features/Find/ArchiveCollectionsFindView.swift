@@ -10,26 +10,32 @@ struct ArchiveCollection: Identifiable, Equatable, Sendable {
     let title: String
     let subtitle: String
     let collectionIdentifier: String
+    let query: String
     let systemImage: String
     let mediatype: String
+    let rights: ArchiveRightsPolicy
 
     var url: String { "https://archive.org/details/\(collectionIdentifier)" }
 
+    /// The concert-tape shelf is gone. The 78 RPM shelf stays, but only with
+    /// recordings we can actually stand behind: US published sound
+    /// recordings through 1925 (public domain as of 2026), or an explicit
+    /// public-domain/CC0 tag. Great 78 research scans and the Unlocked
+    /// Recordings settlement pool are excluded server-side too.
     static let all: [ArchiveCollection] = [
-        .init(id: "live-music-archive",
-              pillTitle: "Live Music Archive",
-              title: "Live Music Archive",
-              subtitle: "Concert recordings · non-commercial",
-              collectionIdentifier: "etree",
-              systemImage: "music.mic",
-              mediatype: "etree"),
         .init(id: "78rpm",
               pillTitle: "78 RPM",
               title: "78 RPM Records",
-              subtitle: "Historical recordings · rights vary",
+              subtitle: "Pre-1926 or public domain / CC0",
               collectionIdentifier: "78rpm",
+              query: "collection:78rpm AND mediatype:audio"
+                  + " AND NOT collection:georgeblood"
+                  + " AND NOT collection:unlockedrecordings"
+                  + " AND (date:[* TO 1925-12-31] OR year:[* TO 1925]"
+                  + " OR licenseurl:*publicdomain* OR licenseurl:*cc0*)",
               systemImage: "opticaldisc",
-              mediatype: "audio"),
+              mediatype: "audio",
+              rights: .publicDomainOrPre1926),
     ]
 }
 
@@ -137,7 +143,8 @@ struct ArchiveCollectionFindView: View {
                             NavigationLink {
                                 ArchiveItemFindView(identifier: member.identifier,
                                                     itemTitle: member.title,
-                                                    query: query)
+                                                    query: query,
+                                                    playlistName: collection.title)
                             } label: {
                                 row(member)
                             }
@@ -194,9 +201,9 @@ struct ArchiveCollectionFindView: View {
         state = .loading
         do {
             let page = try await CollectionResolver().resolvePopular(
-                collection: collection.collectionIdentifier,
+                query: collection.query,
                 limit: 100,
-                mediatype: collection.mediatype)
+                rights: collection.rights)
             members = page.members
             state = members.isEmpty ? .empty : .loaded
         } catch {
@@ -207,20 +214,21 @@ struct ArchiveCollectionFindView: View {
     }
 }
 
-/// One archive.org item opened from a collection pill. Tracks use the same
-/// Save / Add to playlist / Not interested dialog as every other remote Find
-/// result.
+/// One archive.org item opened from a collection pill. Tapping a track plays
+/// it immediately and files it under the collection's automatic playlist;
+/// long-press still offers "Not interested".
 struct ArchiveItemFindView: View {
     let identifier: String
     let itemTitle: String?
     let query: String
+    var playlistName: String? = nil
 
     @EnvironmentObject private var appState: AppState
     @State private var source: Source?
     @State private var nodes: [RemoteNode] = []
     @State private var existingNodeIDs: Set<String> = []
     @State private var state: LoadState = .idle
-    @State private var selectedItem: RemoteFindItem?
+    @State private var startingNodeID: String?
 
     private enum LoadState: Equatable {
         case idle, loading, loaded, empty, failed
@@ -247,13 +255,6 @@ struct ArchiveItemFindView: View {
         .navigationTitle(itemTitle ?? SourceService.prettify(identifier))
         .compactNavigationTitle()
         .task { await reload() }
-        .remoteFindActionDialog(
-            item: $selectedItem,
-            onSaved: { item in _ = existingNodeIDs.insert(item.node.id) },
-            onNotInterested: { item in
-                nodes.removeAll { $0.id == item.node.id }
-                if nodes.isEmpty { state = .empty }
-            })
     }
 
     private var header: some View {
@@ -269,7 +270,7 @@ struct ArchiveItemFindView: View {
                 Text(itemTitle ?? SourceService.prettify(identifier))
                     .font(Typography.callout)
                     .lineLimit(2)
-                Text("archive.org · rights vary")
+                Text("archive.org · pre-1926 or public domain / CC0")
                     .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
             }
@@ -325,11 +326,22 @@ struct ArchiveItemFindView: View {
                         ForEach(visibleNodes, id: \.id) { node in
                             Button {
                                 guard let source else { return }
-                                selectedItem = RemoteFindItem(source: source, node: node)
+                                play(RemoteFindItem(source: source, node: node))
                             } label: {
-                                row(node)
+                                row(node, isStarting: startingNodeID == node.id)
                             }
                             .buttonStyle(.plain)
+                            .contextMenu {
+                                Button("Not interested", role: .destructive) {
+                                    guard let source else { return }
+                                    let item = RemoteFindItem(source: source, node: node)
+                                    Task {
+                                        await RemoteFindActions.markNotInterested(item, appState: appState)
+                                        nodes.removeAll { $0.id == node.id }
+                                        if nodes.isEmpty { state = .empty }
+                                    }
+                                }
+                            }
                             .accessibilityIdentifier("find.archiveItem.track.\(node.id)")
                             Divider().overlay(Palette.hairline)
                         }
@@ -342,7 +354,18 @@ struct ArchiveItemFindView: View {
         }
     }
 
-    private func row(_ node: RemoteNode) -> some View {
+    private func play(_ item: RemoteFindItem) {
+        guard startingNodeID == nil else { return }
+        startingNodeID = item.node.id
+        Task {
+            let started = await RemoteFindActions.play(
+                item, appState: appState, playlistName: playlistName ?? item.source.title)
+            if started { _ = existingNodeIDs.insert(item.node.id) }
+            startingNodeID = nil
+        }
+    }
+
+    private func row(_ node: RemoteNode, isStarting: Bool) -> some View {
         HStack(spacing: 10) {
             if let artwork = node.metadata?.artwork {
                 RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
@@ -371,10 +394,17 @@ struct ArchiveItemFindView: View {
                 }
             }
             Spacer(minLength: 8)
-            Image(systemName: "ellipsis.circle")
-                .font(Typography.caption)
-                .foregroundStyle(Palette.inkTertiary)
-                .accessibilityHidden(true)
+            if isStarting {
+                ProgressView()
+                    .controlSize(.small)
+                    .tint(Palette.accent)
+                    .accessibilityLabel(Text("Starting track"))
+            } else {
+                Image(systemName: "play.circle.fill")
+                    .font(Typography.headline)
+                    .foregroundStyle(Palette.accent)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.vertical, 6)
         .frame(minHeight: 48, alignment: .leading)
@@ -382,7 +412,7 @@ struct ArchiveItemFindView: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
             "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))"))
-        .accessibilityHint(Text("Shows save, playlist, and not interested actions"))
+        .accessibilityHint(Text("Plays this track and adds it to \(playlistName ?? "your library")"))
     }
 
     private func reload() async {
@@ -424,6 +454,7 @@ struct ArchiveItemFindView: View {
                         codec: track.codec,
                         sampleRate: track.sampleRate,
                         genre: track.genre,
+                        year: track.year ?? item.year,
                         artwork: artwork))
             }.filter { !excluded.contains($0.id) }
             self.source = source
