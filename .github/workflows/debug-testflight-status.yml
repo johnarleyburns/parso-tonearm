@@ -35,11 +35,12 @@ jobs:
           APP_ID=$(echo "$APP_JSON" | jq -r '.data[0].id // empty')
           BUILD_ID=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'filter[version]=1132' 'https://api.appstoreconnect.apple.com/v1/builds' | jq -r '.data[0].id // empty')
           echo "APP_ID=$APP_ID BUILD_ID=$BUILD_ID"
-          echo '--- buildBetaDetail'
-          curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/builds/$BUILD_ID/buildBetaDetail" | jq .
-          echo '--- build betaGroups relationship'
-          curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/builds/$BUILD_ID/betaGroups" | jq .
-          echo '--- beta groups for app'
-          curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" 'https://api.appstoreconnect.apple.com/v1/betaGroups' | jq .
-          echo '--- beta groups named Internal QA'
-          curl -sS "${AUTH[@]}" --get --data-urlencode 'filter[name]=Internal QA' 'https://api.appstoreconnect.apple.com/v1/betaGroups' | jq .
+          GROUPS=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" 'https://api.appstoreconnect.apple.com/v1/betaGroups')
+          echo "$GROUPS" | jq '{groups: [.data[] | {id, name: .attributes.name, isInternalGroup: .attributes.isInternalGroup, hasAccessToAllBuilds: .attributes.hasAccessToAllBuilds}]}'
+          while IFS=$'\t' read -r GID GNAME; do
+            echo "--- group $GNAME ($GID)"
+            BUILDS=$(curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/betaGroups/$GID/builds?limit=200")
+            echo "$BUILDS" | jq --arg bid "$BUILD_ID" '{contains1132: ([.data[]?.id] | index($bid) != null), recent: [.data[]? | {id, version: .attributes.version, processingState: .attributes.processingState, uploadedDate: .attributes.uploadedDate}][0:5]}'
+            TESTERS=$(curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/betaGroups/$GID/betaTesters?limit=200")
+            echo "$TESTERS" | jq '{testerCount: (.data | length), testers: [.data[]? | {id, email: .attributes.email, firstName: .attributes.firstName, lastName: .attributes.lastName, state: .attributes.state}]}'
+          done < <(echo "$GROUPS" | jq -r '.data[] | [.id, .attributes.name] | @tsv')
