@@ -43,10 +43,10 @@ public enum ArchiveRightsPolicy: Equatable, Sendable {
         case .any:
             return true
         case .publicDomainOrAttribution:
-            return Self.isPublicDomain(license: license, rights: rightsText)
-                || Self.isPlainAttribution(license: license, rights: rightsText)
+            return Self.isPublicDomain(licenseURL: license, rights: rightsText)
+                || Self.isPlainAttribution(licenseURL: license, rights: rightsText)
         case .publicDomainOrPre1926:
-            if Self.isPublicDomain(license: license, rights: rightsText) {
+            if Self.isPublicDomain(licenseURL: license, rights: rightsText) {
                 return true
             }
             guard let year = Self.year(from: date) else { return false }
