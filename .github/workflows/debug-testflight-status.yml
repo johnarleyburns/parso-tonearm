@@ -1,6 +1,7 @@
 name: Debug TestFlight Status
 on:
   workflow_dispatch:
+  pull_request:
 permissions:
   contents: read
 jobs:
