@@ -70,8 +70,16 @@ import Testing
         #expect(jamendo.lowerBound < live.lowerBound)
         #expect(live.lowerBound < curated.lowerBound)
         #expect(find.contains("find.scope.jamendo"))
-        #expect(find.contains("find.scope.archive.live-music-archive"))
-        #expect(find.contains("find.scope.archive.78rpm"))
+        #expect(find.contains("find.scope.archive.\\(collection.id)"),
+                "archive pill identifiers are built from each collection's stable id")
+
+        let archive = try String(
+            contentsOf: root.appendingPathComponent("Sources/Features/Find/ArchiveCollectionsFindView.swift"),
+            encoding: .utf8)
+        let liveID = try #require(archive.range(of: "id: \"live-music-archive\""))
+        let rpmID = try #require(archive.range(of: "id: \"78rpm\""))
+        #expect(liveID.lowerBound < rpmID.lowerBound,
+                "Live Music Archive is more popular than 78 RPM, so its pill comes first")
         #expect(find.contains("CreativeCommonsFindView(query: appState.searchText)"))
         #expect(find.contains("ArchiveCollectionFindView("))
         #expect(find.contains("UnifiedSearchResultsView("))

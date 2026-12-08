@@ -258,9 +258,14 @@ struct MyMusicView: View {
                 #endif
                 ToolbarItemGroup(placement: .primaryAction) {
                     Button {
-                        searchMode = searchMode == .all ? .mix : .all
-                        if searchMode == .all {
+                        let next: MyMusicSearchMode = searchMode == .all ? .mix : .all
+                        searchMode = next
+                        if next == .mix {
+                            // The text field is hidden in BPM/Key/Energy; a
+                            // leftover name query would silently reappear when
+                            // switching back to Name.
                             appState.searchText = ""
+                            isSearchFocused = false
                         }
                     } label: {
                         Image(systemName: searchMode == .all ? "textformat" : "metronome")

@@ -23,6 +23,31 @@ public struct IAMember: Equatable {
     }
 }
 
+/// archive.org returns `year` as a string from the scrape endpoint and as a
+/// number from advanced search. Accept either so the display year survives.
+private enum StringOrNumber: Decodable {
+    case string(String)
+    case number(Int)
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let number = try? container.decode(Int.self) {
+            self = .number(number)
+        } else if let string = try? container.decode(String.self) {
+            self = .string(string)
+        } else {
+            self = .string("")
+        }
+    }
+
+    var first: String? {
+        switch self {
+        case .string(let value): return value.isEmpty ? nil : value
+        case .number(let value): return String(value)
+        }
+    }
+}
+
 /// FR-2.4 collection & favorites resolution via the scrape API.
 /// NOTE (Invariant #1): `scrape?q=` is confined to this file. This is member
 /// enumeration of a user-supplied collection, never a search query UI.
@@ -79,7 +104,7 @@ public struct CollectionResolver {
                 let title: StringOrArray?
                 let mediatype: String?
                 let creator: StringOrArray?
-                let year: StringOrArray?
+                let year: StringOrNumber?
             }
             let docs: [Doc]?
             let numFound: Int?
@@ -93,7 +118,7 @@ public struct CollectionResolver {
             let title: StringOrArray?
             let mediatype: String?
             let creator: StringOrArray?
-            let year: StringOrArray?
+            let year: StringOrNumber?
         }
         let items: [Doc]?
         let cursor: String?

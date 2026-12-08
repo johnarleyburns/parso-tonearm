@@ -9,7 +9,6 @@ import TonearmDiscovery
 /// archive.org collection.
 struct FindView: View {
     @EnvironmentObject private var appState: AppState
-    @EnvironmentObject private var player: AudioPlayer
     @State private var mode: MyMusicSearchMode = .all
     @State private var bpmPreset: MixBPMPreset?
     @State private var mixKey: String?

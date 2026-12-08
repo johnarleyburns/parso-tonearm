@@ -1,5 +1,8 @@
 import SwiftUI
 import TonearmCore
+#if os(iOS)
+import UIKit
+#endif
 
 enum UnifiedSearchRemoteTap {
     /// My Music's search is a playback surface: tapping a remote song plays it.
