@@ -12,13 +12,14 @@ jobs:
       ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
       ASC_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
-      ASC_KEY_PATH: ${{ runner.temp }}/key.p8
     steps:
       - uses: actions/checkout@v4
       - name: Inspect builds
         run: |
           set -Eeuo pipefail
           test -n "$ASC_KEY"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/key.p8" >> "$GITHUB_ENV"
+          export ASC_KEY_PATH="$RUNNER_TEMP/key.p8"
           printf '%s\n' "$ASC_KEY" > "$RUNNER_TEMP/key.p8"
           chmod 600 "$RUNNER_TEMP/key.p8"
           TOKEN=$(ruby -rjson -ropenssl -rbase64 -e '
