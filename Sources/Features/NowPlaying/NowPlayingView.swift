@@ -13,6 +13,7 @@ struct NowPlayingView: View {
     @State private var npArtwork: PlatformImage?
     @State private var showPhotoPicker = false
     @State private var showEQ = false
+    @State private var aboutTrack: TrackRow?
     @State private var showArtworkDeleteAlert = false
     @State private var showAddToPlaylist = false
     /// AirPlay is the one action a SwiftUI `Menu` cannot host directly (the
@@ -43,46 +44,28 @@ struct NowPlayingView: View {
                 }
             }
             .foregroundStyle(Palette.ink)
+            // Toolbar content lives in an equatable host: this view's body
+            // observes playback ticks, but the host's inputs do not change
+            // while time advances, so SwiftUI never rebuilds the bar
+            // button/menu twice a second (the owner-visible "menu flashes
+            // every second" bug).
+            NowPlayingToolbarHost(
+                hasArtwork: npArtwork != nil,
+                version: nowPlayingMenuVersion,
+                dismiss: { dismiss() },
+                showAddToPlaylist: { showAddToPlaylist = true },
+                showAirPlayPicker: { showAirPlayPicker = true },
+                requestPhoneDownload: requestPhoneDownload,
+                requestWatchTransfer: requestWatchTransfer,
+                showPhotoPicker: { showPhotoPicker = true },
+                showArtworkDeleteAlert: { showArtworkDeleteAlert = true },
+                showEQ: { showEQ = true }
+            )
+            .equatable()
         }
         .presentationDragIndicator(.hidden)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .tabBar)
-        .toolbar {
-            // Owner report: Back belongs where every other dismissable screen
-            // puts it — a "<" in the upper-left — not buried in the overflow
-            // menu. Hide the system back button so there is exactly one, in
-            // the app's shared glass-chevron style.
-            ToolbarItem(placement: .topBarLeading) {
-                BackChevronButton(identifier: "np.back") { dismiss() }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                NowPlayingActionsMenu(
-                    isAmbient: player.isAmbient,
-                    repeatTitle: repeatTitle,
-                    repeatIcon: repeatIcon,
-                    isShuffleOn: player.shuffle,
-                    isFavorite: isFavorite,
-                    hasCurrentTrack: player.currentTrack != nil,
-                    phoneDownloadTitle: phoneDownloadTitle,
-                    phoneDownloadIcon: phoneDownloadIcon,
-                    watchTitle: watchTitle,
-                    sleepTitle: sleepTitle,
-                    sleepIcon: sleepIcon,
-                    hasSleepTimer: player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack,
-                    hasArtwork: npArtwork != nil,
-                    shareURL: player.currentTrack.flatMap { shareURL(for: $0) },
-                    showAddToPlaylist: { showAddToPlaylist = true },
-                    showAirPlayPicker: { showAirPlayPicker = true },
-                    requestPhoneDownload: requestPhoneDownload,
-                    requestWatchTransfer: requestWatchTransfer,
-                    showPhotoPicker: { showPhotoPicker = true },
-                    showArtworkDeleteAlert: { showArtworkDeleteAlert = true },
-                    showEQ: { showEQ = true }
-                )
-                .equatable()
-                .sensoryFeedback(.success, trigger: appState.favoriteIds)
-            }
-        }
         .onAppear { LocalPlaybackDiagnostics.shared.record(.nowPlayingAppear, loadID: 0) }
         .onDisappear { LocalPlaybackDiagnostics.shared.record(.nowPlayingDisappear, loadID: 0) }
         #if DEBUG
@@ -108,6 +91,9 @@ struct NowPlayingView: View {
             ArtworkInvalidation.shared.invalidate()
         }
         .sheet(isPresented: $showEQ) { EQView() }
+        .sheet(item: $aboutTrack) { track in
+            AboutTrackView(row: track)
+        }
         .sheet(isPresented: $showAirPlayPicker) {
             airPlayPickerSheet.sheetDismissChrome()
         }
@@ -311,16 +297,51 @@ struct NowPlayingView: View {
         ], startPoint: .top, endPoint: .bottom)
     }
 
+    /// Changes only when the menu could show different information (track,
+    /// favorite, repeat/shuffle, sleep timer), never on a playback tick. The
+    /// toolbar host uses it to refresh after real changes without rebuilding
+    /// itself twice a second.
+    private var nowPlayingMenuVersion: String {
+        [
+            "\(player.currentTrack?.id ?? -1)",
+            player.currentTrack?.track.title ?? "",
+            String(describing: player.repeatMode),
+            player.shuffle ? "1" : "0",
+            player.isAmbient ? "1" : "0",
+            "\(player.sleepTimerEndsAt?.timeIntervalSince1970 ?? 0)",
+            player.sleepAtEndOfTrack ? "1" : "0",
+            "\(appState.favoriteIds.hashValue)",
+        ].joined(separator: "|")
+    }
+
+    /// Tapping the title/artist block opens About Track. Owner request: this
+    /// is the track's metadata surface (library, recording date, license,
+    /// duration, album, format, source), not a playback control.
     private var meta: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(player.currentTrack?.track.title ?? String(localized: "Nothing playing"))
-                    .font(Typography.headline).lineLimit(1)
-                Text(player.currentTrack.flatMap { TrackArtistDisplayPolicy.artistName(for: $0) } ?? "")
-                    .font(Typography.callout).foregroundStyle(Palette.inkSecondary)
+        Button {
+            aboutTrack = player.currentTrack
+        } label: {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(player.currentTrack?.track.title ?? String(localized: "Nothing playing"))
+                        .font(Typography.headline).lineLimit(1)
+                    Text(player.currentTrack.flatMap { TrackArtistDisplayPolicy.artistName(for: $0) } ?? "")
+                        .font(Typography.callout).foregroundStyle(Palette.inkSecondary)
+                }
+                Spacer(minLength: 8)
+                if player.currentTrack != nil {
+                    Image(systemName: "info.circle")
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.inkTertiary)
+                        .accessibilityHidden(true)
+                }
             }
-            Spacer()
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .disabled(player.currentTrack == nil)
+        .accessibilityIdentifier("np.aboutTrack")
+        .accessibilityHint(Text("Shows all known details about this track"))
     }
 
     private var scrubber: some View {
@@ -567,24 +588,15 @@ struct NowPlayingView: View {
     }
 }
 
-/// Extracted out of `NowPlayingView.body`: the sheet itself observes `AudioPlayer.currentTime`
-/// (twice a second while playing), which rebuilt the open toolbar menu and its sleep submenu.
-/// This view has no environment-object subscription; actions read the stable shared singletons.
-private struct NowPlayingActionsMenu: View {
-    let isAmbient: Bool
-    let repeatTitle: String
-    let repeatIcon: String
-    let isShuffleOn: Bool
-    let isFavorite: Bool
-    let hasCurrentTrack: Bool
-    let phoneDownloadTitle: String
-    let phoneDownloadIcon: String
-    let watchTitle: String
-    let sleepTitle: String
-    let sleepIcon: String
-    let hasSleepTimer: Bool
+/// Owns the navigation-bar items. Kept as a separate equatable view so the
+/// playback-observing Now Playing screen can publish currentTime twice a
+/// second without re-emitting the toolbar, which is what made an open menu
+/// visibly flash. `version` changes only on track/favorite/repeat/sleep state.
+@MainActor
+private struct NowPlayingToolbarHost: View {
     let hasArtwork: Bool
-    let shareURL: URL?
+    let version: String
+    let dismiss: () -> Void
     let showAddToPlaylist: () -> Void
     let showAirPlayPicker: () -> Void
     let requestPhoneDownload: () -> Void
@@ -594,21 +606,148 @@ private struct NowPlayingActionsMenu: View {
     let showEQ: () -> Void
 
     var body: some View {
+        Color.clear
+            .frame(width: 1, height: 1)
+            .allowsHitTesting(false)
+            .toolbar {
+                // Owner report: Back belongs where every other dismissable
+                // screen puts it — a "<" in the upper-left — not buried in the
+                // overflow menu.
+                ToolbarItem(placement: .topBarLeading) {
+                    BackChevronButton(identifier: "np.back") { dismiss() }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    NowPlayingActionsMenu(
+                        hasArtwork: hasArtwork,
+                        version: version,
+                        showAddToPlaylist: showAddToPlaylist,
+                        showAirPlayPicker: showAirPlayPicker,
+                        requestPhoneDownload: requestPhoneDownload,
+                        requestWatchTransfer: requestWatchTransfer,
+                        showPhotoPicker: showPhotoPicker,
+                        showArtworkDeleteAlert: showArtworkDeleteAlert,
+                        showEQ: showEQ
+                    )
+                    .equatable()
+                    .transaction { transaction in
+                        transaction.animation = nil
+                        transaction.disablesAnimations = true
+                    }
+                }
+            }
+    }
+}
+
+extension NowPlayingToolbarHost: @MainActor Equatable {
+    static func == (lhs: NowPlayingToolbarHost, rhs: NowPlayingToolbarHost) -> Bool {
+        lhs.hasArtwork == rhs.hasArtwork && lhs.version == rhs.version
+    }
+}
+
+@MainActor
+private struct NowPlayingActionsMenu: View {
+    let hasArtwork: Bool
+    let version: String
+    let showAddToPlaylist: () -> Void
+    let showAirPlayPicker: () -> Void
+    let requestPhoneDownload: () -> Void
+    let requestWatchTransfer: () -> Void
+    let showPhotoPicker: () -> Void
+    let showArtworkDeleteAlert: () -> Void
+    let showEQ: () -> Void
+
+    private var player: AudioPlayer { AudioPlayer.shared }
+    private var currentTrack: TrackRow? { player.currentTrack }
+    private var isAmbient: Bool { player.isAmbient }
+    private var hasCurrentTrack: Bool { currentTrack != nil }
+
+    private var repeatTitle: String {
+        switch player.repeatMode {
+        case .off: return String(localized: "Repeat Off")
+        case .all: return String(localized: "Repeat All")
+        case .one: return String(localized: "Repeat One")
+        }
+    }
+
+    private var repeatIcon: String {
+        player.repeatMode == .one ? "repeat.1" : "repeat"
+    }
+
+    private var isFavorite: Bool {
+        guard let row = currentTrack, let appState = AppState.shared else { return false }
+        return appState.isFavorite(row)
+    }
+
+    private var phoneDownloadTitle: String {
+        guard let row = currentTrack, let appState = AppState.shared else {
+            return String(localized: "Download")
+        }
+        switch appState.phoneDownloadState(for: row) {
+        case .notDownloaded: return String(localized: "Download")
+        case .downloaded: return String(localized: "Remove Download")
+        case .downloading: return String(localized: "Downloading…")
+        }
+    }
+
+    private var phoneDownloadIcon: String {
+        guard let row = currentTrack, let appState = AppState.shared else {
+            return "arrow.down.circle"
+        }
+        switch appState.phoneDownloadState(for: row) {
+        case .downloaded: return "arrow.down.circle.fill"
+        case .notDownloaded, .downloading: return "arrow.down.circle"
+        }
+    }
+
+    private var watchTitle: String {
+        guard let row = currentTrack, let appState = AppState.shared else {
+            return String(localized: "Add to Apple Watch")
+        }
+        switch appState.watchGlyphState(for: row) {
+        case .onWatch: return String(localized: "Remove from Apple Watch")
+        case .transferring: return String(localized: "Sending to Apple Watch…")
+        case .failed: return String(localized: "Retry Apple Watch Transfer")
+        case .notOnWatch: return String(localized: "Add to Apple Watch")
+        }
+    }
+
+    private var sleepTitle: String {
+        player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack
+            ? String(localized: "Sleep Timer On")
+            : String(localized: "Sleep Timer")
+    }
+
+    private var sleepIcon: String {
+        player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack ? "moon.zzz.fill" : "moon.zzz"
+    }
+
+    private var hasSleepTimer: Bool {
+        player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack
+    }
+
+    private var shareURL: URL? {
+        guard let row = currentTrack, let id = row.album?.artworkId, !id.isEmpty else {
+            return nil
+        }
+        return ShareURLBuilder.url(identifier: id)
+    }
+
+    var body: some View {
         Menu {
             if !isAmbient {
-                Button { AudioPlayer.shared.cycleRepeatMode() } label: {
+                Button { player.cycleRepeatMode() } label: {
                     Label(repeatTitle, systemImage: repeatIcon)
                 }
                 .accessibilityIdentifier("np.repeat")
 
-                Button { AudioPlayer.shared.shuffle.toggle() } label: {
-                    Label(isShuffleOn ? String(localized: "Shuffle On") : String(localized: "Shuffle"),
+                Button { player.shuffle.toggle() } label: {
+                    Label(player.shuffle ? String(localized: "Shuffle On") : String(localized: "Shuffle"),
                           systemImage: "shuffle")
                 }
                 .accessibilityIdentifier("np.shuffle")
 
                 Button {
-                    guard let row = AudioPlayer.shared.currentTrack else { return }
+                    guard let row = player.currentTrack else { return }
                     Task { await AppState.shared?.toggleFavorite(row) }
                 } label: {
                     Label(isFavorite ? String(localized: "Remove from Favorites") : String(localized: "Favorite"),
@@ -644,15 +783,15 @@ private struct NowPlayingActionsMenu: View {
             }
 
             Menu {
-                Button("15 minutes") { AudioPlayer.shared.applySleepTimer(.minutes(15)) }
-                Button("30 minutes") { AudioPlayer.shared.applySleepTimer(.minutes(30)) }
-                Button("45 minutes") { AudioPlayer.shared.applySleepTimer(.minutes(45)) }
-                Button("1 hour") { AudioPlayer.shared.applySleepTimer(.minutes(60)) }
-                Button("End of track") { AudioPlayer.shared.applySleepTimer(.endOfTrack) }
+                Button("15 minutes") { player.applySleepTimer(.minutes(15)) }
+                Button("30 minutes") { player.applySleepTimer(.minutes(30)) }
+                Button("45 minutes") { player.applySleepTimer(.minutes(45)) }
+                Button("1 hour") { player.applySleepTimer(.minutes(60)) }
+                Button("End of track") { player.applySleepTimer(.endOfTrack) }
                 if hasSleepTimer {
                     Divider()
                     Button("Cancel Timer", role: .destructive) {
-                        AudioPlayer.shared.applySleepTimer(.cancel)
+                        player.applySleepTimer(.cancel)
                     }
                 }
             } label: {
@@ -693,20 +832,10 @@ private struct NowPlayingActionsMenu: View {
 
 extension NowPlayingActionsMenu: @MainActor Equatable {
     static func == (lhs: NowPlayingActionsMenu, rhs: NowPlayingActionsMenu) -> Bool {
-        lhs.isAmbient == rhs.isAmbient &&
-        lhs.repeatTitle == rhs.repeatTitle &&
-        lhs.repeatIcon == rhs.repeatIcon &&
-        lhs.isShuffleOn == rhs.isShuffleOn &&
-        lhs.isFavorite == rhs.isFavorite &&
-        lhs.hasCurrentTrack == rhs.hasCurrentTrack &&
-        lhs.phoneDownloadTitle == rhs.phoneDownloadTitle &&
-        lhs.phoneDownloadIcon == rhs.phoneDownloadIcon &&
-        lhs.watchTitle == rhs.watchTitle &&
-        lhs.sleepTitle == rhs.sleepTitle &&
-        lhs.sleepIcon == rhs.sleepIcon &&
-        lhs.hasSleepTimer == rhs.hasSleepTimer &&
-        lhs.hasArtwork == rhs.hasArtwork &&
-        lhs.shareURL == rhs.shareURL
+        // Deliberately only artwork availability: every other menu value is
+        // read from the shared player/app state when the menu opens. Playback
+        // ticks therefore compare equal and cannot rebuild the open menu.
+        lhs.hasArtwork == rhs.hasArtwork && lhs.version == rhs.version
     }
 }
 

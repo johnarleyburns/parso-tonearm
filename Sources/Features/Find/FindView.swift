@@ -15,6 +15,8 @@ struct FindView: View {
     @State private var energyPreset: MixEnergyPreset?
     @State private var queryFocused = false
     @State private var jamendoActive = false
+    @State private var radioTalkActive = false
+    @State private var classicalActive = false
     @State private var selectedArchiveCollection: ArchiveCollection?
     @State private var selectedCollection: CuratedCollection?
     @State private var jamendoSession = UUID()
@@ -38,11 +40,12 @@ struct FindView: View {
     }
 
     private var isBrowsingDiscoveryPill: Bool {
-        jamendoActive || selectedArchiveCollection != nil || selectedCollection != nil
+        jamendoActive || radioTalkActive || classicalActive
+            || selectedArchiveCollection != nil || selectedCollection != nil
     }
 
     private var searchTaskKey: String {
-        "\(mode.rawValue)|\(appState.searchText)|\(jamendoActive)|\(selectedArchiveCollection?.id ?? "")|\(selectedCollection?.id ?? "")|\(appState.libraryRevision)"
+        "\(mode.rawValue)|\(appState.searchText)|\(jamendoActive)|\(radioTalkActive)|\(classicalActive)|\(selectedArchiveCollection?.id ?? "")|\(selectedCollection?.id ?? "")|\(appState.libraryRevision)"
     }
 
     var body: some View {
@@ -66,6 +69,12 @@ struct FindView: View {
                             query: appState.searchText)
                             .id(selectedArchiveCollection.id)
                             .accessibilityIdentifier("find.archiveCollection")
+                    } else if radioTalkActive {
+                        RadioTalkFindView(query: appState.searchText)
+                            .accessibilityIdentifier("find.radioTalk")
+                    } else if classicalActive {
+                        ClassicalFindView(query: appState.searchText)
+                            .accessibilityIdentifier("find.classical")
                     } else if let selectedCollection {
                         CuratedCollectionsFindView(
                             collection: selectedCollection,
@@ -87,8 +96,8 @@ struct FindView: View {
                                 query: appState.searchText,
                                 results: appState.unifiedSearchResults,
                                 isSearching: appState.isUnifiedSearching,
-                                remoteFailureCount: appState.remoteSearchFailureCount,
-                                remoteTap: .actions,
+                                remoteFailures: appState.remoteSearchFailures,
+                                remoteTap: .play,
                                 identifier: "find.results")
                         }
                     } else {
@@ -132,6 +141,8 @@ struct FindView: View {
         .onChange(of: mode) { _, newMode in
             if newMode == .mix {
                 jamendoActive = false
+                radioTalkActive = false
+                classicalActive = false
                 selectedArchiveCollection = nil
                 selectedCollection = nil
             }
@@ -156,6 +167,8 @@ struct FindView: View {
             appState.searchText = ""
             jamendoSession = UUID()
             jamendoActive = true
+            radioTalkActive = false
+            classicalActive = false
             selectedArchiveCollection = nil
             selectedCollection = nil
             appState.pendingFindCreativeCommons = false
@@ -189,8 +202,8 @@ struct FindView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    /// Jamendo first, then the two archive.org collections by popularity, then
-    /// the curated public-domain albums. Local Songs/Artists/Albums scopes are
+    /// Jamendo, Radio & Talk, the single Classical umbrella, then the rights-
+    /// filtered 78 RPM shelf. Local Songs/Artists/Albums scopes are
     /// intentionally gone: name search is one unified list now.
     private var discoveryPillRail: some View {
         ScrollViewReader { proxy in
@@ -202,9 +215,37 @@ struct FindView: View {
                         identifier: "find.scope.jamendo"
                     ) {
                         let wasActive = jamendoActive
+                        radioTalkActive = false
+                        classicalActive = false
                         selectedArchiveCollection = nil
                         selectedCollection = nil
                         jamendoActive = !wasActive
+                    }
+
+                    pill(
+                        title: "Radio & Talk",
+                        selected: radioTalkActive,
+                        identifier: "find.scope.radioTalk"
+                    ) {
+                        let wasActive = radioTalkActive
+                        jamendoActive = false
+                        classicalActive = false
+                        selectedArchiveCollection = nil
+                        selectedCollection = nil
+                        radioTalkActive = !wasActive
+                    }
+
+                    pill(
+                        title: "Classical",
+                        selected: classicalActive,
+                        identifier: "find.scope.classical"
+                    ) {
+                        let wasActive = classicalActive
+                        jamendoActive = false
+                        radioTalkActive = false
+                        selectedArchiveCollection = nil
+                        selectedCollection = nil
+                        classicalActive = !wasActive
                     }
 
                     ForEach(ArchiveCollection.all) { collection in
@@ -215,21 +256,10 @@ struct FindView: View {
                         ) {
                             let wasSelected = selectedArchiveCollection?.id == collection.id
                             jamendoActive = false
+                            radioTalkActive = false
+                            classicalActive = false
                             selectedCollection = nil
                             selectedArchiveCollection = wasSelected ? nil : collection
-                        }
-                    }
-
-                    ForEach(CuratedCollection.all) { collection in
-                        pill(
-                            title: collection.pillTitle,
-                            selected: selectedCollection?.id == collection.id,
-                            identifier: "find.scope.collection.\(collection.id)"
-                        ) {
-                            let wasSelected = selectedCollection?.id == collection.id
-                            jamendoActive = false
-                            selectedArchiveCollection = nil
-                            selectedCollection = wasSelected ? nil : collection
                         }
                     }
                 }
@@ -238,6 +268,14 @@ struct FindView: View {
             .onChange(of: jamendoActive) { _, active in
                 guard active else { return }
                 proxy.scrollTo("find.scope.jamendo", anchor: .trailing)
+            }
+            .onChange(of: radioTalkActive) { _, active in
+                guard active else { return }
+                proxy.scrollTo("find.scope.radioTalk", anchor: .trailing)
+            }
+            .onChange(of: classicalActive) { _, active in
+                guard active else { return }
+                proxy.scrollTo("find.scope.classical", anchor: .trailing)
             }
             .onChange(of: selectedArchiveCollection?.id) { _, id in
                 guard let id else { return }

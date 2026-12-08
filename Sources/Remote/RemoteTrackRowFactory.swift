@@ -52,6 +52,7 @@ public enum RemoteTrackRowFactory {
         asset.transientRemoteHeaders = resolved.headers
         asset.transientRemoteSupportsByteRanges = resolved.supportsByteRanges
         asset.transientArtwork = metadata?.artwork
+        asset.transientMetadata = metadata
         return TrackRow(track: track, album: album, source: source, asset: asset, artist: artist)
     }
 
@@ -79,6 +80,7 @@ public enum RemoteTrackRowFactory {
             artist: artist,
             albumArtist: albumArtist,
             genre: clean(metadata.genre),
+            year: metadata.year,
             artworkId: clean(metadata.artwork?.id)
         )
     }

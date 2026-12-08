@@ -7,13 +7,17 @@ extension LibraryStore {
 
     // MARK: - Listening history (TF7)
 
+    /// Inserts the one play_history row for a playback session. Returns its
+    /// row ID so the audio layer can keep crediting the same row as the track
+    /// plays, instead of freezing at the first recorded second.
+    @discardableResult
     public func recordPlay(
         trackId: Int64,
         listenedSeconds: TimeInterval = 0,
         playedAt: Date = Date()
-    ) throws {
+    ) throws -> Int64? {
         let listened = listenedSeconds.isFinite ? max(0, listenedSeconds) : 0
-        try dbQueue.write { db in
+        return try dbQueue.write { db in
             var event = PlayEvent(
                 id: nil,
                 trackId: trackId,
@@ -21,6 +25,20 @@ extension LibraryStore {
                 listenedSeconds: listened,
                 syncID: nil)
             try event.insert(db)
+            return event.id
+        }
+    }
+
+    /// Updates the seconds actually heard for an existing play. Uses MAX so a
+    /// late/out-of-order write can never shorten an already-credited listen.
+    public func updatePlay(id: Int64, listenedSeconds: TimeInterval) throws {
+        let listened = listenedSeconds.isFinite ? max(0, listenedSeconds) : 0
+        try dbQueue.write { db in
+            try db.execute(sql: """
+                UPDATE play_history
+                SET listenedSeconds = MAX(listenedSeconds, ?)
+                WHERE id = ?
+                """, arguments: [listened, id])
         }
     }
 

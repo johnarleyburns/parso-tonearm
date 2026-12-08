@@ -277,6 +277,7 @@ public struct SubsonicProvider: RemoteLibraryProvider, RemoteSearchProviding {
             sampleRate: song.samplingRate,
             bitRateKbps: song.bitRate,
             genre: album.genre,
+            year: album.year,
             artwork: coverArt.map(subsonicArtwork(id:))
         )
     }

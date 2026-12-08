@@ -287,6 +287,11 @@ public struct Asset: Identifiable, Equatable, Codable, Sendable {
     /// Runtime-only provider artwork reference for browsed remote-library rows.
     /// Authenticated URLs and headers stay transient and are never written to DB.
     public var transientArtwork: RemoteArtwork? = nil
+    /// Runtime-only provider metadata (artist, album, year, genre) for a
+    /// browsed row. `AppState.persistRemoteTrack` reconstructs a `RemoteNode`
+    /// from the asset, so without this the provider's real artist/year/album
+    /// would be lost the moment a Find tap saved the row.
+    public var transientMetadata: RemoteTrackMetadata? = nil
     /// A stable, PUBLIC, non-authenticated artwork URL safe to persist —
     /// unlike `transientArtwork` above (which exists specifically because
     /// most provider artwork needs auth headers/expiring URLs that don't

@@ -24,6 +24,7 @@ public struct RemoteTrackMetadata: Codable, Equatable, Hashable, Sendable {
     public var sampleRate: Int?
     public var bitRateKbps: Int?
     public var genre: String?
+    public var year: Int?
     public var artwork: RemoteArtwork?
 
     public init(title: String? = nil,
@@ -37,6 +38,7 @@ public struct RemoteTrackMetadata: Codable, Equatable, Hashable, Sendable {
                 sampleRate: Int? = nil,
                 bitRateKbps: Int? = nil,
                 genre: String? = nil,
+                year: Int? = nil,
                 artwork: RemoteArtwork? = nil) {
         self.title = title
         self.artist = artist
@@ -49,6 +51,7 @@ public struct RemoteTrackMetadata: Codable, Equatable, Hashable, Sendable {
         self.sampleRate = sampleRate
         self.bitRateKbps = bitRateKbps
         self.genre = genre
+        self.year = year
         self.artwork = artwork
     }
 
@@ -57,7 +60,8 @@ public struct RemoteTrackMetadata: Codable, Equatable, Hashable, Sendable {
             title, artist, album, albumArtist, codec, genre, artwork?.id, artwork?.url?.absoluteString,
         ].contains { value in
             value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
-        } || trackNumber != nil || discNumber != nil || sampleRate != nil || bitRateKbps != nil
+        } || trackNumber != nil || discNumber != nil || sampleRate != nil
+            || bitRateKbps != nil || year != nil
     }
 
     public func merged(overriding override: RemoteTrackMetadata?) -> RemoteTrackMetadata {
@@ -74,6 +78,7 @@ public struct RemoteTrackMetadata: Codable, Equatable, Hashable, Sendable {
             sampleRate: override.sampleRate ?? sampleRate,
             bitRateKbps: override.bitRateKbps ?? bitRateKbps,
             genre: override.genre ?? genre,
+            year: override.year ?? year,
             artwork: override.artwork ?? artwork
         )
     }

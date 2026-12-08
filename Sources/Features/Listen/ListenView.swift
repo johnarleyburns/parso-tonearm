@@ -62,11 +62,22 @@ struct ListenView: View {
         }
         .foregroundStyle(Palette.ink)
         .task {
+            // Play credits grow while a track plays; refresh the summary from
+            // play_history when Listen is opened instead of showing a stale
+            // "0m" until the next full library reload.
+            await appState.refreshListeningStats()
             await refreshYourListening()
             await loadTopTracks()
         }
         .onChange(of: appState.weeklyListening) { _, _ in
             Task { await refreshYourListening() }
+        }
+        .onChange(of: appState.tab) { _, tab in
+            guard tab == .listen else { return }
+            Task {
+                await appState.refreshListeningStats()
+                await refreshYourListening()
+            }
         }
         .onChange(of: appState.allTracks.count) { _, _ in
             Task { await refreshYourListening() }

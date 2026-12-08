@@ -186,6 +186,7 @@ public struct PlexItem: Equatable {
     public var albumTitle: String? = nil
     public var index: Int? = nil
     public var parentIndex: Int? = nil
+    public var year: Int? = nil
     public var container: String? = nil
     public var thumb: String? = nil
 
@@ -271,6 +272,7 @@ private final class PlexXMLCollector: NSObject, XMLParserDelegate {
             albumTitle: attributes["parentTitle"],
             index: attributes["index"].flatMap(Int.init),
             parentIndex: attributes["parentIndex"].flatMap(Int.init),
+            year: attributes["year"].flatMap(Int.init),
             container: attributes["audioCodec"] ?? attributes["container"],
             thumb: attributes["thumb"] ?? attributes["parentThumb"] ?? attributes["grandparentThumb"]
         )

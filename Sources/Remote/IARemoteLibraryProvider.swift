@@ -8,6 +8,9 @@ public struct IARemoteLibraryProvider: RemoteLibraryProvider {
     public func browse(path raw: String) async throws -> [RemoteNode] {
         let preview = try await preview(from: raw)
         if let item = preview.resolvedItem {
+            let artwork = RemoteArtwork(
+                id: item.identifier,
+                url: URL(string: "https://archive.org/services/img/\(item.identifier)"))
             return item.tracks.map { track in
                 RemoteNode(
                     id: track.remoteURL.absoluteString,
@@ -15,7 +18,20 @@ public struct IARemoteLibraryProvider: RemoteLibraryProvider {
                     path: track.remoteURL.absoluteString,
                     kind: .audio,
                     sizeBytes: track.sizeBytes,
-                    durationSec: track.durationSec
+                    durationSec: track.durationSec,
+                    metadata: RemoteTrackMetadata(
+                        title: track.title,
+                        artist: track.artist ?? item.artist,
+                        album: track.albumTitle ?? item.title,
+                        albumArtist: track.albumArtist ?? item.artist,
+                        trackNumber: track.trackNo,
+                        discNumber: track.discNo,
+                        durationSec: track.durationSec,
+                        codec: track.codec,
+                        sampleRate: track.sampleRate,
+                        genre: track.genre,
+                        year: track.year ?? item.year,
+                        artwork: artwork)
                 )
             }
         }

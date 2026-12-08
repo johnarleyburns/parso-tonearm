@@ -116,9 +116,12 @@ final class AppState: ObservableObject {
     /// search hits, all in one list (the UI labels each row's kind).
     @Published private(set) var unifiedSearchResults: [UnifiedSearchResult] = []
     @Published private(set) var isUnifiedSearching = false
-    /// Number of configured providers whose search API failed for the current
-    /// query. The UI surfaces this as a small caption rather than hiding it.
-    @Published private(set) var remoteSearchFailureCount = 0
+    /// Configured providers whose search API failed for the current query,
+    /// with the source name, real error, and a recovery step. The UI shows
+    /// this instead of an opaque count so a green connection badge cannot hide
+    /// a rejected search.
+    @Published private(set) var remoteSearchFailures: [RemoteSearchFailure] = []
+    var remoteSearchFailureCount: Int { remoteSearchFailures.count }
     /// Shared musical metadata for My Music and the DJ load browser.  This is
     /// refreshed from the same persisted discovery/DJ-prep records after a
     /// catalog reload, so existing and newly onboarded tracks get BPM and key
@@ -244,6 +247,7 @@ final class AppState: ObservableObject {
         ) { [weak self] _ in
             Task { @MainActor [weak self] in
                 await self?.refreshRecentlyPlayed()
+                await self?.refreshListeningStats()
             }
         }
     }
@@ -513,6 +517,29 @@ final class AppState: ObservableObject {
         WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
     }
 
+    /// Recomputes the all-time and rolling-seven-day listening summaries from
+    /// play_history. A play's listenedSeconds grows while the track is playing
+    /// (not just when the row is first inserted), so Listen must not wait for
+    /// the next full catalog reload to show the time.
+    func refreshListeningStats() async {
+        let tracks = allTracks
+        guard !tracks.isEmpty else {
+            listeningStats = .empty
+            weeklyListening = .empty
+            return
+        }
+        let events = (try? await store.allPlayEvents()) ?? []
+        let derived = await Task.detached(priority: .utility) {
+            (
+                ListeningStats.summarize(events: events, tracks: tracks, rankLimit: 20),
+                ListeningStats.lastSevenDays(events: events, tracks: tracks)
+            )
+        }.value
+        listeningStats = derived.0
+        weeklyListening = derived.1
+        WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
+    }
+
     /// Refresh only the derived BPM/key projection after the discovery worker
     /// commits a completed analysis. A full catalog reload here would rebuild
     /// every library array and make My Music visibly stutter on large catalogs.
@@ -551,7 +578,7 @@ final class AppState: ObservableObject {
         guard !query.isEmpty else {
             searchResults = []
             unifiedSearchResults = []
-            remoteSearchFailureCount = 0
+            remoteSearchFailures = []
             isUnifiedSearching = false
             return
         }
@@ -559,7 +586,7 @@ final class AppState: ObservableObject {
         // Never show a previous query's rows under a new query while the
         // debounced local/remote work is in flight.
         unifiedSearchResults = []
-        remoteSearchFailureCount = 0
+        remoteSearchFailures = []
         isUnifiedSearching = true
 
         async let local: Void = refreshLocalUnifiedResults(for: query)
@@ -567,7 +594,7 @@ final class AppState: ObservableObject {
         await local
         guard generation == unifiedSearchGeneration,
               searchText.trimmingCharacters(in: .whitespacesAndNewlines) == query else { return }
-        remoteSearchFailureCount = remote.failures
+        remoteSearchFailures = remote.failures
         unifiedSearchResults = mergedResults(local: unifiedSearchResults,
                                              remote: remote.results)
         isUnifiedSearching = false
@@ -590,51 +617,59 @@ final class AppState: ObservableObject {
                                              })
     }
 
-    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], failures: Int) {
+    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], failures: [RemoteSearchFailure]) {
         let candidates = sources.filter {
             RemoteSearchPolicy.searchableSourceKinds.contains($0.kind)
         }
-        guard !candidates.isEmpty else { return ([], 0) }
+        guard !candidates.isEmpty else { return ([], []) }
 
         isUnifiedSearching = true
         var providers: [(Source, any RemoteSearchProviding)] = []
+        // A provider that cannot even be constructed (missing credentials,
+        // malformed URL) is a failed library too. Silently skipping it was
+        // the other half of "everything looks green but nothing was searched".
+        var setupFailures: [RemoteSearchFailure] = []
         for source in candidates {
-            guard let provider = try? remoteProvider(for: source),
-                  let searchProvider = provider as? any RemoteSearchProviding else { continue }
-            providers.append((source, searchProvider))
+            do {
+                let provider = try remoteProvider(for: source)
+                guard let searchProvider = provider as? any RemoteSearchProviding else { continue }
+                providers.append((source, searchProvider))
+            } catch {
+                setupFailures.append(RemoteSearchFailure(source: source, error: error))
+            }
         }
         guard !providers.isEmpty else {
             isUnifiedSearching = false
-            return ([], 0)
+            return ([], setupFailures)
         }
 
         let outcomes = await withTaskGroup(
-            of: (Source, [RemoteSearchHit], Bool).self,
-            returning: [(Source, [RemoteSearchHit], Bool)].self
+            of: (Source, [RemoteSearchHit], RemoteSearchFailure?).self,
+            returning: [(Source, [RemoteSearchHit], RemoteSearchFailure?)].self
         ) { group in
             for (source, provider) in providers {
                 group.addTask {
                     do {
                         let hits = try await Self.searchWithTimeout(
                             provider: provider, query: query, limit: 24)
-                        return (source, hits, false)
+                        return (source, hits, nil)
                     } catch {
-                        return (source, [], true)
+                        return (source, [], RemoteSearchFailure(source: source, error: error))
                     }
                 }
             }
-            var collected: [(Source, [RemoteSearchHit], Bool)] = []
+            var collected: [(Source, [RemoteSearchHit], RemoteSearchFailure?)] = []
             for await outcome in group { collected.append(outcome) }
             return collected
         }
 
-        var failureCount = 0
+        var failures = setupFailures
         var rawHits: [(Source, RemoteSearchHit)] = []
-        for (source, hits, failed) in outcomes {
-            if failed { failureCount += 1 }
+        for (source, hits, failure) in outcomes {
+            if let failure { failures.append(failure) }
             rawHits.append(contentsOf: hits.map { (source, $0) })
         }
-        guard !rawHits.isEmpty else { return ([], failureCount) }
+        guard !rawHits.isEmpty else { return ([], failures) }
 
         var excludedByKind: [SourceKind: Set<String>] = [:]
         var existingByKind: [SourceKind: Set<String>] = [:]
@@ -673,7 +708,7 @@ final class AppState: ObservableObject {
                 remoteSource: source,
                 isInLibrary: existingByKind[source.kind]?.contains(hit.id) == true))
         }
-        return (results, failureCount)
+        return (results, failures)
     }
 
     private func mergedResults(local: [UnifiedSearchResult],

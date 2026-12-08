@@ -20928,6 +20928,424 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Resultados do Descobrir que você nunca quer que sejam recomendados" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "你永远不想被推荐的“发现”结果" } }
       }
+    },
+    "About Track" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About Track" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "About Track" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "About Track" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "About Track" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "About Track" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "About Track" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "About Track" } }
+      }
+    },
+    "All Things Cage" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "All Things Cage" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "All Things Cage" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "All Things Cage" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "All Things Cage" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "All Things Cage" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "All Things Cage" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "All Things Cage" } }
+      }
+    },
+    "Art Waves" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Art Waves" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Art Waves" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Art Waves" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Art Waves" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Art Waves" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Art Waves" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Art Waves" } }
+      }
+    },
+    "Bach · Chopin · Beethoven · Goldbergs · public domain" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bach · Chopin · Beethoven · Goldbergs · public domain" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bach · Chopin · Beethoven · Goldbergs · public domain" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bach · Chopin · Beethoven · Goldbergs · public domain" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Bach · Chopin · Beethoven · Goldbergs · public domain" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Bach · Chopin · Beethoven · Goldbergs · public domain" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Bach · Chopin · Beethoven · Goldbergs · public domain" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Bach · Chopin · Beethoven · Goldbergs · public domain" } }
+      }
+    },
+    "Could not reach the server." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not reach the server." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Could not reach the server." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Could not reach the server." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Could not reach the server." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Could not reach the server." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Could not reach the server." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Could not reach the server." } }
+      }
+    },
+    "Couldn't load Radio & Talk." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Radio & Talk." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Radio & Talk." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Radio & Talk." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Radio & Talk." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Radio & Talk." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Radio & Talk." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load Radio & Talk." } }
+      }
+    },
+    "Couldn't load the classical collection." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load the classical collection." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load the classical collection." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load the classical collection." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load the classical collection." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load the classical collection." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load the classical collection." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load the classical collection." } }
+      }
+    },
+    "Couldn't start this episode" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this episode" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this episode" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this episode" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this episode" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this episode" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this episode" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this episode" } }
+      }
+    },
+    "Couldn't start this track" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this track" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this track" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this track" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this track" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this track" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this track" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't start this track" } }
+      }
+    },
+    "Loading radio and talks…" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading radio and talks…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Loading radio and talks…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Loading radio and talks…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Loading radio and talks…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Loading radio and talks…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Loading radio and talks…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Loading radio and talks…" } }
+      }
+    },
+    "Loading the classical collection…" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading the classical collection…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Loading the classical collection…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Loading the classical collection…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Loading the classical collection…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Loading the classical collection…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Loading the classical collection…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Loading the classical collection…" } }
+      }
+    },
+    "Local file on this device" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Local file on this device" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Local file on this device" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Local file on this device" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Local file on this device" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Local file on this device" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Local file on this device" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Local file on this device" } }
+      }
+    },
+    "Michael Slate" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Michael Slate" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Michael Slate" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Michael Slate" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Michael Slate" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Michael Slate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Michael Slate" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Michael Slate" } }
+      }
+    },
+    "No classical tracks match your search." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No classical tracks match your search." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "No classical tracks match your search." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No classical tracks match your search." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "No classical tracks match your search." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "No classical tracks match your search." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No classical tracks match your search." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "No classical tracks match your search." } }
+      }
+    },
+    "No cleared episodes are available right now." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No cleared episodes are available right now." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "No cleared episodes are available right now." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No cleared episodes are available right now." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "No cleared episodes are available right now." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "No cleared episodes are available right now." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No cleared episodes are available right now." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "No cleared episodes are available right now." } }
+      }
+    },
+    "No radio or talk episodes match your search." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No radio or talk episodes match your search." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "No radio or talk episodes match your search." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No radio or talk episodes match your search." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "No radio or talk episodes match your search." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "No radio or talk episodes match your search." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No radio or talk episodes match your search." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "No radio or talk episodes match your search." } }
+      }
+    },
+    "Not published" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not published" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Not published" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Not published" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Not published" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Not published" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Not published" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Not published" } }
+      }
+    },
+    "On-device library" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } }
+      }
+    },
+    "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } }
+      }
+    },
+    "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } }
+      }
+    },
+    "Open Libraries, refresh this source, and check its address and credentials." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } }
+      }
+    },
+    "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } }
+      }
+    },
+    "Open source page" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open source page" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open source page" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open source page" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open source page" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open source page" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open source page" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open source page" } }
+      }
+    },
+    "Plays this episode and adds it to the show playlist" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode and adds it to the show playlist" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode and adds it to the show playlist" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode and adds it to the show playlist" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode and adds it to the show playlist" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode and adds it to the show playlist" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode and adds it to the show playlist" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode and adds it to the show playlist" } }
+      }
+    },
+    "Plays this track and adds it to your Classical playlist" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Classical playlist" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Classical playlist" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Classical playlist" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Classical playlist" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Classical playlist" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Classical playlist" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Classical playlist" } }
+      }
+    },
+    "Plays this track and adds it to your Jamendo playlist" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Jamendo playlist" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Jamendo playlist" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Jamendo playlist" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Jamendo playlist" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Jamendo playlist" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Jamendo playlist" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Plays this track and adds it to your Jamendo playlist" } }
+      }
+    },
+    "Public domain · CC0 · CC BY only" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Public domain · CC0 · CC BY only" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Public domain · CC0 · CC BY only" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Public domain · CC0 · CC BY only" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Public domain · CC0 · CC BY only" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Public domain · CC0 · CC BY only" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Public domain · CC0 · CC BY only" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Public domain · CC0 · CC BY only" } }
+      }
+    },
+    "Radio & Talk" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Radio & Talk" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Radio & Talk" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Radio & Talk" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Radio & Talk" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Radio & Talk" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Radio & Talk" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Radio & Talk" } }
+      }
+    },
+    "Radio Ecoshock" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } }
+      }
+    },
+    "Retry search" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } }
+      }
+    },
+    "Search failed without an error message." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search failed without an error message." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Search failed without an error message." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Search failed without an error message." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Search failed without an error message." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Search failed without an error message." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Search failed without an error message." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Search failed without an error message." } }
+      }
+    },
+    "Shows all known details about this track" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows all known details about this track" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Shows all known details about this track" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Shows all known details about this track" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Shows all known details about this track" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Shows all known details about this track" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Shows all known details about this track" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Shows all known details about this track" } }
+      }
+    },
+    "Starting episode" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Starting episode" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Starting episode" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Starting episode" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Starting episode" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Starting episode" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Starting episode" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Starting episode" } }
+      }
+    },
+    "Streamed from the source library" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Streamed from the source library" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Streamed from the source library" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Streamed from the source library" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Streamed from the source library" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Streamed from the source library" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Streamed from the source library" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Streamed from the source library" } }
+      }
+    },
+    "The network connection was lost." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The network connection was lost." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "The network connection was lost." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "The network connection was lost." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "The network connection was lost." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "The network connection was lost." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "The network connection was lost." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "The network connection was lost." } }
+      }
+    },
+    "The server rejected the saved credentials." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The server rejected the saved credentials." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "The server rejected the saved credentials." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "The server rejected the saved credentials." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "The server rejected the saved credentials." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "The server rejected the saved credentials." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "The server rejected the saved credentials." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "The server rejected the saved credentials." } }
+      }
+    },
+    "Timed out after six seconds." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Timed out after six seconds." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Timed out after six seconds." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Timed out after six seconds." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Timed out after six seconds." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Timed out after six seconds." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Timed out after six seconds." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Timed out after six seconds." } }
+      }
+    },
+    "archive.org · pre-1926 or public domain / CC0" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "archive.org · pre-1926 or public domain / CC0" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "archive.org · pre-1926 or public domain / CC0" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "archive.org · pre-1926 or public domain / CC0" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "archive.org · pre-1926 or public domain / CC0" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "archive.org · pre-1926 or public domain / CC0" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "archive.org · pre-1926 or public domain / CC0" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "archive.org · pre-1926 or public domain / CC0" } }
+      }
     }
   },
   "version" : "1.0"
