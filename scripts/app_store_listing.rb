@@ -226,7 +226,8 @@ def audit_listing(api, app)
           app_categories, status = api.safe_get_with_status("/apps/#{app.fetch('id')}", { "include" => relationship })
           category = included_by_id(app_categories)[app_categories&.dig("data", "relationships", relationship, "data", "id")]
         end
-        puts "  #{relationship}: #{category&.dig('attributes', 'name') || 'unknown'} (HTTP #{status})"
+        label = category&.dig("attributes", "name") || category&.fetch("id", nil) || "unknown"
+        puts "  #{relationship}: #{label} (HTTP #{status})"
       end
       declaration = included[info.dig("relationships", "ageRatingDeclaration", "data", "id")]
       if declaration.nil?
