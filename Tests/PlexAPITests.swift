@@ -40,6 +40,22 @@ import Testing
             token: "token"
         )
         #expect(childrenRequest.url?.path == "/library/metadata/44/children")
+
+        let allTracksRequest = try PlexAPI.request(
+            baseURL: try PlexAPI.normalizeBaseURL("https://plex.example.com"),
+            endpoint: .tracks(sectionKey: "3"),
+            token: "token"
+        )
+        let allTracksURL = try #require(allTracksRequest.url)
+        let allTracksComponents = try #require(
+            URLComponents(url: allTracksURL, resolvingAgainstBaseURL: false))
+        let allTracksQuery = Dictionary(
+            uniqueKeysWithValues: (allTracksComponents.queryItems ?? []).map {
+                ($0.name, $0.value ?? "")
+            })
+        #expect(allTracksComponents.path == "/library/sections/3/all")
+        #expect(allTracksQuery["type"] == "10",
+                "All Tracks must request Plex track type 10, not the section's artist default")
     }
 
     @Test func testDecodesLibrarySections() throws {

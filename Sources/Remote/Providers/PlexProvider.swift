@@ -54,14 +54,34 @@ public struct PlexProvider: RemoteLibraryProvider, RemoteSearchProviding {
         case 2 where path.segments[0] == "section":
             let sectionKey = path.segments[1]
             let artists = try await plexItems(for: .artists(sectionKey: sectionKey))
-            return artists.filter { $0.kind == .artist }.compactMap { item in
-                guard let ratingKey = item.ratingKey else { return nil }
-                return RemoteNode(
-                    id: "artist:\(ratingKey)",
-                    title: item.title,
-                    path: "artist/\(pathComponent(ratingKey))",
-                    kind: .directory
-                )
+            let artistNodes: [RemoteNode] = artists
+                .filter { $0.kind == .artist }
+                .compactMap { item -> RemoteNode? in
+                    guard let ratingKey = item.ratingKey else { return nil }
+                    return RemoteNode(
+                        id: "artist:\(ratingKey)",
+                        title: item.title,
+                        path: "artist/\(pathComponent(ratingKey))",
+                        kind: .directory
+                    )
+                }
+            // Plex's artist → album → track hierarchy is correct for browsing,
+            // but it makes a library look incomplete when you only want to
+            // flow through every track. The section-level `type=10` endpoint
+            // gives a flat, server-complete list; expose it as the first row.
+            let allTracks = RemoteNode(
+                id: "section:\(sectionKey):allTracks",
+                title: String(localized: "All tracks", bundle: .module),
+                path: "section/\(pathComponent(sectionKey))/tracks",
+                kind: .collection
+            )
+            return [allTracks] + artistNodes
+
+        case 3 where path.segments[0] == "section" && path.segments[2] == "tracks":
+            let sectionKey = path.segments[1]
+            let tracks = try await plexItems(for: .tracks(sectionKey: sectionKey))
+            return tracks.filter { $0.kind == .track }.compactMap { item -> RemoteNode? in
+                trackNode(for: item)
             }
 
         case 2 where path.segments[0] == "artist":
@@ -79,17 +99,8 @@ public struct PlexProvider: RemoteLibraryProvider, RemoteSearchProviding {
 
         case 2 where path.segments[0] == "album":
             let tracks = try await plexItems(for: .children(ratingKey: path.segments[1]))
-            return tracks.filter { $0.kind == .track }.compactMap { item in
-                guard let ratingKey = item.ratingKey else { return nil }
-                return RemoteNode(
-                    id: "track:\(ratingKey)",
-                    title: item.title,
-                    path: "track/\(pathComponent(ratingKey))",
-                    kind: .audio,
-                    sizeBytes: item.sizeBytes,
-                    durationSec: item.durationSec,
-                    metadata: metadata(for: item)
-                )
+            return tracks.filter { $0.kind == .track }.compactMap { item -> RemoteNode? in
+                trackNode(for: item)
             }
 
         default:
@@ -209,7 +220,7 @@ public struct PlexProvider: RemoteLibraryProvider, RemoteSearchProviding {
         switch endpoint {
         case .sections:
             return try PlexAPI.decodeSections(data)
-        case .artists, .children, .metadata, .search:
+        case .artists, .tracks, .children, .metadata, .search:
             return try PlexAPI.decodeItems(data)
         }
     }
@@ -232,6 +243,19 @@ public struct PlexProvider: RemoteLibraryProvider, RemoteSearchProviding {
             return absolute
         }
         return baseURL.appendingPathComponent(key.trimmingCharacters(in: CharacterSet(charactersIn: "/")))
+    }
+
+    private func trackNode(for item: PlexItem) -> RemoteNode? {
+        guard let ratingKey = item.ratingKey else { return nil }
+        return RemoteNode(
+            id: "track:\(ratingKey)",
+            title: item.title,
+            path: "track/\(pathComponent(ratingKey))",
+            kind: .audio,
+            sizeBytes: item.sizeBytes,
+            durationSec: item.durationSec,
+            metadata: metadata(for: item)
+        )
     }
 
     private func metadata(for item: PlexItem) -> RemoteTrackMetadata {

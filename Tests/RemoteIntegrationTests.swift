@@ -180,7 +180,16 @@ import Testing
         try await plex.refresh()
         let plexSections = try await plex.browse(path: "")
         let plexSection = try #require(plexSections.first)
-        let plexArtists = try await plex.browse(path: plexSection.path)
+        let plexSectionItems = try await plex.browse(path: plexSection.path)
+        let allTracks = try #require(plexSectionItems.first)
+        #expect(allTracks.kind == .collection)
+        #expect(allTracks.title == "All tracks")
+        let flatTracks = try await plex.browse(path: allTracks.path)
+        #expect(flatTracks.first?.kind == .audio)
+        let searchHits = try await plex.search(query: "Track", limit: 10)
+        #expect(searchHits.contains { $0.kind == .song },
+                "Plex search must use the full-library /search endpoint, not the current browse path")
+        let plexArtists = plexSectionItems.filter { $0.kind == .directory }
         let plexArtist = try #require(plexArtists.first)
         let plexAlbums = try await plex.browse(path: plexArtist.path)
         let plexAlbum = try #require(plexAlbums.first)

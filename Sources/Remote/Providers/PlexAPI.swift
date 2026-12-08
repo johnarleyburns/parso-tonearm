@@ -18,6 +18,7 @@ public enum PlexAPI {
     public enum Endpoint: Equatable {
         case sections
         case artists(sectionKey: String)
+        case tracks(sectionKey: String)
         case children(ratingKey: String)
         case metadata(ratingKey: String)
         case search(query: String, limit: Int)
@@ -101,7 +102,7 @@ public enum PlexAPI {
             return baseURL
                 .appendingPathComponent("library", isDirectory: true)
                 .appendingPathComponent("sections")
-        case .artists(let sectionKey):
+        case .artists(let sectionKey), .tracks(let sectionKey):
             return baseURL
                 .appendingPathComponent("library", isDirectory: true)
                 .appendingPathComponent("sections", isDirectory: true)
@@ -130,6 +131,14 @@ public enum PlexAPI {
             return [
                 URLQueryItem(name: "type", value: "8"),
                 URLQueryItem(name: "includeFields", value: "title,type,ratingKey,key"),
+            ]
+        case .tracks:
+            return [
+                // Plex's `/all` endpoint needs the same explicit type filter
+                // as global search; 10 is the track type. Without it the
+                // endpoint defaults to the section's primary type (artists),
+                // which is why an "All Tracks" row cannot reuse `.artists`.
+                URLQueryItem(name: "type", value: "10"),
             ]
         case .search(let query, let limit):
             return [

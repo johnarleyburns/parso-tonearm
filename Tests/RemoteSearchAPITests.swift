@@ -13,6 +13,13 @@ import Testing
         })
     }
 
+    @Test func testUnifiedSearchCoverageIncludesEverySearchableServerKind() {
+        #expect(RemoteSearchPolicy.searchableSourceKinds
+            == Set([.subsonic, .jellyfin, .emby, .plex]))
+        #expect(RemoteSearchPolicy.searchableSourceKinds.contains(.plex),
+                "My Music search must query the full Plex library")
+    }
+
     @Test func testSubsonicSearch3DecodesArtistsAlbumsAndSongs() throws {
         let result = try SubsonicAPI.decodeSearch(data("""
         {

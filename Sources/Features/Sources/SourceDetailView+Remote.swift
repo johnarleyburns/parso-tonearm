@@ -4,8 +4,9 @@ import TonearmCore
 /// Remote-browsing logic + derived state, split out of `SourceDetailView.swift`.
 /// `load()`, `loadStats()`, `isRemoteLibrary`, `isBrowseableServer`,
 /// `isArchiveSource`, `remoteProviderName`, `scopeTitle`, `audioNodesInScope`,
-/// `icon(for:)`, `subtitle(for:)`, `selectRemoteNode`, `goBackRemote`, and
-/// `playVisibleRemote` are all called from `SourceDetailView.swift`'s `body`/
+/// `icon(for:)`, `subtitle(for:)`, `selectRemoteNode`, `goBackRemote`,
+/// `refreshRemote`, and `playVisibleRemote` are all called from
+/// `SourceDetailView.swift`'s `body`/
 /// `content`/`remoteBrowser`/`navRow`/`hero`/`badgeText`/`cta` (a different
 /// file), or from `SourceDetailView+ManagementSection.swift`, so they are
 /// `internal` (not `private`) here — the rest (`loadRemote`, `playRemote`,
@@ -25,14 +26,19 @@ extension SourceDetailView {
         source = latestSourceFromLibrary()
         if isBrowseableServer {
             // A search hit opens the exact remote artist/album node it
-            // matched. Once that has happened (or for ordinary pushes),
-            // reopening a remote source returns to wherever the user last
-            // browsed (Source.lastBrowsedPath, schema v45).
+            // matched. Ordinary Libraries-list entry uses the open policy:
+            // music-server catalogs always start at their root; folder-style
+            // sources may resume their last folder.
             if let initialRemotePath, !didUseInitialRemotePath {
+                // A search hit explicitly targets this artist/album; that
+                // deep link is intentional and still wins.
                 didUseInitialRemotePath = true
                 await loadRemote(path: initialRemotePath)
             } else {
-                await loadRemote(path: source.lastBrowsedPath ?? "")
+                // Libraries-list entry always starts at the server's root for
+                // music-server catalogs. See RemoteLibraryOpenPolicy: restoring
+                // an old album path made newly scanned tracks look missing.
+                await loadRemote(path: RemoteLibraryOpenPolicy.resumedPath(for: source))
             }
         } else {
             tracks = await appState.tracks(for: source)
@@ -84,8 +90,26 @@ extension SourceDetailView {
     }
 
     func goBackRemote() async {
-        guard let previous = remoteBackStack.popLast() else { return }
-        await loadRemote(path: previous)
+        if let previous = remoteBackStack.popLast() {
+            await loadRemote(path: previous)
+            return
+        }
+        // A remembered `lastBrowsedPath` restores the user deep in the tree,
+        // but there is no back stack to unwind. Without this fallback that
+        // screen (for example Plex `album/6`, which may hold only 3 of the
+        // library's 13 tracks) looked like the whole library and had no way
+        // back to the root. Treat it as a direct jump and return to the root.
+        guard !remotePath.isEmpty else { return }
+        remoteBackStack = []
+        await loadRemote(path: "")
+    }
+
+    /// Pull-to-refresh/refresh-button entry point. Remote providers are live
+    /// queries, not an indexed cache, so this simply re-browses the current
+    /// path and lets newly scanned Plex/Jellyfin/Emby tracks appear.
+    func refreshRemote() async {
+        guard isBrowseableServer else { return }
+        await loadRemote(path: remotePath)
     }
 
     func playVisibleRemote(startAt: Int, shuffled: Bool) async {
@@ -145,7 +169,11 @@ extension SourceDetailView {
         case .directory:
             return source.kind == .webDAV || source.kind == .smb || isCloudSource ? String(localized: "Folder") : String(localized: "Artist")
         case .collection:
-            return String(localized: "Album")
+            // Plex's section-level "All tracks" node is a collection, but it
+            // is not an album; label it honestly in the row.
+            return node.id.hasSuffix(":allTracks")
+                ? String(localized: "Songs")
+                : String(localized: "Album")
         case .audio:
             var parts: [String] = []
             if let artist = node.metadata?.artist ?? node.metadata?.albumArtist, !artist.isEmpty {
@@ -196,6 +224,9 @@ extension SourceDetailView {
 
     var scopeTitle: String {
         guard !remotePath.isEmpty else { return source.title }
+        if source.kind == .plex, remotePath.hasSuffix("/tracks") {
+            return String(localized: "All tracks")
+        }
         return remotePath.split(separator: "/").last.map(String.init) ?? source.title
     }
 

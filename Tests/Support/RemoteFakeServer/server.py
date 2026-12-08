@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/plex/"):
             if not self.require_plex_auth():
                 return
-            return self.plex(path)
+            return self.plex(path, query)
 
         return self.send_json({"error": "not found", "path": path}, status=404)
 
@@ -275,15 +275,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_bytes(COVER_BYTES, "image/png")
         return self.send_json({"error": "not found"}, status=404)
 
-    def plex(self, path):
+    def plex(self, path, query=None):
+        query = query or {}
         if path == "/plex/library/sections":
             return self.send_xml('<MediaContainer><Directory key="1" title="Music" type="artist"/></MediaContainer>')
         if path == "/plex/library/sections/1/all":
+            if query.get("type", [""])[0] == "10":
+                return self.send_xml('<MediaContainer><Track ratingKey="track-1" title="Track" type="track" duration="3000" grandparentTitle="Artist" parentTitle="Album" index="1" parentIndex="1" parentThumb="/library/metadata/album-1/thumb/1"><Media audioCodec="flac"><Part key="/plex/audio/test.flac" size="25" container="flac"/></Media></Track></MediaContainer>')
             return self.send_xml('<MediaContainer><Directory ratingKey="artist-1" title="Artist" type="artist"/></MediaContainer>')
         if path == "/plex/library/metadata/artist-1/children":
             return self.send_xml('<MediaContainer><Directory ratingKey="album-1" title="Album" type="album"/></MediaContainer>')
         if path == "/plex/library/metadata/album-1/children":
             return self.send_xml('<MediaContainer><Track ratingKey="track-1" title="Track" type="track" duration="3000" grandparentTitle="Artist" parentTitle="Album" index="1" parentIndex="1" parentThumb="/library/metadata/album-1/thumb/1"><Media audioCodec="flac"><Part key="/plex/audio/test.flac" size="25" container="flac"/></Media></Track></MediaContainer>')
+        if path == "/plex/search":
+            return self.send_xml('<MediaContainer size="3"><Hub title="Tracks"><Metadata type="track" ratingKey="track-1" title="Track" grandparentTitle="Artist" parentTitle="Album" duration="3000" parentThumb="/library/metadata/album-1/thumb/1"/></Hub><Hub title="Artists"><Metadata type="artist" ratingKey="artist-1" title="Artist"/></Hub><Hub title="Albums"><Metadata type="album" ratingKey="album-1" title="Album" parentThumb="/library/metadata/album-1/thumb/1"/></Hub></MediaContainer>')
         if path == "/plex/library/metadata/track-1":
             return self.send_xml('<MediaContainer><Track ratingKey="track-1" title="Track" type="track" duration="3000" grandparentTitle="Artist" parentTitle="Album" index="1" parentIndex="1" parentThumb="/library/metadata/album-1/thumb/1"><Media audioCodec="flac"><Part key="/plex/audio/test.flac" size="25" container="flac"/></Media></Track></MediaContainer>')
         if path == "/plex/library/metadata/album-1/thumb/1":
