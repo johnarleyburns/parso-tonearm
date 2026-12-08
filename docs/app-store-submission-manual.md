@@ -21,9 +21,10 @@ cannot be completed through the App Store Connect API. It complements
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
   `READY_TO_SUBMIT`, and has a 279-character review note. Confirm its App Review
   screenshot in the web UI; the public API does not return it.
-- App Review notes are 3817 characters and contain the purpose/audience, setup
-  instructions, all 12 optional remote libraries, external services, regional
-  consistency, content rights and the OAuth approval disclosure.
+- App Review notes are 3703 characters and contain the purpose/audience, setup
+  instructions, exactly the 12 shipped remote libraries, external services,
+  regional consistency, content rights and the OAuth approval disclosure. They
+  no longer mention Yandex.Disk or SMB.
 - Accessibility nutrition-label drafts exist for iPhone, iPad and Apple Watch.
   They cover VoiceOver, Larger Text, Reduce Motion, Dark Interface and
   Sufficient Contrast. Do not publish them until the device QA below passes.

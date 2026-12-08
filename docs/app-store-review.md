@@ -152,8 +152,9 @@ The read-only `scripts/app_store_listing.rb` audit reports:
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
   `zh-Hans`) have complete description, keywords, promotional text, support URL
   and marketing URL fields within App Store limits.
-- Review notes are 3817 characters and pass the no-sign-in, demo-server, IAP,
-  privacy, content-rights and OAuth checks. The review attachment is absent.
+- Review notes are 3703 characters, name only the 12 shipped remote libraries,
+  and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
+  stale-provider checks. The review attachment is absent.
 - `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
   279-character review note.
 - Accessibility declarations for iPhone, iPad and Apple Watch exist but are all
@@ -204,10 +205,11 @@ current state:
 ## Review Notes
 
 The canonical App Review notes are in
-[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3705
+[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3703
 characters). They name only the 12 shipped remote libraries (no Yandex.Disk or
 SMB), and cover no-sign-in, the demo servers, IAP, privacy, content rights,
-external services, regional consistency and the OAuth status.
+external services, regional consistency and the OAuth status. The live App Store
+Connect text was updated from this file on 2026-12-07.
 
 Update the live text from that file with:
 
