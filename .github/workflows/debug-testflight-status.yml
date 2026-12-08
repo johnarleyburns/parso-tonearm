@@ -20,8 +20,8 @@ jobs:
           test -n "$ASC_KEY"
           echo "ASC_KEY_PATH=$RUNNER_TEMP/key.p8" >> "$GITHUB_ENV"
           export ASC_KEY_PATH="$RUNNER_TEMP/key.p8"
-          printf '%s\n' "$ASC_KEY" > "$RUNNER_TEMP/key.p8"
-          chmod 600 "$RUNNER_TEMP/key.p8"
+          printf '%s\n' "$ASC_KEY" > "$ASC_KEY_PATH"
+          chmod 600 "$ASC_KEY_PATH"
           TOKEN=$(ruby -rjson -ropenssl -rbase64 -e '
             h=Base64.urlsafe_encode64({alg:"ES256",kid:ENV.fetch("ASC_KEY_ID"),typ:"JWT"}.to_json,padding:false)
             p=Base64.urlsafe_encode64({iss:ENV.fetch("ASC_ISSUER_ID"),aud:"appstoreconnect-v1",exp:Time.now.to_i+600}.to_json,padding:false)
@@ -34,19 +34,13 @@ jobs:
           APP_JSON=$(curl -sS "${AUTH[@]}" --get --data-urlencode 'filter[bundleId]=guru.parso.tonearm' 'https://api.appstoreconnect.apple.com/v1/apps')
           echo "$APP_JSON" | jq '{apps: [.data[] | {id, name: .attributes.name, bundleId: .attributes.bundleId}]}'
           APP_ID=$(echo "$APP_JSON" | jq -r '.data[0].id // empty')
+          echo "APP_ID=$APP_ID"
           BUILDS=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'sort=-uploadedDate' --data-urlencode 'limit=10' 'https://api.appstoreconnect.apple.com/v1/builds')
-          echo "$BUILDS" | jq '{builds: [.data[] | {id, version, processingState: .attributes.processingState, uploadedDate: .attributes.uploadedDate, expirationDate: .attributes.expirationDate, usesNonExemptEncryption: .attributes.usesNonExemptEncryption, minOsVersion: .attributes.minOsVersion}]}'
+          echo "$BUILDS" | jq '{builds: [.data[] | {id, version: .attributes.version, processingState: .attributes.processingState, uploadedDate: .attributes.uploadedDate, expirationDate: .attributes.expirationDate, usesNonExemptEncryption: .attributes.usesNonExemptEncryption, minOsVersion: .attributes.minOsVersion}]}'
+          echo '--- exact 1132 lookup'
+          curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'filter[version]=1132' 'https://api.appstoreconnect.apple.com/v1/builds' | jq .
+          echo '--- build uploads'
+          curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" --data-urlencode 'sort=-uploadedDate' --data-urlencode 'limit=10' 'https://api.appstoreconnect.apple.com/v1/buildUploads' | jq .
+          echo '--- beta groups'
           GROUPS=$(curl -sS "${AUTH[@]}" --get --data-urlencode "filter[app]=$APP_ID" 'https://api.appstoreconnect.apple.com/v1/betaGroups')
-          echo "$GROUPS" | jq '{groups: [.data[] | {id, name: .attributes.name, isInternalGroup: .attributes.isInternalGroup}]}'
-          GROUP_ID=$(echo "$GROUPS" | jq -r '.data[] | select(.attributes.name == "Internal QA") | .id' | head -1)
-          echo "Internal QA group: $GROUP_ID"
-          while IFS= read -r BUILD_ID; do
-            echo "--- build $BUILD_ID"
-            curl -sS "${AUTH[@]}" "https://api.appstoreconnect.apple.com/v1/builds/$BUILD_ID/buildBetaDetail" | jq '{detail: (.data.attributes // .)}'
-            CODE=$(curl -sS -o "$RUNNER_TEMP/assign-$BUILD_ID.json" -w '%{http_code}' "${AUTH[@]}" -X POST \
-              --data "{\"data\":[{\"type\":\"builds\",\"id\":\"$BUILD_ID\"}]}" \
-              "https://api.appstoreconnect.apple.com/v1/betaGroups/$GROUP_ID/relationships/builds" || true)
-            echo "assign HTTP $CODE"
-            cat "$RUNNER_TEMP/assign-$BUILD_ID.json" || true
-            echo
-          done < <(echo "$BUILDS" | jq -r '.data[] | select(.attributes.processingState == "VALID") | .id')
+          echo "$GROUPS" | jq '{groups: [.data[]? | {id, name: .attributes.name, isInternalGroup: .attributes.isInternalGroup}]}'
