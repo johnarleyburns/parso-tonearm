@@ -197,21 +197,28 @@ struct UnifiedSearchResultsView: View {
     }
 
     private func remoteHint(_ result: UnifiedSearchResult) -> String {
-        guard result.remoteHit != nil else {
+        if result.remoteHit != nil {
             switch result.kind {
-            case .song: return String(localized: "Plays this track")
+            case .song:
+                switch remoteTap {
+                case .actions:
+                    return String(localized: "Shows save, playlist, and not interested actions")
+                case .play:
+                    return String(localized: "Plays this remote track")
+                }
             case .artist: return String(localized: "Opens this artist")
             case .album: return String(localized: "Opens this album")
             }
         }
-        switch remoteTap {
-        case .actions: return String(localized: "Shows save, playlist, and not interested actions")
-        case .play: return String(localized: "Plays this remote track")
+        switch result.kind {
+        case .song: return String(localized: "Plays this track")
+        case .artist: return String(localized: "Opens this artist")
+        case .album: return String(localized: "Opens this album")
         }
     }
 
     private func trailingIcon(_ result: UnifiedSearchResult) -> String {
-        if result.remoteHit != nil, remoteTap == .actions {
+        if result.remoteHit != nil, remoteTap == .actions, result.kind == .song {
             return "ellipsis.circle"
         }
         return result.kind == .song ? "play.circle.fill" : "chevron.right"
