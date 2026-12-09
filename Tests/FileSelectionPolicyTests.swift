@@ -93,6 +93,59 @@ import Testing
         #expect(tracks.first?.codec == "MP3")
     }
 
+    // Real report: many 78 RPM items name their only audio file after the item
+    // identifier, so the side-rip filter above emptied otherwise valid items
+    // ("Ride of the Valkyries - from ...", "Rhapsody in Blue Part 1").
+    @Test func testKeepsSoleIdentifierNamedAudioFile() {
+        let id = "EDIS-SRP-0197-06"
+        let files = [
+            file("\(id).mp3", format: "96Kbps MP3", source: "original", track: "0",
+                 title: "Ride of the Valkyries - from")
+        ]
+        let tracks = FileSelectionPolicy(preferFLAC: false)
+            .selectTracks(files: files, identifier: id, itemArtist: nil)
+        #expect(tracks.count == 1)
+        #expect(tracks.first?.codec == "MP3")
+        #expect(tracks.first?.remoteURL.absoluteString.contains(id) == true)
+    }
+
+    // The archive.org derivative ladder repeats one recording under `_64kb`
+    // and `_vbr` names. Three formats and two derivative suffixes must still be
+    // one track, not five.
+    @Test func testIdentifierNamedDerivativeVariantsCollapseToOneTrack() {
+        let id = "rhapblue11924"
+        let files = [
+            file("\(id).flac", format: "Flac", source: "original", track: "0",
+                 title: "Rhapsody In Blue Part 1"),
+            file("\(id).mp3", format: "VBR MP3", source: "derivative",
+                 original: "\(id).flac", title: "Rhapsody In Blue Part 1"),
+            file("\(id).ogg", format: "Ogg Vorbis", source: "derivative",
+                 original: "\(id).flac", title: "Rhapsody In Blue Part 1"),
+            file("\(id)_64kb.mp3", format: "64Kbps MP3", source: "derivative",
+                 original: "\(id).flac", title: "Rhapsody In Blue Part 1"),
+            file("\(id)_vbr.mp3", format: "VBR MP3", source: "derivative",
+                 original: "\(id).flac", title: "Rhapsody In Blue Part 1")
+        ]
+        let tracks = FileSelectionPolicy(preferFLAC: false)
+            .selectTracks(files: files, identifier: id, itemArtist: nil)
+        #expect(tracks.count == 1)
+        #expect(tracks.first?.codec == "MP3")
+        #expect(tracks.first?.altFlacURL != nil)
+    }
+
+    // The fallback must not merge genuinely distinct identifier-named sides.
+    @Test func testIdentifierNamedDistinctSidesStaySeparate() {
+        let id = "item"
+        let files = [
+            file("\(id)_01.mp3", format: "VBR MP3", source: "original", track: "1", title: "Side A"),
+            file("\(id)_02.mp3", format: "VBR MP3", source: "original", track: "2", title: "Side B")
+        ]
+        let tracks = FileSelectionPolicy(preferFLAC: false)
+            .selectTracks(files: files, identifier: id, itemArtist: nil)
+        #expect(tracks.count == 2)
+        #expect(Set(tracks.map(\.title)) == Set(["Side A", "Side B"]))
+    }
+
     // MP3 is chosen by default; the FLAC in the same group is kept as an alternate.
     @Test func testMP3DefaultWithFLACAlternate() {
         let files = [
