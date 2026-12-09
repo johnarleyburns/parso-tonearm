@@ -178,3 +178,11 @@ UI says "latest episodes"; RSS parsing can be a follow-up for deeper archives.
 See `docs/musickit-feasibility.md` for the separate background research on
 purchased Apple Music, the user's local/iCloud library, and subscription
 playback. The Podcasts MVP deliberately does not depend on MusicKit.
+
+Short version: MusicKit can play purchases, Music-app local/synced/downloaded
+items, and the subscription catalog, but only inside Apple's own playback stack.
+It cannot feed Platterhead's `AVPlayer`, EQ, crossfade, analysis, offline cache,
+or `LibraryStore` rows. The recommended first step is an Apple Music connection
+screen with authorization/subscription status and link-out; the recommended MVP
+after that is the iOS 27 Music Picker plus `ApplicationMusicPlayer` as a
+separate, optional playback mode.
