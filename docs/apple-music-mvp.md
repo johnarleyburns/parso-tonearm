@@ -1,7 +1,8 @@
 # Apple Music MVP
 
-Status: implemented on `feat/apple-music`; awaiting PR validation and device
-verification.
+Status: merged on `main` as PR #541 (`52b9300`). TestFlight build
+**1.1.1136 (1136)** uploaded from main run `48391473362`. Device verification is
+pending on TestFlight. App Store 1.1 has not been submitted.
 
 ## Decision
 
@@ -130,6 +131,18 @@ the library layer.
 - The picker and authorization prompt are the only Apple-owned UI presented.
 - Do not add scrobbling or any other metadata export without a separate legal
   review.
+
+## Release and signing
+
+- Distribution profile `Platterhead Profile` was regenerated on 2026-12-09 with
+  the MusicKit App Service enabled, UUID `e08de4a6-2a96-45fa-9d0b-26aa59d5cbd1`,
+  expiring 2027-05-06.
+- CI secret `APP_PROVISIONING_PROFILE_BASE64` was updated to that profile; it uses
+  the same distribution certificate as the previous valid profile.
+- First TestFlight build with MusicKit: **1.1.1136 (1136)** from main run
+  `48391473362`.
+- Build numbers come from `git rev-list --count HEAD`, so every TestFlight upload
+  needs a new commit.
 
 ## Manual verification checklist
 
