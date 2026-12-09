@@ -184,9 +184,19 @@ public struct FileSelectionPolicy {
                       itemGenre: String? = nil, itemYear: Int? = nil) -> [ResolvedTrack] {
         // 1. Candidates by real audio extension (drops spectrograms/art/etc., but
         //    now keeps opus per D9).
-        let candidates = files.filter { isCandidateAudio($0, identifier: identifier) }
+        let allCandidates = files.filter { isCandidateAudio($0) }
 
-        // 2. Group by the file's OWN basename stem. Format variants of the same
+        // 2. Drop raw side-long rips whose filename embeds the item identifier
+        //    only when finer per-track derivatives exist. Many 78 RPM items name
+        //    their only audio file after the item identifier
+        //    (`EDIS-SRP-0197-06.mp3`, `rhapblue11924.flac`); filtering those
+        //    unconditionally made otherwise valid items look empty.
+        let finerCandidates = allCandidates.filter {
+            !$0.name.lowercased().contains(identifier.lowercased())
+        }
+        let candidates = finerCandidates.isEmpty ? allCandidates : finerCandidates
+
+        // 3. Group by the file's OWN basename stem. Format variants of the same
         //    logical track (foo.mp3 / foo.flac / foo.opus) share a stem; distinct
         //    movements stay distinct. We deliberately do NOT group by `original`,
         //    which on many IA items points at a shared side-long rip or a
@@ -216,16 +226,12 @@ public struct FileSelectionPolicy {
         }
     }
 
-    private func isCandidateAudio(_ f: IAFile, identifier: String) -> Bool {
+    private func isCandidateAudio(_ f: IAFile) -> Bool {
         let name = f.name
         let ext = (name as NSString).pathExtension.lowercased()
         guard Self.candidateExtensions.contains(ext) else { return false }
         // Skip preview samples.
         if name.lowercased().contains("_sample") { return false }
-        // Skip raw side-long rips whose filename embeds the item identifier
-        // (e.g. "…_disc1side1.flac"); their contents are represented by the
-        // finer per-track derivatives.
-        if name.lowercased().contains(identifier.lowercased()) { return false }
         return true
     }
 
@@ -317,7 +323,14 @@ public struct FileSelectionPolicy {
     }
 
     private func baseName(_ name: String) -> String {
-        ((name as NSString).lastPathComponent as NSString).deletingPathExtension
+        let stem = ((name as NSString).lastPathComponent as NSString).deletingPathExtension
+        // archive.org's derivative ladder names the same recording
+        // `<stem>.mp3`, `<stem>_64kb.mp3`, `<stem>_vbr.mp3`, … . Strip those
+        // codec/bitrate suffixes so one 78 RPM side is one track, not three.
+        return stem.replacingOccurrences(
+            of: #"(?i)_(?:vbr|hq|(?:16|32|64|128|192|256|320)kb)$"#,
+            with: "",
+            options: .regularExpression)
     }
 
     private func escape(_ s: String) -> String {
