@@ -323,7 +323,7 @@ public actor DiscoveryReconciler {
     }
 
     private func assetSelection(trackId: Int64) async throws -> AssetSelection {
-        guard try await isJamendoTrackGenuinelyInMyMusic(trackId: trackId) else {
+        guard try await isIndexEligibleTrackSource(trackId: trackId) else {
             return AssetSelection(assetId: nil, eligible: false)
         }
         let assets = try await writer.read { db in
@@ -349,16 +349,17 @@ public actor DiscoveryReconciler {
 
     /// A `.jamendoGenre` track becomes index-eligible only once it has genuinely entered "My
     /// Music" — listened to at least once, downloaded for offline/on-device playback, or added
-    /// to a playlist — not merely imported/browsed. Every other source kind is unaffected
-    /// (always `true`, a no-op) — this gate exists only to separate "the user looked at this in
-    /// Jamendo browse" from "this is actually my music" for that one remote source.
-    private func isJamendoTrackGenuinelyInMyMusic(trackId: Int64) async throws -> Bool {
+    /// to a playlist — not merely imported/browsed. `.podcast` episodes are never
+    /// index-eligible: BPM/key/energy analysis is meaningless for spoken word and would waste
+    /// battery on every followed show. Every other source kind is unaffected (always `true`).
+    private func isIndexEligibleTrackSource(trackId: Int64) async throws -> Bool {
         try await writer.read { db in
-            let isJamendo = try Int.fetchOne(db, sql: """
-                SELECT 1 FROM track JOIN source ON source.id = track.sourceId
-                WHERE track.id = ? AND source.kind = 'jamendoGenre'
-                """, arguments: [trackId]) != nil
-            guard isJamendo else { return true }
+            let kind = try String.fetchOne(db, sql: """
+                SELECT source.kind FROM track JOIN source ON source.id = track.sourceId
+                WHERE track.id = ?
+                """, arguments: [trackId])
+            if kind == SourceKind.podcast.rawValue { return false }
+            guard kind == SourceKind.jamendoGenre.rawValue else { return true }
             let played = try Int.fetchOne(
                 db, sql: "SELECT 1 FROM play_history WHERE trackId = ?", arguments: [trackId]) != nil
             let downloaded = try Int.fetchOne(

@@ -15,6 +15,7 @@ struct FindView: View {
     @State private var energyPreset: MixEnergyPreset?
     @State private var queryFocused = false
     @State private var jamendoActive = false
+    @State private var podcastActive = false
     @State private var radioTalkActive = false
     @State private var classicalActive = false
     @State private var selectedArchiveCollection: ArchiveCollection?
@@ -40,12 +41,12 @@ struct FindView: View {
     }
 
     private var isBrowsingDiscoveryPill: Bool {
-        jamendoActive || radioTalkActive || classicalActive
+        jamendoActive || podcastActive || radioTalkActive || classicalActive
             || selectedArchiveCollection != nil || selectedCollection != nil
     }
 
     private var searchTaskKey: String {
-        "\(mode.rawValue)|\(appState.searchText)|\(jamendoActive)|\(radioTalkActive)|\(classicalActive)|\(selectedArchiveCollection?.id ?? "")|\(selectedCollection?.id ?? "")|\(appState.libraryRevision)"
+        "\(mode.rawValue)|\(appState.searchText)|\(jamendoActive)|\(podcastActive)|\(radioTalkActive)|\(classicalActive)|\(selectedArchiveCollection?.id ?? "")|\(selectedCollection?.id ?? "")|\(appState.libraryRevision)"
     }
 
     var body: some View {
@@ -63,7 +64,10 @@ struct FindView: View {
                 }
 
                 Group {
-                    if let selectedArchiveCollection {
+                    if podcastActive {
+                        PodcastsFindView(query: appState.searchText)
+                            .accessibilityIdentifier("find.podcasts")
+                    } else if let selectedArchiveCollection {
                         ArchiveCollectionFindView(
                             collection: selectedArchiveCollection,
                             query: appState.searchText)
@@ -141,6 +145,7 @@ struct FindView: View {
         .onChange(of: mode) { _, newMode in
             if newMode == .mix {
                 jamendoActive = false
+                podcastActive = false
                 radioTalkActive = false
                 classicalActive = false
                 selectedArchiveCollection = nil
@@ -167,11 +172,25 @@ struct FindView: View {
             appState.searchText = ""
             jamendoSession = UUID()
             jamendoActive = true
+            podcastActive = false
             radioTalkActive = false
             classicalActive = false
             selectedArchiveCollection = nil
             selectedCollection = nil
             appState.pendingFindCreativeCommons = false
+        }
+        .task(id: appState.pendingFindPodcasts) {
+            guard appState.pendingFindPodcasts else { return }
+            mode = .all
+            queryFocused = false
+            appState.searchText = ""
+            jamendoActive = false
+            podcastActive = true
+            radioTalkActive = false
+            classicalActive = false
+            selectedArchiveCollection = nil
+            selectedCollection = nil
+            appState.pendingFindPodcasts = false
         }
         #if DEBUG
         .task {
@@ -202,9 +221,10 @@ struct FindView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    /// Jamendo, Radio & Talk, the single Classical umbrella, then the rights-
-    /// filtered 78 RPM shelf. Local Songs/Artists/Albums scopes are
-    /// intentionally gone: name search is one unified list now.
+    /// Jamendo, Apple's Podcasts catalog, Radio & Talk, the single Classical
+    /// umbrella, then the rights-filtered 78 RPM shelf. Local
+    /// Songs/Artists/Albums scopes are intentionally gone: name search is one
+    /// unified list now.
     private var discoveryPillRail: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
@@ -215,11 +235,26 @@ struct FindView: View {
                         identifier: "find.scope.jamendo"
                     ) {
                         let wasActive = jamendoActive
+                        podcastActive = false
                         radioTalkActive = false
                         classicalActive = false
                         selectedArchiveCollection = nil
                         selectedCollection = nil
                         jamendoActive = !wasActive
+                    }
+
+                    pill(
+                        title: "Podcasts",
+                        selected: podcastActive,
+                        identifier: "find.scope.podcasts"
+                    ) {
+                        let wasActive = podcastActive
+                        jamendoActive = false
+                        radioTalkActive = false
+                        classicalActive = false
+                        selectedArchiveCollection = nil
+                        selectedCollection = nil
+                        podcastActive = !wasActive
                     }
 
                     pill(
@@ -229,6 +264,7 @@ struct FindView: View {
                     ) {
                         let wasActive = radioTalkActive
                         jamendoActive = false
+                        podcastActive = false
                         classicalActive = false
                         selectedArchiveCollection = nil
                         selectedCollection = nil
@@ -242,6 +278,7 @@ struct FindView: View {
                     ) {
                         let wasActive = classicalActive
                         jamendoActive = false
+                        podcastActive = false
                         radioTalkActive = false
                         selectedArchiveCollection = nil
                         selectedCollection = nil
@@ -256,6 +293,7 @@ struct FindView: View {
                         ) {
                             let wasSelected = selectedArchiveCollection?.id == collection.id
                             jamendoActive = false
+                            podcastActive = false
                             radioTalkActive = false
                             classicalActive = false
                             selectedCollection = nil
@@ -268,6 +306,10 @@ struct FindView: View {
             .onChange(of: jamendoActive) { _, active in
                 guard active else { return }
                 proxy.scrollTo("find.scope.jamendo", anchor: .trailing)
+            }
+            .onChange(of: podcastActive) { _, active in
+                guard active else { return }
+                proxy.scrollTo("find.scope.podcasts", anchor: .trailing)
             }
             .onChange(of: radioTalkActive) { _, active in
                 guard active else { return }
@@ -291,7 +333,7 @@ struct FindView: View {
         .accessibilityIdentifier("find.scope")
     }
 
-    private func pill(title: String,
+    private func pill(title: LocalizedStringKey,
                       selected: Bool,
                       identifier: String,
                       action: @escaping () -> Void) -> some View {

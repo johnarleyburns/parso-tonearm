@@ -50,6 +50,7 @@ struct MyMusicView: View {
         #endif
         case jumpBackIn = "Jump Back In"
         case favorites = "Favorites"
+        case podcasts = "Podcasts"
         case artists = "Artists"
         case albums = "Albums"
         case songs = "Songs"
@@ -72,6 +73,7 @@ struct MyMusicView: View {
             #endif
             case .jumpBackIn: "Jump Back In"
             case .favorites: "Favorites"
+            case .podcasts: "Podcasts"
             }
         }
 
@@ -89,6 +91,7 @@ struct MyMusicView: View {
             #endif
             case .jumpBackIn: return nil
             case .favorites: return nil
+            case .podcasts: return nil
             }
         }
 
@@ -192,6 +195,9 @@ struct MyMusicView: View {
                             emptyMessage: "Your favorite music will appear here.",
                             identifier: "mymusic.content.favorites",
                             showNeverRecommend: true)
+                    case .podcasts:
+                        PodcastsLibraryView()
+                            .accessibilityIdentifier("mymusic.content.podcasts")
                     case .ambient:
                         AmbientPlaylistView(showsBackButton: false)
                             .accessibilityIdentifier("mymusic.content.ambient")

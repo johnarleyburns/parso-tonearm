@@ -158,6 +158,9 @@ final class AppState: ObservableObject {
     /// One-shot route from Listen's Top 40 "More…" into Find's Creative
     /// Commons scope, always reset to All genres and an empty query.
     @Published var pendingFindCreativeCommons = false
+    /// One-shot route from My Music's empty Podcasts scope into Find's
+    /// Podcasts pill.
+    @Published var pendingFindPodcasts = false
     @Published var downloadRevision = 0
     /// Bumped (coalesced) when off-actor phone-download lookups land, so rows re-read the cache.
     @Published var phoneDownloadResolvedTick = 0

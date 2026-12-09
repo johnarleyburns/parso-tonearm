@@ -22,6 +22,10 @@ public enum SourceKind: String, Codable, CaseIterable, Sendable {
     /// source's `iaIdentifier` is the genre path (`electronic/techno`), so a
     /// sub-genre is a different library from its parent (§18A.3).
     case jamendoGenre
+    /// One followed show from Apple's public podcast catalog. `iaIdentifier`
+    /// is the Apple collection ID and `originalURL` is the publisher's RSS
+    /// feed. Episodes are ordinary remote tracks under this source.
+    case podcast
 }
 
 public enum AssetKind: String, Codable, Sendable {
@@ -129,6 +133,8 @@ public struct Source: Identifiable, Equatable, Codable, Hashable, Sendable {
             return "externaldrive.connected.to.line.below"
         case .jamendoGenre:
             return "music.note.list"
+        case .podcast:
+            return "mic"
         }
     }
 }

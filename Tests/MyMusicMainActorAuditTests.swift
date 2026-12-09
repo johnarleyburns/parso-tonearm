@@ -45,7 +45,7 @@ import Testing
     @Test func testLibraryRenderFiltersOffMainAndKeepsExistingRowsVisible() throws {
         let library = try source("Sources/Features/Library/LibraryView.swift")
         let detached = try #require(library.range(of: "Task.detached(priority: .userInitiated)"))
-        let visible = try #require(library.range(of: "AmbientLibraryPolicy.visibleRows(source)"))
+        let visible = try #require(library.range(of: "AmbientLibraryPolicy.musicRows(source)"))
         #expect(detached.lowerBound < visible.lowerBound)
         #expect(library.contains("if renderedPlaybackRows.isEmpty, isRendering || !appState.didLoadLibraryOnce"))
     }

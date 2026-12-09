@@ -3,9 +3,9 @@ import Testing
 @testable import TonearmCore
 
 @Suite struct AmbientLibraryPolicyTests {
-    private func row(_ title: String, builtIn: Bool) -> TrackRow {
+    private func row(_ title: String, builtIn: Bool, kind: SourceKind = .local) -> TrackRow {
         let source = Source(
-            id: 1, kind: .local, iaIdentifier: nil, originalURL: nil,
+            id: 1, kind: kind, iaIdentifier: nil, originalURL: nil,
             title: builtIn ? "Built-in Sounds" : "Music", addedAt: Date(),
             lastResolvedAt: nil, followUpdates: false, licenseText: nil,
             memberCapHit: false)
@@ -25,6 +25,14 @@ import Testing
         let rows = [row("Ocean Waves", builtIn: true), row("Song", builtIn: false)]
         #expect(AmbientLibraryPolicy.visibleRows(rows).map(\.track.title) == ["Song"])
         #expect(AmbientLibraryPolicy.ambientRows(rows).map(\.track.title) == ["Ocean Waves"])
+    }
+
+    @Test func testPodcastEpisodesStayOutOfMusicBrowseButKeepSharedRows() {
+        let song = row("Song", builtIn: false)
+        let episode = row("Episode", builtIn: false, kind: .podcast)
+        #expect(AmbientLibraryPolicy.isPodcast(episode))
+        #expect(AmbientLibraryPolicy.musicRows([song, episode]).map(\.track.title) == ["Song"])
+        #expect(AmbientLibraryPolicy.visibleRows([song, episode]).map(\.track.title) == ["Song", "Episode"])
     }
 
     @Test func testAmbientOnlySectionsAreDropped() {
@@ -66,7 +74,7 @@ import Testing
         let library = try String(
             contentsOf: root.appendingPathComponent("Sources/Features/Library/LibraryView.swift"),
             encoding: .utf8)
-        #expect(library.contains("AmbientLibraryPolicy.visibleRows("))
+        #expect(library.contains("AmbientLibraryPolicy.musicRows("))
         #expect(library.contains("UIDevice.current.userInterfaceIdiom == .pad"))
         #expect(library.contains("LazyVGrid"))
     }

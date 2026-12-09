@@ -50,11 +50,16 @@ import Testing
         // onboarding real estate). The underlying provider/source kind is
         // left in place, unreachable, for any library that already has one.
         //
+        // `.podcast` also has no connector: Apple Podcasts is discovered
+        // through Find's catalog pill and followed shows live in My Music,
+        // so it must never appear in the Libraries add-a-server list.
+        //
         // `.yandexDisk` is also retained only for legacy databases: the
         // field-tested account could never authorize, so its catalog
         // connector was removed (see `testYandexDiskIsNoLongerOfferedAsALibrary`).
         for kind in SourceKind.allCases
-            where kind != .local && kind != .jamendoGenre && kind != .yandexDisk && kind != .smb {
+            where kind != .local && kind != .jamendoGenre && kind != .podcast
+                && kind != .yandexDisk && kind != .smb {
             #expect(
                 !RemoteConnectorCatalog.connectors(for: kind).isEmpty,
                 "Missing connector for \(kind.rawValue)"

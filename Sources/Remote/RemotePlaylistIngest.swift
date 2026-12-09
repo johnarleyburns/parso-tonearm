@@ -170,7 +170,7 @@ public struct RemotePlaylistIngest: Sendable {
     /// short-lived artwork URLs, which must stay in `transientArtwork` only.
     private static func persistedArtworkURL(source: Source,
                                             metadata: RemoteTrackMetadata?) -> URL? {
-        guard source.kind == .jamendoGenre,
+        guard source.kind == .jamendoGenre || source.kind == .podcast,
               let url = metadata?.artwork?.url,
               let scheme = url.scheme?.lowercased(),
               scheme == "https" || scheme == "http" else { return nil }

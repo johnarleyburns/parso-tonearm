@@ -22,6 +22,8 @@ public enum PlaybackDisplayPolicy {
         case .subsonic, .webDAV, .smb, .jellyfin, .emby, .plex,
              .dropbox, .googleDrive, .oneDrive, .pCloud, .box, .yandexDisk, .jamendoGenre:
             return RemoteConnectorCatalog.connector(for: source?.kind ?? .local)?.title ?? "Remote"
+        case .podcast:
+            return String(localized: "Podcasts", bundle: .module)
         case .local, .none:
             return String(localized: "On Device", bundle: .module)
         }

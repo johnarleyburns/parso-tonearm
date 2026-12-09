@@ -42,6 +42,8 @@ public enum RemoteLibraryProviderFactory {
         case .jamendoGenre:
             return JamendoGenreProvider(clientID: JamendoAppConfig.clientID,
                                         sourcePath: source.iaIdentifier)
+        case .podcast:
+            return ApplePodcastsProvider()
         case .iaItem, .iaList, .iaCollection, .iaFavorites:
             // Real bug found auditing the remote-indexing backfill fix:
             // `RemoteLibraryAccessPolicy.isRemoteLibrary` (what `supports`
