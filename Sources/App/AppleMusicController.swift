@@ -1,6 +1,10 @@
 import Combine
 import Foundation
-import MusicKit
+// MusicKit's player classes are Apple framework singletons without Sendable
+// annotations, while their async methods are imported as @concurrent. Every
+// call in this file stays on the main actor; this is the same pre-concurrency
+// bridge the audio engine uses for AVFoundation's non-Sendable types.
+@preconcurrency import MusicKit
 import TonearmCore
 
 /// The app's Apple Music session. MusicKit owns authorization, the queue, and
