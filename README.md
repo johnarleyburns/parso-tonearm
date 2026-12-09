@@ -4,9 +4,10 @@
 
 Platterhead is a privacy-first music player for people who own their music.
 
-Local files, referenced in place — never copied, never uploaded. Plus stream-only playback
-of archive.org audio from links you paste. No account. No ads. No telemetry. Platterhead never
-phones home; it talks only to services you explicitly connect.
+Local files, referenced in place — never copied, never uploaded. Plus archive.org audio:
+public items, lists, collections and favorites, and private lists, streamed from links you
+connect. No account. No ads. No telemetry. Platterhead never phones home; it talks only to
+services you explicitly connect.
 
 **FLAC · Opus · ALAC · MP3 · AAC · WAV/AIFF · gapless · 10-band EQ · ReplayGain**
 
@@ -18,7 +19,7 @@ there when you're offline. You can also download tracks for offline library copi
 ## Platterhead is free
 
 Everything about listening, organizing, analyzing, searching, playlist building, and
-Mixes are included. There is no account, no subscription, no feature paywall, and
+Keep Playing is included. There is no account, no subscription, no feature paywall, and
 no telemetry.
 
 If Platterhead is useful to you, Settings includes an optional one-time contribution to
@@ -33,12 +34,11 @@ browse by artist, album and genre · queue and playlist editing · local import 
 widgets, Shortcuts, share extension · listening stats · Keep Playing ·
 **all 12 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
 Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and Jamendo genre libraries)** ·
-BPM/key/energy analysis ·
-**Mixes** — build an explainable order from your own music with phrase-aware transitions · zero telemetry, no account.
+BPM/key/energy analysis · zero telemetry, no account.
 
-## Mixes
+## Keep Playing
 
-Mixes plan order, tempo shape, key relationships, and transition preparation from your library. They do not use bass-swap EQ or stems; the regular crossfade remains the honest fallback.
+Keep Playing extends the queue when it is about to run out. It looks up to 10 tracks ahead and refills as the queue drains, preferring tracks within ±8% BPM with a compatible Camelot key, then the nearest analysed track, and finally an honest shuffle when no BPM/key data exists. Every auto-added row has a “Why this track?” explanation; the regular crossfade is the only track-to-track transition.
 
 ## TestFlight and human QA
 
@@ -80,8 +80,10 @@ routes your music through a Platterhead server.
 | Jamendo genre libraries | Guided | none | Pick a genre (free, Creative-Commons music); each becomes its own library. Requires a Jamendo application `client_id` in `TONEARM_JAMENDO_CLIENT_ID`. |
 | Plex | Advanced | URL + Plex token | Enter the direct Plex server URL and account token. |
 
-Cloud OAuth requires provider client IDs in app builds. Configure these Xcode build settings
-before using the production sign-in buttons:
+Cloud OAuth credentials live in the untracked `Config/Secrets.xcconfig` (copy
+`Config/Secrets.example.xcconfig`); `make project` compiles them into
+`Sources/Features/Ingest/GeneratedOAuthCredentials.swift`. Configure these keys before using
+the production sign-in buttons:
 
 - `TONEARM_DROPBOX_CLIENT_ID`
 - `TONEARM_GOOGLE_DRIVE_PICKER_CLIENT_ID` — the `drive.file` Google Picker client used by the Google Drive connector.
@@ -122,16 +124,18 @@ Each provider's app-review form asks for a **Privacy Policy URL**:
 <https://johnarleyburns.github.io/parso-tonearm/> and the Terms of Service are at
 <https://johnarleyburns.github.io/parso-tonearm/terms.html>.
 
-**OAuth production approval status (2026-12-02):** Google Drive uses the
-non-sensitive `drive.file` scope with Google Picker, so it does not require
-restricted-scope verification or CASA. Platterhead is still awaiting production
-approval for **Dropbox, OneDrive, pCloud and Box**. Each of those
-cloud-drive OAuth apps starts in that provider's development/testing tier, where
-only accounts explicitly allowlisted in the provider's developer console can sign in. This does not affect local files,
-archive.org, Jamendo, Subsonic/Navidrome, WebDAV, Jellyfin, Emby or Plex. The app remains
-fully usable without any cloud-drive connection, and the App Review notes disclose this status.
-See [`docs/app-store-submission-manual.md`](docs/app-store-submission-manual.md) for the
-per-provider pre-launch approval path.
+**OAuth production status:** Google Drive uses the non-sensitive `drive.file`
+scope with Google Picker, so it does not require restricted-scope verification or
+CASA. Dropbox's standard production review starts at 50 linked users; until its
+production or early review is granted, only accounts explicitly allowlisted in
+the Dropbox developer console can sign in. OneDrive, pCloud and Box have no
+equivalent app-review gate (Box enterprise-wide enablement is decided per
+organization). This does not affect local files, archive.org, Jamendo,
+Subsonic/Navidrome, WebDAV, Jellyfin, Emby or Plex. The app remains fully usable
+without any cloud-drive connection, and the App Review notes disclose this status.
+See [`docs/app-store-submission-manual.md`](docs/app-store-submission-manual.md) and
+[`docs/oauth-production-approval.md`](docs/oauth-production-approval.md) for the
+per-provider pre-launch path.
 
 All remote-library providers are optional. The complete list is archive.org, Jamendo genre
 libraries, Dropbox, Google Drive, OneDrive, pCloud,
@@ -154,7 +158,7 @@ Platterhead ships in seven languages: English, Deutsch, Español, Français, 日
 
 The iPhone app, Apple Watch app, widgets, Share extension, CarPlay, Siri and App Shortcuts phrases, the sound-index status, and the system permission prompts all have translated catalogs. Counts use each language's own plural rules. Genre names are translated; provider names, Platterhead, BPM and Camelot keys stay as they are.
 
-The translations are first drafts. Every entry is marked `needs_review` until a native speaker checks it in context. Strings are extracted by the Swift compiler: after changing UI text, run `scripts/sync-localization-catalogs.sh`, add the new keys in all seven languages, and `scripts/check-localization-catalogs.sh` (part of `make ci-guards`) fails if any language is missing.
+The catalogs ship fully translated in all seven languages. Strings are extracted by the Swift compiler: after changing UI text, run `scripts/sync-localization-catalogs.sh`, add the new keys in all seven languages, and `scripts/check-localization-catalogs.sh` (part of `make ci-guards`) fails if any language is missing.
 
 `scripts/check-localization-catalogs.sh` scans every target against its own
 catalog (the app, Watch app, widgets, Watch widgets, Share/Siri extensions and
@@ -163,26 +167,25 @@ Discovery), so a newly added English literal fails CI until it is translated.
 ## Building
 
 ```sh
-make models           # fetch the Core ML packages pinned in Config/models.lock
 make project          # project.yml -> Tonearm.xcodeproj (wraps xcodegen)
-swift test             # the only automated test suite in this repo
+swift test             # package tests: core, production regression and Discovery
 ```
 
-**No converted model is in the repository** — GitHub rejects any file over 100 MB.
-`make models` downloads the Demucs stems model pinned in `Config/models.lock`
-(~210 MB) and checksum-verifies it into `Resources/Models/`; a package already on
-your machine is kept, and `scripts/fetch-models.sh --force` replaces it. Without
-it, stem separation reports itself unavailable rather than failing, and the decks
-play the full mix with the stem faders disabled.
-
 `make project` rather than bare `xcodegen generate`: it first writes
-`Config/models-odr.yml` from which of those packages are actually on this
+`Config/models-odr.yml` from which optional model packages are actually on this
 machine, so the ODR tag for a missing one is not in the project. Without that
 overlay the spec has no include to read and xcodegen stops; run `make project`
 once after cloning.
 
-Requires iOS 27.0 or later (built with the iOS 27 SDK), on iPhone or iPad. Single
-dependency: [GRDB](https://github.com/groue/GRDB.swift).
+`make models` still fetches the Demucs package pinned in `Config/models.lock`
+(~210 MB) and checksum-verifies it into `Resources/Models/`. The current app has
+no DJ/stems surface, so a normal build does not need it; the overlay is a no-op
+when it is absent.
+
+Requires iOS 27.0 or later (built with the iOS 27 SDK), on iPhone or iPad. Two
+dependencies: [GRDB](https://github.com/groue/GRDB.swift) 7 and the shared
+[parso-audio-engine](https://github.com/johnarleyburns/parso-audio-engine) 1.6.2
+for streaming, playback and analysis.
 
 Every commit runs `swift test` via a local pre-commit hook; CI does the same on push.
 That is the only automated test suite in this repo — there is no simulator-based UI
@@ -191,24 +194,34 @@ test suite, since this project's CI/CD cannot run a simulator at all.
 ## Architecture
 
 Product rules live in **pure, unit-tested types** with no SwiftUI, no UIKit, no singletons
-and no I/O — `URLGrammar`, `FileSelectionPolicy`, `SyncGating`, `SyncMerge`,
-`ImportRouter`, `ByteRangeMap`, `PlaybackResilience`. Views bind, format and dispatch; they
-never decide. If a view contains an `if` that encodes a product rule, that rule belongs in a
-tested type instead.
+and no I/O — `URLGrammar`, `FileSelectionPolicy`, `ImportRouter`, `TrackMerger`,
+`PlaybackResilience`, `QueueRestorePlanner`, `KeepPlayingPicker`, `MixPlanner`. Views bind,
+format and dispatch; they never decide. If a view contains an `if` that encodes a product
+rule, that rule belongs in a tested type instead.
 
 ```
 Sources/
-  App/          AppState, PlatterheadApp
-  Domain/       entities + policy (no UIKit/SwiftUI)
-  Data/         LibraryStore (GRDB + FTS5), ArtworkStore, BookmarkVault
-  Audio/        AudioPlayer, CacheStore, CachingResourceLoader, EQ/, Opus/
-  IA/           archive.org: URLGrammar, ItemResolver, List/CollectionResolver
-  Support/      The optional Supporter contribution (import StoreKit is CI-fenced to this dir)
-  Features/     SwiftUI views — thin
-  WatchPlayback/ WatchPlayerEngine, position store, audio output protocol
-  WatchSync/     WatchCatalog, transfer queue, sync messages, library filter
-WatchApp/
-  Views/         SwiftUI views for watch (Now Playing, Up Next, browse, storage)
+  App/             app lifecycle, AppState, CarPlay/Siri glue, phone↔watch runtime
+  Domain/          entities + pure policy and Mix planning (no UIKit/SwiftUI)
+  Data/            LibraryStore (GRDB + FTS5), migrations, artwork/bookmark stores
+  Audio/           AudioPlayer, cache/prefetch, crossfade, EQ, ReplayGain, Keep Playing
+  Discovery/       BPM/key/energy analysis, search/indexing, Keep Playing continuation
+  Remote/          remote-library providers and OAuth/token plumbing
+  IA/              archive.org URL grammar and item/list/collection resolvers
+  Art/             artwork lookup, colour sampling, spectrogram detection
+  Media/           artwork service and store
+  Features/        SwiftUI views — thin
+  DesignSystem/    palette, typography, shared chrome
+  Intents/         Siri / App Intents
+  Share/           share-extension payload handling
+  Snapshot/        playback and widget snapshot stores
+  WatchCore/       watch SwiftData library, playback, sync, diagnostics
+  WatchProtocol/   typed phone↔watch messages and transport
+  WatchSync/       phone-side watch download, transfer and projection
+  Support/         optional Supporter contribution (StoreKit import fenced here)
+  CLAMEBridge/     vendored LAME MP3 encoder bridge
+  ObjCSupport/     AVFoundation Objective-C exception backstop
+WatchApp/          standalone watchOS views
 ```
 
 Offline/dev-only tooling lives in `tools/` (none of it runs at app runtime or in the normal
@@ -216,27 +229,11 @@ Offline/dev-only tooling lives in `tools/` (none of it runs at app runtime or in
 
 ```
 tools/
-  starter-shards/   Jamendo starter-pack shard build + validate + assemble (build_shard.py,
-                     assemble_starter.py, shardlib.py) — produces the bundled starter catalog.
-                     merge_micro_shard.py merges a standalone micro-batch (one that doesn't belong
-                     in the frozen manifest-v1.json cohort — see .github/workflows/
-                     build-starter-micro-shard.yml and Config/starter-batches/micro/) into a copy
-                     of an already-assembled starter.sqlite without touching its existing rows.
-  starter-blends/   Starter Blends: structure-input.json (the fixed 9-blend/45-edge track
-                     sequence + already-measured track facts) feeds Sources/Tools/StarterBlendEdgePlanner
-                     (real DropDetector/DropAwareEdgePlanner edge planning, run via
-                     .github/workflows/regen-starter-blend-edges.yml); generate-runtime-data.py is the
-                     older v1-era translator, kept for reference.
-  blend-lab/        The original hand-run Python reference for drop/bass-exit/phrase detection
-                     (structure.py, djmix.py) that Sources/Domain/Mix/DropAwareEdgePlanner.swift and
-                     ParsoAudioAnalysis.DropDetector port into the app. Superseded for anything
-                     automatic — kept because it's still the clearest place to read the algorithm.
-  starter-catalog/  Generates tools/starter-catalog/jamendo_taxonomy_v1.json from
-                     Sources/Remote/Providers/JamendoGenreProvider.swift (the sole genre/subgenre
-                     authority — see CLAUDE.md). search_tag.py is an ad-hoc single-tag Jamendo
-                     search (metadata only) for curating a new blend/cohort addition.
-  demucs-coreml/    Demucs stem-separation model export + Core ML conversion.
-  starter-expand/   Expands the starter-pack candidate pool ahead of shard generation.
+  blend-lab/     Offline blend/beat-grid renderer and Python reference
+                 (structure.py, djmix.py, lock.py, decode-prep), kept for
+                 studying transitions and inspecting starter.sqlite.
+  demucs-coreml/ htdemucs → Core ML conversion, numeric verification and
+                 fixture export. The current app has no stems/DJ surface.
 ```
 
 ## Apple Watch
@@ -244,13 +241,14 @@ tools/
 Platterhead includes a standalone watchOS 11 app (`guru.parso.tonearm.watchkitapp`) that
 plays downloaded music completely off-grid — no iPhone required.
 
-- **Sync**: Transfer music from iPhone over WatchConnectivity at track, album, or playlist
-  level. Manage transfers in Settings → Apple Watch.
+- **Sync**: Download music from the iPhone over WatchConnectivity at track, album, or playlist
+  level from My Music → On My Watch; manage transfers in Settings → Apple Watch.
 - **Playback**: Full transport (play/pause/next/prev), Up Next queue with tap-to-jump,
   shuffle/repeat, Digital Crown volume, background audio, position persistence.
-- **Browse**: Playlists, albums, and alphabetical song list with on-watch content filtering
-  when untethered.
-- **Storage**: View and manage on-watch content with byte counts and per-item delete.
+- **Browse**: Playlists, albums, an alphabetical song list, and search over downloaded music,
+  with on-watch content filtering when untethered.
+- **Storage and recovery**: View and manage on-watch content with byte counts, per-item delete,
+  sync diagnostics, and a recovery path when the watch library needs rebuilding.
 
 ## Terms
 
