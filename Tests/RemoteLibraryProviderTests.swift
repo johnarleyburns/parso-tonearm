@@ -58,6 +58,7 @@ import Testing
         #expect(SourceKind.allCases.contains(.box))
         #expect(SourceKind.allCases.contains(.yandexDisk))
         #expect(SourceKind.allCases.contains(.emby))
+        #expect(SourceKind.allCases.contains(.podcast))
     }
 
     @Test func testProviderFactoryDeclaresEveryProductRemoteKindSupported() {

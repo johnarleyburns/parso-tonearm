@@ -549,6 +549,19 @@ import Testing
         }
     }
 
+    @discardableResult
+    private func insertPodcastSource(_ queue: DatabaseQueue) async throws -> Int64 {
+        try await queue.write { db in
+            try db.execute(
+                sql: """
+                    INSERT INTO source (kind, title, addedAt, followUpdates, memberCapHit,
+                                        localIsFolder)
+                    VALUES ('podcast', 'A Podcast', ?, 0, 0, 0)
+                    """, arguments: [Date()])
+            return db.lastInsertedRowID
+        }
+    }
+
     private func recordPlay(_ queue: DatabaseQueue, trackId: Int64) async throws {
         try await queue.write { db in
             try db.execute(
@@ -625,6 +638,23 @@ import Testing
         #expect(enqueued == 1)
         let job = try await repo.job(trackId: trackID, pipelineVersion: 1)
         #expect(job != nil)
+    }
+
+    /// Spoken-word podcast episodes are never BPM/key/energy analysis candidates, even when
+    /// they have been played or downloaded (both of which unlock a Jamendo track).
+    @Test func testPodcastEpisodeIsNeverEnqueuedForMusicAnalysis() async throws {
+        let queue = try makeQueue()
+        let sourceID = try await insertPodcastSource(queue)
+        let trackID = try await insertTrack(queue, sourceId: sourceID, title: "Episode")
+        try await recordPlay(queue, trackId: trackID)
+        try await insertAsset(queue, trackId: trackID, kind: "managedCopy", relPath: "episode.m4a")
+        let repo = IndexJobRepository(writer: queue)
+        let reconciler = DiscoveryReconciler(writer: queue, jobs: repo, pipelineVersion: 1)
+
+        let enqueued = try await reconciler.bootstrapAllTracks()
+        #expect(enqueued == 0, "podcast episodes are spoken word, not music to analyze")
+        let job = try await repo.job(trackId: trackID, pipelineVersion: 1)
+        #expect(job == nil)
     }
 
     /// A non-Jamendo remote track with the exact same asset-free shape as the skipped Jamendo

@@ -21347,6 +21347,452 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "archive.org · pre-1926 or public domain / CC0" } }
       }
     }
+,
+    "Apple Podcasts catalog" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts catalog" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple-Podcasts-Katalog" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Catálogo de Apple Podcasts" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Catalogue Apple Podcasts" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcastsのカタログ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Catálogo do Apple Podcasts" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts 目录" } }
+      }
+    },
+    "Apple Podcasts returned HTTP %lld." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts returned HTTP %lld." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts hat HTTP %lld zurückgegeben." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts devolvió HTTP %lld." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts a renvoyé HTTP %lld." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple PodcastsがHTTP %lldを返しました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Podcasts retornou HTTP %lld." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts 返回了 HTTP %lld。" } }
+      }
+    },
+    "Apple and Apple Podcasts are trademarks of Apple Inc., registered in the U.S. and other countries." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple and Apple Podcasts are trademarks of Apple Inc., registered in the U.S. and other countries." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple und Apple Podcasts sind Marken von Apple Inc., eingetragen in den USA und anderen Ländern." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple y Apple Podcasts son marcas de Apple Inc., registradas en EE. UU. y otros países." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple et Apple Podcasts sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AppleおよびApple Podcastsは、米国およびその他の国々で登録されたApple Inc.の商標です。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apple e Apple Podcasts são marcas da Apple Inc., registradas nos EUA e em outros países." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple 和 Apple Podcasts 是 Apple Inc. 在美国及其他国家和地区注册的商标。" } }
+      }
+    },
+    "Catalog from Apple Podcasts" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Catalog from Apple Podcasts" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Katalog von Apple Podcasts" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Catálogo de Apple Podcasts" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Catalogue fourni par Apple Podcasts" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "カタログ提供：Apple Podcasts" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Catálogo do Apple Podcasts" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目录来自 Apple Podcasts" } }
+      }
+    },
+    "Catalog from Apple Podcasts. Episode audio is streamed from the publisher's public feed." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Catalog from Apple Podcasts. Episode audio is streamed from the publisher's public feed." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Katalog von Apple Podcasts. Die Episoden-Audio wird aus dem öffentlichen Feed des Herausgebers gestreamt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Catálogo de Apple Podcasts. El audio de los episodios se transmite desde el feed público del editor." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Catalogue fourni par Apple Podcasts. L’audio des épisodes est diffusé depuis le flux public de l’éditeur." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "カタログ提供：Apple Podcasts。エピソードの音声は配信元の公開フィードからストリーミングされます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Catálogo do Apple Podcasts. O áudio dos episódios é transmitido pelo feed público do publicador." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目录来自 Apple Podcasts。单集音频由发布者的公开源流式播放。" } }
+      }
+    },
+    "Check your connection and try again." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check your connection and try again." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Prüfe deine Verbindung und versuche es erneut." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprueba tu conexión e inténtalo de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez votre connexion et réessayez." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続を確認して、もう一度お試しください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Verifique sua conexão e tente novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "请检查网络连接后重试。" } }
+      }
+    },
+    "Couldn't build the Apple Podcasts request." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't build the Apple Podcasts request." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Apple-Podcasts-Anfrage konnte nicht erstellt werden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo crear la solicitud a Apple Podcasts." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de créer la requête Apple Podcasts." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcastsへのリクエストを作成できませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível criar a solicitação ao Apple Podcasts." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法构建 Apple Podcasts 请求。" } }
+      }
+    },
+    "Couldn't read the Apple Podcasts response." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't read the Apple Podcasts response." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Antwort von Apple Podcasts konnte nicht gelesen werden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo leer la respuesta de Apple Podcasts." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de lire la réponse d’Apple Podcasts." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcastsからの応答を読み取れませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível ler a resposta do Apple Podcasts." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法读取 Apple Podcasts 的响应。" } }
+      }
+    },
+    "Episodes: %lld" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Episodes: %lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Episoden: %lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Episodios: %lld" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Épisodes : %lld" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "エピソード：%lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Episódios: %lld" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "单集：%lld" } }
+      }
+    },
+    "Explicit" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Explicit" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Explizit" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Explícito" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Explicite" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "露骨な表現" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Explícito" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "露骨内容" } }
+      }
+    },
+    "Find a show by name, publisher, or topic. Episodes play from the publisher's public feed." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Find a show by name, publisher, or topic. Episodes play from the publisher's public feed." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Finde eine Sendung nach Name, Herausgeber oder Thema. Episoden werden aus dem öffentlichen Feed des Herausgebers abgespielt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Busca un programa por nombre, editor o tema. Los episodios se reproducen desde el feed público del editor." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trouvez une émission par nom, éditeur ou sujet. Les épisodes sont lus depuis le flux public de l’éditeur." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "番組名、配信元、トピックで検索できます。エピソードは配信元の公開フィードから再生されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Encontre um programa por nome, publicador ou tópico. Os episódios são reproduzidos pelo feed público do publicador." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "按节目名称、发布者或主题查找。单集通过发布者的公开源播放。" } }
+      }
+    },
+    "Find podcasts" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Find podcasts" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Podcasts finden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar podcasts" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trouver des podcasts" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ポッドキャストを探す" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Encontrar podcasts" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "查找播客" } }
+      }
+    },
+    "Follow" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Follow" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Folgen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Seguir" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suivre" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "フォロー" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seguir" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关注" } }
+      }
+    },
+    "Following" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Following" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Gefolgt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Siguiendo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suivi" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "フォロー中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seguindo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已关注" } }
+      }
+    },
+    "Latest Episodes" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Latest Episodes" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Neueste Episoden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Últimos episodios" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Derniers épisodes" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "最新エピソード" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Episódios recentes" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最新单集" } }
+      }
+    },
+    "Listen on Apple Podcasts" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Listen on Apple Podcasts" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Auf Apple Podcasts anhören" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Escuchar en Apple Podcasts" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Écouter sur Apple Podcasts" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcastsで聴く" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ouvir no Apple Podcasts" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在 Apple Podcasts 上收听" } }
+      }
+    },
+    "Loading episodes…" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading episodes…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Episoden werden geladen…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando episodios…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Chargement des épisodes…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "エピソードを読み込み中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carregando episódios…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在加载单集…" } }
+      }
+    },
+    "No playable episodes are available right now." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No playable episodes are available right now." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Derzeit sind keine abspielbaren Episoden verfügbar." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ahora mismo no hay episodios reproducibles disponibles." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun épisode lisible n’est disponible pour le moment." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "現在再生できるエピソードはありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum episódio reproduzível está disponível no momento." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目前没有可播放的单集。" } }
+      }
+    },
+    "No podcasts followed yet" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No podcasts followed yet" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Noch keine Podcasts gefolgt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no sigues ningún podcast" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun podcast suivi pour l’instant" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "まだポッドキャストをフォローしていません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum podcast seguido ainda" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "尚未关注任何播客" } }
+      }
+    },
+    "No podcasts match your search." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No podcasts match your search." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine Podcasts entsprechen deiner Suche." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ningún podcast coincide con tu búsqueda." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun podcast ne correspond à votre recherche." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索に一致するポッドキャストはありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum podcast corresponde à sua pesquisa." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "没有匹配的播客。" } }
+      }
+    },
+    "Opens this podcast" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens this podcast" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffnet diesen Podcast" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre este podcast" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvre ce podcast" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このポッドキャストを開きます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre este podcast" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开此播客" } }
+      }
+    },
+    "Plays this episode" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Spielt diese Episode ab" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproduce este episodio" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lit cet épisode" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このエピソードを再生します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reproduz este episódio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播放此单集" } }
+      }
+    },
+    "Plays this episode and adds it to your podcast playlist" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this episode and adds it to your podcast playlist" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Spielt diese Episode ab und fügt sie deiner Podcast-Playlist hinzu" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproduce este episodio y lo añade a tu lista de podcasts" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lit cet épisode et l’ajoute à votre liste de podcasts" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このエピソードを再生し、ポッドキャストのプレイリストに追加します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reproduz este episódio e o adiciona à sua playlist de podcasts" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播放此单集并将其添加到播客播放列表" } }
+      }
+    },
+    "Podcast" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Podcast" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Podcast" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Podcast" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Podcast" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ポッドキャスト" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Podcast" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播客" } }
+      }
+    },
+    "Podcast · episodes stream from the publisher" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Podcast · episodes stream from the publisher" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Podcast · Episoden werden vom Herausgeber gestreamt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Podcast · episodios transmitidos por el editor" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Podcast · épisodes diffusés par l’éditeur" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ポッドキャスト · エピソードは配信元からストリーミング" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Podcast · episódios transmitidos pelo publicador" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播客 · 单集由发布者流式提供" } }
+      }
+    },
+    "Podcasts" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Podcasts" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Podcasts" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Podcasts" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Podcasts" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ポッドキャスト" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Podcasts" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播客" } }
+      }
+    },
+    "Search Apple Podcasts" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search Apple Podcasts" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts durchsuchen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar en Apple Podcasts" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rechercher dans Apple Podcasts" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcastsを検索" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisar no Apple Podcasts" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "搜索 Apple Podcasts" } }
+      }
+    },
+    "Search Apple Podcasts in Find to follow a show. Playing an episode also adds its show here." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search Apple Podcasts in Find to follow a show. Playing an episode also adds its show here." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Suche in Find nach Apple Podcasts, um einer Sendung zu folgen. Beim Abspielen einer Episode wird ihre Sendung auch hier hinzugefügt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Busca en Apple Podcasts desde Buscar para seguir un programa. Reproducir un episodio también añade su programa aquí." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherchez sur Apple Podcasts dans Rechercher pour suivre une émission. La lecture d’un épisode ajoute aussi son émission ici." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "「探す」でApple Podcastsを検索して番組をフォローできます。エピソードを再生すると、その番組もここに追加されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquise no Apple Podcasts em Buscar para seguir um programa. Reproduzir um episódio também adiciona o programa aqui." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在“查找”中搜索 Apple Podcasts 以关注节目。播放单集也会将其节目添加到这里。" } }
+      }
+    },
+    "Searching Apple Podcasts…" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Searching Apple Podcasts…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts wird durchsucht…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscando en Apple Podcasts…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherche dans Apple Podcasts…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcastsを検索中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisando no Apple Podcasts…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在搜索 Apple Podcasts…" } }
+      }
+    },
+    "Showing the latest %1$lld of %2$lld episodes." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Showing the latest %1$lld of %2$lld episodes." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die neuesten %1$lld von %2$lld Episoden werden angezeigt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mostrando los %1$lld episodios más recientes de %2$lld." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Affichage des %1$lld derniers épisodes sur %2$lld." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%2$lld件中、最新の%1$lld件を表示しています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostrando os %1$lld episódios mais recentes de %2$lld." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示最新 %1$lld 集，共 %2$lld 集。" } }
+      }
+    },
+    "This removes the show and its saved episodes from My Music." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This removes the show and its saved episodes from My Music." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dadurch werden die Sendung und ihre gespeicherten Episoden aus „Meine Musik“ entfernt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esto elimina el programa y sus episodios guardados de Mi música." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cela supprime l’émission et ses épisodes enregistrés de Ma musique." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "番組と保存されたエピソードがマイミュージックから削除されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Isso remove o programa e seus episódios salvos de Minha música." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "这会从“我的音乐”中移除该节目及其已保存的单集。" } }
+      }
+    },
+    "This show is missing its Apple Podcasts ID." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This show is missing its Apple Podcasts ID." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dieser Sendung fehlt ihre Apple-Podcasts-ID." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "A este programa le falta su ID de Apple Podcasts." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cette émission n’a pas d’identifiant Apple Podcasts." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この番組にはApple Podcasts IDがありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Este programa está sem o ID do Apple Podcasts." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此节目缺少 Apple Podcasts ID。" } }
+      }
+    },
+    "Try again. If it keeps happening, update Platterhead." : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try again. If it keeps happening, update Platterhead." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Versuche es erneut. Wenn das Problem weiterhin besteht, aktualisiere Platterhead." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Inténtalo de nuevo. Si sigue ocurriendo, actualiza Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réessayez. Si le problème persiste, mettez à jour Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "もう一度お試しください。解決しない場合はPlatterheadを更新してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tente novamente. Se continuar, atualize o Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "请重试。如果问题持续，请更新 Platterhead。" } }
+      }
+    },
+    "Unfollow" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unfollow" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht mehr folgen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Dejar de seguir" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ne plus suivre" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "フォロー解除" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixar de seguir" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "取消关注" } }
+      }
+    },
+    "Unfollow %@?" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unfollow %@?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht mehr „%@“ folgen?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Dejar de seguir «%@»?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ne plus suivre « %@ » ?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "「%@」のフォローを解除しますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixar de seguir “%@”?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "取消关注“%@”？" } }
+      }
+    },
+    "Unfollow this podcast?" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unfollow this podcast?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Diesem Podcast nicht mehr folgen?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Dejar de seguir este podcast?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ne plus suivre ce podcast ?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このポッドキャストのフォローを解除しますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixar de seguir este podcast?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "取消关注此播客？" } }
+      }
+    }
+,
+    "Shows" : {
+      "comment" : "Apple Podcasts catalog",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Sendungen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Programas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Émissions" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "番組" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Programas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "节目" } }
+      }
+    }
   },
   "version" : "1.0"
 }

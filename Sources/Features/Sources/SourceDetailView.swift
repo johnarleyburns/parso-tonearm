@@ -331,6 +331,7 @@ struct SourceDetailView: View {
     private var badgeText: String {
         if source.kind == .local { return "on device" }
         if source.kind == .jamendoGenre { return String(localized: "Jamendo · \(source.licenseText ?? "Creative Commons")") }
+        if source.kind == .podcast { return String(localized: "Podcast · episodes stream from the publisher") }
         if isArchiveSource { return "archive.org · \(source.licenseText ?? "streams permitted")" }
         if isRemoteLibrary {
             // Real request: Dropbox/Google Drive (and the other cloud drives, same code path)

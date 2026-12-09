@@ -215,7 +215,7 @@ struct LibraryView: View {
             let selectedFilter = filter
             isRendering = true
             let result = await Task.detached(priority: .userInitiated) {
-                let visible = AmbientLibraryPolicy.visibleRows(source)
+                let visible = AmbientLibraryPolicy.musicRows(source)
                 let filtered = selectedFilter.isEmpty
                     ? visible
                     : visible.filter { selectedFilter.matches(info[$0.id] ?? DJLoadTrackInfo()) }
@@ -494,7 +494,7 @@ struct LibraryGroupDetailView: View {
             // metadata edit, resolve the same group id against the fresh
             // library so the pushed detail cannot keep showing old rows (or
             // keep a track that moved to another album/artist/genre).
-            let rows = appState.allTracks
+            let rows = AmbientLibraryPolicy.musicRows(appState.allTracks)
             let mode = mode
             let entryID = entry.id
             let fresh = await Task.detached(priority: .userInitiated) {

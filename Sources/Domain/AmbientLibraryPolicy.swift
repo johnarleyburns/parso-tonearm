@@ -13,6 +13,18 @@ public enum AmbientLibraryPolicy {
         rows.filter { !isAmbient($0) }
     }
 
+    /// Podcast episodes are ordinary `TrackRow`s so playback, history and
+    /// downloads stay on the shared remote path, but they are spoken-word
+    /// library content. Keep them out of My Music's music-only browse scopes;
+    /// My Music > Podcasts and the podcast show page are their home.
+    public static func isPodcast(_ row: TrackRow) -> Bool {
+        row.source?.kind == .podcast
+    }
+
+    public static func musicRows(_ rows: [TrackRow]) -> [TrackRow] {
+        visibleRows(rows).filter { !isPodcast($0) }
+    }
+
     public static func ambientRows(_ rows: [TrackRow]) -> [TrackRow] {
         rows.filter(isAmbient)
     }

@@ -46,8 +46,9 @@ public enum RemoteSourceIdentity {
             if let account { return "\(kind.rawValue)|acct:\(account)" }
             if let url { return "\(kind.rawValue)|url:\(url)|acct:" }
             return nil
-        case .iaItem, .iaList, .iaCollection, .iaFavorites, .jamendoGenre:
-            // The archive identifier / genre path is the durable identity.
+        case .iaItem, .iaList, .iaCollection, .iaFavorites, .jamendoGenre, .podcast:
+            // The archive identifier / genre path / Apple collection ID is the
+            // durable identity.
             guard let account else { return nil }
             return "\(kind.rawValue)|id:\(account)"
         }

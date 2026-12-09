@@ -60,18 +60,21 @@ import Testing
             untagged, query: "", genre: electronic))
     }
 
-    @Test func testFindOrdersJamendoThenRadioClassicalThen78RPM() throws {
+    @Test func testFindOrdersJamendoPodcastsThenRadioClassicalThen78RPM() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let find = try String(contentsOf: root.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                               encoding: .utf8)
         let jamendo = try #require(find.range(of: "\"Jamendo\""))
+        let podcasts = try #require(find.range(of: "\"Podcasts\""))
         let radio = try #require(find.range(of: "\"Radio & Talk\""))
         let classical = try #require(find.range(of: "\"Classical\""))
         let archive = try #require(find.range(of: "ForEach(ArchiveCollection.all)"))
-        #expect(jamendo.lowerBound < radio.lowerBound)
+        #expect(jamendo.lowerBound < podcasts.lowerBound)
+        #expect(podcasts.lowerBound < radio.lowerBound)
         #expect(radio.lowerBound < classical.lowerBound)
         #expect(classical.lowerBound < archive.lowerBound)
         #expect(find.contains("find.scope.jamendo"))
+        #expect(find.contains("find.scope.podcasts"))
         #expect(find.contains("find.scope.radioTalk"))
         #expect(find.contains("find.scope.classical"))
         #expect(find.contains("find.scope.archive.\\(collection.id)"),
