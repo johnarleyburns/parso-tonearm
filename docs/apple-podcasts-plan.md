@@ -1,6 +1,6 @@
 # Apple Podcasts plan
 
-Status: implementing the MVP described here.
+Status: MVP implemented; awaiting PR validation and TestFlight verification.
 
 ## Decision
 

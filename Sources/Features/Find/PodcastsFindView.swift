@@ -98,7 +98,7 @@ struct PodcastsFindView: View {
     private var searchPrompt: some View {
         VStack(spacing: 14) {
             Image(systemName: "mic.circle")
-                .font(.system(size: 42, weight: .regular))
+                .font(.largeTitle)
                 .foregroundStyle(Palette.accent)
             Text("Search Apple Podcasts")
                 .font(Typography.headline)
@@ -136,7 +136,7 @@ struct PodcastsFindView: View {
                     .frame(width: 56, height: 56)
             } else {
                 Image(systemName: "mic.circle.fill")
-                    .font(.system(size: 38))
+                    .font(.title2)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 56, height: 56)
                     .background(Palette.accent.opacity(0.12),
@@ -280,7 +280,7 @@ struct PodcastShowView: View {
                     .frame(width: 104, height: 104)
             } else {
                 Image(systemName: "mic.circle.fill")
-                    .font(.system(size: 64))
+                    .font(.largeTitle)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 104, height: 104)
                     .background(Palette.accent.opacity(0.12),
@@ -587,7 +587,7 @@ struct PodcastsLibraryView: View {
     private var emptyState: some View {
         VStack(spacing: 12) {
             Image(systemName: "mic.circle")
-                .font(.system(size: 42))
+                .font(.largeTitle)
                 .foregroundStyle(Palette.accent)
             Text("No podcasts followed yet")
                 .font(Typography.headline)
@@ -619,7 +619,7 @@ struct PodcastsLibraryView: View {
     private func sourceRow(_ source: Source) -> some View {
         HStack(spacing: 11) {
             Image(systemName: "mic.circle.fill")
-                .font(.system(size: 38))
+                .font(.title2)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 48, height: 48)
                 .background(Palette.accent.opacity(0.12),
