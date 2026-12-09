@@ -47,9 +47,11 @@ This is the easy, compliant win:
   evidence. Keep it in the review notes.
 - App Review 5.2.1/5.2.5/4.1: use a generic "Podcasts" label and Platterhead's
   own UI; do not imitate Apple Podcasts.
-- Apple Podcasts identity guidelines: use the approved "Listen on Apple
-  Podcasts" badge only for outbound links, never as the tab icon. Include the
-  Apple trademark credit line in About/Licenses if the name is displayed.
+- Apple Podcasts identity guidelines: the approved "Listen on Apple Podcasts"
+  badge is promotional artwork for outbound links. This MVP uses a plain text
+  link plus the Apple trademark credit rather than reproducing the badge, and
+  never uses Apple's icon as the tab icon. If the badge is added later, use
+  Apple-provided artwork unmodified and link it to the show.
 - Add "Catalog from Apple Podcasts" attribution on the Podcasts surface.
 - Do not imply Apple sponsorship or endorsement.
 

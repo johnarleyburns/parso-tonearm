@@ -42,7 +42,7 @@ import Testing
                 "the pushed group detail must own a refreshable entry, not an immutable navigation snapshot")
         #expect(library.contains(".task(id: appState.libraryRevision)"),
                 "the pushed group detail must recompute its rows when metadata changes")
-        #expect(library.contains("let rows = appState.allTracks"))
+        #expect(library.contains("let rows = AmbientLibraryPolicy.musicRows(appState.allTracks)"))
         #expect(library.contains("LibraryBrowse.sections(for: mode, rows: rows)"),
                 "refreshing the detail must resolve the same entry id from the fresh library")
     }

@@ -160,6 +160,11 @@ public struct ApplePodcastsAPI: Sendable {
             guard result.episodeContentType == nil || result.episodeContentType == "audio" else {
                 return nil
             }
+            if result.episodeContentType == nil,
+               let ext = result.episodeFileExtension?.lowercased(),
+               ["mp4", "m4v", "mov"].contains(ext) {
+                return nil
+            }
             // Apple's count is authoritative for "latest 200"; video/DRM-only
             // entries have no public audio URL and are deliberately skipped.
             guard let rawAudio = result.episodeUrl,

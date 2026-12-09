@@ -128,6 +128,15 @@ private final class ApplePodcastsStubProtocol: URLProtocol, @unchecked Sendable 
           "wrapperType": "podcastEpisode",
           "kind": "podcast-episode",
           "collectionId": 123,
+          "trackId": 1006,
+          "trackName": "Unlabeled Video File",
+          "episodeFileExtension": "mp4",
+          "episodeUrl": "https://cdn.example.com/unlabeled-video.mp4"
+        },
+        {
+          "wrapperType": "podcastEpisode",
+          "kind": "podcast-episode",
+          "collectionId": 123,
           "trackId": 1001,
           "trackName": "First Episode",
           "artistName": "Publisher One",
