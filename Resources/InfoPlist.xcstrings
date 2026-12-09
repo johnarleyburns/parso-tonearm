@@ -99,6 +99,19 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Platterhead transcreve sua busca de música no CarPlay para você encontrar faixas sem usar as mãos." } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 会转写你在 CarPlay 中的音乐搜索，让你免提查找曲目。" } }
       }
+    },
+    "NSAppleMusicUsageDescription" : {
+      "comment" : "Info.plist NSAppleMusicUsageDescription",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead lets you pick and play Apple Music songs inside the app. Apple Music playback stays in Platterhead and isn't added to your music library in Platterhead." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead lässt dich Apple-Music-Titel auswählen und in der App abspielen. Die Apple-Music-Wiedergabe bleibt in Platterhead und wird nicht zu deiner Musikmediathek in Platterhead hinzugefügt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead te permite elegir y reproducir canciones de Apple Music dentro de la app. La reproducción de Apple Music se queda en Platterhead y no se añade a tu biblioteca de música en Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead vous permet de choisir et d'écouter des morceaux Apple Music dans l'app. La lecture Apple Music reste dans Platterhead et n'est pas ajoutée à votre bibliothèque musicale dans Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadでは、Apple Musicの曲を選んでアプリ内で再生できます。Apple Musicの再生はPlatterhead内で行われ、Platterheadの音楽ライブラリには追加されません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Platterhead permite escolher e reproduzir músicas do Apple Music dentro do app. A reprodução do Apple Music fica no Platterhead e não é adicionada à sua biblioteca de músicas no Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 让你在应用内挑选并播放 Apple Music 歌曲。Apple Music 播放保留在 Platterhead 内，不会添加到你在 Platterhead 中的音乐资料库。" } }
+      }
     }
   },
   "version" : "1.0"

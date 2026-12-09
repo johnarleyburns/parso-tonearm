@@ -78,6 +78,8 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Platterhead lets you pick and play Apple Music songs inside the app. Apple Music playback stays in Platterhead and isn't added to your music library in Platterhead.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Platterhead connects only to music servers you add on your local network, such as WebDAV, Jellyfin, Plex, or Subsonic.</string>
 	<key>NSMicrophoneUsageDescription</key>

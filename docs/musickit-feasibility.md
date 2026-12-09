@@ -1,7 +1,7 @@
 # MusicKit feasibility: purchases, local library, and subscription
 
-Status: research only. No MusicKit code is written or planned for the Podcasts
-MVP.
+Status: research complete; the MVP is implemented in-app for iOS 27 in
+`docs/apple-music-mvp.md`. The Podcasts MVP does not depend on MusicKit.
 
 Research date: 9 December 2026. Target: iOS 27 and the current MusicKit / Apple
 Music API.

@@ -21792,6 +21792,668 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Programas" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "节目" } }
       }
+    },
+    "Allow Media & Apple Music access for Platterhead in Settings to pick songs." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erlaube Platterhead in den Einstellungen den Zugriff auf Medien & Apple Music, um Titel auszuwählen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Allow Media & Apple Music access for Platterhead in Settings to pick songs." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permite el acceso a Multimedia y Apple Music para Platterhead en Ajustes para elegir canciones." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autorisez l'accès à Médias et Apple Music pour Platterhead dans Réglages afin de choisir des morceaux." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "設定でPlatterheadの「メディアとApple Music」へのアクセスを許可すると、曲を選べます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permita o acesso a Mídia e Apple Music para o Platterhead nos Ajustes para escolher músicas." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在“设置”中允许 Platterhead 访问“媒体与 Apple Music”，即可挑选歌曲。" } }
+      }
+    }
+,
+    "Apple Music" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music" } }
+      }
+    }
+,
+    "Apple Music access is off" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zugriff auf Apple Music ist aus" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music access is off" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El acceso a Apple Music está desactivado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L'accès à Apple Music est désactivé" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicへのアクセスがオフです" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O acesso ao Apple Music está desativado" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 访问权限已关闭" } }
+      }
+    }
+,
+    "Apple Music couldn't change the queue." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music konnte die Warteschlange nicht ändern." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music couldn't change the queue." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music no pudo cambiar la cola." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music n'a pas pu modifier la file d'attente." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicのキューを変更できませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Music não conseguiu alterar a fila." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 无法更改队列。" } }
+      }
+    }
+,
+    "Apple Music couldn't skip to that song." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music konnte nicht zu diesem Titel springen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music couldn't skip to that song." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music no pudo saltar a esa canción." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music n'a pas pu passer à ce morceau." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicでその曲にスキップできませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Music não conseguiu pular para essa música." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 无法跳到该歌曲。" } }
+      }
+    }
+,
+    "Apple Music couldn't start playback." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music konnte die Wiedergabe nicht starten." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music couldn't start playback." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music no pudo iniciar la reproducción." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music n'a pas pu démarrer la lecture." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicの再生を開始できませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Music não conseguiu iniciar a reprodução." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 无法开始播放。" } }
+      }
+    }
+,
+    "Apple Music doesn't give apps the audio file, so Platterhead can't analyze these tracks or include them in BPM and sound searches." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music stellt Apps die Audiodatei nicht bereit. Platterhead kann diese Titel daher nicht analysieren oder in BPM- und Klangsuchen aufnehmen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music doesn't give apps the audio file, so Platterhead can't analyze these tracks or include them in BPM and sound searches." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music no entrega el archivo de audio a las apps, así que Platterhead no puede analizar estas canciones ni incluirlas en las búsquedas por BPM y sonido." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music ne fournit pas le fichier audio aux apps ; Platterhead ne peut donc pas analyser ces morceaux ni les inclure dans les recherches BPM et sonores." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicはアプリに音声ファイルを渡さないため、Platterheadはこれらの曲を分析したり、BPMやサウンド検索に含めたりできません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Music não fornece o arquivo de áudio aos apps, então o Platterhead não pode analisar essas músicas nem incluí-las nas buscas por BPM e som." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 不会向应用提供音频文件，因此 Platterhead 无法分析这些曲目，也无法将它们纳入 BPM 和声音搜索。" } }
+      }
+    }
+,
+    "Apple Music is a trademark of Apple Inc., registered in the U.S. and other countries." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music ist eine Marke von Apple Inc., eingetragen in den USA und anderen Ländern." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music is a trademark of Apple Inc., registered in the U.S. and other countries." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music es una marca de Apple Inc., registrada en EE. UU. y otros países." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music est une marque d'Apple Inc., déposée aux États-Unis et dans d'autres pays." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicは、米国およびその他の国で登録されたApple Inc.の商標です。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music é uma marca da Apple Inc., registrada nos EUA e em outros países." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 是 Apple Inc. 在美国及其他国家和地区注册的商标。" } }
+      }
+    }
+,
+    "Apple Music is controlled inside Platterhead. It isn't part of Platterhead's CarPlay, Watch, widget, or Siri controls, which keep using your Platterhead queue." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music wird in Platterhead gesteuert. Es ist nicht Teil der CarPlay-, Watch-, Widget- oder Siri-Steuerung von Platterhead; diese verwenden weiterhin deine Platterhead-Warteschlange." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music is controlled inside Platterhead. It isn't part of Platterhead's CarPlay, Watch, widget, or Siri controls, which keep using your Platterhead queue." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music se controla dentro de Platterhead. No forma parte de los controles de CarPlay, Watch, widgets o Siri de Platterhead, que siguen usando tu cola de Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music se contrôle dans Platterhead. Il ne fait pas partie des commandes CarPlay, Watch, widgets ou Siri de Platterhead, qui continuent d'utiliser votre file Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple MusicはPlatterhead内で操作します。PlatterheadのCarPlay、Watch、ウィジェット、Siriの操作には含まれず、これらは引き続きPlatterheadのキューを使用します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Music é controlado dentro do Platterhead. Ele não faz parte dos controles de CarPlay, Watch, widgets ou Siri do Platterhead, que continuam usando sua fila do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 在 Platterhead 内控制。它不属于 Platterhead 的 CarPlay、手表、小组件或 Siri 控制，这些控制仍使用你的 Platterhead 队列。" } }
+      }
+    }
+,
+    "Apple Music is restricted on this device" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music ist auf diesem Gerät eingeschränkt" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music is restricted on this device" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music está restringido en este dispositivo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music est restreint sur cet appareil" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このデバイスではApple Musicが制限されています" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Music está restrito neste dispositivo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此设备上的 Apple Music 受到限制" } }
+      }
+    }
+,
+    "Apple Music isn't available on this device" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music ist auf diesem Gerät nicht verfügbar" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music isn't available on this device" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music no está disponible en este dispositivo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music n'est pas disponible sur cet appareil" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このデバイスではApple Musicを利用できません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Music não está disponível neste dispositivo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此设备上无法使用 Apple Music" } }
+      }
+    }
+,
+    "Apple Music plays through MusicKit's player, so Platterhead's audio effects, transitions, and level matching don't apply." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music läuft über den Player von MusicKit. Platterheads Audioeffekte, Übergänge und Pegelanpassung greifen daher nicht." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music plays through MusicKit's player, so Platterhead's audio effects, transitions, and level matching don't apply." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music se reproduce con el reproductor de MusicKit, así que los efectos de audio, las transiciones y la igualación de volumen de Platterhead no se aplican." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music passe par le lecteur de MusicKit ; les effets audio, transitions et l'égalisation de niveau de Platterhead ne s'appliquent donc pas." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple MusicはMusicKitのプレイヤーで再生されるため、Platterheadのオーディオエフェクト、トランジション、音量調整は適用されません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Music toca no player do MusicKit, então os efeitos de áudio, as transições e a equalização de volume do Platterhead não se aplicam." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 通过 MusicKit 的播放器播放，因此 Platterhead 的音频效果、过渡和响度匹配不会生效。" } }
+      }
+    }
+,
+    "Apple Music subscription and connection" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple-Music-Abo und Verbindung" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music subscription and connection" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Suscripción y conexión a Apple Music" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Abonnement et connexion Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicのサブスクリプションと接続" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Assinatura e conexão do Apple Music" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 订阅与网络连接" } }
+      }
+    }
+,
+    "Apple Music subscription ready." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple-Music-Abo bereit." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music subscription ready." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Suscripción a Apple Music lista." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Abonnement Apple Music prêt." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicのサブスクリプションを利用できます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Assinatura do Apple Music pronta." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 订阅已就绪。" } }
+      }
+    }
+,
+    "Apple Watch transfers and downloads" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Übertragungen und Downloads auf die Apple Watch" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Watch transfers and downloads" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Transferencias y descargas a Apple Watch" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Transferts et téléchargements vers Apple Watch" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Watchへの転送とダウンロード" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Transferências e downloads para o Apple Watch" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Watch 传输与下载" } }
+      }
+    }
+,
+    "BPM, key, and energy analysis" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "BPM-, Tonart- und Energieanalyse" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "BPM, key, and energy analysis" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Análisis de BPM, tonalidad y energía" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Analyse BPM, tonalité et énergie" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "BPM・キー・エネルギーの分析" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Análise de BPM, tom e energia" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "BPM、调性和能量分析" } }
+      }
+    }
+,
+    "Catalog playback needs an active Apple Music subscription. Music already in your library can still play." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Katalogwiedergabe erfordert ein aktives Apple-Music-Abo. Musik in deiner Mediathek kann weiterhin abgespielt werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Catalog playback needs an active Apple Music subscription. Music already in your library can still play." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La reproducción del catálogo requiere una suscripción activa a Apple Music. La música que ya está en tu biblioteca todavía se puede reproducir." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La lecture du catalogue nécessite un abonnement Apple Music actif. La musique déjà présente dans votre bibliothèque reste lisible." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "カタログの再生には有効なApple Musicサブスクリプションが必要です。ライブラリにある音楽は引き続き再生できます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A reprodução do catálogo exige uma assinatura ativa do Apple Music. A música que já está na sua biblioteca ainda pode ser reproduzida." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播放目录内容需要有效的 Apple Music 订阅。资料库中已有的音乐仍可播放。" } }
+      }
+    }
+,
+    "Catalog songs need an active Apple Music subscription and a connection. Music already in your library may play without a subscription." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Katalogtitel erfordern ein aktives Apple-Music-Abo und eine Verbindung. Musik in deiner Mediathek kann möglicherweise ohne Abo abgespielt werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Catalog songs need an active Apple Music subscription and a connection. Music already in your library may play without a subscription." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las canciones del catálogo necesitan una suscripción activa a Apple Music y conexión. La música que ya está en tu biblioteca puede reproducirse sin suscripción." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les morceaux du catalogue nécessitent un abonnement Apple Music actif et une connexion. La musique déjà dans votre bibliothèque peut être lue sans abonnement." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "カタログの曲には有効なApple Musicサブスクリプションと接続が必要です。ライブラリにある音楽はサブスクリプションなしで再生できる場合があります。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As músicas do catálogo exigem uma assinatura ativa do Apple Music e conexão. A música que já está na sua biblioteca pode tocar sem assinatura." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目录歌曲需要有效的 Apple Music 订阅和网络连接。资料库中已有的音乐可能无需订阅即可播放。" } }
+      }
+    }
+,
+    "Checking your Apple Music subscription…" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple-Music-Abo wird geprüft…" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Checking your Apple Music subscription…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprobando tu suscripción a Apple Music…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérification de votre abonnement Apple Music…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicのサブスクリプションを確認中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Verificando sua assinatura do Apple Music…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在检查你的 Apple Music 订阅…" } }
+      }
+    }
+,
+    "Choose Apple Music" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music auswählen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose Apple Music" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir Apple Music" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicを選ぶ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher Apple Music" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择 Apple Music" } }
+      }
+    }
+,
+    "Choose Music" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Musik auswählen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose Music" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir música" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir de la musique" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音楽を選ぶ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher música" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择音乐" } }
+      }
+    }
+,
+    "Choose Music to build an in-app queue. Apple Music playback stays inside Platterhead." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle Musik aus, um eine Warteschlange in der App aufzubauen. Die Apple-Music-Wiedergabe bleibt in Platterhead." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose Music to build an in-app queue. Apple Music playback stays inside Platterhead." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige música para crear una cola dentro de la app. La reproducción de Apple Music se queda en Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez de la musique pour créer une file d'attente dans l'app. La lecture Apple Music reste dans Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音楽を選んでアプリ内のキューを作成します。Apple Musicの再生はPlatterhead内で行われます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha música para montar uma fila no app. A reprodução do Apple Music fica dentro do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择音乐以在应用内建立队列。Apple Music 播放保留在 Platterhead 内。" } }
+      }
+    }
+,
+    "Clear Apple Music queue?" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple-Music-Warteschlange löschen?" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Clear Apple Music queue?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Borrar la cola de Apple Music?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Effacer la file d'attente Apple Music ?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicのキューを消去しますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Limpar a fila do Apple Music?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "清除 Apple Music 队列？" } }
+      }
+    }
+,
+    "Connect Apple Music" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music verbinden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connect Apple Music" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Conectar Apple Music" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connecter Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicを接続" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conectar o Apple Music" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "连接 Apple Music" } }
+      }
+    }
+,
+    "Couldn't check your Apple Music subscription." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das Apple-Music-Abo konnte nicht geprüft werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't check your Apple Music subscription." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo comprobar tu suscripción a Apple Music." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de vérifier votre abonnement Apple Music." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicのサブスクリプションを確認できませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível verificar sua assinatura do Apple Music." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法检查你的 Apple Music 订阅。" } }
+      }
+    }
+,
+    "In-app only" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nur in der App" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "In-app only" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo dentro de la app" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans l'app uniquement" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アプリ内のみ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Somente no app" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "仅在应用内" } }
+      }
+    }
+,
+    "Interrupted" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unterbrochen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Interrupted" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Interrumpido" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Interrompu" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "中断されました" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Interrompido" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已中断" } }
+      }
+    }
+,
+    "Music and artwork come from Apple Music. Playback is provided by MusicKit." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Musik und Artwork stammen von Apple Music. Die Wiedergabe erfolgt über MusicKit." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Music and artwork come from Apple Music. Playback is provided by MusicKit." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La música y las carátulas provienen de Apple Music. La reproducción la proporciona MusicKit." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La musique et les pochettes proviennent d'Apple Music. La lecture est assurée par MusicKit." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音楽とアートワークはApple Musicから提供されます。再生はMusicKitが行います。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Músicas e capas vêm do Apple Music. A reprodução é fornecida pelo MusicKit." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "音乐和封面来自 Apple Music。播放由 MusicKit 提供。" } }
+      }
+    }
+,
+    "MusicKit isn't available here, so Apple Music playback can't start." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "MusicKit ist hier nicht verfügbar, daher kann die Apple-Music-Wiedergabe nicht starten." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "MusicKit isn't available here, so Apple Music playback can't start." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "MusicKit no está disponible aquí, así que la reproducción de Apple Music no puede iniciarse." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "MusicKit n'est pas disponible ici, la lecture Apple Music ne peut donc pas démarrer." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ここではMusicKitを利用できないため、Apple Musicの再生を開始できません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O MusicKit não está disponível aqui, então a reprodução do Apple Music não pode começar." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此处无法使用 MusicKit，因此无法开始 Apple Music 播放。" } }
+      }
+    }
+,
+    "MusicKit owns Apple Music playback. Tracks can't be transferred to your watch or saved for offline listening in Platterhead." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "MusicKit steuert die Apple-Music-Wiedergabe. Titel können nicht auf deine Watch übertragen oder in Platterhead für Offline-Wiedergabe gespeichert werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "MusicKit owns Apple Music playback. Tracks can't be transferred to your watch or saved for offline listening in Platterhead." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "MusicKit controla la reproducción de Apple Music. Las canciones no se pueden transferir a tu reloj ni guardar para escucharlas sin conexión en Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "MusicKit gère la lecture Apple Music. Les morceaux ne peuvent pas être transférés vers votre montre ni enregistrés pour une écoute hors ligne dans Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicの再生はMusicKitが管理します。曲をWatchに転送したり、Platterheadでオフライン再生用に保存したりすることはできません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O MusicKit controla a reprodução do Apple Music. As músicas não podem ser transferidas para o seu relógio nem salvas para ouvir offline no Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 播放由 MusicKit 管理。曲目无法传输到你的手表，也无法在 Platterhead 中保存以供离线收听。" } }
+      }
+    }
+,
+    "Next song" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nächster Titel" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next song" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Canción siguiente" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Morceau suivant" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "次の曲" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Próxima música" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "下一首" } }
+      }
+    }
+,
+    "No Apple Music songs picked yet" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Noch keine Apple-Music-Titel ausgewählt" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Apple Music songs picked yet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no has elegido canciones de Apple Music" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun morceau Apple Music sélectionné" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicの曲はまだ選ばれていません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma música do Apple Music escolhida ainda" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "尚未选择 Apple Music 歌曲" } }
+      }
+    }
+,
+    "Not saved to your Platterhead library" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht in deiner Platterhead-Mediathek gespeichert" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not saved to your Platterhead library" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se guarda en tu biblioteca de Platterhead" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Non enregistré dans votre bibliothèque Platterhead" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Platterheadライブラリには保存されません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não é salvo na sua biblioteca do Platterhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "不会保存到你的 Platterhead 资料库" } }
+      }
+    }
+,
+    "One player at a time" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Immer nur ein Player gleichzeitig" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "One player at a time" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Un reproductor a la vez" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Un seul lecteur à la fois" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プレイヤーは同時に1つ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Um player por vez" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "一次只能使用一个播放器" } }
+      }
+    }
+,
+    "Open Settings" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Einstellungen öffnen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Settings" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Ajustes" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Réglages" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "設定を開く" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Ajustes" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开设置" } }
+      }
+    }
+,
+    "Pick music and play it inside Platterhead with MusicKit." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle Musik aus und spiele sie mit MusicKit direkt in Platterhead ab." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pick music and play it inside Platterhead with MusicKit." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige música y reprodúcela dentro de Platterhead con MusicKit." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez de la musique et écoutez-la dans Platterhead avec MusicKit." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "MusicKitを使って、Platterhead内で音楽を選んで再生します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha músicas e reproduza dentro do Platterhead com o MusicKit." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "使用 MusicKit 在 Platterhead 内挑选并播放音乐。" } }
+      }
+    }
+,
+    "Pick one or more songs. Picks stay in this session and are never added to your Platterhead library." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle einen oder mehrere Titel. Die Auswahl bleibt in dieser Sitzung und wird nie zu deiner Platterhead-Mediathek hinzugefügt." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pick one or more songs. Picks stay in this session and are never added to your Platterhead library." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige una o más canciones. Las selecciones se quedan en esta sesión y nunca se añaden a tu biblioteca de Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez un ou plusieurs morceaux. Les sélections restent dans cette session et ne sont jamais ajoutées à votre bibliothèque Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "1曲以上を選んでください。選択はこのセッション内に留まり、Platterheadライブラリには追加されません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha uma ou mais músicas. As seleções ficam nesta sessão e nunca são adicionadas à sua biblioteca do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "挑选一首或多首歌曲。选择仅保留在本次会话中，绝不会添加到你的 Platterhead 资料库。" } }
+      }
+    }
+,
+    "Picked Music" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ausgewählte Musik" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Picked Music" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Música elegida" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Musique sélectionnée" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選択した音楽" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Música escolhida" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已选音乐" } }
+      }
+    }
+,
+    "Picks stay in this session. They aren't added to My Music, playlists, favorites, listening history, or the Platterhead queue." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Auswahlen bleiben in dieser Sitzung. Sie werden nicht zu Meine Musik, Playlists, Favoriten, Hörverlauf oder der Platterhead-Warteschlange hinzugefügt." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Picks stay in this session. They aren't added to My Music, playlists, favorites, listening history, or the Platterhead queue." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las selecciones se quedan en esta sesión. No se añaden a Mi música, listas, favoritos, historial de escucha ni a la cola de Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les sélections restent dans cette session. Elles ne sont pas ajoutées à Ma musique, aux playlists, aux favoris, à l'historique d'écoute ni à la file d'attente Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選択はこのセッション内に留まります。マイミュージック、プレイリスト、お気に入り、再生履歴、Platterheadのキューには追加されません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As seleções ficam nesta sessão. Elas não são adicionadas a Minha música, playlists, favoritos, histórico de audição ou à fila do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择仅保留在本次会话中，不会添加到“我的音乐”、播放列表、收藏、收听记录或 Platterhead 队列。" } }
+      }
+    }
+,
+    "Platterhead EQ, crossfade, and ReplayGain" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead-EQ, Crossfade und ReplayGain" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead EQ, crossfade, and ReplayGain" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "EQ, fundido cruzado y ReplayGain de Platterhead" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Égaliseur, fondu enchaîné et ReplayGain de Platterhead" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "PlatterheadのEQ、クロスフェード、ReplayGain" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "EQ, crossfade e ReplayGain do Platterhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 均衡器、交叉淡入淡出和 ReplayGain" } }
+      }
+    }
+,
+    "Platterhead will ask for access to Apple Music. Playback stays inside Platterhead." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead fragt nach Zugriff auf Apple Music. Die Wiedergabe bleibt in Platterhead." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead will ask for access to Apple Music. Playback stays inside Platterhead." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead solicitará acceso a Apple Music. La reproducción se queda en Platterhead." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead demandera l'accès à Apple Music. La lecture reste dans Platterhead." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "PlatterheadがApple Musicへのアクセスを求めます。再生はPlatterhead内で行われます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Platterhead solicitará acesso ao Apple Music. A reprodução fica dentro do Platterhead." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Platterhead 将请求访问 Apple Music。播放保留在 Platterhead 内。" } }
+      }
+    }
+,
+    "Plays this song inside Platterhead" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Spielt diesen Titel in Platterhead ab" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this song inside Platterhead" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproduce esta canción dentro de Platterhead" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lit ce morceau dans Platterhead" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この曲をPlatterhead内で再生します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reproduz esta música dentro do Platterhead" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在 Platterhead 内播放此歌曲" } }
+      }
+    }
+,
+    "Preparing Apple Music…" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music wird vorbereitet…" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Preparing Apple Music…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Preparando Apple Music…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Préparation d'Apple Music…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicを準備中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Preparando o Apple Music…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在准备 Apple Music…" } }
+      }
+    }
+,
+    "Previous song" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Vorheriger Titel" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Previous song" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Canción anterior" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Morceau précédent" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "前の曲" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Música anterior" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上一首" } }
+      }
+    }
+,
+    "Screen Time or device management is blocking Apple Music access. Platterhead can't override that restriction." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bildschirmzeit oder Geräteverwaltung blockiert den Zugriff auf Apple Music. Platterhead kann diese Einschränkung nicht umgehen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Screen Time or device management is blocking Apple Music access. Platterhead can't override that restriction." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tiempo de uso o la gestión del dispositivo están bloqueando el acceso a Apple Music. Platterhead no puede anular esa restricción." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Temps d'écran ou la gestion de l'appareil bloque l'accès à Apple Music. Platterhead ne peut pas contourner cette restriction." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スクリーンタイムまたはデバイス管理がApple Musicへのアクセスをブロックしています。Platterheadはこの制限を回避できません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Tempo de Uso ou o gerenciamento do dispositivo está bloqueando o acesso ao Apple Music. O Platterhead não pode ignorar essa restrição." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "“屏幕使用时间”或设备管理阻止了 Apple Music 访问。Platterhead 无法绕过该限制。" } }
+      }
+    }
+,
+    "Search above finds your Platterhead library; use the music picker for Apple Music." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Suche oben findet deine Platterhead-Mediathek; nutze für Apple Music die Musikauswahl." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search above finds your Platterhead library; use the music picker for Apple Music." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La búsqueda de arriba encuentra tu biblioteca de Platterhead; usa el selector de música para Apple Music." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La recherche ci-dessus concerne votre bibliothèque Platterhead ; utilisez le sélecteur de musique pour Apple Music." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "上の検索はPlatterheadライブラリ用です。Apple Musicは音楽ピッカーから選んでください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A busca acima encontra sua biblioteca do Platterhead; use o seletor de música para o Apple Music." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上方的搜索用于 Platterhead 资料库；请使用音乐选择器挑选 Apple Music。" } }
+      }
+    }
+,
+    "Seeking" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Spulen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Seeking" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscando" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherche" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "シーク中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Buscando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在定位" } }
+      }
+    }
+,
+    "Starting Apple Music pauses your Platterhead queue. Starting Platterhead pauses Apple Music." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wenn Apple Music startet, wird deine Platterhead-Warteschlange pausiert. Wenn Platterhead startet, wird Apple Music pausiert." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Starting Apple Music pauses your Platterhead queue. Starting Platterhead pauses Apple Music." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar Apple Music pausa tu cola de Platterhead. Iniciar Platterhead pausa Apple Music." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lancer Apple Music met en pause votre file Platterhead. Lancer Platterhead met Apple Music en pause." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicを開始するとPlatterheadのキューが一時停止します。Platterheadを開始するとApple Musicが一時停止します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar o Apple Music pausa sua fila do Platterhead. Iniciar o Platterhead pausa o Apple Music." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "开始 Apple Music 会暂停 Platterhead 队列；开始 Platterhead 会暂停 Apple Music。" } }
+      }
+    }
+,
+    "This clears the picks in this session. It does not change your Apple Music library." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dadurch werden die Auswahlen in dieser Sitzung gelöscht. Deine Apple-Music-Mediathek bleibt unverändert." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This clears the picks in this session. It does not change your Apple Music library." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esto borra las selecciones de esta sesión. No cambia tu biblioteca de Apple Music." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cela efface les sélections de cette session. Votre bibliothèque Apple Music n'est pas modifiée." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このセッションの選択を消去します。Apple Musicライブラリは変更されません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Isso limpa as seleções desta sessão. Não altera sua biblioteca do Apple Music." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "这会清除本次会话中的选择，不会更改你的 Apple Music 资料库。" } }
+      }
+    }
+,
+    "Why Apple Music works differently" : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warum Apple Music anders funktioniert" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Why Apple Music works differently" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Por qué Apple Music funciona de otra manera" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pourquoi Apple Music fonctionne différemment" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicの動作が異なる理由" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Por que o Apple Music funciona de forma diferente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Music 为何有所不同" } }
+      }
+    }
+,
+    "iCloud Music Library is off. Only music already on this device may be available." : {
+      "comment" : "UI text shown in: Apple Music (Sources/Features/Find/AppleMusicFindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die iCloud-Mediathek ist aus. Möglicherweise ist nur Musik verfügbar, die bereits auf diesem Gerät ist." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "iCloud Music Library is off. Only music already on this device may be available." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La biblioteca de iCloud Music está desactivada. Es posible que solo esté disponible la música que ya está en este dispositivo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La bibliothèque iCloud Music est désactivée. Seule la musique déjà sur cet appareil peut être disponible." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "iCloudミュージックライブラリがオフです。このデバイスにある音楽のみ利用できる場合があります。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A Biblioteca do iCloud Music está desativada. Talvez apenas a música já presente neste dispositivo esteja disponível." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "iCloud 音乐资料库已关闭。可能只能使用已在此设备上的音乐。" } }
+      }
     }
   },
   "version" : "1.0"

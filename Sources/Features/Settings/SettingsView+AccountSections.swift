@@ -163,7 +163,12 @@ extension SettingsView {
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.vertical, 8)
+                .padding(.top, 8)
+            Text("Apple Music is a trademark of Apple Inc., registered in the U.S. and other countries.")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkTertiary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, 8)
         }
     }
 

@@ -184,7 +184,7 @@ playback. The Podcasts MVP deliberately does not depend on MusicKit.
 Short version: MusicKit can play purchases, Music-app local/synced/downloaded
 items, and the subscription catalog, but only inside Apple's own playback stack.
 It cannot feed Platterhead's `AVPlayer`, EQ, crossfade, analysis, offline cache,
-or `LibraryStore` rows. The recommended first step is an Apple Music connection
-screen with authorization/subscription status and link-out; the recommended MVP
-after that is the iOS 27 Music Picker plus `ApplicationMusicPlayer` as a
-separate, optional playback mode.
+or `LibraryStore` rows. The Apple Music MVP is the iOS 27 Music Picker plus
+`ApplicationMusicPlayer` as a separate, optional in-app playback mode. It never
+links out to or hands off to the Apple Music app. See
+`docs/apple-music-mvp.md`.
