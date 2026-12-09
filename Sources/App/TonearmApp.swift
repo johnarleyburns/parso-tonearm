@@ -19,6 +19,9 @@ struct TonearmApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var didCompleteBootstrap = false
     @AppStorage("appearanceMode") private var appearanceMode = AppearanceMode.system.rawValue
+    /// One bridge instance so Apple Music can hand the Now Playing / remote
+    /// command slot to MusicKit and give it back to Tonearm.
+    private let playbackBridge = SystemPlaybackBridge()
 
     init() {
         let launchArguments = ProcessInfo.processInfo.arguments
@@ -46,7 +49,8 @@ struct TonearmApp: App {
         // remaining purchase — "Contribute to Development" — unlocks nothing;
         // it only sets the permanent Supporter badge flag.
         SupportDevelopmentStore.shared.start()
-        AudioPlayer.shared.attachPlatformBridge(SystemPlaybackBridge())
+        AudioPlayer.shared.attachPlatformBridge(playbackBridge)
+        AppleMusicController.shared.attachPlatformBridge(playbackBridge)
 
         // Discovery/indexing: the BGTask handler must be registered before the
         // app finishes launching, from a controller reachable in a headless

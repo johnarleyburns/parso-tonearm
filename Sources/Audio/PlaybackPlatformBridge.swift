@@ -43,6 +43,13 @@ public protocol PlaybackPlatformBridge: AnyObject {
     /// Clears system now-playing info and publishes the empty snapshot.
     func clearNowPlaying()
 
+    /// Hand the process-wide Now Playing / remote-command slot to another
+    /// in-app playback engine (MusicKit's `ApplicationMusicPlayer`), or take
+    /// it back when Tonearm's own player resumes. While active, this bridge
+    /// must not publish Tonearm's now-playing metadata or answer the system's
+    /// play/pause/skip commands.
+    func setExternalPlaybackActive(_ active: Bool)
+
     /// Warms the on-disk artwork cache for a prefetched track (offline availability).
     func prefetchArtwork(for row: TrackRow)
 }
@@ -69,6 +76,7 @@ public final class NoopPlaybackBridge: PlaybackPlatformBridge {
     public func refreshNowPlayingTime(_ player: AudioPlayer) {}
     public func publishSnapshot(_ player: AudioPlayer) {}
     public func clearNowPlaying() {}
+    public func setExternalPlaybackActive(_ active: Bool) {}
     public func prefetchArtwork(for row: TrackRow) {}
 }
 #endif

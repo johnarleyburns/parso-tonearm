@@ -13,6 +13,16 @@ import TonearmCore
 final class SystemPlaybackBridge: PlaybackPlatformBridge {
     private var routeChangeObserver: NSObjectProtocol?
     private var interruptionObserver: NSObjectProtocol?
+    private var remoteTargets: [(command: MPRemoteCommand, token: Any)] = []
+    private var resumeHandler: (() -> Void)?
+    private var pauseHandler: (() -> Void)?
+    private var nextHandler: (() -> Void)?
+    private var previousHandler: (() -> Void)?
+    private var seekHandler: ((Double) -> Void)?
+    /// MusicKit's `ApplicationMusicPlayer` is the active Now Playing client
+    /// while this is true. Tonearm's remote-command targets are removed, not
+    /// merely disabled, so MusicKit's own targets keep working.
+    private var isExternalPlaybackActive = false
 
     var sampleRate: Double {
         AVAudioSession.sharedInstance().sampleRate
@@ -31,15 +41,69 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
         previous: @escaping () -> Void,
         seek: @escaping (Double) -> Void
     ) {
+        resumeHandler = resume
+        pauseHandler = pause
+        nextHandler = next
+        previousHandler = previous
+        seekHandler = seek
+        registerRemoteCommands()
+    }
+
+    private func registerRemoteCommands() {
+        removeRemoteTargets()
+        guard !isExternalPlaybackActive else { return }
         let c = MPRemoteCommandCenter.shared()
-        c.playCommand.addTarget { _ in resume(); return .success }
-        c.pauseCommand.addTarget { _ in pause(); return .success }
-        c.nextTrackCommand.addTarget { _ in next(); return .success }
-        c.previousTrackCommand.addTarget { _ in previous(); return .success }
-        c.changePlaybackPositionCommand.addTarget { event in
-            guard let e = event as? MPChangePlaybackPositionCommandEvent else { return .commandFailed }
-            seek(e.positionTime)
-            return .success
+        if let resumeHandler {
+            remoteTargets.append((c.playCommand, c.playCommand.addTarget { _ in
+                resumeHandler()
+                return .success
+            }))
+        }
+        if let pauseHandler {
+            remoteTargets.append((c.pauseCommand, c.pauseCommand.addTarget { _ in
+                pauseHandler()
+                return .success
+            }))
+        }
+        if let nextHandler {
+            remoteTargets.append((c.nextTrackCommand, c.nextTrackCommand.addTarget { _ in
+                nextHandler()
+                return .success
+            }))
+        }
+        if let previousHandler {
+            remoteTargets.append((c.previousTrackCommand, c.previousTrackCommand.addTarget { _ in
+                previousHandler()
+                return .success
+            }))
+        }
+        if let seekHandler {
+            remoteTargets.append((c.changePlaybackPositionCommand,
+                                  c.changePlaybackPositionCommand.addTarget { event in
+                guard let e = event as? MPChangePlaybackPositionCommandEvent else {
+                    return .commandFailed
+                }
+                seekHandler(e.positionTime)
+                return .success
+            }))
+        }
+    }
+
+    private func removeRemoteTargets() {
+        for target in remoteTargets {
+            target.command.removeTarget(target.token)
+        }
+        remoteTargets.removeAll()
+    }
+
+    func setExternalPlaybackActive(_ active: Bool) {
+        guard active != isExternalPlaybackActive else { return }
+        isExternalPlaybackActive = active
+        if active {
+            removeRemoteTargets()
+            clearNowPlaying()
+        } else {
+            registerRemoteCommands()
         }
     }
 
@@ -56,7 +120,8 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
             object: nil, queue: .main
         ) { notification in
             let notification = NotificationBox(notification)
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
+                guard !(self?.isExternalPlaybackActive ?? false) else { return }
                 guard let reasonRaw = notification.value.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
                       let reason = AVAudioSession.RouteChangeReason(rawValue: reasonRaw) else { return }
                 let prevKey = AVAudioSessionRouteChangePreviousRouteKey
@@ -83,7 +148,8 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
             guard let typeRaw = notification.value.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                   let type = AVAudioSession.InterruptionType(rawValue: typeRaw) else { return }
             let optionsRaw = notification.value.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
+                guard !(self?.isExternalPlaybackActive ?? false) else { return }
                 switch type {
                 case .began:
                     pauseCallback.call()
@@ -115,8 +181,14 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
         WidgetSnapshotPublisher.publish(player: player)
 
-        Task {
+        Task { [weak self] in
             if let image = await ArtworkService.shared.artwork(forTrackRow: row) {
+                // Apple Music may have taken the Now Playing slot while the
+                // artwork was loading. Never splice Tonearm artwork into
+                // MusicKit's payload or republish the Tonearm widget snapshot.
+                guard let self, !self.isExternalPlaybackActive,
+                      player.currentTrack?.id == row.id else { return }
+
                 // MediaPlayer invokes this handler on its private access queue,
                 // not on the main actor. Build it in a nonisolated helper so
                 // Swift concurrency does not retain SystemPlaybackBridge's
@@ -138,6 +210,7 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
     }
 
     func refreshNowPlayingTime(_ player: AudioPlayer) {
+        guard !isExternalPlaybackActive else { return }
         var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
         info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = player.currentTime
         info[MPNowPlayingInfoPropertyPlaybackRate] = player.isAdvancing ? 1.0 : 0.0

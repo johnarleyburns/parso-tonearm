@@ -186,6 +186,7 @@ targets:
               NSIncludesSubdomains: true
               NSExceptionAllowsInsecureHTTPLoads: false
         ITSAppUsesNonExemptEncryption: false
+        NSAppleMusicUsageDescription: "Platterhead lets you pick and play Apple Music songs inside the app. Apple Music playback stays in Platterhead and isn't added to your music library in Platterhead."
         NSLocalNetworkUsageDescription: "Platterhead connects only to music servers you add on your local network, such as WebDAV, Jellyfin, Plex, or Subsonic."
         NSSiriUsageDescription: "Siri can play songs, artists and playlists from your Platterhead library when you ask, including in CarPlay. Platterhead itself collects and sends nothing."
         NSMicrophoneUsageDescription: "Platterhead uses the microphone in CarPlay to hear your music searches."
