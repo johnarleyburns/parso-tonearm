@@ -291,7 +291,7 @@ struct PodcastShowView: View {
                     .font(Typography.title)
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                if let publisher = show.publisher {
+                if let publisher = show.publisher ?? episodes.first?.publisher {
                     Text(publisher)
                         .font(Typography.callout)
                         .foregroundStyle(Palette.inkSecondary)

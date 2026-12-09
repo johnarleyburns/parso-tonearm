@@ -158,6 +158,12 @@ extension SettingsView {
             .buttonStyle(.plain)
             Divider().overlay(Palette.hairline)
             aboutRow("Version", "Platterhead \(appVersionString) — you bring the records")
+            Divider().overlay(Palette.hairline)
+            Text("Apple and Apple Podcasts are trademarks of Apple Inc., registered in the U.S. and other countries.")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkTertiary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 8)
         }
     }
 
