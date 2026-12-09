@@ -286,9 +286,10 @@ struct FindView: View {
                     }
 
                     ForEach(ArchiveCollection.all) { collection in
+                        let isSelected = selectedArchiveCollection?.id == collection.id
                         pill(
                             title: collection.pillTitle,
-                            selected: selectedArchiveCollection?.id == collection.id,
+                            selected: isSelected,
                             identifier: "find.scope.archive.\(collection.id)"
                         ) {
                             let wasSelected = selectedArchiveCollection?.id == collection.id
@@ -333,12 +334,12 @@ struct FindView: View {
         .accessibilityIdentifier("find.scope")
     }
 
-    private func pill(title: LocalizedStringKey,
+    private func pill(title: String,
                       selected: Bool,
                       identifier: String,
                       action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(Typography.caption)
                 .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
                 .padding(.horizontal, 12)
