@@ -71,7 +71,8 @@ extension LibraryStore {
                   FROM play_history GROUP BY trackId) h
               ON h.trackId = track.id
             LEFT JOIN jump_back_in_dismissal d ON d.trackId = track.id
-            WHERE d.dismissedAt IS NULL OR h.lastPlayed > d.dismissedAt
+            WHERE (d.dismissedAt IS NULL OR h.lastPlayed > d.dismissedAt)
+              AND \(Self.visibleTrackPredicate)
             ORDER BY h.lastPlayed DESC
             LIMIT ?
             """
@@ -112,6 +113,7 @@ extension LibraryStore {
             LEFT JOIN (SELECT trackId, MAX(playedAt) AS lastPlayed
                        FROM play_history GROUP BY trackId) h
               ON h.trackId = track.id
+            WHERE \(Self.visibleTrackPredicate)
             ORDER BY COALESCE(h.lastPlayed, f.favoritedAt) DESC
             """
             let tracks = try Track.fetchAll(db, sql: sql)
@@ -122,7 +124,14 @@ extension LibraryStore {
     /// Most-recently-added library tracks (by insertion order).
     public func recentlyAddedRows(limit: Int = 12) throws -> [TrackRow] {
         try dbQueue.read { db in
-            let tracks = try Track.order(Column("id").desc).limit(limit).fetchAll(db)
+            let tracks = try Track.fetchAll(
+                db,
+                sql: """
+                    SELECT track.* FROM track
+                    WHERE \(Self.visibleTrackPredicate)
+                    ORDER BY track.id DESC LIMIT ?
+                    """,
+                arguments: [limit])
             return try tracks.map { try self.hydrate($0, db: db) }
         }
     }

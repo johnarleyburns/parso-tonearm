@@ -1,0 +1,198 @@
+# Unified Apple Music integration
+
+Status: implemented on `feat/unified-apple-music`.
+
+This document supersedes the session-only Apple Music MVP described in
+`docs/apple-music-mvp.md` and the non-goals in `docs/musickit-feasibility.md`.
+Those documents remain as investigation history; where they disagree with this
+one, this document wins.
+
+## Product rule
+
+Apple Music is a first-class member of the Platterhead queue and of explicit
+user playlists. It is not a library source, a recommendation source, or an
+analysis source.
+
+- A user can browse Apple Music inline under **Find → Apple Music**.
+- Tapping a song, album, or artist adds the matching Apple Music tracks to the
+  one Platterhead queue immediately.
+- The queue and playlists may mix Apple Music with local, archive.org, podcast,
+  Jamendo, and remote-library tracks.
+- Playback uses MusicKit's `ApplicationMusicPlayer` when the current queue item
+  is Apple Music and Tonearm's `AVPlayer` stack for everything else.
+- The standard Now Playing, Up Next, miniplayer, lock-screen, and remote-command
+  surfaces stay in charge of the queue. Apple Music does not get a second
+  parallel player UI.
+- Apple Music never participates in BPM/key/energy analysis, Mixes, Keep
+  Playing recommendations, blends, downloads, Watch transfer, or CarPlay
+  collections.
+
+## What is stored
+
+Only identifying metadata needed to draw a row and re-resolve playback:
+
+| Field | Stored as |
+| --- | --- |
+| Apple Music song ID | `asset.remoteURL = applemusic://song/<id>` and `track.syncID = applemusic:song/<id>` |
+| Title | `track.title` |
+| Artist | `artist.name` and/or `album.artist` |
+| Album | `album.title` |
+| Artwork | `asset.persistedArtworkURL` (public Apple artwork URL) |
+| Duration | `track.durationSec` |
+| Album/artist IDs | `album.syncID` / `artist.syncID` when MusicKit supplies them |
+
+No audio bytes, FairPlay data, play parameters, BPM, key, energy, waveform,
+lyrics, or analysis rows are stored. The playable `Song` value is re-resolved
+from the ID on demand and is never persisted.
+
+### Hidden source row
+
+Apple Music tracks live under one hidden `source` row:
+
+- `source.kind = appleMusic`
+- title `Apple Music`
+- never returned by `allSources()`
+- never returned by catalog/listening/search queries
+
+The row exists so the normal playlist and queue foreign keys keep working. It
+is deliberately invisible in My Music, Listen, search, libraries, and source
+management. Playlist detail loads items by ID directly (not through library
+catalog queries), so mixed playlists still show Apple Music rows.
+
+## Data flow
+
+### Browse and add
+
+`AppleMusicController` owns MusicKit authorization, subscription capability,
+library browsing, and playback. It does not own the queue.
+
+1. Authorization is read on appearance; the user explicitly connects once.
+2. Authorized users immediately see their Apple Music library as Songs, Albums,
+   and Artists. A text query searches `MusicCatalogSearchRequest` and can be
+   filtered to library matches.
+3. Tapping a row resolves the underlying `Song` values and calls
+   `AppState.addAppleMusicTracks(_:)`.
+4. `AppState` asks `LibraryStore` to upsert one hidden track/asset per song,
+   then appends the hydrated `TrackRow`s to `AudioPlayer` through the normal
+   `appendToQueue` path.
+5. If the queue was empty, it becomes the paused current item. Nothing starts
+   playing until the user presses play.
+
+### Queue and playlist persistence
+
+Queue rows are the same `TrackRow` type used everywhere else. The existing
+`PlaybackStateSnapshot` stores their local track IDs, so a mixed queue survives
+a relaunch without a second snapshot format. Playlist items use the existing
+`playlist_item.trackId` foreign key.
+
+On restore:
+
+- the queue is rebuilt paused, exactly like every other queue;
+- an Apple Music row is not resolved until the user presses play or skips to
+  it;
+- resolution uses `MusicCatalogResourceRequest<Song>` first and falls back to
+  the user's library;
+- a saved position is re-applied through MusicKit's `playbackTime`.
+
+### Engine routing
+
+`AudioPlayer` remains the single queue owner. A protocol seam,
+`AppleMusicPlaybackEngine`, is implemented by `AppleMusicController` in the app
+target and installed at launch. Core playback logic never imports MusicKit.
+
+| Current item | Pause / resume / seek / next / previous | Now Playing owner |
+| --- | --- | --- |
+| Tonearm asset | `AVPlayer` stack | `SystemPlaybackBridge` |
+| Apple Music asset | `AppleMusicPlaybackEngine` | MusicKit handoff (same queue state in the app UI) |
+
+Rules:
+
+- Starting an Apple Music item stops the local item, cancels prefetch/crossfade,
+  and pauses the local engine before MusicKit starts.
+- Starting a local item stops MusicKit first, releases the external Now Playing
+  slot, then loads the local item.
+- `AudioPlayer` continues to advance the queue itself. MusicKit is given one
+  song at a time, so queue reorder/removal and mixed next/previous always follow
+  Platterhead's queue.
+- Repeat-one seeks to zero. End of the last item stops; it does not loop the
+  queue unless repeat-all is on.
+- MusicKit's natural end callback advances `AudioPlayer`; a manual pause/stop
+  never does.
+
+### Unavailable tracks
+
+Apple Music items can become unplayable when the catalog removes them or a
+subscription lapses. The app must say so when playback is attempted:
+
+- **Not authorized** — Apple Music access is off; the user is pointed to Find.
+- **Subscription required** — the song is catalog-only and the current
+  subscription cannot play catalog content.
+- **Removed / unavailable** — re-resolution returned no song (or no library
+  fallback).
+- **Playback failed** — MusicKit returned any other error.
+
+The queue position does not silently move. `AudioPlayer` publishes a
+`PlaybackNotice`; the root shell presents it as a blocking alert with the track
+name and reason, plus an explicit **Next** action. The same reason is written to
+the existing transient banner for VoiceOver/lock-screen-adjacent contexts. A
+restored paused queue never probes MusicKit, so an unavailable track is only
+reported when the user actually tries to play it.
+
+## UI
+
+### Find → Apple Music
+
+- Header, authorization card, and subscription state reuse the existing
+  Apple Music copy.
+- Inline browse replaces the system `musicPicker` sheet:
+  - segmented **Songs / Albums / Artists**;
+  - rows show artwork, title, artist, album, duration, and an add affordance;
+  - tapping anywhere on the row queues it and shows a toast;
+  - album/artist taps queue every matching library song;
+  - a query searches the catalog and library.
+- A compact "In your queue" summary links to the standard Now Playing screen.
+- Restriction and attribution sections remain, updated for unified ownership.
+
+### Standard player surfaces
+
+`NowPlayingView`, `UpNextView`, the tab-bar miniplayer, and the full-screen Now
+Playing sheet are used unchanged. Apple Music rows display their stored title,
+artist, album, and artwork. Controls that cannot apply (EQ, crossfade,
+ReplayGain, analysis, download, Watch transfer) are hidden or disabled for the
+current Apple Music item.
+
+## Schema and migration
+
+No new tables and no schema migration are required.
+
+- `SourceKind.appleMusic` and `AssetKind.appleMusic` are new enum raw values.
+- The identifier lives in existing `asset.remoteURL` / `track.syncID` text
+  columns.
+- Artwork lives in existing `asset.persistedArtworkURL`.
+- Album/artist IDs live in existing `syncID` columns.
+
+This keeps mixed queue/playlist persistence on the existing schema and avoids a
+parallel item table that would need its own reorder, dedupe, and restore rules.
+
+## Explicit non-goals
+
+- No Apple Music content in My Music, Listen, unified search, sources, CarPlay,
+  Watch, widgets-as-a-library, downloads, offline cache, or smart mixes.
+- No BPM/key/energy analysis or analysis jobs for Apple Music rows.
+- No Keep Playing extension from an Apple Music item and no Apple Music rows in
+  Keep Playing recommendations.
+- No writing to the user's Apple Music library, favorites, or playlists.
+- No App Store submission in this change.
+
+## Test strategy
+
+Unit tests cover the pure contract:
+
+- reference/locator round-trip and metadata mapping;
+- availability classification and user-facing reasons;
+- hidden-source catalog filtering;
+- idempotent upsert and mixed playlist membership;
+- mixed queue snapshot restore;
+- engine routing for play/pause/resume/seek/next/previous/end/failure;
+- paused restore does not contact MusicKit;
+- wiring contracts for the inline browser and the removed session-only UI.

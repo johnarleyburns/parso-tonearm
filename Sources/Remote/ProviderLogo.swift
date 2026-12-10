@@ -31,7 +31,7 @@ public enum ProviderLogo {
             return "ProviderBox"
         case .jamendoGenre:
             return "ProviderJamendo"
-        case .podcast, .local, .webDAV, .smb, .yandexDisk:
+        case .podcast, .local, .webDAV, .smb, .yandexDisk, .appleMusic:
             return nil
         }
     }
@@ -58,6 +58,8 @@ public enum ProviderLogo {
             return "externaldrive.connected.to.line.below"
         case .yandexDisk:
             return "externaldrive.connected.to.line.below"
+        case .appleMusic:
+            return "music.note"
         }
     }
 }

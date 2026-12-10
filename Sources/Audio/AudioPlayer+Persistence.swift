@@ -17,6 +17,10 @@ extension AudioPlayer {
     }
 
     func resume() {
+        if currentIsAppleMusic {
+            resumeAppleMusicPlayback()
+            return
+        }
         seekToStartIfAtEnd()
         prepareAudioSessionForPlayback()
         player.play()
@@ -25,6 +29,10 @@ extension AudioPlayer {
         updateNowPlaying()
     }
     func pause() {
+        if currentIsAppleMusic {
+            pauseAppleMusicPlayback()
+            return
+        }
         // Credit the final partial tick before `isPlaying` flips false. Every
         // pause path funnels here: the transport button, lock-screen command,
         // route change and sleep timer.

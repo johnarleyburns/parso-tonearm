@@ -583,7 +583,7 @@ public actor DiscoveryReconciler {
             return asset.bookmark != nil
                 || asset.relPath != nil
                 || (asset.remoteURL.flatMap(URL.init(string:))?.isFileURL ?? false)
-        case .remote:
+        case .remote, .appleMusic:
             return false
         }
     }

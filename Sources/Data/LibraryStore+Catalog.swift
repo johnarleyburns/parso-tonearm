@@ -49,7 +49,15 @@ extension LibraryStore {
 
     public func allArtists() throws -> [Artist] {
         try dbQueue.read { db in
-            try Artist.order(Column("sortName"), Column("name")).fetchAll(db)
+            try Artist.fetchAll(db, sql: """
+                SELECT artist.* FROM artist
+                WHERE EXISTS (
+                    SELECT 1 FROM track
+                    JOIN source ON source.id = track.sourceId
+                    WHERE track.artistId = artist.id AND source.kind != ?
+                )
+                ORDER BY artist.sortName, artist.name
+                """, arguments: [SourceKind.appleMusic.rawValue])
         }
     }
 
@@ -58,9 +66,10 @@ extension LibraryStore {
             try Album.fetchAll(db, sql: """
                 SELECT album.* FROM album
                 LEFT JOIN artist ON artist.id = album.artistId
-                WHERE album.albumArtist = ? COLLATE NOCASE
+                WHERE (album.albumArtist = ? COLLATE NOCASE
                    OR album.artist = ? COLLATE NOCASE
-                   OR artist.name = ? COLLATE NOCASE
+                   OR artist.name = ? COLLATE NOCASE)
+                  AND \(Self.hiddenAppleMusicAlbumPredicate)
                 ORDER BY album.title COLLATE NOCASE, album.year
                 """, arguments: [artistName, artistName, artistName])
         }
@@ -73,10 +82,11 @@ extension LibraryStore {
                 LEFT JOIN album ON album.id = track.albumId
                 LEFT JOIN artist track_artist ON track_artist.id = track.artistId
                 LEFT JOIN artist album_artist ON album_artist.id = album.artistId
-                WHERE album.albumArtist = ? COLLATE NOCASE
+                WHERE (album.albumArtist = ? COLLATE NOCASE
                    OR album.artist = ? COLLATE NOCASE
                    OR track_artist.name = ? COLLATE NOCASE
-                   OR album_artist.name = ? COLLATE NOCASE
+                   OR album_artist.name = ? COLLATE NOCASE)
+                  AND \(Self.visibleTrackPredicate)
                 ORDER BY track.sortKey
                 """, arguments: [artistName, artistName, artistName, artistName])
             return try tracks.map { try self.hydrate($0, db: db) }
@@ -87,9 +97,13 @@ extension LibraryStore {
         try dbQueue.read { db in
             let rows = try Row.fetchAll(db, sql: """
                 SELECT genre FROM (
-                    SELECT genre FROM album WHERE genre IS NOT NULL AND TRIM(genre) <> ''
+                    SELECT genre FROM album
+                    WHERE genre IS NOT NULL AND TRIM(genre) <> ''
+                      AND \(Self.hiddenAppleMusicAlbumPredicate)
                     UNION
-                    SELECT genre FROM track WHERE genre IS NOT NULL AND TRIM(genre) <> ''
+                    SELECT genre FROM track
+                    WHERE genre IS NOT NULL AND TRIM(genre) <> ''
+                      AND \(Self.visibleTrackPredicate)
                 )
                 ORDER BY genre COLLATE NOCASE
                 """)
@@ -370,7 +384,10 @@ extension LibraryStore {
 
     public func allTrackRows() throws -> [TrackRow] {
         try dbQueue.read { db in
-            try self.hydrateAll(Track.order(Column("sortKey")).fetchAll(db), db: db)
+            let tracks = try Track.fetchAll(
+                db,
+                sql: "SELECT track.* FROM track WHERE \(Self.visibleTrackPredicate) ORDER BY track.sortKey")
+            return try self.hydrateAll(tracks, db: db)
         }
     }
 
@@ -401,6 +418,7 @@ extension LibraryStore {
             try String.fetchAll(db, sql: """
                 SELECT genre FROM track
                 WHERE genre IS NOT NULL AND genre != ''
+                  AND \(Self.visibleTrackPredicate)
                 GROUP BY genre HAVING COUNT(*) >= ?
                 """, arguments: [minimumTracks])
         }
@@ -416,6 +434,7 @@ extension LibraryStore {
             SELECT track.* FROM track
             JOIN track_fts ON track_fts.rowid = track.id
             WHERE track_fts MATCH ?
+              AND \(Self.visibleTrackPredicate)
             ORDER BY rank, track.sortKey
             LIMIT 200
             """

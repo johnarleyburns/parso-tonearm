@@ -406,6 +406,9 @@ struct NowPlayingView: View {
     }
 
     private var qualityChip: String {
+        if player.currentTrack?.asset?.kind == .appleMusic {
+            return "Apple Music · MusicKit"
+        }
         if player.isAmbient { return String(localized: "WAV · built-in") }
         let codec = player.currentTrack?.track.codec ?? "AUDIO"
         if player.currentTrack?.asset?.kind == .remote {
@@ -725,6 +728,10 @@ private struct NowPlayingActionsMenu: View {
         player.sleepTimerEndsAt != nil || player.sleepAtEndOfTrack
     }
 
+    private var isAppleMusic: Bool {
+        currentTrack?.asset?.kind == .appleMusic
+    }
+
     private var shareURL: URL? {
         guard let row = currentTrack, let id = row.album?.artworkId, !id.isEmpty else {
             return nil
@@ -768,7 +775,7 @@ private struct NowPlayingActionsMenu: View {
             }
             .accessibilityIdentifier("np.airplay")
 
-            if !isAmbient {
+            if !isAmbient, !isAppleMusic {
                 Button { requestPhoneDownload() } label: {
                     Label(phoneDownloadTitle, systemImage: phoneDownloadIcon)
                 }
@@ -799,7 +806,7 @@ private struct NowPlayingActionsMenu: View {
             }
             .accessibilityIdentifier("np.sleep")
 
-            if !isAmbient, hasCurrentTrack {
+            if !isAmbient, !isAppleMusic, hasCurrentTrack {
                 Divider()
                 Button { showPhotoPicker() } label: {
                     Label("Change Artwork", systemImage: "photo.badge.plus")

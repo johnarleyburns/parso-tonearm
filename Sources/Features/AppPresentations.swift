@@ -23,9 +23,14 @@ struct AppPresentations: ViewModifier {
             .sheet(isPresented: $appState.showWatchSettings) {
                 WatchSettingsView()
             }
-            .sheet(isPresented: $appState.showAppleMusicNowPlaying) {
-                AppleMusicNowPlayingView()
-                    .sheetDismissChrome()
+            .alert(item: $player.playbackNotice) { notice in
+                Alert(
+                    title: Text(notice.title),
+                    message: Text(notice.message),
+                    primaryButton: .default(Text("Next")) {
+                        player.next()
+                    },
+                    secondaryButton: .cancel(Text("OK")))
             }
             .sheet(isPresented: $appState.showAddSource) {
                 AddSourceSheet().sheetDismissChrome()

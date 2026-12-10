@@ -26,6 +26,10 @@ public enum SourceKind: String, Codable, CaseIterable, Sendable {
     /// is the Apple collection ID and `originalURL` is the publisher's RSS
     /// feed. Episodes are ordinary remote tracks under this source.
     case podcast
+    /// The one hidden source that anchors Apple Music queue/playlist rows.
+    /// Its tracks are identifying metadata only; MusicKit plays them and the
+    /// source is never shown in My Music, Listen, search, or source management.
+    case appleMusic
 }
 
 public enum AssetKind: String, Codable, Sendable {
@@ -33,6 +37,9 @@ public enum AssetKind: String, Codable, Sendable {
     case managedCopy
     case remote
     case builtIn
+    /// A MusicKit-backed Apple Music song. `remoteURL` is the durable
+    /// `applemusic://song/<id>` locator, never an audio URL.
+    case appleMusic
 }
 
 public enum PlaylistKind: String, Codable, Sendable {
@@ -135,8 +142,14 @@ public struct Source: Identifiable, Equatable, Codable, Hashable, Sendable {
             return "music.note.list"
         case .podcast:
             return "mic"
+        case .appleMusic:
+            return "music.note"
         }
     }
+
+    /// Apple Music's hidden anchor source exists only so queue and playlist
+    /// foreign keys keep working. It must never appear in library chrome.
+    public var isHiddenFromLibrary: Bool { kind == .appleMusic }
 }
 
 public struct Album: Identifiable, Equatable, Codable, Hashable, Sendable {

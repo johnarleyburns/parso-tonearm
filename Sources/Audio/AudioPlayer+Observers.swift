@@ -13,6 +13,9 @@ extension AudioPlayer {
         timeObserver = player.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
             guard let self else { return }
             Task { @MainActor in
+                // MusicKit reports Apple Music elapsed time through its own
+                // engine callback; a stale AVPlayer item must never overwrite it.
+                guard !self.currentIsAppleMusic else { return }
                 let previous = self.currentTime
                 self.currentTime = time.seconds
                 if let chosen = PlaybackDisplayPolicy.effectiveDuration(
@@ -90,7 +93,7 @@ extension AudioPlayer {
     }
 
     func handleTimeControlChange(_ status: AVPlayer.TimeControlStatus) {
-        guard !isAmbient else { return }
+        guard !isAmbient, !currentIsAppleMusic else { return }
         let wasAdvancing = isAdvancing
         let wasPlaying = isPlaying
         switch status {
@@ -113,6 +116,12 @@ extension AudioPlayer {
     }
 
     func refreshCacheState() {
+        if currentTrack?.asset?.kind == .appleMusic {
+            cacheState = .none
+            cachePercent = 0
+            cachedFraction = 0
+            return
+        }
         guard let asset = currentTrack?.asset, asset.kind == .remote,
               let urlString = remoteURLString(for: asset), let remote = URL(string: urlString) else {
             if currentTrack?.asset?.kind == .remote {
