@@ -11,9 +11,9 @@ struct AppleMusicScreenshotView: View {
 
     private struct SampleSong: Identifiable {
         let id: Int
-        let title: String
-        let artist: String
-        let album: String
+        let name: String
+        let performer: String
+        let albumName: String
         let duration: TimeInterval
         let artResource: String?
     }
@@ -99,15 +99,15 @@ struct AppleMusicScreenshotView: View {
                 sampleArtwork(index: 0, size: horizontalSizeClass == .regular ? 150 : 120,
                               cornerRadius: 12)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: songs[0].title)
+                    Text(verbatim: songs[0].name)
                         .font(Typography.headline)
                         .foregroundStyle(Palette.ink)
                         .lineLimit(3)
-                    Text(verbatim: songs[0].artist)
+                    Text(verbatim: songs[0].performer)
                         .font(Typography.callout)
                         .foregroundStyle(Palette.inkSecondary)
                         .lineLimit(2)
-                    Text(verbatim: songs[0].album)
+                    Text(verbatim: songs[0].albumName)
                         .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(2)
@@ -156,15 +156,15 @@ struct AppleMusicScreenshotView: View {
                     HStack(spacing: 11) {
                         sampleArtwork(index: index, size: 48, cornerRadius: 8)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(verbatim: song.title)
+                            Text(verbatim: song.name)
                                 .font(.footnote)
                                 .foregroundStyle(Palette.ink)
                                 .lineLimit(2)
-                            Text(verbatim: song.artist)
+                            Text(verbatim: song.performer)
                                 .font(.caption2)
                                 .foregroundStyle(Palette.inkSecondary)
                                 .lineLimit(1)
-                            Text(verbatim: song.album)
+                            Text(verbatim: song.albumName)
                                 .font(.caption2)
                                 .foregroundStyle(Palette.inkTertiary)
                                 .lineLimit(1)
@@ -221,26 +221,26 @@ struct AppleMusicScreenshotView: View {
     private static var sampleSongs: [SampleSong] {
         if ScreenshotAutomation.screenshotLanguage == "de" {
             return [
-                .init(id: 0, title: "Allerseelen", artist: "Rita Fornia",
-                      album: "Victor 78 rpm · 1912", duration: 22,
+                .init(id: 0, name: "Allerseelen", performer: "Rita Fornia",
+                      albumName: "Victor 78 rpm · 1912", duration: 22,
                       artResource: "screenshot-art-de-allerseelen"),
-                .init(id: 1, title: "Des Mädchens Klage", artist: "Frida Bennèche",
-                      album: "Victor 78 rpm · 1916", duration: 22,
+                .init(id: 1, name: "Des Mädchens Klage", performer: "Frida Bennèche",
+                      albumName: "Victor 78 rpm · 1916", duration: 22,
                       artResource: "screenshot-art-de-des-maedchens-klage"),
-                .init(id: 2, title: "Der verliebte Seemann", artist: "Karl Koch",
-                      album: "Victor 78 rpm · 1923", duration: 22,
+                .init(id: 2, name: "Der verliebte Seemann", performer: "Karl Koch",
+                      albumName: "Victor 78 rpm · 1923", duration: 22,
                       artResource: "screenshot-art-de-der-verliebte-seemann"),
             ]
         }
         return [
-            .init(id: 0, title: "St. Louis Blues", artist: "Handy's Memphis Blues Band",
-                  album: "Public Domain Jazz", duration: 18,
+            .init(id: 0, name: "St. Louis Blues", performer: "Handy's Memphis Blues Band",
+                  albumName: "Public Domain Jazz", duration: 18,
                   artResource: "screenshot-art-en-st-louis-blues"),
-            .init(id: 1, title: "Memphis Rag", artist: "Handy's Memphis Blues Band",
-                  album: "Public Domain Jazz", duration: 22,
+            .init(id: 1, name: "Memphis Rag", performer: "Handy's Memphis Blues Band",
+                  albumName: "Public Domain Jazz", duration: 22,
                   artResource: "screenshot-art-en-st-louis-blues"),
-            .init(id: 2, title: "Beale Street Shuffle", artist: "Handy's Memphis Blues Band",
-                  album: "Public Domain Jazz", duration: 20,
+            .init(id: 2, name: "Beale Street Shuffle", performer: "Handy's Memphis Blues Band",
+                  albumName: "Public Domain Jazz", duration: 20,
                   artResource: "screenshot-art-en-st-louis-blues"),
         ]
     }
