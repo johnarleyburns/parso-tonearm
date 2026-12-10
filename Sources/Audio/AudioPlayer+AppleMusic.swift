@@ -85,9 +85,11 @@ extension AudioPlayer {
                 self.isLoadingCurrentTrack = false
                 self.duration = reference.duration ?? self.duration
                 self.currentTime = startAt
-                self.isPlaying = true
+                if !self.isPlaying {
+                    self.isPlaying = true
+                    self.notePlaybackStarted()
+                }
                 self.pendingRestoreSeek = nil
-                self.notePlaybackStarted()
                 self.updateNowPlaying()
                 self.persist(reason: .transportEvent)
             } catch {
@@ -161,8 +163,10 @@ extension AudioPlayer {
                     try await engine.resumeAppleMusic()
                     guard !Task.isCancelled, self.currentIsAppleMusic else { return }
                     self.isLoadingCurrentTrack = false
-                    self.isPlaying = true
-                    self.notePlaybackStarted()
+                    if !self.isPlaying {
+                        self.isPlaying = true
+                        self.notePlaybackStarted()
+                    }
                     self.updateNowPlaying()
                     self.persist(reason: .transportEvent)
                 } catch {
