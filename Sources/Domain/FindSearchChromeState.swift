@@ -49,8 +49,7 @@ public struct FindSearchChromeState: Equatable, Sendable {
     public var accessory: RootPlayerAccessory? {
         guard !isEditing, !isNowPlayingPresented else { return nil }
         if hasAppleMusicSession { return .appleMusic }
-        guard hasCurrentTrack else { return nil }
-        if isListenActive && showsListenContinue { return nil }
+        guard hasCurrentTrack, !(isListenActive && showsListenContinue) else { return nil }
         return .tonearm
     }
 
