@@ -37,6 +37,11 @@ import Testing
     }
 
     @Test func testEveryFindTapSiteUsesTheSharedSheet() throws {
+        let find = try source("Sources/Features/Find/FindView.swift")
+        #expect(find.contains("remoteTap: .details"))
+        #expect(find.contains("tap: .details"),
+                "the BPM/key/energy result list must also open the detail sheet")
+
         let paths = [
             "Sources/Features/Find/AppleMusicFindView.swift",
             "Sources/Features/Find/ArchiveCollectionsFindView.swift",
@@ -55,6 +60,14 @@ import Testing
             #expect(!view.contains("plus.circle"),
                     "\(path) must not contain a + control")
         }
+    }
+
+    @Test func testRemoteSheetActionsUseTheUnifiedQueue() throws {
+        let factory = try source("Sources/Features/Find/FindTrackDetail.swift")
+        #expect(factory.contains("RemoteFindActions.play("))
+        #expect(factory.contains("RemoteFindActions.playNext("))
+        #expect(factory.contains("RemoteFindActions.addToQueue("))
+        #expect(factory.contains("item.displayArtwork"))
     }
 
     @Test func testAppleMusicRowsNoLongerPlayOrQueueOnTap() throws {

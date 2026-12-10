@@ -391,9 +391,15 @@ final class AppleMusicController: ObservableObject {
     /// service still has an iTunes fallback if MusicKit genuinely has none.
     private func references(for songs: [Song]) async -> [AppleMusicTrackReference] {
         var references: [AppleMusicTrackReference] = []
+        // A library listing can omit artwork on every row. Cap the synchronous
+        // full-item lookups so choosing a 30-track album does not wait on 30
+        // requests; the artwork service's artist/album iTunes fallback covers
+        // any row that still has no stored URL.
+        var artworkLookups = 0
         for song in songs {
             var reference = Self.reference(for: song)
-            if reference.artworkURL == nil {
+            if reference.artworkURL == nil, artworkLookups < 4 {
+                artworkLookups += 1
                 reference.artworkURL = await artworkURL(for: song)
             }
             references.append(reference)

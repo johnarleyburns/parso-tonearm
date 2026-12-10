@@ -178,11 +178,12 @@ The read-only `scripts/app_store_listing.rb` audit reports:
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
   `zh-Hans`) have complete description, keywords, promotional text, support URL
   and marketing URL fields within App Store limits.
-- The 2026-12-07 review notes were 3466 characters, named only the 12 shipped
-  remote libraries, and passed the no-sign-in, demo-server, IAP, privacy,
-  content-rights, OAuth and stale-provider checks. The review attachment is
-  absent. The current file adds the optional Apple Podcasts and Apple Music
-  text described below.
+- The 2026-12-10 review notes are 3951 characters, name only the 12 shipped
+  remote libraries, include “Skip for now” and the Apple Music detail-sheet
+  behavior, and pass the no-sign-in, demo-server, IAP, privacy, content-rights,
+  OAuth and stale-provider checks. The live App Store Connect copy still needs
+  the notes command below; the physical-device recording attachment is still
+  absent.
 - `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
   279-character review note.
 - Accessibility declarations for iPhone, iPad and Apple Watch exist but are all

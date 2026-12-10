@@ -1,10 +1,10 @@
-Purpose: Platterhead is a privacy-first player for people who own their music. It plays local files in place, public archives, the user's own servers, and optional Apple Podcasts and Apple Music. No account, ads, analytics or tracking.
+Purpose: Platterhead is a privacy-first player for owned music. It plays local files, public archives, personal servers, and optional Apple Podcasts and Apple Music. No account, ads, analytics or tracking.
 
-No sign-in: tap Skip. Three CC0 ambient tracks are bundled and playable offline. Onboarding offers archive.org public-domain items and two demo servers: Navidrome https://demo.navidrome.org (demo/demo) and Jellyfin https://demo.jellyfin.org/stable (demo, blank password). Demos may be unavailable; local playback does not depend on them.
+No sign-in: tap Skip for now. Three CC0 ambient tracks are bundled and playable offline. Onboarding offers archive.org public-domain items and two demo servers: Navidrome https://demo.navidrome.org (demo/demo) and Jellyfin https://demo.jellyfin.org/stable (demo, blank password). Demos may be unavailable; local playback does not depend on them.
 
 Main features: local import; FLAC, Opus, ALAC, MP3, AAC, WAV and AIFF playback; queue and playlists; EQ; Find with archive.org collections, Jamendo, Podcasts and Apple Music; My Music; Apple Watch sync and playback; widgets; Siri; CarPlay (optional); optional remote libraries.
 
-Apple Music: optional, user-initiated, in-app only. Find > Apple Music uses MusicKit's ApplicationMusicPlayer; no Apple Music app handoff or account. Catalog playback needs an Apple Music subscription. Picks are session-only, not written to Platterhead's library or history. No Platterhead downloads or offline cache; offline playback depends on Apple Music. No library import, EQ, BPM/key analysis or Watch transfer. One player at a time; MusicKit handles Now Playing and remote commands, and playback continues while you browse or leave Find.
+Apple Music: optional and in-app only. Find > Apple Music is an inline MusicKit browser. Tapping a row opens a detail sheet (artwork, title, artist, duration, source) with Play Now, Play Next, Add to Queue and Dismiss; nothing starts on tap. Playback uses MusicKit's ApplicationMusicPlayer; no Apple Music app handoff or account. Catalog playback needs an Apple Music subscription. Apple Music shares the queue and explicit playlists but is not written to Platterhead's library or history. No Platterhead downloads/cache; offline playback depends on Apple Music. No library import, EQ, BPM/key analysis or Watch transfer. One player at a time; MusicKit handles Now Playing and remote commands.
 
 Podcasts: optional Find pill using Apple's public iTunes Search API. Playback is the publisher's public RSS audio. No Apple Podcasts account, library, follows or history; no DRM, subscriber-only or video episodes; latest catalog episodes only.
 
@@ -12,18 +12,18 @@ Optional remote libraries: archive.org; Jamendo; Dropbox; Google Drive; OneDrive
 
 OAuth: Google Drive uses Google Picker with the non-sensitive drive.file scope; only user-selected files are accessible, with no folder-wide access. Dropbox, OneDrive, pCloud and Box use standard OAuth directly between device and provider. Tokens are stored in Keychain.
 
-In-app purchase: The only IAP is the optional "Contribute to Development" consumable tip ($19.99). It unlocks nothing; every feature is free and nothing needs restoring. It is submitted with this version.
+In-app purchase: The only IAP is the optional "Contribute to Development" consumable tip ($19.99). It unlocks nothing; every feature is free and nothing needs restoring.
 
 Privacy: Data Not Collected. No server, account, analytics, advertising or tracking. Privacy Policy: https://johnarleyburns.github.io/parso-tonearm/privacy.html · Support: https://github.com/johnarleyburns/parso-tonearm/issues . Privacy manifests ship in the app, Watch app, widgets and extensions.
 
-Content rights: Bundled ambient loops are CC0/Freesound; background videos use Mixkit Free License; Jamendo content is under the owner's account agreement; archive.org is public-domain/Creative Commons; podcast audio is publisher-hosted RSS; Apple Music content is under the user's subscription; imported local and remote files remain the user's own. No social feed, public profile or shared user content.
+Content rights: Bundled ambient loops are CC0/Freesound; background videos use Mixkit Free License; Jamendo content is under the owner's account agreement; archive.org is public-domain/Creative Commons; podcast audio is publisher-hosted RSS; Apple Music content is under the user's subscription; imported local and remote files remain the user's own.
 
 External services: archive.org, Jamendo, Apple's iTunes Search API (podcast catalog), MusicKit/Apple Music (optional), Apple Speech (on-device, optional CarPlay voice search), StoreKit, and only remote libraries the user connects.
 
-Reviewer test path: Find > Apple Music; connect and pick a song if available; confirm playback stays in Platterhead. Then Find > Podcasts; search a show and tap a public episode.
+Reviewer test path: Find > Apple Music; connect and tap a song; confirm the detail sheet appears and Play Now keeps playback in Platterhead. Then Find > Podcasts; search a show and tap a public episode.
 
-Regional differences: None; behavior is the same everywhere. The app ships in English, German, Spanish, French, Japanese, Brazilian Portuguese and Simplified Chinese.
+Regional differences: None. The app ships in English, German, Spanish, French, Japanese, Brazilian Portuguese and Simplified Chinese.
 
-CarPlay and Siri are optional. CarPlay voice search uses an on-device Speech model and requests microphone and Speech Recognition permission only when started.
+CarPlay/Siri are optional. CarPlay voice search uses an on-device Speech model and requests microphone and Speech Recognition permission only when started.
 
 Contact: John Burns, johnarleyburns@gmail.com, 7135827183.

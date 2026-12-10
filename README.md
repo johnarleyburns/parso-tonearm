@@ -77,7 +77,9 @@ remote-library music in the same queue and explicit playlists. The queue owner s
 `AudioPlayer`: it routes the current row to MusicKit's `ApplicationMusicPlayer` when the row is
 Apple Music and to Platterhead's `AVPlayer` stack otherwise. The standard miniplayer, Now Playing
 screen and Up Next list are used for both engines, and mixed queues/playlists survive relaunches
-through the normal queue snapshot and playlist-item rows.
+through the normal queue snapshot and playlist-item rows. Apple Music artwork is remembered in
+`asset.persistedArtworkURL`; if MusicKit omits a cover, Now Playing and the miniplayer fall back
+to an artist/album/title iTunes lookup instead of showing a blank tile.
 
 Find keeps the browser minimal: a single "Your Apple Music Library" heading with an info button
 for subscription state, limitations and attribution. Apple Music has no separate overflow menu
