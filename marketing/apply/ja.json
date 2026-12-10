@@ -1,0 +1,14 @@
+{
+  "language": "ja",
+  "locale": "ja",
+  "slug": "ja",
+  "name": "Platterhead",
+  "subtitle": "あなたの音楽を、美しく",
+  "description": "Platterheadは、自分の音楽を所有する人のためのプライバシー重視の音楽プレーヤーです。アカウント、広告、分析、追跡はありません。\n\n• ローカルファイルはその場所のまま参照。アップロードは一切ありません\n• 12のリモートライブラリ：archive.org、Jamendo、Dropbox、Google Drive、OneDrive、pCloud、Box、Subsonic/Navidrome、WebDAV、Jellyfin、Emby、Plex\n• ライブラリをまたぐプレイリストとキュー：ローカルとリモートの曲を混在、並べ替え、ダウンロード\n• オンデバイスのSound Index：BPM、キー、エネルギーで検索、説明可能なミックス、Keep Playing。再生履歴がデバイスの外に出ることはありません。\n• Find：厳選したarchive.orgコレクション、Jamendo、Podcasts、Apple Music\n• Podcasts：Appleの公開カタログで探し、配信者がホストする音声を再生します。取得できる最新エピソードのみ。Apple Podcastsのアカウント、ライブラリ、フォロー、履歴の同期はなく、有料・DRM・動画エピソードには対応しません。\n• Apple Music（任意・アプリ内）：Apple MusicライブラリのインラインブラウザとMusicKit再生。行をタップするとアートワークと詳細が表示され、今すぐ再生、次に再生、キューに追加を選べます。Apple Musicは同じキューと明示的なプレイリストを使いますが、Platterheadのライブラリ、再生履歴、レコメンドには含まれません。BPM/キー/エネルギー解析、EQ、クロスフェード、ReplayGainには対応せず、Platterheadのダウンロードやオフラインキャッシュもありません（オフライン再生はApple Musicに依存）。Watch転送には対応しません。カタログ再生にはApple Musicのサブスクリプションが必要です。同時に再生できるプレーヤーは1つだけです。\n• FLAC、Opus、ALAC、MP3、AAC、WAV、AIFF。ギャップレス再生、10バンド/パラメトリックEQ、ReplayGain、クロスフィード、コンボリューション、クロスフェード、ビットパーフェクト出力\n• 長尺音声に隠れた時間制限なし：1時間以上のセット、コンサート、オペラ、オーディオブック\n• Apple Watchへのダウンロードと単体再生。ウィジェット、Siri、ショートカット、共有拡張、CarPlay\n• ストリーミング音声は自動キャッシュされオフライン再生可能。キャッシュ容量は無制限\n• アーティスト、アルバム、ジャンル、曲、フォルダで閲覧。再生統計\n• フォルダ監視で新しいファイルを自動的に取り込み\n\nPlatterheadの全機能は無料です。唯一の購入は、何も解除しない任意の一度きりの支援です。Apple Musicのカタログ再生には、Appleによる別途のApple Musicサブスクリプションが必要です。\n\nライブラリ、プレイリスト、履歴、設定はデバイス上に残ります。Platterheadは、あなたが明示的に接続したサービスとのみ通信します。7言語対応。",
+  "keywords": "音楽プレーヤー,オフライン,FLAC,Opus,MP3,イコライザー,CarPlay,Watch,ポッドキャスト,Apple Music,Subsonic,WebDAV,Jellyfin,Plex",
+  "promotionalText": "FindにPodcastsとApple Musicが加わり、タップで詳細・アートワーク・キュー操作が可能。12のリモートライブラリとオンデバイスSound Indexも利用できます。アカウント・広告・追跡なし。",
+  "supportUrl": "https://github.com/johnarleyburns/parso-tonearm/issues",
+  "marketingUrl": "https://johnarleyburns.github.io/parso-tonearm/ja/",
+  "privacyPolicyUrl": "https://johnarleyburns.github.io/parso-tonearm/ja/privacy.html",
+  "search": "a"
+}
