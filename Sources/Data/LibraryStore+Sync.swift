@@ -44,15 +44,31 @@ extension LibraryStore {
     /// parent references can be resolved via the `syncID` lookups below so
     /// identity is stable when the Watch or queue restore re-links rows.
     public func allAlbums() throws -> [Album] {
-        try dbQueue.read { db in try Album.fetchAll(db) }
+        try dbQueue.read { db in
+            try Album.fetchAll(db, sql: """
+                SELECT album.* FROM album
+                WHERE \(Self.hiddenAppleMusicAlbumPredicate)
+                """)
+        }
     }
 
     public func allTracks() throws -> [Track] {
-        try dbQueue.read { db in try Track.fetchAll(db) }
+        try dbQueue.read { db in
+            try Track.fetchAll(db, sql: """
+                SELECT track.* FROM track
+                WHERE \(Self.visibleTrackPredicate)
+                """)
+        }
     }
 
     public func allAssets() throws -> [Asset] {
-        try dbQueue.read { db in try Asset.fetchAll(db) }
+        try dbQueue.read { db in
+            try Asset.fetchAll(db, sql: """
+                SELECT asset.* FROM asset
+                JOIN track ON track.id = asset.trackId
+                WHERE \(Self.visibleTrackPredicate)
+                """)
+        }
     }
 
     public func allPlaylistItems() throws -> [PlaylistItem] {

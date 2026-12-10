@@ -19,7 +19,11 @@ extension LibraryStore {
 
     public func allSources() throws -> [Source] {
         try dbQueue.read { db in
-            try Source.order(Column("addedAt").desc).fetchAll(db)
+            // The Apple Music anchor source exists only for queue/playlist
+            // foreign keys. It is never a user-facing library.
+            try Source.filter(Column("kind") != SourceKind.appleMusic.rawValue)
+                .order(Column("addedAt").desc)
+                .fetchAll(db)
         }
     }
 

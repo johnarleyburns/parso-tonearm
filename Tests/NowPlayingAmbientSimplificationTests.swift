@@ -61,7 +61,7 @@ import Testing
         }
 
         let secondGuard = try #require(block.range(
-            of: "if !isAmbient {",
+            of: "if !isAmbient, !isAppleMusic {",
             range: firstGuardClose.upperBound..<block.endIndex))
         let secondGuardClose = try #require(block.range(
             of: "\n            }\n\n            Menu {",

@@ -80,9 +80,9 @@ public actor PhoneWatchRequestHandler: WatchPhoneRequestHandling {
         for playlist in phonePlaylists {
             let ids: [WatchTrackID]
             if let id = playlist.id {
-                ids = try await store.playlistTrackRows(playlistId: id).map {
-                    PhoneWatchID.track($0.row.track)
-                }
+                ids = try await store.playlistTrackRows(playlistId: id)
+                    .filter { $0.row.asset?.kind != .appleMusic }
+                    .map { PhoneWatchID.track($0.row.track) }
             } else {
                 ids = []
             }
@@ -312,7 +312,9 @@ public actor PhoneWatchRequestHandler: WatchPhoneRequestHandling {
                   let playlist = try await store.playlist(id: pid) else {
                 throw WatchProtocolFault(code: .contentNotFound)
             }
-            let rows = try await store.playlistTrackRows(playlistId: pid).map(\.row)
+            let rows = try await store.playlistTrackRows(playlistId: pid)
+                .map(\.row)
+                .filter { $0.asset?.kind != .appleMusic }
             return ResolvedCollection(title: playlist.title, rows: rows)
         case .album:
             guard let aid = try await localRowID(ref.id, prefix: PhoneWatchID.albumRowPrefix,

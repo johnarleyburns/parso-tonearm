@@ -1,4 +1,3 @@
-import MusicKit
 import SwiftUI
 import TonearmCore
 
@@ -70,76 +69,5 @@ struct MiniPlayerAccessory: View {
             shuffle: player.shuffle,
             repeatMode: player.repeatMode
         )
-    }
-}
-
-/// The same `.tabViewBottomAccessory` slot for MusicKit sessions. It is a
-/// Platterhead surface with a plain "Apple Music" label, not Apple Music's
-/// badge or logo. Visible while the Apple Music session owns playback,
-/// including while paused, so the user can resume it.
-struct AppleMusicMiniPlayerAccessory: View {
-    @EnvironmentObject var appState: AppState
-    @ObservedObject private var controller = AppleMusicController.shared
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Button { appState.showAppleMusicNowPlaying = true } label: {
-                AppleMusicArtworkView(
-                    artwork: controller.displayArtwork,
-                    size: Metrics.artworkSmall,
-                    cornerRadius: Metrics.cornerSmall)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Now Playing")
-            .accessibilityIdentifier("mini.appleMusic.artwork")
-
-            Button { appState.showAppleMusicNowPlaying = true } label: {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("Apple Music")
-                        .font(Typography.microStrong)
-                        .foregroundStyle(Palette.accent)
-                    Text(controller.displayTitle ?? "")
-                        .font(Typography.headline)
-                        .lineLimit(1)
-                        .accessibilityIdentifier("mini.appleMusic.title")
-                    Text(controller.displaySubtitle ?? "")
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkSecondary)
-                        .lineLimit(1)
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Now Playing")
-
-            Spacer(minLength: 6)
-
-            Button {
-                Task { await controller.togglePlayPause() }
-            } label: {
-                if controller.isPreparing {
-                    ProgressView()
-                        .progressViewStyle(.circular)
-                        .tint(Palette.ink)
-                } else {
-                    Image(systemName: controller.isPlaying ? "pause.fill" : "play.fill")
-                }
-            }
-            .accessibilityLabel(controller.isPlaying ? "Pause" : "Play")
-            .accessibilityValue(controller.isPlaying ? "Playing" : "Paused")
-            .frame(minWidth: Metrics.minimumHitTarget, minHeight: Metrics.minimumHitTarget)
-            .buttonStyle(.plain)
-            .disabled(controller.isPreparing || !controller.hasPickedMusic)
-            .accessibilityIdentifier("mini.appleMusic.playPause")
-            .sensoryFeedback(.impact(weight: .light), trigger: controller.isPlaying)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .frame(height: 56)
-        .contentShape(Rectangle())
-        .adaptiveGlass(cornerRadius: Metrics.glassCornerRadius)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Apple Music")
-        .accessibilityValue(controller.isPlaying ? "Playing" : "Paused")
-        .accessibilityIdentifier("mini.appleMusic")
     }
 }

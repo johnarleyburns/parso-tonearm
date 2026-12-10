@@ -394,6 +394,8 @@ struct SourceRow: View {
             return "\(RemoteConnectorCatalog.connector(for: source.kind)?.title ?? "Remote") library"
         case .podcast:
             return String(localized: "Podcast · episodes stream from the publisher")
+        case .appleMusic:
+            return "Apple Music"
         }
     }
 }

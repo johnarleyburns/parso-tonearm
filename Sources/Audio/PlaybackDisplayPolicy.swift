@@ -24,6 +24,8 @@ public enum PlaybackDisplayPolicy {
             return RemoteConnectorCatalog.connector(for: source?.kind ?? .local)?.title ?? "Remote"
         case .podcast:
             return String(localized: "Podcasts", bundle: .module)
+        case .appleMusic:
+            return "Apple Music"
         case .local, .none:
             return String(localized: "On Device", bundle: .module)
         }

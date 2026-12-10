@@ -34,7 +34,7 @@ public enum RemoteSourceIdentity {
         let account = normalizedAccount(iaIdentifier)
         let url = normalizedURL(originalURL)
         switch kind {
-        case .local:
+        case .local, .appleMusic:
             return nil
         case .webDAV, .jellyfin, .emby, .subsonic, .plex, .smb:
             // Endpoint is the primary key; username/user id is a second

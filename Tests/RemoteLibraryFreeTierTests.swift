@@ -20,7 +20,7 @@ import Testing
         // connector was removed after repeated authorization failures.
         for kind in SourceKind.allCases
             where kind != .jamendoGenre && kind != .podcast
-                && kind != .yandexDisk && kind != .smb {
+                && kind != .yandexDisk && kind != .smb && kind != .appleMusic {
             #expect(
                 RemoteLibraryAccessPolicy.isRemoteLibrary(kind) ==
                 (kind != .local),
@@ -33,7 +33,7 @@ import Testing
         let catalogKinds = Set(RemoteLibraryAccessPolicy.productSourceKinds)
         for kind in SourceKind.allCases
             where kind != .local && kind != .jamendoGenre && kind != .podcast
-                && kind != .yandexDisk && kind != .smb {
+                && kind != .yandexDisk && kind != .smb && kind != .appleMusic {
             #expect(catalogKinds.contains(kind),
                           "\(kind) must resolve to a remote-library connector")
         }

@@ -69,7 +69,7 @@ extension AudioPlayer {
     /// actually resolving, and its periodic ticks kept writing its own elapsed time/duration onto
     /// the new track's title — a plausible mechanism for "nonsensical elapsed times". Also cancels
     /// any in-flight crossfade, since it was prepared for an edge that no longer applies.
-    private func stopOutgoingItemForAsyncResolve(newDuration: Double) {
+    func stopOutgoingItemForAsyncResolve(newDuration: Double) {
         cancelCrossfade(resetVolume: true)
         stallWatchTask?.cancel()
         stallWatchTask = nil
@@ -133,6 +133,14 @@ extension AudioPlayer {
         // Loading any item ends the terminal boundary (waiting or exhausted).
         if keepPlayingBoundaryState != .idle { resetKeepPlayingBoundary() }
         if let trackId = row.track.id { recordKeepPlayingHistory(trackId) }
+
+        if asset.kind == .appleMusic {
+            startAppleMusicLoad(
+                row: row, occurrence: occurrence, generation: generation, autoplay: autoplay)
+            return
+        }
+        // Every local load takes the engine back from MusicKit.
+        stopAppleMusicPlaybackIfNeeded()
 
         if let reason = asset.unsupportedReason {
             loadingLog.error("loadCurrent: track \(row.track.id ?? -1, privacy: .public) \"\(row.track.title, privacy: .public)\" is unsupported (\(reason, privacy: .public)) — skipping to next")
@@ -201,6 +209,8 @@ extension AudioPlayer {
         catalogPlaybackLoadGeneration &+= 1
         catalogPlaybackLoadTask?.cancel()
         catalogPlaybackLoadTask = nil
+        appleMusicLoadTask?.cancel()
+        appleMusicLoadTask = nil
         opusPreparationTask?.cancel()
         opusPreparationTask = nil
         ordinaryJamendoLoad = nil
@@ -679,6 +689,7 @@ extension AudioPlayer {
         guard let nextIndex = upcomingQueueIndex() else { return }
         guard queue.indices.contains(nextIndex) else { return }
         let row = queue[nextIndex]
+        guard !row.isAppleMusic else { return }
         guard let asset = row.asset, asset.unsupportedReason == nil else { return }
         // A Jamendo row must be resolved through loadCurrent's own ordinary path when the queue
         // actually reaches it, never preloaded straight from its raw locator (see

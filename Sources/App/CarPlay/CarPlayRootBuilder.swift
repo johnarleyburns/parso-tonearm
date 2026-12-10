@@ -115,6 +115,7 @@ enum CarPlayRootBuilder {
                 item.handler = { _, completion in
                     Task {
                         let rows = Array(((try? await LibraryStore.shared.playlistItems(playlistId: playlist.id ?? -1)) ?? [])
+                            .filter { $0.asset?.kind != .appleMusic }
                             .prefix(maxItemsPerList))
                         let leaf = trackListTemplate(
                             title: playlist.title, rows: rows, source: .playlist(playlist),

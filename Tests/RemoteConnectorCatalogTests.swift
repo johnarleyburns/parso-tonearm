@@ -59,7 +59,7 @@ import Testing
         // connector was removed (see `testYandexDiskIsNoLongerOfferedAsALibrary`).
         for kind in SourceKind.allCases
             where kind != .local && kind != .jamendoGenre && kind != .podcast
-                && kind != .yandexDisk && kind != .smb {
+                && kind != .yandexDisk && kind != .smb && kind != .appleMusic {
             #expect(
                 !RemoteConnectorCatalog.connectors(for: kind).isEmpty,
                 "Missing connector for \(kind.rawValue)"

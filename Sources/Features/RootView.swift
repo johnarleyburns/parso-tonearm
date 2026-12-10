@@ -6,7 +6,6 @@ import TonearmCore
 struct RootView: View {
     @EnvironmentObject var appState: AppState
     @EnvironmentObject var player: AudioPlayer
-    @ObservedObject private var appleMusic = AppleMusicController.shared
     @Namespace private var nowPlayingTransition
 
     /// The mini player is attached with the system `.tabViewBottomAccessory`, so the system owns
@@ -19,10 +18,9 @@ struct RootView: View {
             isFindActive: appState.tab == .find,
             isQueryFocused: appState.findQueryFocused,
             hasCurrentTrack: player.currentTrack != nil,
-            isNowPlayingPresented: appState.showNowPlaying || appState.showAppleMusicNowPlaying,
+            isNowPlayingPresented: appState.showNowPlaying,
             isListenActive: appState.tab == .listen,
-            showsListenContinue: player.continueListeningPresentation != nil,
-            hasAppleMusicSession: appleMusic.hasActiveSession)
+            showsListenContinue: player.continueListeningPresentation != nil)
     }
 
     private var accessoryHeight: CGFloat { chrome.accessoryHeight }
@@ -92,9 +90,6 @@ struct RootView: View {
     @ViewBuilder
     private var tabAccessory: some View {
         switch chrome.accessory {
-        case .some(.appleMusic):
-            AppleMusicMiniPlayerAccessory()
-                .id("apple-music-accessory")
         case .some(.tonearm):
             MiniPlayerAccessory(transitionNamespace: nowPlayingTransition)
                 // Recreate the accessory when a playlist tap replaces an

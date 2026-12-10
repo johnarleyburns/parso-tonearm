@@ -51,6 +51,7 @@ struct TonearmApp: App {
         SupportDevelopmentStore.shared.start()
         AudioPlayer.shared.attachPlatformBridge(playbackBridge)
         AppleMusicController.shared.attachPlatformBridge(playbackBridge)
+        AudioPlayer.shared.appleMusicEngine = AppleMusicController.shared
 
         // Discovery/indexing: the BGTask handler must be registered before the
         // app finishes launching, from a controller reachable in a headless

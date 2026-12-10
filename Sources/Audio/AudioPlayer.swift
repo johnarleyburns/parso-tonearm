@@ -169,7 +169,23 @@ public final class AudioPlayer: ObservableObject {
     @Published public internal(set) var ambientChannelId: String?
     @Published public internal(set) var pathIsExpensive = false
     @Published public var networkSkipMessage: String?
+    /// A blocking, explicit explanation for a queue item that could not play
+    /// (Apple Music removed/subscription-lapsed, or any other engine failure).
+    /// The root shell presents it as an alert; the queue position never moves
+    /// silently past an attempted item.
+    @Published public var playbackNotice: PlaybackNotice?
     @Published public var queueSource: QueueSource = .none
+
+    /// The MusicKit engine seam, installed by the app at launch. Core queue
+    /// logic never imports MusicKit.
+    public weak var appleMusicEngine: (any AppleMusicPlaybackEngine)?
+    /// True while the current Apple Music row has not been resolved/started.
+    /// A paused restore leaves this true and never touches MusicKit.
+    var appleMusicNeedsLoad = false
+    /// The song id MusicKit currently has prepared, nil when no Apple Music
+    /// engine owns the current item.
+    var appleMusicLoadedSongID: String?
+    var appleMusicLoadTask: Task<Void, Never>?
 
     public var streamOnCellular = true
     public var prefetchDepth = 2
@@ -301,6 +317,13 @@ public final class AudioPlayer: ObservableObject {
     /// stalls, interruptions, and pauses.
     public var isAdvancing: Bool { isPlaying && !isStalled }
 
+    /// True when the unified queue's current item must be rendered by MusicKit
+    /// rather than the local AVPlayer stack.
+    public var currentIsAppleMusic: Bool {
+        guard !isAmbient, queue.indices.contains(index) else { return false }
+        return queue[index].isAppleMusic
+    }
+
     public var currentTrack: TrackRow? {
         if isAmbient, let channelId = ambientChannelId {
             return BuiltInContentProvider.allTrackRows.first {
@@ -351,6 +374,7 @@ public final class AudioPlayer: ObservableObject {
         stallWatchTask?.cancel()
         keepPlayingExtensionTask?.cancel()
         catalogPlaybackLoadTask?.cancel()
+        appleMusicLoadTask?.cancel()
         localReadinessTask?.cancel()
         restoreTask?.cancel()
         preloadFreshenTask?.cancel()
@@ -447,6 +471,7 @@ public final class AudioPlayer: ObservableObject {
         // A freshly built queue is this process's own state, not a restored
         // paused snapshot; remote play may resume it after a later pause.
         restoredQueueWasPlaying = nil
+        playbackNotice = nil
         shutdownLoopPlayer()
         // Real, repeated report: "I click on a track I've played before and
         // nothing happens." Root cause found by reading loadCurrent
@@ -552,6 +577,10 @@ public final class AudioPlayer: ObservableObject {
             updateNowPlaying()
             return
         }
+        if currentIsAppleMusic {
+            if isPlaying { pausePlayback() } else { resumePlayback() }
+            return
+        }
         // Real report #1: the mini-player's play/pause button sometimes needed 3-4 taps before
         // anything audible happened. Root cause: a play request on a remote/streamed track
         // doesn't confirm `.playing` immediately — it sits in `.waitingToPlayAtSpecifiedRate`
@@ -615,6 +644,10 @@ public final class AudioPlayer: ObservableObject {
             updateNowPlaying()
             return
         }
+        if !isAmbient, currentIsAppleMusic {
+            resumeAppleMusicPlayback()
+            return
+        }
         if isAmbient {
             prepareAudioSessionForPlayback()
             loopPlayer?.play()
@@ -629,6 +662,10 @@ public final class AudioPlayer: ObservableObject {
     public func pausePlayback() {
         guard isPlaying else {
             updateNowPlaying()
+            return
+        }
+        if !isAmbient, currentIsAppleMusic {
+            pauseAppleMusicPlayback()
             return
         }
         if isAmbient {
@@ -675,9 +712,13 @@ public final class AudioPlayer: ObservableObject {
         guard !queue.isEmpty else { return }
         if repeatMode == .one {
             seek(to: 0)
-            prepareAudioSessionForPlayback()
-            player.play()
-            notePlaybackStarted()
+            if currentIsAppleMusic {
+                resumeAppleMusicPlayback()
+            } else {
+                prepareAudioSessionForPlayback()
+                player.play()
+                notePlaybackStarted()
+            }
             return
         }
         if index < queue.count - 1 {
@@ -698,6 +739,7 @@ public final class AudioPlayer: ObservableObject {
                         queueGeneration: keepPlayingBoundaryGeneration, terminalIndex: index)
                 }
             }
+            if currentIsAppleMusic { stopAppleMusicPlayback() }
             player.pause(); isPlaying = false; updateNowPlaying(); return
         }
         if promotePreparedCrossfadeForManualAdvance() { return }
@@ -731,6 +773,13 @@ public final class AudioPlayer: ObservableObject {
         } else {
             clamped = 0
         }
+        if currentIsAppleMusic {
+            seekAppleMusicPlayback(to: clamped)
+            currentTime = clamped
+            updateNowPlayingTime()
+            persist(reason: .userSeek)
+            return
+        }
         let time = CMTime(seconds: clamped, preferredTimescale: 600)
         player.seek(to: time)
         currentTime = clamped
@@ -762,6 +811,7 @@ public final class AudioPlayer: ObservableObject {
     }
 
     func clearQueuePlayback() {
+        stopAppleMusicPlayback()
         cancelCatalogPlaybackLoad()
         stallWatchTask?.cancel()
         stallWatchTask = nil
