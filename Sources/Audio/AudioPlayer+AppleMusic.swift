@@ -51,12 +51,12 @@ extension AudioPlayer {
         appleMusicNeedsLoad = true
 
         guard let reference = row.appleMusicReference else {
-            failAppleMusicPlayback(.trackUnavailable, row: row)
+            failAppleMusicPlayback(AppleMusicPlaybackError.trackUnavailable, row: row)
             return
         }
         guard let engine = appleMusicEngine else {
             failAppleMusicPlayback(
-                .playbackFailed(String(localized: "Apple Music playback isn't available in this build.", bundle: .module)),
+                AppleMusicPlaybackError.playbackFailed(String(localized: "Apple Music playback isn't available in this build.", bundle: .module)),
                 row: row)
             return
         }
@@ -143,12 +143,12 @@ extension AudioPlayer {
         guard currentIsAppleMusic else { return }
         playbackNotice = nil
         guard let row = currentTrack, let reference = row.appleMusicReference else {
-            failAppleMusicPlayback(.trackUnavailable, row: currentTrack ?? rowForNotice())
+            failAppleMusicPlayback(AppleMusicPlaybackError.trackUnavailable, row: currentTrack ?? rowForNotice())
             return
         }
         guard let engine = appleMusicEngine else {
             failAppleMusicPlayback(
-                .playbackFailed(String(localized: "Apple Music playback isn't available in this build.", bundle: .module)),
+                AppleMusicPlaybackError.playbackFailed(String(localized: "Apple Music playback isn't available in this build.", bundle: .module)),
                 row: row)
             return
         }
