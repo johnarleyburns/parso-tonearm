@@ -218,7 +218,7 @@ struct PodcastShowView: View {
     @EnvironmentObject private var appState: AppState
     @State private var episodes: [ApplePodcastEpisode] = []
     @State private var state: LoadState = .idle
-    @State private var startingEpisodeID: String?
+    @State private var detail: TrackDetail?
     @State private var showUnfollowConfirm = false
     @State private var retryTick = 0
 
@@ -268,6 +268,7 @@ struct PodcastShowView: View {
         } message: {
             Text("This removes the show and its saved episodes from My Music.")
         }
+        .trackDetailSheet(for: $detail)
     }
 
     private var header: some View {
@@ -325,7 +326,7 @@ struct PodcastShowView: View {
             Button {
                 Task { _ = await appState.followPodcast(show) }
             } label: {
-                Label("Follow", systemImage: "plus")
+                Label("Follow", systemImage: "bell")
                     .font(Typography.caption)
                     .foregroundStyle(Palette.accentOnFill)
                     .padding(.horizontal, 12)
@@ -395,9 +396,9 @@ struct PodcastShowView: View {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(episodes.enumerated()), id: \.element.id) { index, episode in
                         Button {
-                            play(episode, index: index)
+                            showDetail(episode, index: index)
                         } label: {
-                            episodeRow(episode, isStarting: startingEpisodeID == episode.id)
+                            episodeRow(episode)
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("podcast.episode.\(episode.id)")
@@ -409,9 +410,9 @@ struct PodcastShowView: View {
         }
     }
 
-    private func episodeRow(_ episode: ApplePodcastEpisode, isStarting: Bool) -> some View {
+    private func episodeRow(_ episode: ApplePodcastEpisode) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: isStarting ? "waveform" : "play.circle.fill")
+            Image(systemName: "ellipsis.circle")
                 .font(Typography.headline)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 26, height: 26)
@@ -452,7 +453,7 @@ struct PodcastShowView: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: episode.title))
-        .accessibilityHint(Text("Plays this episode and adds it to your podcast playlist"))
+        .accessibilityHint(Text("Opens track details"))
     }
 
     private var credit: some View {
@@ -465,15 +466,12 @@ struct PodcastShowView: View {
         .padding(.top, 8)
     }
 
-    private func play(_ episode: ApplePodcastEpisode, index: Int) {
-        guard startingEpisodeID == nil else { return }
-        startingEpisodeID = episode.id
+    private func showDetail(_ episode: ApplePodcastEpisode, index: Int) {
         let item = appState.podcastFindItem(show: show, episode: episode, index: index)
-        Task {
-            await RemoteFindActions.play(
-                item, appState: appState, playlistName: show.title)
-            startingEpisodeID = nil
-        }
+        detail = FindTrackDetails.remote(
+            item,
+            appState: appState,
+            playlistName: show.title)
     }
 
     private func loadEpisodes() async {

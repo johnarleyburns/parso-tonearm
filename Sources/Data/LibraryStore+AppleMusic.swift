@@ -130,7 +130,12 @@ extension LibraryStore {
                 asset.needsReimport = false
                 asset.remoteNodeID = nil
                 asset.remoteNodePath = nil
-                asset.persistedArtworkURL = reference.artworkURL
+                // A later upsert can come from a MusicKit response that omitted
+                // `artwork`. Never erase a cover we already remembered just
+                // because this reference has no URL.
+                if let artworkURL = reference.artworkURL, !artworkURL.isEmpty {
+                    asset.persistedArtworkURL = artworkURL
+                }
                 try asset.update(db)
             } else {
                 var asset = Asset(

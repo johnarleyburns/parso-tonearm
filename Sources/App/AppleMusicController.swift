@@ -210,20 +210,29 @@ final class AppleMusicController: ObservableObject {
 
     // MARK: - Unified queue integration
 
-    /// Plays one or more resolved MusicKit songs immediately as a fresh
-    /// Platterhead queue. This is the row-tap action in Find.
+    /// Play Now from the shared Find detail sheet. The selection becomes a
+    /// fresh Platterhead queue.
     @discardableResult
     func playNow(_ songs: [Song]) async -> Int {
-        let references = songs.map(Self.reference)
+        let references = await references(for: songs)
         let rows = await AppState.shared?.playAppleMusicTracks(references) ?? []
         return rows.count
     }
 
-    /// Adds one or more resolved MusicKit songs to the end of the existing
-    /// Platterhead queue without interrupting playback. This is the + action.
+    /// Play Next from the shared Find detail sheet. The selection goes directly
+    /// after the current queue item without interrupting playback.
+    @discardableResult
+    func playNext(_ songs: [Song]) async -> Int {
+        let references = await references(for: songs)
+        let rows = await AppState.shared?.playAppleMusicTracksNext(references) ?? []
+        return rows.count
+    }
+
+    /// Add to Queue from the shared Find detail sheet. The selection goes to
+    /// the end of the existing Platterhead queue.
     @discardableResult
     func addToQueue(_ songs: [Song]) async -> Int {
-        let references = songs.map(Self.reference)
+        let references = await references(for: songs)
         let rows = await AppState.shared?.addAppleMusicTracks(references) ?? []
         return rows.count
     }
@@ -374,6 +383,45 @@ final class AppleMusicController: ObservableObject {
             albumTitle: song.albumTitle,
             artworkURL: song.artwork?.url(width: 600, height: 600)?.absoluteString,
             duration: song.duration)
+    }
+
+    /// Library listings sometimes omit `Song.artwork` even though the same
+    /// item has a public cover. Resolve the full item before persisting so Now
+    /// Playing and the miniplayer have `asset.persistedArtworkURL`; the artwork
+    /// service still has an iTunes fallback if MusicKit genuinely has none.
+    private func references(for songs: [Song]) async -> [AppleMusicTrackReference] {
+        var references: [AppleMusicTrackReference] = []
+        for song in songs {
+            var reference = Self.reference(for: song)
+            if reference.artworkURL == nil {
+                reference.artworkURL = await artworkURL(for: song)
+            }
+            references.append(reference)
+        }
+        return references
+    }
+
+    private func artworkURL(for song: Song) async -> String? {
+        if let url = song.artwork?.url(width: 900, height: 900) {
+            return url.absoluteString
+        }
+
+        var libraryRequest = MusicLibraryRequest<Song>()
+        libraryRequest.filter(matching: \.id, equalTo: song.id)
+        libraryRequest.limit = 1
+        if let full = try? await libraryRequest.response().items.first,
+           let url = full.artwork?.url(width: 900, height: 900) {
+            return url.absoluteString
+        }
+
+        var catalogRequest = MusicCatalogResourceRequest<Song>(
+            matching: \.id, equalTo: song.id)
+        catalogRequest.limit = 1
+        if let full = try? await catalogRequest.response().items.first,
+           let url = full.artwork?.url(width: 900, height: 900) {
+            return url.absoluteString
+        }
+        return nil
     }
 
     // MARK: - Player observation

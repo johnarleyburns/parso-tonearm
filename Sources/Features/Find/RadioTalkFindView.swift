@@ -53,7 +53,7 @@ struct RadioTalkFindView: View {
 
     @EnvironmentObject private var appState: AppState
     @State private var shows: [LoadedRadioShow] = []
-    @State private var startingIdentifier: String?
+    @State private var detail: TrackDetail?
     @State private var state: LoadState = .idle
 
     private enum LoadState: Equatable {
@@ -90,6 +90,7 @@ struct RadioTalkFindView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task { await reload() }
+        .trackDetailSheet(for: $detail)
     }
 
     private var header: some View {
@@ -157,9 +158,9 @@ struct RadioTalkFindView: View {
                             showHeader(visible.loaded.show)
                             ForEach(visible.members, id: \.identifier) { member in
                                 Button {
-                                    play(member, show: visible.loaded.show)
+                                    showDetail(member, show: visible.loaded.show)
                                 } label: {
-                                    row(member, isStarting: startingIdentifier == member.identifier)
+                                    row(member)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier(
@@ -195,7 +196,7 @@ struct RadioTalkFindView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func row(_ member: IAMember, isStarting: Bool) -> some View {
+    private func row(_ member: IAMember) -> some View {
         HStack(spacing: 10) {
             RemoteArtworkImageView(
                 artwork: RemoteArtwork(
@@ -218,17 +219,10 @@ struct RadioTalkFindView: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 8)
-            if isStarting {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(Palette.accent)
-                    .accessibilityLabel(Text("Starting episode"))
-            } else {
-                Image(systemName: "play.circle.fill")
-                    .font(Typography.headline)
-                    .foregroundStyle(Palette.accent)
-                    .accessibilityHidden(true)
-            }
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
         .frame(minHeight: 48, alignment: .leading)
@@ -236,7 +230,7 @@ struct RadioTalkFindView: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
             "\(member.title ?? member.identifier), \(member.creator ?? "")"))
-        .accessibilityHint(Text("Plays this episode and adds it to the show playlist"))
+        .accessibilityHint(Text("Opens track details"))
     }
 
     private func matchingMembers(in loaded: LoadedRadioShow) -> [IAMember] {
@@ -248,53 +242,85 @@ struct RadioTalkFindView: View {
         }
     }
 
-    private func play(_ member: IAMember, show: RadioTalkShow) {
-        guard startingIdentifier == nil else { return }
-        startingIdentifier = member.identifier
-        Task {
-            defer { startingIdentifier = nil }
-            guard let preview = try? await SourceService(preferFLAC: false)
-                .preview(from: "https://archive.org/details/\(member.identifier)"),
-                let item = preview.resolvedItem,
-                let track = item.tracks.first
-            else {
-                ToastCenter.shared.info(String(localized: "Couldn't start this episode"))
-                return
-            }
-            let artwork = RemoteArtwork(
-                id: member.identifier,
-                url: URL(string: "https://archive.org/services/img/\(member.identifier)"))
-            let source = Source(
-                id: nil, kind: .iaItem, iaIdentifier: show.id,
-                originalURL: show.sourceURL,
-                title: show.title, addedAt: Date(), lastResolvedAt: Date(),
-                followUpdates: false, licenseText: preview.licenseText,
-                memberCapHit: false)
-            let node = RemoteNode(
-                id: track.remoteURL.absoluteString,
-                title: track.title,
-                path: track.remoteURL.absoluteString,
-                kind: .audio,
-                sizeBytes: track.sizeBytes,
-                durationSec: track.durationSec,
-                metadata: RemoteTrackMetadata(
-                    title: track.title,
-                    artist: track.artist ?? item.artist,
-                    album: track.albumTitle ?? item.title,
-                    albumArtist: track.albumArtist ?? item.artist,
-                    trackNumber: track.trackNo,
-                    discNumber: track.discNo,
-                    durationSec: track.durationSec,
-                    codec: track.codec,
-                    sampleRate: track.sampleRate,
-                    genre: track.genre,
-                    year: track.year ?? item.year,
-                    artwork: artwork))
-            _ = await RemoteFindActions.play(
-                RemoteFindItem(source: source, node: node),
-                appState: appState,
-                playlistName: show.title)
+    private func showDetail(_ member: IAMember, show: RadioTalkShow) {
+        let artwork = Self.artwork(member)
+        detail = TrackDetail(
+            id: "radio-\(show.id)-\(member.identifier)",
+            title: member.title ?? SourceService.prettify(member.identifier),
+            artist: member.creator ?? show.title,
+            duration: nil,
+            location: "archive.org",
+            artwork: .remote(artwork),
+            source: .actions(TrackDetailActions { action in
+                await perform(action, member: member, show: show)
+            }))
+    }
+
+    private static func artwork(_ member: IAMember) -> RemoteArtwork {
+        RemoteArtwork(
+            id: member.identifier,
+            url: URL(string: "https://archive.org/services/img/\(member.identifier)"))
+    }
+
+    private func perform(
+        _ action: TrackDetailAction,
+        member: IAMember,
+        show: RadioTalkShow
+    ) async {
+        guard let item = await resolvedItem(member, show: show) else {
+            ToastCenter.shared.info(String(localized: "Couldn't start this episode"))
+            return
         }
+        switch action {
+        case .playNow:
+            _ = await RemoteFindActions.play(
+                item, appState: appState, playlistName: show.title)
+        case .playNext:
+            _ = await RemoteFindActions.playNext(
+                item, appState: appState, playlistName: show.title)
+        case .addToQueue:
+            _ = await RemoteFindActions.addToQueue(
+                item, appState: appState, playlistName: show.title)
+        }
+    }
+
+    private func resolvedItem(
+        _ member: IAMember,
+        show: RadioTalkShow
+    ) async -> RemoteFindItem? {
+        guard let preview = try? await SourceService(preferFLAC: false)
+            .preview(from: "https://archive.org/details/\(member.identifier)"),
+            let item = preview.resolvedItem,
+            let track = item.tracks.first
+        else { return nil }
+        let artwork = Self.artwork(member)
+        let source = Source(
+            id: nil, kind: .iaItem, iaIdentifier: show.id,
+            originalURL: show.sourceURL,
+            title: show.title, addedAt: Date(), lastResolvedAt: Date(),
+            followUpdates: false, licenseText: preview.licenseText,
+            memberCapHit: false)
+        let node = RemoteNode(
+            id: track.remoteURL.absoluteString,
+            title: track.title,
+            path: track.remoteURL.absoluteString,
+            kind: .audio,
+            sizeBytes: track.sizeBytes,
+            durationSec: track.durationSec,
+            metadata: RemoteTrackMetadata(
+                title: track.title,
+                artist: track.artist ?? item.artist,
+                album: track.albumTitle ?? item.title,
+                albumArtist: track.albumArtist ?? item.artist,
+                trackNumber: track.trackNo,
+                discNumber: track.discNo,
+                durationSec: track.durationSec,
+                codec: track.codec,
+                sampleRate: track.sampleRate,
+                genre: track.genre,
+                year: track.year ?? item.year,
+                artwork: artwork))
+        return RemoteFindItem(source: source, node: node)
     }
 
     private func reload() async {

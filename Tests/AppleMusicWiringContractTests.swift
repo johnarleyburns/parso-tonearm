@@ -39,10 +39,11 @@ import Testing
         #expect(find.contains("proxy.scrollTo(\"find.scope.appleMusic\", anchor: .trailing)"))
     }
 
-    @Test func testAppleMusicBrowserIsInlineAndPlaysOrQueuesThroughTheUnifiedPlayer() throws {
+    @Test func testAppleMusicBrowserOpensTheSharedDetailSheetThroughTheUnifiedPlayer() throws {
         let view = try source("Sources/Features/Find/AppleMusicFindView.swift")
         let controller = try source("Sources/App/AppleMusicController.swift")
         let appState = try source("Sources/App/AppState+AppleMusic.swift")
+        let detail = try source("Sources/Features/Listen/TrackDetailCard.swift")
 
         #expect(!view.contains(".musicPicker("),
                 "the system picker sheet was replaced by the inline browser")
@@ -52,14 +53,23 @@ import Testing
         #expect(view.contains("Your Apple Music Library"))
         #expect(view.contains("applemusic.info"),
                 "the library heading carries the right-justified info button")
+        #expect(view.contains("trackDetailSheet(for: $detail)"),
+                "every Apple Music row opens the shared Listen-style sheet")
         #expect(view.contains("controller.playNow"),
-                "tapping a row plays it immediately")
+                "Play Now in the sheet still uses the unified Apple Music path")
+        #expect(view.contains("controller.playNext"),
+                "Play Next in the sheet is a first-class queue action")
         #expect(view.contains("controller.addToQueue"),
-                "the trailing + still adds to the queue")
+                "Add to Queue in the sheet still enters the one Platterhead queue")
+        #expect(!view.contains("plus.circle"),
+                "Find has no + controls; every tap opens the detail sheet")
+        #expect(!view.contains("addToQueueButton"))
         #expect(!view.contains("AddToPlaylistDialog"))
-        #expect(!view.contains("ellipsis.circle"),
-                "the Apple Music overflow menu was removed")
         #expect(!view.contains("applemusic.playlist"))
+        #expect(detail.contains("\"Play Now\""))
+        #expect(detail.contains("\"Play Next\""))
+        #expect(detail.contains("\"Add to Queue\""))
+        #expect(detail.contains("\"Dismiss\""))
         #expect(controller.contains("MusicLibraryRequest<Song>"))
         #expect(controller.contains("libraryRequest.filter(matching: \\.id, equalTo: id)"),
                 "library membership is checked exactly by ID, not by a 500-item slice")
@@ -67,11 +77,14 @@ import Testing
         #expect(controller.contains("MusicCatalogResourceRequest<Song>"))
         #expect(controller.contains("ApplicationMusicPlayer.shared"))
         #expect(controller.contains("extension AppleMusicController: AppleMusicPlaybackEngine"))
+        #expect(controller.contains("func playNext(_ songs: [Song])"))
         #expect(appState.contains("store.upsertAppleMusicTrack"))
         #expect(appState.contains("AudioPlayer.shared.play(tracks: rows, startAt: 0"),
-                "a Find row tap starts the unified queue immediately")
+                "Play Now starts the unified queue")
+        #expect(appState.contains("AudioPlayer.shared.insertNext(row)"),
+                "Play Next enters the one Platterhead queue")
         #expect(appState.contains("AudioPlayer.shared.appendToQueue(row)"),
-                "the + action still enters the one Platterhead queue")
+                "Add to Queue enters the one Platterhead queue")
     }
 
     @Test func testAppleMusicIsNotAParallelSessionAndQueuesPersistThroughNormalRows() throws {

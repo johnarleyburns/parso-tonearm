@@ -1,21 +1,111 @@
 import SwiftUI
 import TonearmCore
 
-/// Shown on tap instead of starting playback instantly. Owner feedback:
-/// "it seems jarring to just
-/// start playing it — I expect to see details about the song first." Every
-/// action here reuses an existing `AudioPlayer` call already wired to
-/// today's long-press `TrackContextMenu` — this promotes them to the
-/// primary tap, it does not invent new playback logic.
+/// One of the three playback actions every detail sheet offers. The sheet
+/// never starts playback on its own; the button the user picks does.
+enum TrackDetailAction {
+    case playNow
+    case playNext
+    case addToQueue
+}
+
+/// Actions for a Find item that is not a hydrated library row yet. The sheet
+/// calls these only after the user taps a button.
+struct TrackDetailActions {
+    let perform: @MainActor (TrackDetailAction) async -> Void
+
+    init(perform: @escaping @MainActor (TrackDetailAction) async -> Void) {
+        self.perform = perform
+    }
+}
+
+/// Everything the shared detail sheet displays and does.
 ///
-/// Wired into the Listen tab's own tap sites first (search results, Top 10
-/// Songs, Jump Back In, Favorites); rolling this out to My Music/search
-/// results is a deliberate follow-up (§3.6's scope note), not done here.
+/// The Listen tab opens it for a hydrated `TrackRow`; Find opens the exact
+/// same layout for local, remote-library, Jamendo, archive.org, podcast, and
+/// Apple Music items. Find entries carry handlers because their durable row
+/// is created only when the user chooses an action.
+struct TrackDetail: Identifiable {
+    enum Artwork {
+        case track(TrackRow)
+        case remote(RemoteArtwork)
+        case none
+    }
+
+    enum Source {
+        case library(TrackRow)
+        case actions(TrackDetailActions)
+    }
+
+    let id: String
+    let title: String
+    let artist: String?
+    let duration: Double?
+    let location: String
+    let artwork: Artwork
+    let source: Source
+
+    init(
+        id: String,
+        title: String,
+        artist: String?,
+        duration: Double?,
+        location: String,
+        artwork: Artwork,
+        source: Source
+    ) {
+        self.id = id
+        self.title = title
+        self.artist = artist
+        self.duration = duration
+        self.location = location
+        self.artwork = artwork
+        self.source = source
+    }
+
+    init(row: TrackRow) {
+        let isRemote = row.asset?.kind == .remote
+        let artist = TrackArtistDisplayPolicy.artistName(for: row)
+            ?? (isRemote ? PlaybackDisplayPolicy.providerName(for: row.source)
+                : String(localized: "Unknown Artist"))
+        let location: String
+        if row.asset?.kind == .appleMusic {
+            location = "Apple Music"
+        } else if isRemote {
+            location = PlaybackDisplayPolicy.providerName(for: row.source)
+        } else {
+            location = String(localized: "On device")
+        }
+        self.init(
+            id: "track-\(row.id)",
+            title: row.track.title,
+            artist: artist,
+            duration: row.track.durationSec,
+            location: location,
+            artwork: .track(row),
+            source: .library(row))
+    }
+}
+
+/// The Listen-page detail sheet, shared by every tap site that should show
+/// track details instead of starting playback immediately. Owner feedback:
+/// "it seems jarring to just start playing it — I expect to see details about
+/// the song first." Play Now / Play Next / Add to Queue reuse the existing
+/// `AudioPlayer` and `RemoteFindActions` calls; this view invents no playback
+/// logic of its own.
 struct TrackDetailCard: View {
-    let row: TrackRow
+    let detail: TrackDetail
     @EnvironmentObject var appState: AppState
     @EnvironmentObject var player: AudioPlayer
     @Environment(\.dismiss) private var dismiss
+
+    init(row: TrackRow) {
+        self.detail = TrackDetail(row: row)
+    }
+
+    init(detail: TrackDetail) {
+        self.detail = detail
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -27,23 +117,21 @@ struct TrackDetailCard: View {
                 .padding(.bottom, 14)
 
             HStack(spacing: 12) {
-                ArtworkView(trackRow: row, seed: row.track.title, cornerRadius: 12)
+                artwork
                     .frame(width: 52, height: 52)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(row.track.title)
+                    Text(detail.title)
                         .font(Typography.body)
                         .lineLimit(1)
-                    Text(subtitle)
+                    Text(detail.artist ?? String(localized: "Unknown Artist"))
                         .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(1)
-                    // Plan §3.6 lists artwork/title/artist-album/duration/
-                    // source as the card's fields — `subtitle` above already
-                    // covers artist/album (falling back to source only when
-                    // there's no artist tag), but that means duration was
-                    // never shown, and source was invisible whenever a track
-                    // had an artist. This line always carries both.
-                    Text(durationAndSource)
+                    // Artwork/title/artist/duration/location are the fields the
+                    // owner asked every Find tap to show. Duration is omitted
+                    // only when the provider didn't supply one (for example an
+                    // album or artist row).
+                    Text(durationAndLocation)
                         .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(1)
@@ -55,20 +143,17 @@ struct TrackDetailCard: View {
 
             VStack(spacing: 8) {
                 actionButton("Play Now", icon: "play.fill", style: .primary) {
-                    dismiss()
-                    Task { player.playSingle(await appState.freshenedForPlayback(row)) }
+                    perform(.playNow)
                 }
                 .accessibilityIdentifier("trackDetail.playNow")
 
                 actionButton("Play Next", icon: "arrow.turn.down.right", style: .secondary) {
-                    dismiss()
-                    Task { player.insertNext(await appState.freshenedForPlayback(row)) }
+                    perform(.playNext)
                 }
                 .accessibilityIdentifier("trackDetail.playNext")
 
-                actionButton("Add to Queue", icon: "text.badge.plus", style: .secondary) {
-                    dismiss()
-                    Task { player.appendToQueue(await appState.freshenedForPlayback(row)) }
+                actionButton("Add to Queue", icon: "list.bullet", style: .secondary) {
+                    perform(.addToQueue)
                 }
                 .accessibilityIdentifier("trackDetail.addToQueue")
 
@@ -84,21 +169,43 @@ struct TrackDetailCard: View {
         .background(Palette.libraryBackground.ignoresSafeArea())
     }
 
-    private var subtitle: String {
-        if let artist = TrackArtistDisplayPolicy.artistName(for: row) { return artist }
-        return row.asset?.kind == .remote
-            ? PlaybackDisplayPolicy.providerName(for: row.source)
-            : String(localized: "Unknown Artist")
+    @ViewBuilder
+    private var artwork: some View {
+        switch detail.artwork {
+        case .track(let row):
+            ArtworkView(trackRow: row, seed: detail.title, cornerRadius: 12)
+        case .remote(let artwork):
+            RemoteArtworkImageView(artwork: artwork, seed: detail.title, cornerRadius: 12)
+        case .none:
+            ArtworkView(seed: detail.title, cornerRadius: 12)
+        }
     }
 
-    /// Duration (`TimeFmt.mmss`, the same formatter `TrackContextMenu`'s row
-    /// subtitle already uses — `Sources/Features/Components.swift`) plus the
-    /// source, always shown regardless of whether an artist tag exists.
-    private var durationAndSource: String {
-        var parts: [String] = []
-        if let duration = row.track.durationSec { parts.append(TimeFmt.mmss(duration)) }
-        parts.append(row.asset?.kind == .remote ? PlaybackDisplayPolicy.providerName(for: row.source) : String(localized: "On device"))
-        return parts.joined(separator: " · ")
+    private var durationAndLocation: String {
+        guard let duration = detail.duration, duration > 0 else { return detail.location }
+        return "\(TimeFmt.mmss(duration)) · \(detail.location)"
+    }
+
+    private func perform(_ action: TrackDetailAction) {
+        dismiss()
+        switch detail.source {
+        case .library(let row):
+            Task { @MainActor in
+                let fresh = await appState.freshenedForPlayback(row)
+                switch action {
+                case .playNow:
+                    player.playSingle(fresh)
+                case .playNext:
+                    player.insertNext(fresh)
+                case .addToQueue:
+                    player.appendToQueue(fresh)
+                }
+            }
+        case .actions(let actions):
+            Task { @MainActor in
+                await actions.perform(action)
+            }
+        }
     }
 
     private enum ActionStyle { case primary, secondary }
@@ -130,11 +237,19 @@ struct TrackDetailCard: View {
 }
 
 /// Presents `TrackDetailCard` as a compact bottom sheet — a shared modifier
-/// so every wired tap site (§3.6) presents it identically.
+/// so Listen and every Find surface present it identically.
 extension View {
     func trackDetailSheet(for row: Binding<TrackRow?>) -> some View {
         sheet(item: row) { trackRow in
             TrackDetailCard(row: trackRow)
+                .presentationDetents([.height(410)])
+                .presentationBackground(.clear)
+        }
+    }
+
+    func trackDetailSheet(for detail: Binding<TrackDetail?>) -> some View {
+        sheet(item: detail) { detail in
+            TrackDetailCard(detail: detail)
                 .presentationDetents([.height(410)])
                 .presentationBackground(.clear)
         }

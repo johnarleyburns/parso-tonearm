@@ -69,9 +69,10 @@ endorsement.
 ### Apple Music
 
 The **Apple Music** pill is an inline MusicKit browser. It immediately lists the user's Apple
-Music songs, albums and artists. Tapping a row plays it immediately in the standard Platterhead
-miniplayer and starts a fresh queue; the trailing **+** adds it to the current queue without
-interrupting playback. Apple Music can mix with local, archive.org, podcast, Jamendo and
+Music songs, albums and artists. Tapping a row opens the same Listen-style detail sheet used
+everywhere else in Find: artwork, title, artist, duration, source, and Play Now, Play Next, Add
+to Queue, or Dismiss. Nothing starts playing until one of those buttons is chosen, and there are
+no **+** controls in Find. Apple Music can mix with local, archive.org, podcast, Jamendo and
 remote-library music in the same queue and explicit playlists. The queue owner stays
 `AudioPlayer`: it routes the current row to MusicKit's `ApplicationMusicPlayer` when the row is
 Apple Music and to Platterhead's `AVPlayer` stack otherwise. The standard miniplayer, Now Playing

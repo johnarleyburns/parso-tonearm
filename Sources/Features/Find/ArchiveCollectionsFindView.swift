@@ -214,9 +214,9 @@ struct ArchiveCollectionFindView: View {
     }
 }
 
-/// One archive.org item opened from a collection pill. Tapping a track plays
-/// it immediately and files it under the collection's automatic playlist;
-/// long-press still offers "Not interested".
+/// One archive.org item opened from a collection pill. Tapping a track opens
+/// the shared detail sheet; the selected action files it under the collection's
+/// automatic playlist. Long-press still offers "Not interested".
 struct ArchiveItemFindView: View {
     let identifier: String
     let itemTitle: String?
@@ -228,7 +228,7 @@ struct ArchiveItemFindView: View {
     @State private var nodes: [RemoteNode] = []
     @State private var existingNodeIDs: Set<String> = []
     @State private var state: LoadState = .idle
-    @State private var startingNodeID: String?
+    @State private var detail: TrackDetail?
 
     private enum LoadState: Equatable {
         case idle, loading, loaded, empty, failed
@@ -255,6 +255,7 @@ struct ArchiveItemFindView: View {
         .navigationTitle(itemTitle ?? SourceService.prettify(identifier))
         .compactNavigationTitle()
         .task { await reload() }
+        .trackDetailSheet(for: $detail)
     }
 
     private var header: some View {
@@ -326,9 +327,12 @@ struct ArchiveItemFindView: View {
                         ForEach(visibleNodes, id: \.id) { node in
                             Button {
                                 guard let source else { return }
-                                play(RemoteFindItem(source: source, node: node))
+                                detail = FindTrackDetails.remote(
+                                    RemoteFindItem(source: source, node: node),
+                                    appState: appState,
+                                    playlistName: playlistName ?? source.title)
                             } label: {
-                                row(node, isStarting: startingNodeID == node.id)
+                                row(node)
                             }
                             .buttonStyle(.plain)
                             .contextMenu {
@@ -354,18 +358,7 @@ struct ArchiveItemFindView: View {
         }
     }
 
-    private func play(_ item: RemoteFindItem) {
-        guard startingNodeID == nil else { return }
-        startingNodeID = item.node.id
-        Task {
-            let started = await RemoteFindActions.play(
-                item, appState: appState, playlistName: playlistName ?? item.source.title)
-            if started { _ = existingNodeIDs.insert(item.node.id) }
-            startingNodeID = nil
-        }
-    }
-
-    private func row(_ node: RemoteNode, isStarting: Bool) -> some View {
+    private func row(_ node: RemoteNode) -> some View {
         HStack(spacing: 10) {
             if let artwork = node.metadata?.artwork {
                 RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
@@ -394,17 +387,10 @@ struct ArchiveItemFindView: View {
                 }
             }
             Spacer(minLength: 8)
-            if isStarting {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(Palette.accent)
-                    .accessibilityLabel(Text("Starting track"))
-            } else {
-                Image(systemName: "play.circle.fill")
-                    .font(Typography.headline)
-                    .foregroundStyle(Palette.accent)
-                    .accessibilityHidden(true)
-            }
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
         .frame(minHeight: 48, alignment: .leading)
@@ -412,7 +398,7 @@ struct ArchiveItemFindView: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
             "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))"))
-        .accessibilityHint(Text("Plays this track and adds it to \(playlistName ?? "your library")"))
+        .accessibilityHint(Text("Opens track details"))
     }
 
     private func reload() async {

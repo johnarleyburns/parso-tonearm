@@ -127,8 +127,10 @@ import Testing
                 "iPad Find results use two columns")
         #expect(browser.contains("LazyVGrid("))
         #expect(browser.contains("Already in library"))
-        #expect(!browser.contains("remoteFindActionDialog"),
-                "Find taps must play immediately, not open the old action dialog")
-        #expect(browser.contains("RemoteFindActions.play"))
+        #expect(browser.contains("trackDetailSheet(for: $detail)"),
+                "Find taps open the shared detail sheet instead of playing")
+        #expect(browser.contains("FindTrackDetails.remote"))
+        #expect(!browser.contains("plus.circle"),
+                "Jamendo rows must not show a + control")
     }
 }

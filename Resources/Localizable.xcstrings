@@ -20845,6 +20845,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开此专辑" } }
       }
     },
+    "Opens track details" : {
+      "comment" : "Find rows open the shared detail sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffnet Titeldetails" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens track details" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre los detalles de la pista" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvre les détails du titre" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "トラックの詳細を開きます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre os detalhes da faixa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开曲目详情" } }
+      }
+    },
     "Loading collection…" : {
       "comment" : "Unified search and Find remote actions",
       "localizations" : {

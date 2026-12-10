@@ -71,7 +71,7 @@ struct AppleMusicScreenshotView: View {
                             Text(TimeFmt.mmss(song.duration))
                                 .font(.caption2)
                                 .foregroundStyle(Palette.inkTertiary)
-                            Image(systemName: "plus.circle.fill")
+                            Image(systemName: "ellipsis.circle")
                                 .font(.title3)
                                 .foregroundStyle(Palette.accent)
                                 .accessibilityHidden(true)

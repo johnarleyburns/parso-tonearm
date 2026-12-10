@@ -5,7 +5,7 @@ import Testing
 
 /// The owner's field reports, pinned as source contracts because this package
 /// cannot run SwiftUI in CI:
-/// - Find taps play immediately and grow the source's automatic playlist.
+/// - Every Find tap opens the shared detail sheet instead of playing.
 /// - Live Music Archive is gone; Radio & Talk and one Classical umbrella exist.
 /// - Now Playing's title/artist block opens About Track.
 /// - The toolbar menu is isolated from playback ticks.
@@ -15,28 +15,42 @@ import Testing
         return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
     }
 
-    @Test func testFindSurfacesPlayInsteadOfOpeningTheActionDialog() throws {
+    @Test func testEveryFindSurfaceOpensTheSharedDetailSheet() throws {
         let find = try source("Sources/Features/Find/FindView.swift")
-        #expect(find.contains("remoteTap: .play"))
-        #expect(!find.contains("remoteTap: .actions"))
+        #expect(find.contains("remoteTap: .details"))
+        #expect(!find.contains("remoteTap: .play"))
 
         for path in [
             "Sources/Features/Find/ArchiveCollectionsFindView.swift",
             "Sources/Features/Find/CuratedCollectionsFindView.swift",
             "Sources/Features/Find/CreativeCommonsFindView.swift",
+            "Sources/Features/Find/ClassicalFindView.swift",
             "Sources/Features/Find/RadioTalkFindView.swift",
+            "Sources/Features/Find/PodcastsFindView.swift",
+            "Sources/Features/Find/AppleMusicFindView.swift",
+            "Sources/Features/MyMusic/UnifiedSearchResultsView.swift",
         ] {
             let view = try source(path)
-            #expect(!view.contains("remoteFindActionDialog"),
-                    "\(path) still opens the old save/playlist dialog on tap")
-            #expect(view.contains("RemoteFindActions.play"),
-                    "\(path) must start playback on tap")
+            #expect(view.contains("trackDetailSheet(for:"),
+                    "\(path) must present the shared Listen-style detail sheet")
+            #expect(!view.contains("plus.circle"),
+                    "\(path) must not show a + control")
         }
+
+        let detail = try source("Sources/Features/Listen/TrackDetailCard.swift")
+        for action in ["Play Now", "Play Next", "Add to Queue", "Dismiss"] {
+            #expect(detail.contains("\"\(action)\""),
+                    "the shared detail sheet is missing \(action)")
+        }
+        #expect(!detail.contains("text.badge.plus"),
+                "Add to Queue must not use a + icon")
 
         let actions = try source("Sources/Features/Find/RemoteFindItem.swift")
         #expect(actions.contains("addToAutomaticSourcePlaylist"))
         #expect(actions.contains("prefetchBytes: false"),
-                "tap-to-play must not wait for the whole download")
+                "the selected action must not wait for the whole download")
+        #expect(actions.contains("static func playNext("))
+        #expect(actions.contains("static func addToQueue("))
     }
 
     @Test func testRadioAndClassicalUseOnePillEachWithTheRequestedShows() throws {
@@ -57,7 +71,7 @@ import Testing
 
         let classical = try source("Sources/Features/Find/ClassicalFindView.swift")
         #expect(classical.contains("CuratedCollection.all"))
-        #expect(classical.contains("playlistName: group.collection.collectionTitle"))
+        #expect(classical.contains("playlistName: visible.group.collection.collectionTitle"))
         #expect(classical.contains("matchingNodes"))
         #expect(classical.contains("localizedCaseInsensitiveContains"),
                 "Classical must still find individual tracks by text")

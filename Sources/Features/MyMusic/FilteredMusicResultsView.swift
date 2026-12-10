@@ -2,6 +2,13 @@ import SwiftUI
 import TonearmCore
 import TonearmDiscovery
 
+enum FilteredMusicTap {
+    /// My Music keeps immediate playback for a filtered search.
+    case play
+    /// Find opens the shared detail sheet instead.
+    case details
+}
+
 /// BPM/key/energy results. This mode always renders flat songs: grouping a
 /// metadata filter into artists/albums would scatter matches across unrelated
 /// groups.
@@ -9,11 +16,13 @@ struct FilteredMusicResultsView: View {
     let filter: MyMusicFilter
     let query: String
     var identifier = "filteredMusic"
+    var tap: FilteredMusicTap = .play
 
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var player: AudioPlayer
     @State private var rows: [TrackRow] = []
     @State private var isFiltering = true
+    @State private var detail: TrackDetail?
 
     private var token: String {
         [
@@ -50,7 +59,12 @@ struct FilteredMusicResultsView: View {
                 } else {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                         Button {
-                            Task { await play(startAt: index) }
+                            switch tap {
+                            case .details:
+                                detail = TrackDetail(row: row)
+                            case .play:
+                                Task { await play(startAt: index) }
+                            }
                         } label: {
                             TrackRowView(row: row, showArtwork: true)
                         }
@@ -63,6 +77,7 @@ struct FilteredMusicResultsView: View {
             .padding(.bottom, 160)
         }
         .accessibilityIdentifier(identifier)
+        .trackDetailSheet(for: $detail)
         .task(id: token) {
             await applyFilter()
         }
