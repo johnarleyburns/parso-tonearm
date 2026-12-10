@@ -148,7 +148,7 @@ import Testing
         player.keepPlayingEnabled = false
 
         player.play(tracks: [Self.appleMusicRow(id: "10")], startAt: 0)
-        await eventually { engine.playCalls.count == 1 }
+        await eventually { engine.playCalls.count == 1 && player.isPlaying }
 
         #expect(engine.playCalls == ["10@0.0"])
         #expect(player.isPlaying)
@@ -173,7 +173,7 @@ import Testing
         #expect(!player.isPlaying)
 
         player.resumePlayback()
-        await eventually { engine.resumeCount == 1 }
+        await eventually { engine.resumeCount == 1 && player.isPlaying }
         #expect(player.isPlaying)
 
         player.seek(to: 42.5)
@@ -264,7 +264,7 @@ import Testing
         #expect(player.duration == 200)
 
         player.resumePlayback()
-        await eventually { engine.playCalls.count == 1 }
+        await eventually { engine.playCalls.count == 1 && player.isPlaying }
         #expect(player.isPlaying)
     }
 
