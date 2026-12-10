@@ -65,7 +65,9 @@ import Testing
 
         let classical = try source("Sources/Features/Find/ClassicalFindView.swift")
         #expect(classical.contains("CuratedCollection.all"))
-        #expect(classical.contains("playlistName: group.collection.collectionTitle"))
+        #expect(classical.contains("FindTrackDetails.remote("),
+                "classical rows open the shared detail sheet")
+        #expect(classical.contains("playlistName: visible.group.collection.collectionTitle"))
 
         for asset in ["CollectionBachWTC", "CollectionChopin",
                       "CollectionBeethoven", "CollectionGoldberg"] {
