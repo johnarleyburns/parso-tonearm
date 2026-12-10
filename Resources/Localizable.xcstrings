@@ -22790,6 +22790,234 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tocar em uma música a adiciona à mesma fila e playlists do Platterhead que todo o resto." } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "轻点歌曲即可将其添加到与其他内容相同的 Platterhead 队列和播放列表。" } }
       }
+    },
+    "About Apple Music" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Über Apple Music" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About Apple Music" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Acerca de Apple Music" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "À propos d’Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicについて" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sobre o Apple Music" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关于 Apple Music" } }
+      }
+    },
+    "Catalog playback needs an active Apple Music subscription. Purchased music and downloads can still play." : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Katalogwiedergabe erfordert ein aktives Apple Music-Abo. Gekaufte Musik und Downloads können weiterhin abgespielt werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Catalog playback needs an active Apple Music subscription. Purchased music and downloads can still play." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La reproducción del catálogo requiere una suscripción activa a Apple Music. La música comprada y las descargas se pueden seguir reproduciendo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La lecture du catalogue nécessite un abonnement Apple Music actif. La musique achetée et les téléchargements restent lisibles." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "カタログの再生には有効なApple Musicのサブスクリプションが必要です。購入した音楽とダウンロードは引き続き再生できます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A reprodução do catálogo exige uma assinatura ativa do Apple Music. Músicas compradas e downloads continuam disponíveis." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目录播放需要有效的 Apple Music 订阅。已购买的音乐和下载内容仍可播放。" } }
+      }
+    },
+    "Catalog songs need an active Apple Music subscription and a connection. Purchased music and downloads can still play without a subscription." : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Katalogsongs benötigen ein aktives Apple Music-Abo und eine Verbindung. Gekaufte Musik und Downloads können ohne Abo weiterhin abgespielt werden." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Catalog songs need an active Apple Music subscription and a connection. Purchased music and downloads can still play without a subscription." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las canciones del catálogo necesitan una suscripción activa a Apple Music y conexión. La música comprada y las descargas se pueden reproducir sin suscripción." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les morceaux du catalogue nécessitent un abonnement Apple Music actif et une connexion. La musique achetée et les téléchargements restent lisibles sans abonnement." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "カタログの曲には有効なApple Musicのサブスクリプションと接続が必要です。購入した音楽とダウンロードはサブスクリプションなしでも再生できます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Músicas do catálogo exigem uma assinatura ativa do Apple Music e conexão. Músicas compradas e downloads podem ser reproduzidos sem assinatura." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目录歌曲需要有效的 Apple Music 订阅和网络连接。已购买的音乐和下载内容无需订阅也可播放。" } }
+      }
+    },
+    "Search playlists" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Playlists durchsuchen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search playlists" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar listas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rechercher des playlists" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プレイリストを検索" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisar playlists" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "搜索播放列表" } }
+      }
+    },
+    "No Playlists Yet" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Noch keine Playlists" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Playlists Yet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no hay listas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune playlist pour l’instant" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プレイリストはまだありません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ainda não há playlists" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "还没有播放列表" } }
+      }
+    },
+    "Create a playlist to add this track." : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erstelle eine Playlist, um diesen Titel hinzuzufügen." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Create a playlist to add this track." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Crea una lista para añadir esta canción." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Créez une playlist pour ajouter ce morceau." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この曲を追加するプレイリストを作成します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Crie uma playlist para adicionar esta música." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "创建播放列表以添加此歌曲。" } }
+      }
+    },
+    "No Playlists Found" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine Playlists gefunden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Playlists Found" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontraron listas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune playlist trouvée" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プレイリストが見つかりません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma playlist encontrada" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "未找到播放列表" } }
+      }
+    },
+    "Try a different search." : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Versuche eine andere Suche." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try a different search." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Prueba otra búsqueda." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Essayez une autre recherche." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "別の検索をお試しください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tente outra pesquisa." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "请尝试其他搜索。" } }
+      }
+    },
+    "Create a playlist and add the selected track." : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erstelle eine Playlist und füge den ausgewählten Titel hinzu." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Create a playlist and add the selected track." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Crea una lista y añade la canción seleccionada." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Créez une playlist et ajoutez le morceau sélectionné." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プレイリストを作成し、選択した曲を追加します。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Crie uma playlist e adicione a música selecionada." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "创建播放列表并添加所选歌曲。" } }
+      }
+    },
+    "Adding" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wird hinzugefügt" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Adding" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Añadiendo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajout en cours" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "追加中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adicionando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在添加" } }
+      }
+    },
+    "Adds the track to this playlist" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Fügt den Titel dieser Playlist hinzu" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Adds the track to this playlist" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Añade la canción a esta lista" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajoute le morceau à cette playlist" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この曲をこのプレイリストに追加します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adiciona a música a esta playlist" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "将此歌曲添加到此播放列表" } }
+      }
+    },
+    "Plays this Apple Music song immediately" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Spielt diesen Apple Music-Titel sofort ab" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays this Apple Music song immediately" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproduce esta canción de Apple Music al instante" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lit immédiatement ce morceau Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このApple Musicの曲をすぐに再生します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reproduz esta música do Apple Music imediatamente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "立即播放此 Apple Music 歌曲" } }
+      }
+    },
+    "Plays these Apple Music songs immediately" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Spielt diese Apple Music-Titel sofort ab" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plays these Apple Music songs immediately" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproduce estas canciones de Apple Music al instante" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lit immédiatement ces morceaux Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "これらのApple Musicの曲をすぐに再生します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reproduz estas músicas do Apple Music imediatamente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "立即播放这些 Apple Music 歌曲" } }
+      }
+    },
+    "Adds these Apple Music songs to the end of your queue" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Fügt diese Apple Music-Titel am Ende deiner Warteschlange hinzu" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Adds these Apple Music songs to the end of your queue" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Añade estas canciones de Apple Music al final de tu cola" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajoute ces morceaux Apple Music à la fin de votre file d’attente" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "これらのApple Musicの曲をキューの末尾に追加します" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adiciona estas músicas do Apple Music ao final da sua fila" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "将这些 Apple Music 歌曲添加到队列末尾" } }
+      }
+    },
+    "No Apple Music songs were available" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Es waren keine Apple Music-Titel verfügbar" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Apple Music songs were available" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No había canciones de Apple Music disponibles" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun morceau Apple Music n’était disponible" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "利用できるApple Musicの曲がありませんでした" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não havia músicas do Apple Music disponíveis" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "没有可用的 Apple Music 歌曲" } }
+      }
+    },
+    "Couldn't play that Apple Music song" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dieser Apple Music-Titel konnte nicht abgespielt werden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't play that Apple Music song" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo reproducir esa canción de Apple Music" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de lire ce morceau Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "そのApple Musicの曲を再生できませんでした" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível reproduzir essa música do Apple Music" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法播放该 Apple Music 歌曲" } }
+      }
+    },
+    "Your Apple Music Library" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Deine Apple Music-Mediathek" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your Apple Music Library" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu biblioteca de Apple Music" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre bibliothèque Apple Music" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Musicライブラリ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua biblioteca do Apple Music" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "你的 Apple Music 资料库" } }
+      }
+    },
+    "Search Results" : {
+      "comment" : "UI text shown in: Apple Music Find and add-to-playlist sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Suchergebnisse" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search Results" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Resultados de búsqueda" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Résultats de recherche" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索結果" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Resultados da pesquisa" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "搜索结果" } }
+      }
+    },
+    "Create" : {
+      "comment" : "UI text shown in: Add to Playlist new-playlist alert",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erstellen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Create" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Crear" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Créer" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "作成" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Criar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "创建" } }
+      }
     }
   },
   "version" : "1.0"

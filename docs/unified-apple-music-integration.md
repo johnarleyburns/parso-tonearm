@@ -14,8 +14,9 @@ user playlists. It is not a library source, a recommendation source, or an
 analysis source.
 
 - A user can browse Apple Music inline under **Find → Apple Music**.
-- Tapping a song, album, or artist adds the matching Apple Music tracks to the
-  one Platterhead queue immediately.
+- Tapping a song, album, or artist plays it immediately and starts a fresh
+  Platterhead queue. The trailing **+** appends the same tracks to the existing
+  queue without interrupting playback.
 - The queue and playlists may mix Apple Music with local, archive.org, podcast,
   Jamendo, and remote-library tracks.
 - Playback uses MusicKit's `ApplicationMusicPlayer` when the current queue item
@@ -73,12 +74,14 @@ library browsing, and playback. It does not own the queue.
    and Artists. A text query searches `MusicCatalogSearchRequest` and can be
    filtered to library matches.
 3. Tapping a row resolves the underlying `Song` values and calls
-   `AppState.addAppleMusicTracks(_:)`.
-4. `AppState` asks `LibraryStore` to upsert one hidden track/asset per song,
-   then appends the hydrated `TrackRow`s to `AudioPlayer` through the normal
+   `AppState.playAppleMusicTracks(_:)`; the trailing **+** calls
+   `AppState.addAppleMusicTracks(_:)` without interrupting playback.
+4. `AppState` asks `LibraryStore` to upsert one hidden track/asset per song.
+   Play-now replaces the queue with the selected rows and starts the first one
+   immediately; queue-add appends the hydrated `TrackRow`s through the normal
    `appendToQueue` path.
-5. If the queue was empty, it becomes the paused current item. Nothing starts
-   playing until the user presses play.
+5. Nothing starts playing on a plain queue-add; the standard miniplayer and
+   Now Playing screen own the transport.
 
 ### Queue and playlist persistence
 
@@ -92,8 +95,9 @@ On restore:
 - the queue is rebuilt paused, exactly like every other queue;
 - an Apple Music row is not resolved until the user presses play or skips to
   it;
-- resolution uses `MusicCatalogResourceRequest<Song>` first and falls back to
-  the user's library;
+- resolution checks exact library membership first, so purchased and downloaded
+  tracks play without a catalog subscription; catalog resolution is the
+  fallback and MusicKit decides whether the item is playable;
 - a saved position is re-applied through MusicKit's `playbackTime`.
 
 ### Engine routing
@@ -144,16 +148,26 @@ reported when the user actually tries to play it.
 
 ### Find → Apple Music
 
-- Header, authorization card, and subscription state reuse the existing
-  Apple Music copy.
+- The browser opens on one heading, **Your Apple Music Library**, with a
+  right-justified info button. Authorization, subscription state, limitations,
+  and attribution live in the info sheet rather than above the library.
 - Inline browse replaces the system `musicPicker` sheet:
   - segmented **Songs / Albums / Artists**;
-  - rows show artwork, title, artist, album, duration, and an add affordance;
-  - tapping anywhere on the row queues it and shows a toast;
-  - album/artist taps queue every matching library song;
+  - rows show artwork, title, artist, album, and duration;
+  - tapping a row plays it immediately in the standard miniplayer;
+  - the trailing **+** adds it to the end of the current queue;
+  - album/artist taps play or queue every matching library song;
   - a query searches the catalog and library.
-- A compact "In your queue" summary links to the standard Now Playing screen.
-- Restriction and attribution sections remain, updated for unified ownership.
+- There is no Apple Music overflow menu or add-to-playlist sheet in Find.
+  Apple Music joins explicit playlists later from the standard Now Playing
+  add-to-playlist action.
+
+### Add to playlist
+
+The shared add-to-playlist sheet is a standard searchable `NavigationStack`
+list: manual playlists first, a single **New Playlist** action, and tap-to-add
+with no second confirmation. It uses the system sheet presentation and drag
+indicator instead of a content-layer material or a menu picker.
 
 ### Standard player surfaces
 

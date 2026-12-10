@@ -7,8 +7,6 @@ import UIKit
 /// public-domain screenshot fixtures instead of requesting authorization or
 /// starting playback. It is compiled out of Release builds.
 struct AppleMusicScreenshotView: View {
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-
     private struct SampleSong: Identifiable {
         let id: Int
         let name: String
@@ -18,6 +16,7 @@ struct AppleMusicScreenshotView: View {
         let artResource: String?
     }
 
+    @State private var scope = 0
     private let songs: [SampleSong]
     private let artwork: [UIImage?]
 
@@ -29,157 +28,64 @@ struct AppleMusicScreenshotView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                header
-                chooseMusicAction
-                nowPlayingCard
-                queueSection
-                AppleMusicRestrictionsSection()
-                AppleMusicCredit()
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .center, spacing: 8) {
+                    Text("Your Apple Music Library")
+                        .font(Typography.title)
+                        .foregroundStyle(Palette.ink)
+                    Spacer(minLength: 0)
+                    Image(systemName: "info.circle")
+                        .font(.title3)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .frame(width: 44, height: 44)
+                        .accessibilityHidden(true)
+                }
+                .padding(.top, 8)
+
+                Picker("Browse Apple Music", selection: $scope) {
+                    Text("Songs").tag(0)
+                    Text("Albums").tag(1)
+                    Text("Artists").tag(2)
+                }
+                .pickerStyle(.segmented)
+
+                LazyVStack(spacing: 0) {
+                    ForEach(Array(songs.enumerated()), id: \.element.id) { index, song in
+                        HStack(spacing: 10) {
+                            sampleArtwork(index: index, size: 48, cornerRadius: 8)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: song.name)
+                                    .font(Typography.callout)
+                                    .foregroundStyle(Palette.ink)
+                                    .lineLimit(2)
+                                Text(verbatim: song.performer)
+                                    .font(Typography.caption)
+                                    .foregroundStyle(Palette.inkSecondary)
+                                    .lineLimit(1)
+                                Text(verbatim: song.albumName)
+                                    .font(.caption2)
+                                    .foregroundStyle(Palette.inkTertiary)
+                                    .lineLimit(1)
+                            }
+                            Spacer(minLength: 6)
+                            Text(TimeFmt.mmss(song.duration))
+                                .font(.caption2)
+                                .foregroundStyle(Palette.inkTertiary)
+                            Image(systemName: "plus.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(Palette.accent)
+                                .accessibilityHidden(true)
+                        }
+                        .padding(.vertical, 7)
+                        Divider().overlay(Palette.hairline)
+                    }
+                }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 160)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .accessibilityIdentifier("find.appleMusic")
-    }
-
-    private var header: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "music.note.list")
-                .font(.title2)
-                .foregroundStyle(Palette.accent)
-                .frame(width: 44, height: 44)
-                .background(Palette.accent.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 10))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Apple Music")
-                    .font(Typography.title)
-                    .foregroundStyle(Palette.ink)
-                Text("Pick music and play it inside Platterhead with MusicKit.")
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("Search above also searches the Apple Music catalog while this tab is open.")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(.top, 8)
-    }
-
-    private var chooseMusicAction: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Button(action: {}) {
-                Label("Browse Apple Music", systemImage: "music.note.list")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.accentOnFill)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Palette.accent, in: Capsule())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("applemusic.pick")
-            Text("Tapping a song adds it to the same Platterhead queue and playlists as everything else.")
-                .font(.caption2)
-                .foregroundStyle(Palette.inkTertiary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    private var nowPlayingCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Now Playing")
-                .font(Typography.headline)
-                .foregroundStyle(Palette.ink)
-
-            HStack(alignment: .top, spacing: 14) {
-                sampleArtwork(index: 0, size: horizontalSizeClass == .regular ? 150 : 120,
-                              cornerRadius: 12)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: songs[0].name)
-                        .font(Typography.headline)
-                        .foregroundStyle(Palette.ink)
-                        .lineLimit(3)
-                    Text(verbatim: songs[0].performer)
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.inkSecondary)
-                        .lineLimit(2)
-                    Text(verbatim: songs[0].albumName)
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .lineLimit(2)
-                    Text("Playing")
-                        .font(.caption2)
-                        .foregroundStyle(Palette.inkTertiary)
-                }
-                Spacer(minLength: 0)
-            }
-
-            HStack(spacing: 30) {
-                Image(systemName: "backward.fill")
-                Image(systemName: "pause.fill")
-                Image(systemName: "forward.fill")
-            }
-            .font(.title3)
-            .foregroundStyle(Palette.ink)
-            .frame(maxWidth: .infinity)
-            .accessibilityHidden(true)
-        }
-        .padding(14)
-        .background(Palette.ink.opacity(0.04),
-                    in: RoundedRectangle(cornerRadius: 14))
-    }
-
-    private var queueSection: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                Text("In your queue")
-                    .font(Typography.headline)
-                    .foregroundStyle(Palette.ink)
-                Text(verbatim: "\(songs.count)")
-                    .font(.caption2)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(Palette.ink.opacity(0.07), in: Capsule())
-                Spacer()
-                Text("Clear")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.accent)
-            }
-
-            LazyVStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(songs.enumerated()), id: \.element.id) { index, song in
-                    HStack(spacing: 11) {
-                        sampleArtwork(index: index, size: 48, cornerRadius: 8)
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(verbatim: song.name)
-                                .font(.footnote)
-                                .foregroundStyle(Palette.ink)
-                                .lineLimit(2)
-                            Text(verbatim: song.performer)
-                                .font(.caption2)
-                                .foregroundStyle(Palette.inkSecondary)
-                                .lineLimit(1)
-                            Text(verbatim: song.albumName)
-                                .font(.caption2)
-                                .foregroundStyle(Palette.inkTertiary)
-                                .lineLimit(1)
-                        }
-                        Spacer(minLength: 8)
-                        Text(TimeFmt.mmss(song.duration))
-                            .font(.caption2)
-                            .foregroundStyle(Palette.inkTertiary)
-                    }
-                    .padding(.vertical, 8)
-                    Divider().overlay(Palette.hairline)
-                }
-            }
-        }
-        .accessibilityIdentifier("applemusic.queue")
     }
 
     @ViewBuilder

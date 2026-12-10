@@ -180,15 +180,25 @@ final class AppleMusicController: ObservableObject {
         }
     }
 
-    /// All songs already loaded for the library, filtered by album title.
-    /// Tapping an album queues the complete album without a second catalog
-    /// relationship request (library listings already carry the songs).
-    func songs(for album: MusicKit.Album) -> [Song] {
+    /// Songs for an album. Library listings already carry their songs, and a
+    /// catalog search response carries matches. A catalog album can otherwise
+    /// arrive with no loaded tracks, so fetch its track relationship on demand.
+    func songs(for album: MusicKit.Album) async -> [Song] {
         let title = Self.normalized(album.title)
         let known = librarySongs.filter { Self.normalized($0.albumTitle ?? "") == title }
         if !known.isEmpty { return known }
         let searched = catalogSongs.filter { Self.normalized($0.albumTitle ?? "") == title }
-        return searched
+        if !searched.isEmpty { return searched }
+
+        var request = MusicCatalogResourceRequest<MusicKit.Album>(
+            matching: \.id, equalTo: album.id)
+        request.properties = [.tracks]
+        guard let full = try? await request.response().items.first,
+              let tracks = full.tracks else { return [] }
+        return tracks.compactMap { track in
+            if case .song(let song) = track { return song }
+            return nil
+        }
     }
 
     func songs(for artist: MusicKit.Artist) -> [Song] {
@@ -200,19 +210,22 @@ final class AppleMusicController: ObservableObject {
 
     // MARK: - Unified queue integration
 
-    /// Adds one or more resolved MusicKit songs to Platterhead's queue through
-    /// the normal hidden-row upsert. Returns the number of items accepted.
+    /// Plays one or more resolved MusicKit songs immediately as a fresh
+    /// Platterhead queue. This is the row-tap action in Find.
+    @discardableResult
+    func playNow(_ songs: [Song]) async -> Int {
+        let references = songs.map(Self.reference)
+        let rows = await AppState.shared?.playAppleMusicTracks(references) ?? []
+        return rows.count
+    }
+
+    /// Adds one or more resolved MusicKit songs to the end of the existing
+    /// Platterhead queue without interrupting playback. This is the + action.
     @discardableResult
     func addToQueue(_ songs: [Song]) async -> Int {
         let references = songs.map(Self.reference)
         let rows = await AppState.shared?.addAppleMusicTracks(references) ?? []
         return rows.count
-    }
-
-    @discardableResult
-    func addToPlaylist(_ songs: [Song], playlist: TonearmCore.Playlist) async -> Int {
-        let references = songs.map(Self.reference)
-        return await AppState.shared?.addAppleMusicTracks(references, to: playlist) ?? 0
     }
 
     // MARK: - AppleMusicPlaybackEngine
@@ -240,14 +253,15 @@ final class AppleMusicController: ObservableObject {
 
         let availability = AppleMusicAvailabilityPolicy.availability(
             isAuthorized: isAuthorized,
-            canPlayCatalogContent: canPlayCatalogContent,
             resolvedFromCatalog: resolution.fromCatalog,
             resolvedFromLibrary: resolution.fromLibrary)
         switch availability {
         case .notAuthorized:
             throw AppleMusicPlaybackError.notAuthorized
         case .subscriptionRequired:
-            throw AppleMusicPlaybackError.subscriptionRequired
+            // A library match may play even without catalog capability
+            // (purchases/downloads); only the real player call can decide.
+            break
         case .unavailable:
             throw AppleMusicPlaybackError.trackUnavailable
         case .playable:
@@ -332,20 +346,21 @@ final class AppleMusicController: ObservableObject {
     private func resolve(_ reference: AppleMusicTrackReference) async throws -> SongResolution {
         let id = MusicItemID(reference.songID)
 
+        // Library first, matched exactly by ID. Purchased tracks in the user's
+        // library can play without a catalog subscription, and the library
+        // song is the value MusicKit can actually authorize. A 500-item
+        // library listing missed large libraries; this filter is exact.
+        var libraryRequest = MusicLibraryRequest<Song>()
+        libraryRequest.filter(matching: \.id, equalTo: id)
+        if let song = try? await libraryRequest.response().items.first {
+            return SongResolution(song: song, fromCatalog: false, fromLibrary: true)
+        }
+
         var catalogRequest = MusicCatalogResourceRequest<Song>(
             matching: \.id, equalTo: id)
         catalogRequest.limit = 1
         if let song = try? await catalogRequest.response().items.first {
             return SongResolution(song: song, fromCatalog: true, fromLibrary: false)
-        }
-
-        // A library-only song may not resolve through the catalog. Fetching the
-        // library response is the bounded fallback; the result is still matched
-        // strictly by the stored MusicItemID.
-        var libraryRequest = MusicLibraryRequest<Song>()
-        libraryRequest.limit = 500
-        if let song = try await libraryRequest.response().items.first(where: { $0.id == id }) {
-            return SongResolution(song: song, fromCatalog: false, fromLibrary: true)
         }
 
         throw AppleMusicPlaybackError.trackUnavailable
