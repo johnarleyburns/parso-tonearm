@@ -156,7 +156,7 @@ import Testing
         #expect(dialog.contains("New Playlist"))
     }
 
-
+    @Test func testAppleMusicUnavailableTrackIsAnExplicitAlert() throws {
         let player = try source("Sources/Audio/AudioPlayer+AppleMusic.swift")
         let model = try source("Sources/Domain/AppleMusicPlayback.swift")
         let presentations = try source("Sources/Features/AppPresentations.swift")
