@@ -49,13 +49,13 @@ extension LibraryStore {
                 if let albumID = reference.albumID, !albumID.isEmpty {
                     album = try Album.fetchOne(
                         db, sql: "SELECT * FROM album WHERE sourceId = ? AND syncID = ?",
-                        arguments: [source.id, "applemusic:album/\(albumID)"])
+                        arguments: [sourceID, "applemusic:album/\(albumID)"])
                 }
                 if album == nil {
                     album = try Album.fetchOne(
                         db,
                         sql: "SELECT * FROM album WHERE sourceId = ? AND title = ? COLLATE NOCASE",
-                        arguments: [source.id, rawAlbum])
+                        arguments: [sourceID, rawAlbum])
                 }
                 if var existing = album {
                     existing.title = rawAlbum
