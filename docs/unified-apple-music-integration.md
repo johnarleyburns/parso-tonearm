@@ -1,6 +1,6 @@
 # Unified Apple Music integration
 
-Status: implemented on `feat/unified-apple-music`.
+Status: implemented on `main` (PRs #550, #553, #555 and #556).
 
 This document supersedes the session-only Apple Music MVP described in
 `docs/apple-music-mvp.md` and the non-goals in `docs/musickit-feasibility.md`.

@@ -1,22 +1,22 @@
 # App Store review readiness — Platterhead
 
-Audit date: 2026-12-07 · Build source: `main` after PR #530 (`1.1.1126` uploaded and attached to iOS 1.1)
-· Docs sync: 2026-12-09 after PR #543 (Apple Podcasts #540 and Apple Music #541 shipped on `main`)
+Audit date: 2026-12-10 · Build source: `main` after PR #556 (`1.1.1148` submission candidate)
+· Docs sync: 2026-12-10 after PR #556 (one Find detail sheet and Apple Music artwork)
 
 This is the submit/review checklist for the iPhone app plus its Watch, widget,
 Share, Siri and CarPlay surfaces. Code-side findings are fixed in the associated
-PR; owner/App Store Connect actions are listed separately. The 2026-12-07 audit
-details below predate the two optional Apple Find modes; see
-`apple-podcasts-plan.md` and `apple-music-mvp.md` for their boundaries.
+PR; owner/App Store Connect actions are listed separately. The historical
+2026-12-07 audit details below predate the two optional Apple Find modes; the
+current boundaries are in `apple-podcasts-plan.md` and
+`unified-apple-music-integration.md`.
 
 **Audit verdict:** repository-side checks are green and no code blocker was
 found. Submission is still gated by owner actions in App Store Connect and by
-physical-device evidence, listed below. The 2026-12-07 CI run passed the full
-Swift suite, structural guards, iOS/watchOS builds and the TestFlight upload
-(`1.1.1126`, accepted 2026-12-07). App Store version **1.1** has build 1126
-attached; TestFlight builds 1.1.1136 (first with Podcasts and Apple Music) and
-1.1.1138 (current as of 2026-12-09) followed. The 2026-12-07 screenshot uploads
-predate Apple Music and need the target refresh described below.
+physical-device evidence, listed below. PR #556 is the 1.1 submission candidate;
+its squash merge produces build **1.1.1148**. App Store version **1.1** currently
+has build **1143** attached and the pre-Apple-Music screenshots, so attach 1148
+and upload the refreshed sets before submitting. The 2026-12-10 screenshot runs
+regenerate all seven languages from the PR #556 code.
 
 ## Verified in the repository
 
@@ -78,12 +78,21 @@ predate Apple Music and need the target refresh described below.
   There is no Apple Podcasts account, library, follow or history access, and no
   subscriber/DRM or video episodes.
 - **Apple Music** is an optional, user-initiated, in-app-only MusicKit
-  `ApplicationMusicPlayer` mode. It is not a Tonearm source and writes nothing to
-  My Music, playlists, favorites, history or the queue. It has no Platterhead
-  downloads or offline cache (offline playback depends on what Apple Music has
-  already downloaded), no EQ/crossfade/ReplayGain, no BPM/key/energy analysis and
-  no Watch transfer, and catalog playback needs an Apple Music subscription. It
-  is not part of Platterhead's CarPlay, Watch, widget or Siri controls.
+  `ApplicationMusicPlayer` mode. Its inline browser opens the shared detail
+  sheet (artwork, title, artist, duration, source, Play Now, Play Next, Add to
+  Queue, Dismiss) and never starts playback on tap. It joins the same
+  Platterhead queue and explicit playlists as every other source, so mixed
+  queues survive relaunches; one hidden `appleMusic` source row stores only the
+  IDs and metadata needed to re-resolve playback. It is not a visible library,
+  search or recommendation source and writes nothing back to the user's Apple
+  Music library. It has no Platterhead downloads or offline cache (offline
+  playback depends on what Apple Music has already downloaded), no
+  EQ/crossfade/ReplayGain, no BPM/key/energy analysis and no Watch transfer, and
+  catalog playback needs an Apple Music subscription. Apple Music rows are
+  excluded from Watch, CarPlay collections, widgets, Siri queues, Mixes and Keep
+  Playing. Artwork is stored in `asset.persistedArtworkURL`; when MusicKit omits
+  a cover, Now Playing and the miniplayer use an artist/album/title iTunes
+  lookup.
 - Neither mode is required to use the app. Both are part of the 1.1 candidate
   build; their detailed release status is recorded in the two docs above.
 
@@ -139,21 +148,19 @@ before uploading them to App Store Connect.
 The App Store target set is 5 light + 5 dark per device: Listen, Now Playing,
 My Music, Find and Find-Apple-Music. That is 10 iPhone 6.9" (`APP_IPHONE_67`)
 and 10 iPad 13" (`APP_IPAD_PRO_3GEN_129`) images, plus 4 Apple Watch 46mm
-(`APP_WATCH_SERIES_10`) images. `find-apple-music` is the App Store Find capture.
-Settings remains generated for website/local use but is no longer part of
+(`APP_WATCH_SERIES_10`) images. `find-apple-music` is the App Store Find capture
+and shows the post-PR-#556 browser with artwork and no **+** controls. Settings
+remains generated for website/local use but is no longer part of
 `SCREENSHOT_FILES` in `scripts/app_store_listing.rb`; `find-creative-commons` and
-`support-purchase` also remain local-only extras. The 2026-12-07 uploads predate
-Apple Music and used the previous set, so re-upload the target set for all seven
-localizations and confirm each set reads `COMPLETE`; do not assume the older
-uploads include `find-apple-music`. App Store Connect has no CarPlay screenshot
-display type, so CarPlay captures remain local.
+`support-purchase` also remain local-only extras. The 2026-12-10 runs regenerate
+all seven languages from build 1148 and must replace the older App Store sets;
+confirm each set reads `COMPLETE` after upload. App Store Connect has no CarPlay
+screenshot display type, so CarPlay captures remain local.
 
-The 2026-12-07 runs regenerated the English, German, Spanish, French, Japanese,
-Portuguese and Chinese sets after the Jamendo artwork fix. Every captured
-library row now shows real album art; the fallback Now Playing capture uses the
-public-domain 1914 "St. Louis Blues" sheet-music cover, and the German captures
-use the original 78 rpm label scans. The same assets refresh the localized
-website screenshot sections.
+The 2026-12-10 runs use real album artwork in every captured library row; the
+fallback Now Playing capture uses the public-domain 1914 "St. Louis Blues"
+sheet-music cover, and the German captures use the original 78 rpm label scans.
+The same assets refresh the localized website screenshot sections.
 
 The attempted-purchase capture must never start StoreKit. Like
 `../parso-voxglass`, the app first shows its own `PurchaseConfirmationSheet`
@@ -164,7 +171,7 @@ The Now Playing capture starts a bundled CC0 track so its timer and
 progress are genuinely moving even when a live Jamendo stream is still
 resolving; every other screen keeps the live Creative Commons chart content.
 
-## Live App Store Connect audit (2026-12-07)
+## Live App Store Connect audit (2026-12-10)
 
 The read-only `scripts/app_store_listing.rb` audit reports:
 
@@ -172,18 +179,20 @@ The read-only `scripts/app_store_listing.rb` audit reports:
   `USES_THIRD_PARTY_CONTENT`.
 - Version **1.1** is `PREPARE_FOR_SUBMISSION`, release type `AFTER_APPROVAL`,
   copyright “2026 John Arley Burns”.
-- Build **1126** is attached, `VALID`, not expired, and declares
-  `usesNonExemptEncryption=false`.
+- Build **1143** is currently attached and `VALID`, not expired, and declares
+  `usesNonExemptEncryption=false`. Replace it with build **1148** after the PR
+  #556 TestFlight upload is accepted.
 - Age rating **FOUR_PLUS**; categories **MUSIC** and **ENTERTAINMENT**.
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
   `zh-Hans`) have complete description, keywords, promotional text, support URL
-  and marketing URL fields within App Store limits.
-- The 2026-12-10 review notes are 3951 characters, name only the 12 shipped
-  remote libraries, include “Skip for now” and the Apple Music detail-sheet
-  behavior, and pass the no-sign-in, demo-server, IAP, privacy, content-rights,
-  OAuth and stale-provider checks. The live App Store Connect copy still needs
-  the notes command below; the physical-device recording attachment is still
-  absent.
+  and marketing URL fields within App Store limits. Their screenshot sets are
+  `COMPLETE` but predate the Apple Music polish.
+- The 2026-12-10 review notes are 3951 bytes, name only the 12 shipped remote
+  libraries, include “Skip for now” and the Apple Music detail-sheet behavior,
+  and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
+  stale-provider checks. The live App Store Connect copy is still the older
+  2026-12-07 text until the notes command below runs; the physical-device
+  recording attachment is still absent.
 - `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
   279-character review note.
 - Accessibility declarations for iPhone, iPad and Apple Watch exist but are all
@@ -208,14 +217,13 @@ current state:
    App Review screenshot in the web UI, then add the IAP in the version's
    **In-App Purchases and Subscriptions** section before the version is
    submitted.
-4. Build `1.1.1126` (accepted 2026-12-07) was attached to the **iOS 1.1**
-   version and is `VALID`. Build `1.1.1136` is the first TestFlight build with
-   both Apple Podcasts and Apple Music; the current TestFlight build as of
-   2026-12-09 is `1.1.1138`. Attach the newest verified build immediately before
-   submission and confirm it is `VALID`. App Store Connect requires the build's
-   `CFBundleShortVersionString` (`1.1...`) to match the App Store version.
-5. Replace the 2026-12-07 screenshot uploads with the 1.1 target set in all seven
-   localizations: 5 light + 5 dark (Listen, Now Playing, My Music, Find,
+4. Build `1.1.1148` is the PR #556 squash-merge candidate and must be attached
+   to the **iOS 1.1** version after TestFlight accepts it. App Store Connect
+   currently has build `1.1.1143` attached. Confirm 1148 is `VALID` immediately
+   before submission and that its `CFBundleShortVersionString` (`1.1...`)
+   matches the App Store version.
+5. Replace the older screenshot uploads with the 2026-12-10 target set in all
+   seven localizations: 5 light + 5 dark (Listen, Now Playing, My Music, Find,
    Find-Apple-Music) for iPhone 6.9" and iPad 13", plus 4 Apple Watch 46mm.
    Settings remains a local/website capture; `find-creative-commons`,
    `support-purchase` and CarPlay stay local. Confirm each set reads `COMPLETE`
@@ -237,13 +245,14 @@ current state:
 ## Review Notes
 
 The canonical App Review notes are in
-[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3948 bytes by
+[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3951 bytes by
 `wc -c`, under the 4000-character limit). They name only the 12 shipped remote
 libraries (no Yandex.Disk or SMB), and cover no-sign-in, the demo servers, IAP,
 privacy, content rights, external services, regional consistency, the OAuth
-provider sign-in, the optional Podcasts and Apple Music modes, and their reviewer
-test path. The live App Store Connect text was last updated from this file on
-2026-12-07; re-run the notes command below to publish the current copy.
+provider sign-in, the optional Podcasts and Apple Music modes, the shared detail
+sheet, and the reviewer test path. The live App Store Connect text was last
+updated from this file on 2026-12-07; re-run the notes command below to publish
+the current copy.
 
 Update the live text from that file with:
 
@@ -264,9 +273,10 @@ or run the **App Store Listing** workflow with `command=notes` and
   the app does not ship.
 - The screenshots seed live Jamendo chart tracks. Their album artwork can change
   between runs and is third-party content; inspect any replacement set before
-  upload. The 2026-12-07 sets were regenerated and verified with real album
-  artwork in every library row. The offline fallback uses only the bundled CC0
-  ambient tracks.
+  upload. The 2026-12-10 sets were regenerated from build 1148 with real album
+  artwork in every library row. The Apple Music fixture uses bundled
+  public-domain 78 rpm art, never Apple Music branding. The offline fallback
+  uses only the bundled CC0 ambient tracks.
 - The Settings capture shows the **$19.99** tip price. Prices vary by storefront
   and some reviewers prefer screenshots without them; if that becomes a problem,
   swap in the local `find-creative-commons` capture or a Settings section

@@ -1,39 +1,37 @@
 # App Store submission — manual steps
 
-Status date: **2026-12-07**; docs/metadata sync **2026-12-09**. This is the owner
+Status date: **2026-12-10**; docs/metadata sync **2026-12-10**. This is the owner
 checklist for the items that cannot be completed through the App Store Connect
 API. It complements [`app-store-review.md`](app-store-review.md).
 
 ## Already completed through the API
 
-- Build **`1.1.1126`** (accepted 2026-12-07) is attached to the **iOS 1.1**
-  version and is `VALID` and not expired. Build **`1.1.1136`** is the first
-  TestFlight build with both Apple Podcasts and Apple Music; the current
-  TestFlight build as of 2026-12-09 is **`1.1.1138`**. Attach the newest verified
-  build immediately before submission and confirm it is still attached. App
-  Store Connect requires the build's marketing version (`1.1...`) to match the
-  App Store version.
-- The 2026-12-07 light/dark screenshot runs regenerated all seven languages.
-  The pending 1.1 screenshot refresh uses 5 light + 5 dark per device: Listen,
-  Now Playing, My Music, Find and Find-Apple-Music (10 iPhone 6.9", 10 iPad 13"
-  and 4 Apple Watch 46mm). The 2026-12-07 uploads predate Apple Music and used the
-  previous set, so re-upload the target set for each 1.1 localization (`en-US`,
-  `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`, `zh-Hans`) and confirm `COMPLETE`.
-  Settings remains a local/website capture and is no longer in the App Store
-  set. CarPlay screenshots remain local because App Store Connect has no CarPlay
-  screenshot display type.
+- Build **`1.1.1148`** is the PR #556 squash-merge candidate. App Store Connect
+  currently has **`1.1.1143`** attached to the **iOS 1.1** version; replace it
+  with 1148 once TestFlight accepts the new upload and confirm it is `VALID` and
+  not expired. App Store Connect requires the build's marketing version
+  (`1.1...`) to match the App Store version.
+- The 2026-12-10 light/dark screenshot runs regenerate all seven languages from
+  build 1148. The 1.1 set is 5 light + 5 dark per device: Listen, Now Playing,
+  My Music, Find and Find-Apple-Music (10 iPhone 6.9", 10 iPad 13" and 4 Apple
+  Watch 46mm). The existing uploads predate the Apple Music polish, so re-upload
+  the target set for each 1.1 localization (`en-US`, `de-DE`, `es-ES`, `fr-FR`,
+  `ja`, `pt-BR`, `zh-Hans`) and confirm `COMPLETE`. Settings remains a
+  local/website capture and is no longer in the App Store set. CarPlay
+  screenshots remain local because App Store Connect has no CarPlay screenshot
+  display type.
 - The app record has age rating **FOUR_PLUS**, categories **MUSIC** and
   **ENTERTAINMENT**, and content rights `USES_THIRD_PARTY_CONTENT`.
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
   `READY_TO_SUBMIT`, and has a 279-character review note. Confirm its App Review
   screenshot in the web UI; the public API does not return it.
-- App Review notes are 3948 bytes (`wc -c`, under the 4000-character limit) and
+- App Review notes are 3951 bytes (`wc -c`, under the 4000-character limit) and
   contain the purpose/audience, setup instructions, exactly the 12 shipped
   remote libraries, external services, regional consistency, content rights,
   the OAuth provider details, and the optional Podcasts and Apple Music modes
-  with a reviewer test path. They do not mention Yandex.Disk or SMB. The live
-  App Store Connect text still needs the current file pushed with the notes
-  command before submission.
+  with the shared detail sheet and a reviewer test path. They do not mention
+  Yandex.Disk or SMB. The live App Store Connect text still needs the current
+  file pushed with the notes command before submission.
 - Accessibility nutrition-label drafts exist for iPhone, iPad and Apple Watch.
   They cover VoiceOver, Larger Text, Reduce Motion, Dark Interface and
   Sufficient Contrast. Do not publish them until the device QA below passes.
@@ -95,8 +93,8 @@ The first In-App Purchase must be linked in the web UI; the public API has no
 
 ## 5. Device QA on the exact submitted build
 
-Use the newest `VALID` build (`1.1.1126` is attached; substitute a newer build
-if one exists).
+Use the newest `VALID` build (the 1.1 candidate is `1.1.1148`; substitute a newer
+build if one exists).
 
 1. Install it on a physical iPhone and iPad.
 2. Run through launch, local import, playback, queue, Find, My Music, Settings,
@@ -138,12 +136,11 @@ Emby and Plex without signing in to any cloud drive.
 
 ## 8. Screenshots
 
-The 2026-12-07 runs regenerated all seven language sets outside the repository
-in `../tonearm-screenshots` and refreshed the localized site assets. Those
-uploads used the earlier set. The 1.1 target set adds `find-apple-music` and
-drops Settings from the App Store upload; Settings is still generated for the
-website and local use. The workflow supports `--language` / `language:` for each
-locale; use it to replace each set.
+The 2026-12-10 runs regenerate all seven language sets from build 1148 and
+refresh the localized site assets. The 1.1 target set adds `find-apple-music`
+and drops Settings from the App Store upload; Settings is still generated for
+the website and local use. The workflow supports `--language` / `language:` for
+each locale; use it to replace each set.
 
 1. Open the iOS 1.1 version → a localization → App Store screenshots.
 2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`
@@ -166,7 +163,7 @@ locale; use it to replace each set.
 
 1. Finish steps 1–8.
 2. In the iOS 1.1 version, confirm:
-   - build 1.1.1126 (or newer) is `VALID` and attached
+   - build 1.1.1148 (or newer) is `VALID` and attached
    - screenshots are present for iPhone, iPad and Apple Watch in all seven
      localizations
    - each listing uses the matching `marketing/<locale>.json` metadata and its

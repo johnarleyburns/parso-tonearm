@@ -83,8 +83,8 @@ to an artist/album/title iTunes lookup instead of showing a blank tile.
 
 Find keeps the browser minimal: a single "Your Apple Music Library" heading with an info button
 for subscription state, limitations and attribution. Apple Music has no separate overflow menu
-or add-to-playlist sheet there; add it to the queue with **+** and use the standard Now Playing
-add-to-playlist action later.
+or add-to-playlist sheet there; choose Play Now, Play Next or Add to Queue in the detail sheet,
+then use the standard Now Playing add-to-playlist action later.
 
 Only identifying metadata is stored: title, artist, album, artwork URL, duration and the Apple
 Music IDs needed to re-resolve playback. Nothing is written back to the user's Apple Music
