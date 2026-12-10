@@ -65,7 +65,7 @@ struct AppleMusicFindView: View {
                 title: "Add to playlist",
                 subtitle: "The Apple Music songs will join this explicit playlist."
             ) { target in
-                let playlist: Playlist?
+                let playlist: TonearmCore.Playlist?
                 switch target {
                 case .existing(let existing):
                     playlist = existing
@@ -243,11 +243,11 @@ struct AppleMusicFindView: View {
     @ViewBuilder
     private var browser: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(isSearching ? "Search Results" : "Your Apple Music Library")
+            Text(controller.isSearching ? "Search Results" : "Your Apple Music Library")
                 .font(Typography.headline)
                 .foregroundStyle(Palette.ink)
 
-            if isSearching {
+            if controller.isSearching {
                 HStack(spacing: 8) {
                     ProgressView().tint(Palette.accent)
                     Text("Searching Apple Music…")
@@ -297,7 +297,7 @@ struct AppleMusicFindView: View {
         if controller.catalogSongs.isEmpty
             && controller.catalogAlbums.isEmpty
             && controller.catalogArtists.isEmpty
-            && !isSearching {
+            && !controller.isSearching {
             emptyBrowser(
                 title: "No Apple Music matches",
                 message: "Try another title or artist name.")
@@ -336,7 +336,7 @@ struct AppleMusicFindView: View {
         .accessibilityIdentifier("applemusic.browse.songs")
     }
 
-    private func albumList(_ albums: [Album]) -> some View {
+    private func albumList(_ albums: [MusicKit.Album]) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(albums) { album in
                 HStack(spacing: 10) {
@@ -359,7 +359,7 @@ struct AppleMusicFindView: View {
         .accessibilityIdentifier("applemusic.browse.albums")
     }
 
-    private func artistList(_ artists: [Artist]) -> some View {
+    private func artistList(_ artists: [MusicKit.Artist]) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(artists) { artist in
                 HStack(spacing: 10) {
@@ -525,7 +525,7 @@ struct AppleMusicFindView: View {
         }
     }
 
-    private func queueAlbum(_ album: Album) async {
+    private func queueAlbum(_ album: MusicKit.Album) async {
         let songs = controller.songs(for: album)
         guard !songs.isEmpty else {
             ToastCenter.shared.info("No Apple Music songs were available for this album")
@@ -534,7 +534,7 @@ struct AppleMusicFindView: View {
         await queue(songs: songs, label: album.title)
     }
 
-    private func queueArtist(_ artist: Artist) async {
+    private func queueArtist(_ artist: MusicKit.Artist) async {
         let songs = controller.songs(for: artist)
         guard !songs.isEmpty else {
             ToastCenter.shared.info("No Apple Music songs were available for this artist")

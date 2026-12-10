@@ -46,11 +46,11 @@ final class AppleMusicController: ObservableObject {
 
     // Browse state. All values are MusicKit models; they are never persisted.
     @Published private(set) var librarySongs: [Song] = []
-    @Published private(set) var libraryAlbums: [Album] = []
-    @Published private(set) var libraryArtists: [Artist] = []
+    @Published private(set) var libraryAlbums: [MusicKit.Album] = []
+    @Published private(set) var libraryArtists: [MusicKit.Artist] = []
     @Published private(set) var catalogSongs: [Song] = []
-    @Published private(set) var catalogAlbums: [Album] = []
-    @Published private(set) var catalogArtists: [Artist] = []
+    @Published private(set) var catalogAlbums: [MusicKit.Album] = []
+    @Published private(set) var catalogArtists: [MusicKit.Artist] = []
     @Published private(set) var isLoadingLibrary = false
     @Published private(set) var isSearching = false
     @Published private(set) var didLoadLibrary = false
@@ -136,11 +136,11 @@ final class AppleMusicController: ObservableObject {
             let songs = try await songsRequest.response().items
             librarySongs = Array(songs)
 
-            var albumsRequest = MusicLibraryRequest<Album>()
+            var albumsRequest = MusicLibraryRequest<MusicKit.Album>()
             albumsRequest.limit = 250
             libraryAlbums = Array(try await albumsRequest.response().items)
 
-            var artistsRequest = MusicLibraryRequest<Artist>()
+            var artistsRequest = MusicLibraryRequest<MusicKit.Artist>()
             artistsRequest.limit = 250
             libraryArtists = Array(try await artistsRequest.response().items)
         } catch {
@@ -164,7 +164,7 @@ final class AppleMusicController: ObservableObject {
         defer { isSearching = false }
         do {
             var request = MusicCatalogSearchRequest(
-                term: query, types: [Song.self, Album.self, Artist.self])
+                term: query, types: [Song.self, MusicKit.Album.self, MusicKit.Artist.self])
             request.limit = 25
             let response = try await request.response()
             guard !Task.isCancelled else { return }
@@ -181,7 +181,7 @@ final class AppleMusicController: ObservableObject {
     /// All songs already loaded for the library, filtered by album title.
     /// Tapping an album queues the complete album without a second catalog
     /// relationship request (library listings already carry the songs).
-    func songs(for album: Album) -> [Song] {
+    func songs(for album: MusicKit.Album) -> [Song] {
         let title = Self.normalized(album.title)
         let known = librarySongs.filter { Self.normalized($0.albumTitle ?? "") == title }
         if !known.isEmpty { return known }
@@ -189,7 +189,7 @@ final class AppleMusicController: ObservableObject {
         return searched
     }
 
-    func songs(for artist: Artist) -> [Song] {
+    func songs(for artist: MusicKit.Artist) -> [Song] {
         let name = Self.normalized(artist.name)
         let known = librarySongs.filter { Self.normalized($0.artistName ?? "") == name }
         if !known.isEmpty { return known }
@@ -208,7 +208,7 @@ final class AppleMusicController: ObservableObject {
     }
 
     @discardableResult
-    func addToPlaylist(_ songs: [Song], playlist: Playlist) async -> Int {
+    func addToPlaylist(_ songs: [Song], playlist: TonearmCore.Playlist) async -> Int {
         let references = songs.map(Self.reference)
         return await AppState.shared?.addAppleMusicTracks(references, to: playlist) ?? 0
     }
