@@ -347,7 +347,7 @@ struct AppleMusicFindView: View {
                             artwork: album.artwork,
                             title: album.title,
                             subtitle: album.artistName,
-                            detail: album.trackCount.map { "\($0) songs" })
+                            detail: "\(album.trackCount) songs")
                     }
                     .buttonStyle(.plain)
                     playlistMenu(songs: controller.songs(for: album))

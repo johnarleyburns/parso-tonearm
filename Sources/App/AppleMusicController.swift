@@ -138,11 +138,13 @@ final class AppleMusicController: ObservableObject {
 
             var albumsRequest = MusicLibraryRequest<MusicKit.Album>()
             albumsRequest.limit = 250
-            libraryAlbums = Array(try await albumsRequest.response().items)
+            let albums = try await albumsRequest.response().items
+            libraryAlbums = Array(albums)
 
             var artistsRequest = MusicLibraryRequest<MusicKit.Artist>()
             artistsRequest.limit = 250
-            libraryArtists = Array(try await artistsRequest.response().items)
+            let artists = try await artistsRequest.response().items
+            libraryArtists = Array(artists)
         } catch {
             errorMessage = Self.browseError(error)
         }
@@ -395,8 +397,8 @@ final class AppleMusicController: ObservableObject {
 
     private func finishOrReportStoppedPlayback() {
         let expected = currentSong?.duration ?? AudioPlayer.shared.duration
-        let reachedEnd = expected > 0 && lastKnownTime >= max(0, expected - 2)
-        if reachedEnd || expected == 0 {
+        let reachedEnd = expected <= 0 || lastKnownTime == 0 || lastKnownTime >= max(0, expected - 2)
+        if reachedEnd {
             AudioPlayer.shared.appleMusicPlaybackEnded()
         } else if let row = AudioPlayer.shared.currentTrack {
             AudioPlayer.shared.failAppleMusicPlayback(
