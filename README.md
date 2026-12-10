@@ -72,7 +72,10 @@ The **Apple Music** pill is a separate in-app playback mode. It is not a `Source
 `Asset`, or a `LibraryStore` provider: MusicKit owns authorization, the queue and playback,
 and `ApplicationMusicPlayer` plays inside Platterhead. Only one engine plays at a time — starting
 Apple Music pauses Platterhead, and starting Platterhead pauses Apple Music. MusicKit handles
-Now Playing and remote commands while it is active.
+Now Playing and remote commands while it is active. Playback continues while you browse other
+tabs or leave Find: a dedicated Apple Music miniplayer stays in the tab bar, including while
+paused, and opens a full Apple Music Now Playing sheet with transport, Stop and Clear. Opening
+Find never starts playback by itself; use Choose Music or the Apple Music transport controls.
 
 Apple Music picks are session-only. They are not written to My Music, playlists, favorites,
 listening history or the Platterhead queue, and there is no Apple Music library import. Because

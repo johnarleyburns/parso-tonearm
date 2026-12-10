@@ -93,16 +93,26 @@ MusicKit state and translates it for SwiftUI without exposing `Song` data to
 the library layer.
 
 - Starting Apple Music calls `AudioPlayer.shared.pausePlayback()` first.
-- Starting any Tonearm playback flips `AudioPlayer.isPlaying`; the controller
-  observes that, pauses MusicKit, and returns Now Playing / remote commands to
-  Tonearm.
+- Starting any Tonearm playback bumps `AudioPlayer.playbackStartGeneration`;
+  the controller observes that explicit-start signal, pauses MusicKit, and
+  returns Now Playing / remote commands to Tonearm. It deliberately does not
+  observe raw `isPlaying`: an AVPlayer KVO tick after a pause is not a new
+  playback intent and must not stop a just-started MusicKit queue.
 - `SystemPlaybackBridge.setExternalPlaybackActive(_:)` removes only Tonearm's
   `MPRemoteCommandCenter` targets while MusicKit owns playback. It does not
   disable the shared command objects, so MusicKit's own targets keep working.
 - Entering Apple Music clears Tonearm's stale `MPNowPlayingInfoCenter` payload
   and widget snapshot. Returning to Tonearm re-registers Tonearm's targets and
   lets the normal `AudioPlayer` refresh publish its now-playing payload.
-- No cross-engine crossfade or volume mixing is attempted.
+- The controller is a process singleton. Leaving `AppleMusicFindView`, changing
+  Find pills, or switching tabs never pauses, stops or clears the session.
+- While `AppleMusicController.hasActiveSession` is true, the root shell swaps
+  its Tonearm miniplayer for `AppleMusicMiniPlayerAccessory`. Paused sessions
+  keep the accessory so the user can resume. Tapping it opens
+  `AppleMusicNowPlayingView`; Stop and Clear are the only explicit endings.
+- MusicKit remains the background audio client and uses the app's existing
+  `audio` background mode. No cross-engine crossfade or volume mixing is
+  attempted.
 
 ## Data boundaries
 
@@ -159,5 +169,11 @@ the library layer.
       downloads, or Apple Watch.
 - [ ] No "Open in Apple Music" or other Apple Music app handoff exists.
 - [ ] Background audio continues with the app's existing audio background mode.
+- [ ] Leaving Find and switching tabs keeps Apple Music playing.
+- [ ] The Apple Music miniplayer appears while playing and while paused, and
+      opens the Apple Music Now Playing sheet.
+- [ ] Connecting Bluetooth while the app is idle starts neither Tonearm nor
+      Apple Music.
+- [ ] Ending an interruption does not start a player that was paused before it.
 - [ ] CarPlay shows one coherent Now Playing session; no competing client.
 - [ ] All new copy appears in the seven shipped languages.
