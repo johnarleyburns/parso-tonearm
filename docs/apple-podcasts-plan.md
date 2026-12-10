@@ -1,6 +1,11 @@
 # Apple Podcasts plan
 
-Status: MVP implemented; awaiting PR validation and TestFlight verification.
+Status: shipped on `main` as PR #540 (merge `a098488`, 2026-12-09).
+
+Release status: shipped on `main`. TestFlight build **1.1.1136 (1136)** included
+this MVP together with the Apple Music MVP; it is the first build recorded with
+both features. The current build as of 2026-12-09 is **1.1.1138 (1138)**. Device
+verification against the builds remains a separate QA step.
 
 ## Decision
 
@@ -158,7 +163,7 @@ UI says "latest episodes"; RSS parsing can be a follow-up for deeper archives.
 - [x] Persist public Apple artwork for episode rows.
 - [x] Add tests for API decoding/filtering, provider dispatch, durable
       identity, the shared row model, and music-library scoping.
-- [ ] Run PR validation, merge and ship the next TestFlight build.
+- [x] Run PR validation and merge to `main` (PR #540, merge `a098488`).
 
 ## Implementation notes
 

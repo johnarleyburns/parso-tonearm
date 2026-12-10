@@ -6,8 +6,9 @@ Platterhead is a privacy-first music player for people who own their music.
 
 Local files, referenced in place — never copied, never uploaded. Plus archive.org audio:
 public items, lists, collections and favorites, and private lists, streamed from links you
-connect. No account. No ads. No telemetry. Platterhead never phones home; it talks only to
-services you explicitly connect.
+connect. Optional Find modes add Apple Podcasts catalog discovery and Apple Music playback
+inside the app. No account. No ads. No telemetry. Platterhead never phones home; it talks
+only to services you explicitly connect.
 
 **FLAC · Opus · ALAC · MP3 · AAC · WAV/AIFF · gapless · 10-band EQ · ReplayGain**
 
@@ -19,8 +20,8 @@ there when you're offline. You can also download tracks for offline library copi
 ## Platterhead is free
 
 Everything about listening, organizing, analyzing, searching, playlist building, and
-Keep Playing is included. There is no account, no subscription, no feature paywall, and
-no telemetry.
+Keep Playing is included. There is no Platterhead account, subscription, feature paywall, or
+telemetry.
 
 If Platterhead is useful to you, Settings includes an optional one-time contribution to
 development. It unlocks nothing; it simply adds a Supporter badge as a thank-you.
@@ -34,11 +35,53 @@ browse by artist, album and genre · queue and playlist editing · local import 
 widgets, Shortcuts, share extension · listening stats · Keep Playing ·
 **all 12 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
 Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and Jamendo genre libraries)** ·
-BPM/key/energy analysis · zero telemetry, no account.
+Find pills for Jamendo, Podcasts, Apple Music, Radio & Talk, Classical and curated archive.org
+collections · BPM/key/energy analysis · zero telemetry, no account.
+
+Apple Music is optional. Catalog playback requires an active Apple Music subscription and a
+connection, purchased from Apple; it is not sold or bundled by Platterhead. Podcasts, local
+playback and every other Platterhead feature work without it.
 
 ## Keep Playing
 
 Keep Playing extends the queue when it is about to run out. It looks up to 10 tracks ahead and refills as the queue drains, preferring tracks within ±8% BPM with a compatible Camelot key, then the nearest analysed track, and finally an honest shuffle when no BPM/key data exists. Every auto-added row has a “Why this track?” explanation; the regular crossfade is the only track-to-track transition.
+
+## Find
+
+Find is the discovery surface. Its pill rail now includes Jamendo, Podcasts, Apple Music,
+Radio & Talk, Classical, and the curated archive.org collections. Name search stays unified
+across the local catalog and every connected remote library.
+
+### Apple Podcasts
+
+The **Podcasts** pill searches Apple's public podcast catalog through the iTunes Search API.
+Playback uses the publisher's public RSS audio enclosure through Tonearm's existing
+remote-audio path, so there is no Apple-hosted stream and no Apple account. Episodes persist
+under a `.podcast` source and reuse the normal remote-track paths: downloads, queueing,
+listening history, favorites, CarPlay and Apple Watch transfer.
+
+Limitations: the catalog lookup returns the latest available episodes only (up to about 200),
+not a guaranteed complete archive. Platterhead does not read or sync an Apple Podcasts
+account, library, follows or history, cannot play subscriber-only/DRM or video episodes, and
+uses a generic "Podcasts" label rather than Apple's icon. There is no Apple sponsorship or
+endorsement.
+
+### Apple Music
+
+The **Apple Music** pill is a separate in-app playback mode. It is not a `SourceKind`, an
+`Asset`, or a `LibraryStore` provider: MusicKit owns authorization, the queue and playback,
+and `ApplicationMusicPlayer` plays inside Platterhead. Only one engine plays at a time — starting
+Apple Music pauses Platterhead, and starting Platterhead pauses Apple Music. MusicKit handles
+Now Playing and remote commands while it is active.
+
+Apple Music picks are session-only. They are not written to My Music, playlists, favorites,
+listening history or the Platterhead queue, and there is no Apple Music library import. Because
+MusicKit does not expose the audio file, Platterhead cannot analyze Apple Music tracks for
+BPM/key/energy, apply its EQ, crossfade or ReplayGain, cache them for offline use, download
+them, or transfer them to Apple Watch. Apple Music is controlled inside the app only, not from
+Platterhead's CarPlay, Watch, widget or Siri controls. Catalog playback needs an active Apple
+Music subscription and a connection; music already available to the device may still play
+without one. Apple Music is optional and is not required for any other feature.
 
 ## TestFlight and human QA
 
@@ -187,6 +230,14 @@ dependencies: [GRDB](https://github.com/groue/GRDB.swift) 7 and the shared
 [parso-audio-engine](https://github.com/johnarleyburns/parso-audio-engine) 1.6.2
 for streaming, playback and analysis.
 
+Apple Podcasts and Apple Music are optional Find modes built on system frameworks, not extra
+package dependencies. Podcasts uses Apple's public iTunes Search API for catalog search and
+plays the publisher's RSS enclosure. Apple Music uses MusicKit and
+`ApplicationMusicPlayer`; enable the **MusicKit App Service** for the explicit App ID
+`guru.parso.tonearm` in the developer portal. No MusicKit entitlement key ships in the repo.
+Catalog playback requires an active Apple Music subscription; the app remains fully usable
+without Apple Music, and no source or library mode is limited to local files or archive.org.
+
 Every commit runs `swift test` via a local pre-commit hook; CI does the same on push.
 That is the only automated test suite in this repo — there is no simulator-based UI
 test suite, since this project's CI/CD cannot run a simulator at all.
@@ -195,22 +246,25 @@ test suite, since this project's CI/CD cannot run a simulator at all.
 
 Product rules live in **pure, unit-tested types** with no SwiftUI, no UIKit, no singletons
 and no I/O — `URLGrammar`, `FileSelectionPolicy`, `ImportRouter`, `TrackMerger`,
-`PlaybackResilience`, `QueueRestorePlanner`, `KeepPlayingPicker`, `MixPlanner`. Views bind,
-format and dispatch; they never decide. If a view contains an `if` that encodes a product
-rule, that rule belongs in a tested type instead.
+`PlaybackResilience`, `QueueRestorePlanner`, `KeepPlayingPicker`, `MixPlanner`,
+`AppleMusicQueueModel`. Views bind, format and dispatch; they never decide. If a view contains
+an `if` that encodes a product rule, that rule belongs in a tested type instead.
 
 ```
 Sources/
-  App/             app lifecycle, AppState, CarPlay/Siri glue, phone↔watch runtime
-  Domain/          entities + pure policy and Mix planning (no UIKit/SwiftUI)
+  App/             app lifecycle, AppState, AppleMusicController, AppState+Podcasts,
+                   CarPlay/Siri glue, phone↔watch runtime
+  Domain/          entities (including SourceKind.podcast) + pure policy and Mix planning
+                   (no UIKit/SwiftUI)
   Data/            LibraryStore (GRDB + FTS5), migrations, artwork/bookmark stores
   Audio/           AudioPlayer, cache/prefetch, crossfade, EQ, ReplayGain, Keep Playing
   Discovery/       BPM/key/energy analysis, search/indexing, Keep Playing continuation
-  Remote/          remote-library providers and OAuth/token plumbing
+  Remote/          remote-library providers, ApplePodcastsAPI/Provider, OAuth/token plumbing
   IA/              archive.org URL grammar and item/list/collection resolvers
   Art/             artwork lookup, colour sampling, spectrogram detection
   Media/           artwork service and store
-  Features/        SwiftUI views — thin
+  Features/        SwiftUI views — thin; Find includes AppleMusicFindView and
+                   PodcastsFindView
   DesignSystem/    palette, typography, shared chrome
   Intents/         Siri / App Intents
   Share/           share-extension payload handling
@@ -223,6 +277,12 @@ Sources/
   ObjCSupport/     AVFoundation Objective-C exception backstop
 WatchApp/          standalone watchOS views
 ```
+
+Apple Podcasts lives across `AppState+Podcasts` (follow/unfollow and episode persistence),
+`ApplePodcastsAPI` (catalog search and episode lookup), `ApplePodcastsProvider` (resolves the
+persisted public enclosure), and the `.podcast` `SourceKind`. Apple Music is isolated in
+`AppleMusicController` and `AppleMusicFindView`; it has no library, queue-persistence or
+analysis integration.
 
 Offline/dev-only tooling lives in `tools/` (none of it runs at app runtime or in the normal
 `swift test` gate):
@@ -249,6 +309,16 @@ plays downloaded music completely off-grid — no iPhone required.
   with on-watch content filtering when untethered.
 - **Storage and recovery**: View and manage on-watch content with byte counts, per-item delete,
   sync diagnostics, and a recovery path when the watch library needs rebuilding.
+
+## External services
+
+Platterhead has no server and no analytics. It contacts only services the user chooses:
+archive.org, Jamendo, and any remote library the user explicitly connects; Apple's public
+iTunes Search API when the Podcasts pill is used; MusicKit/Apple Music for optional Apple
+Music authorization and playback; Apple's Speech framework for optional CarPlay voice search
+(on-device only); and StoreKit for the optional one-time contribution. Apple Podcasts audio is
+served by the publisher, not by Apple or Platterhead, and Apple Music playback stays inside
+MusicKit.
 
 ## Terms
 
