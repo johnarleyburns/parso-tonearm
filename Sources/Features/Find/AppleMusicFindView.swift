@@ -63,9 +63,7 @@ struct AppleMusicFindView: View {
         .sheet(isPresented: $showAddToPlaylist) {
             AddToPlaylistDialog(
                 title: "Add to playlist",
-                subtitle: pendingPlaylistSongs.count == 1
-                    ? "The Apple Music song will join this explicit playlist."
-                    : "The Apple Music songs will join this explicit playlist."
+                subtitle: "The Apple Music songs will join this explicit playlist."
             ) { target in
                 let playlist: Playlist?
                 switch target {
@@ -77,7 +75,7 @@ struct AppleMusicFindView: View {
                 guard let playlist else { return }
                 let added = await controller.addToPlaylist(pendingPlaylistSongs, playlist: playlist)
                 ToastCenter.shared.success(
-                    added == 1 ? "Added to playlist" : "Added \(added) to playlist",
+                    "Added \(added) to playlist",
                     icon: "text.badge.plus")
                 pendingPlaylistSongs = []
             }
@@ -520,7 +518,7 @@ struct AppleMusicFindView: View {
         let added = await controller.addToQueue(songs)
         if added > 0 {
             ToastCenter.shared.success(
-                added == 1 ? "Added \(label) to queue" : "Added \(added) songs to queue",
+                "Added \(label) to queue",
                 icon: "text.badge.plus")
         } else {
             ToastCenter.shared.error("Couldn't add that Apple Music song")

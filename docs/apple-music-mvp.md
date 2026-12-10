@@ -1,5 +1,12 @@
 # Apple Music MVP
 
+> **Superseded.** This document records the session-only MVP that shipped in
+> 1.1 (PR #541). The current design replaces the separate MusicKit session with
+> a unified queue/playlist integration: see
+> [`docs/unified-apple-music-integration.md`](unified-apple-music-integration.md).
+> The picker-only surface, the separate miniplayer, and the statement that Apple
+> Music is not a `SourceKind`/`TrackRow` no longer describe the app.
+
 Status: merged on `main` as PR #541 (`52b9300`). TestFlight build
 **1.1.1136 (1136)** uploaded from main run `48391473362`. Device verification is
 pending on TestFlight. App Store 1.1 has not been submitted.

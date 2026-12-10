@@ -1,7 +1,12 @@
 # MusicKit feasibility: purchases, local library, and subscription
 
-Status: research complete; the MVP is implemented in-app for iOS 27 in
-`docs/apple-music-mvp.md`. The Podcasts MVP does not depend on MusicKit.
+Status: research complete. The session-only MVP shipped in `docs/apple-music-mvp.md`;
+the current unified queue/playlist design is specified in
+[`docs/unified-apple-music-integration.md`](unified-apple-music-integration.md).
+Where this research document says MusicKit items cannot enter
+`Track`/`Asset`/`TrackRow`, that conclusion is superseded: Apple Music rows are
+now hidden identifying rows that MusicKit still plays through its own engine.
+The DRM, analysis, download, and AVPlayer limitations below remain true.
 
 Research date: 9 December 2026. Target: iOS 27 and the current MusicKit / Apple
 Music API.
@@ -474,8 +479,18 @@ Only after Phase 1 passes device QA and App Review:
 
 ### Explicit non-goals for the MVP
 
-- No `SourceKind.appleMusic`, no `AssetKind.musicKit`, no `LibraryStore` rows.
-- No Apple Music items in Platterhead's queue/EQ/crossfade engine.
+> Historical MVP boundaries. The unified design intentionally reverses the
+> first two items: Apple Music uses a hidden `SourceKind.appleMusic` /
+> `AssetKind.appleMusic` row so the ordinary queue and explicit playlists can
+> mix it with Tonearm content. It still cannot use Platterhead's EQ, crossfade,
+> ReplayGain, analysis, downloads, Watch transfer, or CarPlay collections.
+
+- ~~No `SourceKind.appleMusic`, no `AssetKind.musicKit`, no `LibraryStore`
+  rows.~~ Superseded: hidden identifying rows are required for unified
+  queue/playlist persistence.
+- ~~No Apple Music items in Platterhead's queue/EQ/crossfade engine.~~
+  Superseded for the queue: the queue contains them, but playback routes to
+  MusicKit and the EQ/crossfade engine never processes them.
 - No Apple Music downloads or offline cache.
 - No Apple Music audio analysis.
 - No Last.fm/ListenBrainz scrobbling of Apple Music playback without legal

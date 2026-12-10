@@ -91,10 +91,14 @@ import Testing
         #expect(first.source?.kind == .appleMusic)
 
         // Hidden from every library projection.
-        #expect(try await store.allTrackRows().isEmpty)
-        #expect(try await store.recentlyAddedRows().isEmpty)
-        #expect(try await store.search("Mixed In").isEmpty)
-        #expect(try await store.genres().isEmpty)
+        let catalogRows = try await store.allTrackRows()
+        let recentlyAdded = try await store.recentlyAddedRows()
+        let searchHits = try await store.search("Mixed In")
+        let genres = try await store.genres()
+        #expect(catalogRows.isEmpty)
+        #expect(recentlyAdded.isEmpty)
+        #expect(searchHits.isEmpty)
+        #expect(genres.isEmpty)
 
         // Still available for queue/playlist hydration by id.
         let hydrated = try #require(try await store.trackRow(id: first.id))
@@ -119,7 +123,8 @@ import Testing
         #expect(refreshed.id == original.id)
         #expect(refreshed.track.title == "New Title")
         #expect(refreshed.album?.title == "New Album")
-        #expect(try await store.allTrackRows().isEmpty)
+        let rows = try await store.allTrackRows()
+        #expect(rows.isEmpty)
     }
 
     @Test func testHiddenAppleMusicRowNeverEntersSourceManagement() async throws {
@@ -128,8 +133,9 @@ import Testing
         _ = try await store.upsertAppleMusicTrack(Self.reference(id: "2", title: "Two", album: "A"))
 
         let sources = try await store.allSources()
+        let rows = try await store.allTrackRows()
         #expect(sources.isEmpty)
-        #expect(try await store.allTrackRows().isEmpty)
+        #expect(rows.isEmpty)
     }
 
     // MARK: - Engine routing

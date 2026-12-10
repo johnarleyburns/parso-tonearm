@@ -70,7 +70,7 @@ import Testing
         let store = try source("Sources/Data/LibraryStore+AppleMusic.swift")
 
         for forbidden in [
-            "hasPickedMusic", "ownsExternalPlayback", "songs: [Song] = []",
+            "hasPickedMusic", "ownsExternalPlayback", "hasActiveSession",
             "queueModel", "AudioPlayer.shared.play(", "AudioPlayer.shared.appendToQueue(",
         ] {
             #expect(!controller.contains(forbidden),
