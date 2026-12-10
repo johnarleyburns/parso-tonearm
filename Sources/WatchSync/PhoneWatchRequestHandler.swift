@@ -158,7 +158,10 @@ public actor PhoneWatchRequestHandler: WatchPhoneRequestHandling {
             var rows: [WatchResultRow] = []
             for playlist in slice {
                 var count: Int?
-                if let pid = playlist.id { count = try? await store.playlistTrackRows(playlistId: pid).count }
+                if let pid = playlist.id,
+                   let items = try? await store.playlistTrackRows(playlistId: pid) {
+                    count = items.filter { $0.row.asset?.kind != .appleMusic }.count
+                }
                 rows.append(PhoneWatchProjection.playlistRow(from: playlist, trackCount: count))
             }
             return WatchBrowseResponse(category: .playlists, generation: request.generation,

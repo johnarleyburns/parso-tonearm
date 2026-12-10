@@ -178,8 +178,16 @@ parallel item table that would need its own reorder, dedupe, and restore rules.
 
 ## Explicit non-goals
 
-- No Apple Music content in My Music, Listen, unified search, sources, CarPlay,
-  Watch, widgets-as-a-library, downloads, offline cache, or smart mixes.
+- No Apple Music content in My Music, Listen, unified search, sources, CarPlay
+  collections, the Platterhead Watch app, widgets-as-a-library, downloads,
+  offline cache, or smart mixes.
+- The Watch app's projection removes Apple Music rows from every queue snapshot
+  and reports no session while MusicKit owns the current item. The Watch cannot
+  display, browse, or control Apple Music.
+- While Apple Music is the current item, MusicKit owns the system Now Playing
+  surface (lock screen, Control Center, and CarPlay's system Now Playing
+  template). That is the single-client handoff, not an Apple Music entry in
+  Platterhead's CarPlay library, playlists, or search.
 - No BPM/key/energy analysis or analysis jobs for Apple Music rows.
 - No Keep Playing extension from an Apple Music item and no Apple Music rows in
   Keep Playing recommendations.
@@ -197,4 +205,6 @@ Unit tests cover the pure contract:
 - mixed queue snapshot restore;
 - engine routing for play/pause/resume/seek/next/previous/end/failure;
 - paused restore does not contact MusicKit;
+- the Watch queue projection excludes Apple Music rows and reports no session
+  while an Apple Music item is current;
 - wiring contracts for the inline browser and the removed session-only UI.
