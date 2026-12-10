@@ -34,9 +34,29 @@ public final class PhoneWatchPlaybackAdapter: PhoneWatchPlaybackBridge {
     }
 
     public func snapshot(revision: Int64) async -> WatchPhonePlaybackSnapshot {
+        // The Watch never mirrors or controls Apple Music. When MusicKit owns
+        // the current item, report no session; otherwise project the unified
+        // queue down to the rows the Watch is allowed to see and remap the
+        // current index to the same local/remote track.
+        guard let projection = WatchPlaybackQueueProjection.project(
+            queue: player.queue, index: player.index)
+        else {
+            return WatchPlaybackSnapshotBuilder.build(.init(
+                revision: revision,
+                source: .none,
+                isPlaying: false,
+                queue: [],
+                index: 0,
+                elapsedSeconds: 0,
+                anchorDate: Date(),
+                shuffleEnabled: player.shuffle,
+                repeatMode: Self.watchRepeat(player.repeatMode),
+                volume: Double(player.outputLevel)))
+        }
+
         let downloaded = await downloadedProvider()
         var queue: [WatchTrackSummary] = []
-        for row in player.queue {
+        for row in projection.queue {
             let binding = await artworkBindingProvider(PhoneWatchID.track(row.track).rawValue)
             queue.append(PhoneWatchProjection.trackSummary(from: row, downloadedOnWatch: downloaded,
                                                            coverArtworkID: binding.coverArtworkID,
@@ -50,7 +70,7 @@ public final class PhoneWatchPlaybackAdapter: PhoneWatchPlaybackBridge {
             // (WidgetSnapshotPublisher.swift), which already uses this derived value.
             isPlaying: player.isAdvancing,
             queue: queue,
-            index: player.index,
+            index: projection.index,
             elapsedSeconds: player.currentTime,
             anchorDate: Date(),
             collection: collectionRef(for: player.queueSource),

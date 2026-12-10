@@ -167,9 +167,14 @@ import Testing
 
     @Test func testAppleMusicRowsStayOutOfWatchAndCarPlayCollections() throws {
         let watch = try source("Sources/WatchSync/PhoneWatchRequestHandler.swift")
+        let adapter = try source("Sources/App/Watch/PhoneWatchPlaybackAdapter.swift")
         let carPlay = try source("Sources/App/CarPlay/CarPlayRootBuilder.swift")
 
         #expect(watch.contains("filter { $0.row.asset?.kind != .appleMusic }"))
+        #expect(watch.contains("items.filter { $0.row.asset?.kind != .appleMusic }.count"),
+                "the Watch playlist count must match the filtered membership")
+        #expect(adapter.contains("WatchPlaybackQueueProjection.project("),
+                "the Watch now-playing snapshot must project Apple Music out of the unified queue")
         #expect(carPlay.contains("filter { $0.asset?.kind != .appleMusic }"))
     }
 
