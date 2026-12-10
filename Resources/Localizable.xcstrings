@@ -22778,6 +22778,18 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível adicionar essa música do Apple Music" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法添加该 Apple Music 歌曲" } }
       }
+    },
+    "Tapping a song adds it to the same Platterhead queue and playlists as everything else." : {
+      "comment" : "UI text shown in: Apple Music screenshot fixture",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Durch Tippen auf einen Titel wird er derselben Platterhead-Warteschlange und denselben Playlists wie alles andere hinzugefügt." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tapping a song adds it to the same Platterhead queue and playlists as everything else." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Al tocar una canción, se añade a la misma cola y listas de reproducción de Platterhead que todo lo demás." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Toucher un morceau l’ajoute à la même file d’attente et aux mêmes playlists Platterhead que le reste." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "曲をタップすると、ほかの音楽と同じPlatterheadのキューやプレイリストに追加されます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tocar em uma música a adiciona à mesma fila e playlists do Platterhead que todo o resto." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "轻点歌曲即可将其添加到与其他内容相同的 Platterhead 队列和播放列表。" } }
+      }
     }
   },
   "version" : "1.0"

@@ -20,9 +20,11 @@ analysis source.
   Jamendo, and remote-library tracks.
 - Playback uses MusicKit's `ApplicationMusicPlayer` when the current queue item
   is Apple Music and Tonearm's `AVPlayer` stack for everything else.
-- The standard Now Playing, Up Next, miniplayer, lock-screen, and remote-command
-  surfaces stay in charge of the queue. Apple Music does not get a second
-  parallel player UI.
+- The standard in-app Now Playing, Up Next, and miniplayer surfaces stay in
+  charge of the queue. Apple Music does not get a second parallel player UI.
+  While the current row is Apple Music, the app keeps the proven single-client
+  handoff: MusicKit owns the system Now Playing/lock-screen slot, and the
+  in-app transport continues to drive Platterhead's unified queue.
 - Apple Music never participates in BPM/key/energy analysis, Mixes, Keep
   Playing recommendations, blends, downloads, Watch transfer, or CarPlay
   collections.

@@ -289,6 +289,7 @@ public enum TonearmIntentRunner {
         switch command {
         case .playPlaylist(let id, let title):
             let rows = try await LibraryStore.shared.playlistItems(playlistId: id)
+                .filter { $0.asset?.kind != .appleMusic }
             guard !rows.isEmpty else {
                 throw TonearmIntentError(String(localized: "Playlist \"\(title)\" has no playable tracks.", bundle: .module))
             }
