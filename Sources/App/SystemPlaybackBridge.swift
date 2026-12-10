@@ -29,6 +29,15 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
     }
 
     func configureSession() {
+        // Category only. Activating here would make Platterhead the active
+        // audio app at launch while nothing is playing, which is exactly the
+        // state in which a connecting Bluetooth accessory can send a play
+        // command into an idle app. Real playback calls
+        // `activateSessionForPlayback()` just before starting the engine.
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+    }
+
+    func activateSessionForPlayback() {
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .default)
         try? session.setActive(true)
@@ -100,8 +109,12 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
         guard active != isExternalPlaybackActive else { return }
         isExternalPlaybackActive = active
         if active {
+            // Only take Tonearm's remote targets out of the way. Do not clear
+            // `MPNowPlayingInfoCenter` here: MusicKit publishes its own Now
+            // Playing payload for the handed-off session, and this branch can
+            // run after that payload exists. `AppleMusicController` clears
+            // Tonearm's stale payload immediately *before* the handoff.
             removeRemoteTargets()
-            clearNowPlaying()
         } else {
             registerRemoteCommands()
         }
@@ -110,11 +123,11 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
     func startObservers(
         routeShouldPause: @escaping () -> Void,
         interruptionPause: @escaping () -> Void,
-        interruptionResume: @escaping () -> Void
+        interruptionResume: @escaping (Bool) -> Void
     ) {
         let routeCallback = CallbackBox(routeShouldPause)
         let pauseCallback = CallbackBox(interruptionPause)
-        let resumeCallback = CallbackBox(interruptionResume)
+        let resumeCallback = BoolCallbackBox(interruptionResume)
         routeChangeObserver = NotificationCenter.default.addObserver(
             forName: AVAudioSession.routeChangeNotification,
             object: nil, queue: .main
@@ -154,9 +167,11 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
                 case .began:
                     pauseCallback.call()
                 case .ended:
-                    if AVAudioSession.InterruptionOptions(rawValue: optionsRaw).contains(.shouldResume) {
-                        resumeCallback.call()
-                    }
+                    // Pass the hint through; AudioPlayer decides against its
+                    // own "was actually playing when this began" record.
+                    let shouldResume = AVAudioSession.InterruptionOptions(rawValue: optionsRaw)
+                        .contains(.shouldResume)
+                    resumeCallback.call(shouldResume)
                 @unknown default:
                     break
                 }
@@ -165,6 +180,9 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
     }
 
     func refreshNowPlaying(_ player: AudioPlayer) {
+        // MusicKit owns the Now Playing slot while external playback is
+        // active. A stale AVPlayer KVO tick must never overwrite its payload.
+        guard !isExternalPlaybackActive else { return }
         guard let row = player.currentTrack else {
             clearNowPlaying()
             return
@@ -218,10 +236,16 @@ final class SystemPlaybackBridge: PlaybackPlatformBridge {
     }
 
     func publishSnapshot(_ player: AudioPlayer) {
+        guard !isExternalPlaybackActive else { return }
         WidgetSnapshotPublisher.publish(player: player)
     }
 
     func clearNowPlaying() {
+        // While MusicKit owns the slot, this bridge must not erase its payload.
+        // `AppleMusicController` clears Tonearm's stale payload before the
+        // handoff and releases ownership before an explicit Apple Music stop
+        // asks for the system slot to be cleared.
+        guard !isExternalPlaybackActive else { return }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
         WidgetSnapshotPublisher.publishEmpty()
     }
@@ -263,6 +287,12 @@ private struct CallbackBox: @unchecked Sendable {
     let value: () -> Void
     init(_ value: @escaping () -> Void) { self.value = value }
     func call() { value() }
+}
+
+private struct BoolCallbackBox: @unchecked Sendable {
+    let value: (Bool) -> Void
+    init(_ value: @escaping (Bool) -> Void) { self.value = value }
+    func call(_ input: Bool) { value(input) }
 }
 
 private struct NotificationBox: @unchecked Sendable {

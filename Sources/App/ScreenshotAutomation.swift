@@ -30,6 +30,13 @@ enum ScreenshotAutomation {
         value(for: "-PlatterheadScreenshotCreativeCommons") != nil
     }
 
+    /// Deterministic Apple Music surface. Simulator MusicKit is unavailable, so
+    /// Find renders `AppleMusicScreenshotView` and never touches authorization,
+    /// MusicKit, or playback for this launch.
+    static var appleMusicRequested: Bool {
+        value(for: "-PlatterheadScreenshotAppleMusic") != nil
+    }
+
     static var supportPurchaseRequested: Bool {
         value(for: "-PlatterheadScreenshotSupportPurchase") != nil
     }

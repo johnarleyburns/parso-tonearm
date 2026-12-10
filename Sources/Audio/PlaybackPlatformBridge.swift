@@ -11,8 +11,13 @@ public protocol PlaybackPlatformBridge: AnyObject {
     /// The output hardware sample rate (`AVAudioSession`), used by DSP sizing.
     var sampleRate: Double { get }
 
-    /// Activates the playback audio session.
+    /// Configures the playback audio category. Must not activate the session:
+    /// launch-time configuration alone is not a reason to become the active
+    /// audio app.
     func configureSession()
+
+    /// Activates the audio session for real, about-to-start playback.
+    func activateSessionForPlayback()
 
     /// Wires the lock-screen / control-center remote commands to the player.
     func setupRemoteCommands(
@@ -27,7 +32,7 @@ public protocol PlaybackPlatformBridge: AnyObject {
     func startObservers(
         routeShouldPause: @escaping () -> Void,
         interruptionPause: @escaping () -> Void,
-        interruptionResume: @escaping () -> Void)
+        interruptionResume: @escaping (Bool) -> Void)
 
     /// Full now-playing refresh: title/artist/duration, async artwork, and the
     /// widget snapshot publish.
@@ -62,6 +67,7 @@ public final class NoopPlaybackBridge: PlaybackPlatformBridge {
     public init() {}
     public var sampleRate: Double { 44_100 }
     public func configureSession() {}
+    public func activateSessionForPlayback() {}
     public func setupRemoteCommands(
         resume: @escaping () -> Void,
         pause: @escaping () -> Void,
@@ -71,7 +77,7 @@ public final class NoopPlaybackBridge: PlaybackPlatformBridge {
     public func startObservers(
         routeShouldPause: @escaping () -> Void,
         interruptionPause: @escaping () -> Void,
-        interruptionResume: @escaping () -> Void) {}
+        interruptionResume: @escaping (Bool) -> Void) {}
     public func refreshNowPlaying(_ player: AudioPlayer) {}
     public func refreshNowPlayingTime(_ player: AudioPlayer) {}
     public func publishSnapshot(_ player: AudioPlayer) {}

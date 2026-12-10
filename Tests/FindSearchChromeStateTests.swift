@@ -6,10 +6,11 @@ import Testing
 @Suite struct FindSearchChromeStateTests {
     private func state(find: Bool = true, focused: Bool, track: Bool = true,
                        nowPlaying: Bool = false, listen: Bool = false,
-                       continueCard: Bool = false) -> FindSearchChromeState {
+                       continueCard: Bool = false,
+                       appleMusic: Bool = false) -> FindSearchChromeState {
         .init(isFindActive: find, isQueryFocused: focused, hasCurrentTrack: track,
               isNowPlayingPresented: nowPlaying, isListenActive: listen,
-              showsListenContinue: continueCard)
+              showsListenContinue: continueCard, hasAppleMusicSession: appleMusic)
     }
 
     @Test func testFocusedFindHidesEverything() {
@@ -66,6 +67,34 @@ import Testing
         let s = state(find: false, focused: false, listen: true, continueCard: false)
         #expect(s.showsMiniPlayer)
         #expect(s.accessoryHeight > 0)
+    }
+
+    /// Apple Music owns the slot even with no Tonearm queue, and even while
+    /// MusicKit is paused, so the user can resume it from any root tab.
+    @Test func testAppleMusicSessionShowsAccessoryWithoutTonearmTrack() {
+        let s = state(focused: false, track: false, appleMusic: true)
+        #expect(s.accessory == .appleMusic)
+        #expect(s.showsMiniPlayer)
+        #expect(s.accessoryHeight == FindSearchChromeState.trackAccessoryHeight)
+    }
+
+    @Test func testAppleMusicWinsOverTonearmQueue() {
+        let s = state(focused: false, track: true, appleMusic: true)
+        #expect(s.accessory == .appleMusic)
+    }
+
+    @Test func testAppleMusicAccessoryIsHiddenWhileEditingOrPresentingNowPlaying() {
+        #expect(state(focused: true, appleMusic: true).accessory == nil)
+        #expect(state(focused: false, nowPlaying: true, appleMusic: true).accessory == nil)
+    }
+
+    /// The Listen Continue card is a Tonearm resume surface; it must not
+    /// suppress the distinct Apple Music session accessory.
+    @Test func testListenContinueCardDoesNotSuppressAppleMusicAccessory() {
+        let s = state(find: false, focused: false, track: true, listen: true,
+                      continueCard: true, appleMusic: true)
+        #expect(s.accessory == .appleMusic)
+        #expect(s.showsMiniPlayer)
     }
 }
 

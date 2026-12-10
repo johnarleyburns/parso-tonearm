@@ -459,8 +459,10 @@ extension AudioPlayer {
         applyEQ(to: item, row: row)
         protectCacheKeys(for: asset)
         if autoplay {
+            prepareAudioSessionForPlayback()
             player.play()
             isPlaying = true
+            notePlaybackStarted()
         }
         duration = row.track.durationSec ?? 0
         updateNowPlaying()

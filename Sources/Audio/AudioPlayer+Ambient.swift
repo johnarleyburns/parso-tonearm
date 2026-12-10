@@ -35,8 +35,10 @@ extension AudioPlayer {
             currentTime = 0
         }
 
+        prepareAudioSessionForPlayback()
         qp.play()
         isPlaying = true
+        notePlaybackStarted()
         cacheState = .cached
         cachePercent = 100
         cachedFraction = 1
@@ -78,8 +80,10 @@ extension AudioPlayer {
 
         replaceItem(item, autoplay: autoplay)
         if autoplay {
+            prepareAudioSessionForPlayback()
             player.play()
             isPlaying = true
+            notePlaybackStarted()
         }
         duration = row.track.durationSec ?? 0
         updateNowPlaying()
