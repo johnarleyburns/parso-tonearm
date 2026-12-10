@@ -72,8 +72,8 @@ struct AppleMusicScreenshotView: View {
                                 .font(.caption2)
                                 .foregroundStyle(Palette.inkTertiary)
                             Image(systemName: "ellipsis.circle")
-                                .font(.title3)
-                                .foregroundStyle(Palette.accent)
+                                .font(Typography.headline)
+                                .foregroundStyle(Palette.inkTertiary)
                                 .accessibilityHidden(true)
                         }
                         .padding(.vertical, 7)

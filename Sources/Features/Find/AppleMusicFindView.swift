@@ -302,6 +302,10 @@ struct AppleMusicFindView: View {
                     .font(.caption2)
                     .foregroundStyle(Palette.inkTertiary)
             }
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
@@ -336,6 +340,10 @@ struct AppleMusicFindView: View {
                 }
             }
             Spacer(minLength: 6)
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
