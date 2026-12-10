@@ -86,6 +86,10 @@ struct TonearmApp: App {
                     if let tab = ScreenshotAutomation.initialTab {
                         appState.tab = tab
                     }
+                    if ScreenshotAutomation.appleMusicRequested {
+                        // The deterministic Apple Music surface lives in Find.
+                        appState.tab = .find
+                    }
                     if let query = ScreenshotAutomation.searchQuery {
                         appState.searchText = query
                         appState.tab = .find

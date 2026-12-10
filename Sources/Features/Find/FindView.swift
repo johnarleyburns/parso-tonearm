@@ -69,7 +69,7 @@ struct FindView: View {
                         PodcastsFindView(query: appState.searchText)
                             .accessibilityIdentifier("find.podcasts")
                     } else if appleMusicActive {
-                        AppleMusicFindView()
+                        appleMusicSurface
                     } else if let selectedArchiveCollection {
                         ArchiveCollectionFindView(
                             collection: selectedArchiveCollection,
@@ -200,10 +200,30 @@ struct FindView: View {
         }
         #if DEBUG
         .task {
+            if ScreenshotAutomation.appleMusicRequested {
+                mode = .all
+                appleMusicActive = true
+            }
             if ScreenshotAutomation.creativeCommonsRequested {
                 jamendoActive = true
             }
         }
+        #endif
+    }
+
+    /// Live MusicKit on normal launches; a deterministic, authorization-free
+    /// surface only under the screenshot flag. The capture never requests
+    /// MusicKit access or starts playback.
+    @ViewBuilder
+    private var appleMusicSurface: some View {
+        #if DEBUG
+        if ScreenshotAutomation.appleMusicRequested {
+            AppleMusicScreenshotView()
+        } else {
+            AppleMusicFindView()
+        }
+        #else
+        AppleMusicFindView()
         #endif
     }
 

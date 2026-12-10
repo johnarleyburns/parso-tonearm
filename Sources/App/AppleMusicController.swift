@@ -24,7 +24,11 @@ final class AppleMusicController: ObservableObject {
     private var queueObservation: AnyCancellable?
     private var subscriptionTask: Task<Void, Never>?
     private weak var platformBridge: (any PlaybackPlatformBridge)?
-    private var ownsExternalPlayback = false
+    /// Published so the root miniplayer observes the same session truth the
+    /// Find surface and MusicKit do. Ownership survives a pause (the user can
+    /// resume from the accessory) and ends only when Tonearm takes playback
+    /// back or Apple Music is explicitly stopped/cleared.
+    @Published private(set) var ownsExternalPlayback = false
 
     @Published private(set) var authorizationStatus: MusicAuthorization.Status
     @Published private(set) var canPlayCatalogContent = false
@@ -47,6 +51,9 @@ final class AppleMusicController: ObservableObject {
 
     var isAuthorized: Bool { authorizationStatus == .authorized }
     var hasPickedMusic: Bool { !songs.isEmpty }
+    /// Apple Music owns the active in-app session. Paused still counts: the
+    /// miniplayer and Now Playing surface exist to get the user back into it.
+    var hasActiveSession: Bool { hasPickedMusic && ownsExternalPlayback }
     var isPlaying: Bool {
         playbackStatus == .playing
             || playbackStatus == .seekingForward
@@ -68,6 +75,14 @@ final class AppleMusicController: ObservableObject {
     var currentArtwork: Artwork? {
         currentEntry?.artwork ?? currentSong?.artwork
     }
+
+    /// Display fallbacks for the accessory/Now Playing surface before MusicKit
+    /// has installed a queue entry. Picked songs are still "the session" and
+    /// should not present an empty player.
+    var displayTitle: String? { currentTitle ?? songs.first?.title }
+    var displaySubtitle: String? { currentSubtitle ?? songs.first?.artistName }
+    var displayAlbumTitle: String? { currentSong?.albumTitle ?? songs.first?.albumTitle }
+    var displayArtwork: Artwork? { currentArtwork ?? songs.first?.artwork }
 
     /// Installed once by the app at launch. The bridge is what lets Apple
     /// Music take over Now Playing and remote commands without fighting
@@ -226,8 +241,9 @@ final class AppleMusicController: ObservableObject {
     /// Stops playback but keeps the picked songs so the user can start again.
     func stopPlayback() {
         player.stop()
-        if ownsExternalPlayback { platformBridge?.clearNowPlaying() }
+        let wasOwned = ownsExternalPlayback
         releaseExternalPlayback()
+        if wasOwned { platformBridge?.clearNowPlaying() }
         refreshPlayerSnapshot()
     }
 
@@ -235,10 +251,11 @@ final class AppleMusicController: ObservableObject {
     /// Tonearm library data.
     func clearQueue() {
         player.stop()
-        if ownsExternalPlayback { platformBridge?.clearNowPlaying() }
+        let wasOwned = ownsExternalPlayback
         player.queue = ApplicationMusicPlayer.Queue(for: [Song](), startingAt: nil)
         observeQueue()
         releaseExternalPlayback()
+        if wasOwned { platformBridge?.clearNowPlaying() }
         songs = []
         queueModel.removeAll()
         errorMessage = nil
@@ -263,10 +280,15 @@ final class AppleMusicController: ObservableObject {
     /// The reverse direction of the one-engine rule: starting any Tonearm
     /// playback pauses MusicKit and returns Now Playing / remote commands to
     /// Tonearm's bridge.
+    ///
+    /// This listens to the explicit start generation, not `$isPlaying`.
+    /// AVPlayer KVO can briefly publish `.playing` after `pausePlayback()` —
+    /// which is exactly what `play(from:)` does just before handing the session
+    /// to MusicKit. Reacting to that stale mirror paused the just-started
+    /// Apple Music queue (reported as "playback stops when I leave Find").
     private func observeTonearmPlayback() {
-        AudioPlayer.shared.$isPlaying
-            .removeDuplicates()
-            .filter { $0 }
+        AudioPlayer.shared.$playbackStartGeneration
+            .dropFirst()
             .sink { [weak self] _ in
                 Task { @MainActor [weak self] in self?.pauseForTonearmPlayback() }
             }
@@ -278,10 +300,20 @@ final class AppleMusicController: ObservableObject {
         player.pause()
         releaseExternalPlayback()
         refreshPlayerSnapshot()
+        // `SystemPlaybackBridge` now ignores Tonearm publishes while external
+        // playback is active, so republish Tonearm's own paused/playing payload
+        // after ownership returns instead of leaving MusicKit's stale entry.
+        if AudioPlayer.shared.currentTrack != nil {
+            platformBridge?.refreshNowPlaying(AudioPlayer.shared)
+        }
     }
 
     private func beginExternalPlayback() {
         guard !ownsExternalPlayback else { return }
+        // Clear Tonearm's stale paused payload *before* MusicKit publishes its
+        // own. `setExternalPlaybackActive(true)` itself must not touch Now
+        // Playing: by the time it runs, MusicKit may already own the slot.
+        platformBridge?.clearNowPlaying()
         ownsExternalPlayback = true
         platformBridge?.setExternalPlaybackActive(true)
     }

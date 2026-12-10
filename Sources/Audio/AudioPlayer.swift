@@ -22,6 +22,14 @@ public final class AudioPlayer: ObservableObject {
     @Published public internal(set) var index: Int = 0
     @Published public internal(set) var isPlaying = false
     @Published public internal(set) var isStalled = false
+    /// Bumped only when Tonearm playback genuinely starts — an explicit
+    /// `play`/`resume`/toggle, a loaded item starting, ambient playback, or a
+    /// crossfade continuation. It is deliberately *not* derived from raw
+    /// `isPlaying`/`timeControlStatus` transitions: AVPlayer KVO can publish a
+    /// stale `.playing` after `pausePlayback()`, and other in-app engines
+    /// (Apple Music) must not interpret that transient as Tonearm taking the
+    /// session back.
+    @Published public internal(set) var playbackStartGeneration = 0
     @Published public internal(set) var currentTime: Double = 0
     @Published public internal(set) var duration: Double = 0
     @Published public var shuffle = false {
@@ -206,7 +214,16 @@ public final class AudioPlayer: ObservableObject {
     var localReadinessTimeout: Duration = .seconds(10)
     /// Set by `buildItem(for:)` when a local asset could not be opened.
     var lastLocalFailure: LocalMediaFailure?
-    var restoreTask: Task<Void, Never>?
+    var restoreTask: Task<QueueRestoreOutcome, Never>?
+    /// The playback intent of the persisted snapshot that supplied the current
+    /// queue, until any real Tonearm start clears it. `AppState.bootstrap`
+    /// restores the queue before a Bluetooth/remote command can arrive, so
+    /// checking only "queue is empty" would miss a cold-launch paused snapshot.
+    var restoredQueueWasPlaying: Bool?
+    /// Captured when an audio interruption begins so the matching `.ended`
+    /// event can honor the system's `shouldResume` hint only if the user was
+    /// actually listening when the interruption started.
+    var wasPlayingWhenInterruptionBegan = false
     var isRestoring = false
     /// A restore-time seek target, bound to the exact queue occurrence it was recorded for.
     /// Architecture-review finding: this used to be a bare `Double?` with no occurrence attached,
@@ -357,7 +374,12 @@ public final class AudioPlayer: ObservableObject {
         bridge.configureSession()
         bridge.setupRemoteCommands(
             resume: { [weak self] in
-                Task { @MainActor [weak self] in await self?.withRestoredQueue { self?.resume() } }
+                // `resumingPlayback` keeps a restored-but-paused snapshot from
+                // starting when a Bluetooth accessory sends play into an app
+                // that was idle. A live queue still resumes.
+                Task { @MainActor [weak self] in
+                    await self?.withRestoredQueue(resumingPlayback: true) { self?.resume() }
+                }
             },
             pause: { [weak self] in
                 Task { @MainActor [weak self] in await self?.withRestoredQueue { self?.pause() } }
@@ -371,16 +393,60 @@ public final class AudioPlayer: ObservableObject {
             seek: { [weak self] seconds in self?.seek(to: seconds) })
         bridge.startObservers(
             routeShouldPause: { [weak self] in
+                // Losing headphones/Bluetooth still pauses. There is no
+                // matching auto-resume on a later route change, and a route
+                // loss cancels any pending interruption-resume intent.
                 guard let self, self.isPlaying else { return }
+                self.wasPlayingWhenInterruptionBegan = false
                 self.pause()
             },
-            interruptionPause: { [weak self] in self?.pausePlayback() },
-            interruptionResume: { [weak self] in self?.resumePlayback() })
+            interruptionPause: { [weak self] in self?.handleInterruptionBegan() },
+            interruptionResume: { [weak self] shouldResume in
+                self?.handleInterruptionEnded(systemShouldResume: shouldResume)
+            })
+    }
+
+    /// Records whether audio was actually running before an interruption parks
+    /// the player. The paired `.ended` handler uses this so a `shouldResume`
+    /// hint can never start a session the user had already paused.
+    func handleInterruptionBegan() {
+        wasPlayingWhenInterruptionBegan = isPlaying
+        pausePlayback()
+    }
+
+    func handleInterruptionEnded(systemShouldResume: Bool) {
+        let shouldResume = PlaybackInterruptionPolicy.shouldResume(
+            systemShouldResume: systemShouldResume,
+            wasPlayingWhenInterruptionBegan: wasPlayingWhenInterruptionBegan)
+        wasPlayingWhenInterruptionBegan = false
+        guard shouldResume else {
+            updateNowPlaying()
+            return
+        }
+        resumePlayback()
+    }
+
+    /// Announces that Tonearm playback genuinely started. Call sites are real
+    /// starts only — never a raw `isPlaying` mirror or a KVO `.playing`
+    /// transition — so downstream engines can trust this as user/engine intent.
+    func notePlaybackStarted() {
+        restoredQueueWasPlaying = nil
+        playbackStartGeneration &+= 1
+    }
+
+    /// Activates the process audio session only when playback is about to
+    /// start. Launch-time configuration deliberately leaves the session
+    /// inactive (see `SystemPlaybackBridge.configureSession`).
+    func prepareAudioSessionForPlayback() {
+        bridge.activateSessionForPlayback()
     }
 
     // MARK: - Public control
 
     public func play(tracks: [TrackRow], startAt start: Int, source: QueueSource = .none) {
+        // A freshly built queue is this process's own state, not a restored
+        // paused snapshot; remote play may resume it after a later pause.
+        restoredQueueWasPlaying = nil
         shutdownLoopPlayer()
         // Real, repeated report: "I click on a track I've played before and
         // nothing happens." Root cause found by reading loadCurrent
@@ -475,7 +541,13 @@ public final class AudioPlayer: ObservableObject {
 
     public func togglePlayPause() {
         if isAmbient {
-            if isPlaying { loopPlayer?.pause() } else { loopPlayer?.play() }
+            if isPlaying {
+                loopPlayer?.pause()
+            } else {
+                prepareAudioSessionForPlayback()
+                loopPlayer?.play()
+                notePlaybackStarted()
+            }
             isPlaying.toggle()
             updateNowPlaying()
             return
@@ -516,8 +588,10 @@ public final class AudioPlayer: ObservableObject {
             isPlaying = false
         } else {
             seekToStartIfAtEnd()
+            prepareAudioSessionForPlayback()
             player.play()
             isPlaying = true
+            notePlaybackStarted()
         }
         updateNowPlaying()
     }
@@ -542,8 +616,10 @@ public final class AudioPlayer: ObservableObject {
             return
         }
         if isAmbient {
+            prepareAudioSessionForPlayback()
             loopPlayer?.play()
             isPlaying = true
+            notePlaybackStarted()
             updateNowPlaying()
         } else {
             resume()
@@ -599,7 +675,9 @@ public final class AudioPlayer: ObservableObject {
         guard !queue.isEmpty else { return }
         if repeatMode == .one {
             seek(to: 0)
+            prepareAudioSessionForPlayback()
             player.play()
+            notePlaybackStarted()
             return
         }
         if index < queue.count - 1 {
@@ -711,6 +789,7 @@ public final class AudioPlayer: ObservableObject {
         cachePercent = 0
         cachedFraction = 0
         queueSource = .none
+        restoredQueueWasPlaying = nil
         applySleepTimer(.cancel)
         persist(reason: .userClear)
         bridge.clearNowPlaying()

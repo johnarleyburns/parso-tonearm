@@ -18,8 +18,10 @@ extension AudioPlayer {
 
     func resume() {
         seekToStartIfAtEnd()
+        prepareAudioSessionForPlayback()
         player.play()
         isPlaying = true
+        notePlaybackStarted()
         updateNowPlaying()
     }
     func pause() {
@@ -191,24 +193,45 @@ extension AudioPlayer {
     /// Guarantees the persisted queue is restored before executing `action`, so
     /// cold-launch control surfaces (Siri intents, deep links, lock-screen
     /// commands) work from an empty-player state (F6).
-    public func withRestoredQueue(_ action: @MainActor () -> Void) async {
+    ///
+    /// `resumingPlayback` is the remote-play gate: when this call had to restore
+    /// the queue, a snapshot saved while paused is restored but not started.
+    /// Once a real Tonearm start clears that restored-paused intent, an
+    /// explicit play after an in-app pause still resumes.
+    public func withRestoredQueue(
+        resumingPlayback: Bool = false,
+        _ action: @MainActor () -> Void
+    ) async {
+        let outcome: QueueRestoreOutcome
         if queue.isEmpty, !isAmbient {
-            await restorePersistedQueue()
+            outcome = await restorePersistedQueue()
+        } else if let restoredQueueWasPlaying {
+            // The launch-time restore already ran (AppState.bootstrap). Keep
+            // honoring the snapshot's paused intent until a real Tonearm
+            // start replaces it; only then does this become an ordinary live
+            // queue that an explicit remote play may resume.
+            outcome = .restored(wasPlaying: restoredQueueWasPlaying)
+        } else {
+            outcome = .alreadyLoaded
+        }
+        if resumingPlayback, !RemotePlayCommandPolicy.shouldResume(after: outcome) {
+            return
         }
         action()
     }
 
     /// Rebuilds the queue from the persisted state (paused, no autoplay) when the
     /// player is empty. Runs at most once per process; concurrent callers await
-    /// the same restore.
-    public func restorePersistedQueue() async {
+    /// the same restore. The returned outcome lets remote transport distinguish
+    /// "the queue was already live" from "this is a previously paused snapshot".
+    @discardableResult
+    public func restorePersistedQueue() async -> QueueRestoreOutcome {
         if let restoreTask {
-            await restoreTask.value
-            return
+            return await restoreTask.value
         }
         let task = Task { await performQueueRestore() }
         restoreTask = task
-        await task.value
+        return await task.value
     }
 
     /// Resets the once-per-process restore guard so tests can re-run
@@ -221,6 +244,7 @@ extension AudioPlayer {
     /// state (queue, `keepPlayingAutoAddedTrackIDs`, the fallback reason).
     internal func resetRestoreForTesting() {
         restoreTask = nil
+        restoredQueueWasPlaying = nil
         keepPlayingExtensionTask?.cancel()
         keepPlayingExtensionTask = nil
         keepPlayingExtensionInFlight = false
@@ -228,9 +252,12 @@ extension AudioPlayer {
         resetKeepPlayingBoundary()
     }
 
-    internal func performQueueRestore() async {
-        guard queue.isEmpty, !isAmbient else { return }
-        guard let saved = await persistor.loadBest(), !saved.trackIDs.isEmpty else { return }
+    internal func performQueueRestore() async -> QueueRestoreOutcome {
+        guard queue.isEmpty, !isAmbient else { return .alreadyLoaded }
+        restoredQueueWasPlaying = nil
+        guard let saved = await persistor.loadBest(), !saved.trackIDs.isEmpty else {
+            return .unavailable
+        }
 
         let plan = await QueueRestorePlanner.plan(
             saved: saved,
@@ -242,7 +269,7 @@ extension AudioPlayer {
             // Retry: if nothing was restored, allow a second attempt later
             // (needed when a later restore attempt can still succeed, F8).
             restoreTask = nil
-            return
+            return .unavailable
         }
 
         isRestoring = true
@@ -268,9 +295,11 @@ extension AudioPlayer {
 
         isRestoring = false
 
+        restoredQueueWasPlaying = saved.isPlaying
         if pendingRestoreSeek == nil {
             persist(reason: .restoreCommit)
         }
+        return .restored(wasPlaying: saved.isPlaying)
     }
 }
 #endif

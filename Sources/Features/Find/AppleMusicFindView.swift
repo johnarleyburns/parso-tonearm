@@ -322,53 +322,11 @@ struct AppleMusicFindView: View {
     }
 
     private var restrictionsSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Why Apple Music works differently")
-                .font(Typography.headline)
-                .foregroundStyle(Palette.ink)
-
-            AppleMusicRestrictionRow(
-                icon: "waveform.path.ecg",
-                title: "BPM, key, and energy analysis",
-                message: "Apple Music doesn't give apps the audio file, so Platterhead can't analyze these tracks or include them in BPM and sound searches.")
-            AppleMusicRestrictionRow(
-                icon: "applewatch",
-                title: "Apple Watch transfers and downloads",
-                message: "MusicKit owns Apple Music playback. Tracks can't be transferred to your watch or saved for offline listening in Platterhead.")
-            AppleMusicRestrictionRow(
-                icon: "slider.horizontal.3",
-                title: "Platterhead EQ, crossfade, and ReplayGain",
-                message: "Apple Music plays through MusicKit's player, so Platterhead's audio effects, transitions, and level matching don't apply.")
-            AppleMusicRestrictionRow(
-                icon: "books.vertical",
-                title: "Not saved to your Platterhead library",
-                message: "Picks stay in this session. They aren't added to My Music, playlists, favorites, listening history, or the Platterhead queue.")
-            AppleMusicRestrictionRow(
-                icon: "pause.circle",
-                title: "One player at a time",
-                message: "Starting Apple Music pauses your Platterhead queue. Starting Platterhead pauses Apple Music.")
-            AppleMusicRestrictionRow(
-                icon: "iphone",
-                title: "In-app only",
-                message: "Apple Music is controlled inside Platterhead. It isn't part of Platterhead's CarPlay, Watch, widget, or Siri controls, which keep using your Platterhead queue.")
-            AppleMusicRestrictionRow(
-                icon: "wifi",
-                title: "Apple Music subscription and connection",
-                message: "Catalog songs need an active Apple Music subscription and a connection. Music already in your library may play without a subscription.")
-        }
-        .padding(.top, 4)
-        .accessibilityIdentifier("applemusic.restrictions")
+        AppleMusicRestrictionsSection()
     }
 
     private var credit: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Music and artwork come from Apple Music. Playback is provided by MusicKit.")
-            Text("Apple Music is a trademark of Apple Inc., registered in the U.S. and other countries.")
-        }
-        .font(.caption2)
-        .foregroundStyle(Palette.inkTertiary)
-        .padding(.top, 8)
-        .accessibilityIdentifier("applemusic.credit")
+        AppleMusicCredit()
     }
 
     private var statusText: LocalizedStringKey {
@@ -427,19 +385,8 @@ struct AppleMusicFindView: View {
         .accessibilityHint(Text("Plays this song inside Platterhead"))
     }
 
-    @ViewBuilder
     private func artwork(_ artwork: Artwork?, size: CGFloat) -> some View {
-        if let artwork {
-            ArtworkImage(artwork, width: size, height: size)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-        } else {
-            Image(systemName: "music.note")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
-                .frame(width: size, height: size)
-                .background(Palette.accent.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 8))
-        }
+        AppleMusicArtworkView(artwork: artwork, size: size, cornerRadius: 8)
     }
 
     private func accessCard<Actions: View>(
@@ -512,7 +459,63 @@ struct AppleMusicFindView: View {
     }
 }
 
-private struct AppleMusicRestrictionRow: View {
+/// Shared by Find, the Apple Music Now Playing sheet, and the DEBUG screenshot
+/// surface so the honest limitations and attribution can never drift apart.
+struct AppleMusicRestrictionsSection: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Why Apple Music works differently")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.ink)
+
+            AppleMusicRestrictionRow(
+                icon: "waveform.path.ecg",
+                title: "BPM, key, and energy analysis",
+                message: "Apple Music doesn't give apps the audio file, so Platterhead can't analyze these tracks or include them in BPM and sound searches.")
+            AppleMusicRestrictionRow(
+                icon: "applewatch",
+                title: "Apple Watch transfers and downloads",
+                message: "MusicKit owns Apple Music playback. Tracks can't be transferred to your watch or saved for offline listening in Platterhead.")
+            AppleMusicRestrictionRow(
+                icon: "slider.horizontal.3",
+                title: "Platterhead EQ, crossfade, and ReplayGain",
+                message: "Apple Music plays through MusicKit's player, so Platterhead's audio effects, transitions, and level matching don't apply.")
+            AppleMusicRestrictionRow(
+                icon: "books.vertical",
+                title: "Not saved to your Platterhead library",
+                message: "Picks stay in this session. They aren't added to My Music, playlists, favorites, listening history, or the Platterhead queue.")
+            AppleMusicRestrictionRow(
+                icon: "pause.circle",
+                title: "One player at a time",
+                message: "Starting Apple Music pauses your Platterhead queue. Starting Platterhead pauses Apple Music.")
+            AppleMusicRestrictionRow(
+                icon: "iphone",
+                title: "In-app only",
+                message: "Apple Music is controlled inside Platterhead. It isn't part of Platterhead's CarPlay, Watch, widget, or Siri controls, which keep using your Platterhead queue.")
+            AppleMusicRestrictionRow(
+                icon: "wifi",
+                title: "Apple Music subscription and connection",
+                message: "Catalog songs need an active Apple Music subscription and a connection. Music already in your library may play without a subscription.")
+        }
+        .padding(.top, 4)
+        .accessibilityIdentifier("applemusic.restrictions")
+    }
+}
+
+struct AppleMusicCredit: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Music and artwork come from Apple Music. Playback is provided by MusicKit.")
+            Text("Apple Music is a trademark of Apple Inc., registered in the U.S. and other countries.")
+        }
+        .font(.caption2)
+        .foregroundStyle(Palette.inkTertiary)
+        .padding(.top, 8)
+        .accessibilityIdentifier("applemusic.credit")
+    }
+}
+
+struct AppleMusicRestrictionRow: View {
     let icon: String
     let title: LocalizedStringKey
     let message: LocalizedStringKey
