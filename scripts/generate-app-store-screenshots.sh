@@ -9,6 +9,7 @@
 #   -PlatterheadScreenshotNowPlaying 1
 #   -PlatterheadScreenshotSettings 1
 #   -PlatterheadScreenshotCreativeCommons 1
+#   -PlatterheadScreenshotAppleMusic 1
 #   -PlatterheadScreenshotSupportPurchase 1
 #   -PlatterheadScreenshotSupporter 1
 #   -PlatterheadScreenshotResetSupporter 1
@@ -481,6 +482,9 @@ else
   launch "my-music" 12 -PlatterheadScreenshotInitialTab myMusic -PlatterheadScreenshotSupporter 1 -PlatterheadScreenshotMyMusicSongs 1
   launch "find" 12 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotSearch "$search_query" -PlatterheadScreenshotSupporter 1
   launch "find-creative-commons" 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
+  # Apple Music is a deterministic DEBUG demo because MusicKit does not run in
+  # the simulator. It still captures the real Find chrome and localized copy.
+  launch "find-apple-music" 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotAppleMusic 1 -PlatterheadScreenshotSupporter 1
   # Wait for a real remote track to confirm playback; never capture one of the
   # bundled ambient loops for App Store Now Playing.
   capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \

@@ -35,24 +35,24 @@ SCREENSHOT_FILES = {
     iphone-light-now-playing.png
     iphone-light-my-music.png
     iphone-light-find.png
-    iphone-light-settings.png
+    iphone-light-find-apple-music.png
     iphone-dark-listen.png
     iphone-dark-now-playing.png
     iphone-dark-my-music.png
     iphone-dark-find.png
-    iphone-dark-settings.png
+    iphone-dark-find-apple-music.png
   ],
   "APP_IPAD_PRO_3GEN_129" => %w[
     ipad-light-listen.png
     ipad-light-now-playing.png
     ipad-light-my-music.png
     ipad-light-find.png
-    ipad-light-settings.png
+    ipad-light-find-apple-music.png
     ipad-dark-listen.png
     ipad-dark-now-playing.png
     ipad-dark-my-music.png
     ipad-dark-find.png
-    ipad-dark-settings.png
+    ipad-dark-find-apple-music.png
   ],
   "APP_WATCH_SERIES_10" => %w[
     watch-light-home.png
