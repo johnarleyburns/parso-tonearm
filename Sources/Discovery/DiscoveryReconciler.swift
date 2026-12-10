@@ -358,7 +358,8 @@ public actor DiscoveryReconciler {
                 SELECT source.kind FROM track JOIN source ON source.id = track.sourceId
                 WHERE track.id = ?
                 """, arguments: [trackId])
-            if kind == SourceKind.podcast.rawValue { return false }
+            if kind == SourceKind.podcast.rawValue
+                || kind == SourceKind.appleMusic.rawValue { return false }
             guard kind == SourceKind.jamendoGenre.rawValue else { return true }
             let played = try Int.fetchOne(
                 db, sql: "SELECT 1 FROM play_history WHERE trackId = ?", arguments: [trackId]) != nil

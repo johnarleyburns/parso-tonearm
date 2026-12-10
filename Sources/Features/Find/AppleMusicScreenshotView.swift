@@ -61,7 +61,7 @@ struct AppleMusicScreenshotView: View {
                     .font(Typography.callout)
                     .foregroundStyle(Palette.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Search above finds your Platterhead library; use the music picker for Apple Music.")
+                Text("Search above also searches the Apple Music catalog while this tab is open.")
                     .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -73,7 +73,7 @@ struct AppleMusicScreenshotView: View {
     private var chooseMusicAction: some View {
         VStack(alignment: .leading, spacing: 6) {
             Button(action: {}) {
-                Label("Choose Music", systemImage: "music.note.list")
+                Label("Browse Apple Music", systemImage: "music.note.list")
                     .font(Typography.caption)
                     .foregroundStyle(Palette.accentOnFill)
                     .padding(.horizontal, 12)
@@ -82,7 +82,7 @@ struct AppleMusicScreenshotView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("applemusic.pick")
-            Text("Pick one or more songs. Picks stay in this session and are never added to your Platterhead library.")
+            Text("Tapping a song adds it to the same Platterhead queue and playlists as everything else.")
                 .font(.caption2)
                 .foregroundStyle(Palette.inkTertiary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -136,7 +136,7 @@ struct AppleMusicScreenshotView: View {
     private var queueSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                Text("Picked Music")
+                Text("In your queue")
                     .font(Typography.headline)
                     .foregroundStyle(Palette.ink)
                 Text(verbatim: "\(songs.count)")
