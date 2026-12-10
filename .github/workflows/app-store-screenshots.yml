@@ -1,4 +1,5 @@
 name: App Store Screenshots
+run-name: Screenshots ${{ github.event.inputs.mode || 'auto' }} ${{ github.event.inputs.language || 'en' }}
 
 on:
   workflow_dispatch:
