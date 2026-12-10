@@ -5,10 +5,10 @@ import UIKit
 #endif
 
 enum UnifiedSearchRemoteTap {
-    /// Both My Music and Find play a remote song immediately on tap.
+    /// Find shows the shared detail sheet and never starts playback on tap.
+    case details
+    /// My Music keeps its existing immediate-play behavior.
     case play
-    /// Legacy action-sheet mode, retained for any future non-playback caller.
-    case actions
 }
 
 /// One flat list for local songs/artists/albums and provider search hits. Each
@@ -18,12 +18,12 @@ struct UnifiedSearchResultsView: View {
     let results: [UnifiedSearchResult]
     let isSearching: Bool
     let remoteFailures: [RemoteSearchFailure]
-    var remoteTap: UnifiedSearchRemoteTap = .play
+    var remoteTap: UnifiedSearchRemoteTap = .details
     var identifier = "unifiedSearch"
 
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var player: AudioPlayer
-    @State private var selectedRemote: RemoteFindItem?
+    @State private var selectedDetail: TrackDetail?
 
     private var usesTwoColumns: Bool {
         #if os(iOS)
@@ -108,7 +108,7 @@ struct UnifiedSearchResultsView: View {
             .padding(.bottom, 160)
         }
         .accessibilityIdentifier(identifier)
-        .remoteFindActionDialog(item: $selectedRemote)
+        .trackDetailSheet(for: $selectedDetail)
     }
 
     @ViewBuilder
@@ -118,8 +118,13 @@ struct UnifiedSearchResultsView: View {
             if result.remoteHit != nil {
                 Button {
                     switch remoteTap {
-                    case .actions:
-                        selectedRemote = remoteItem(result)
+                    case .details:
+                        if let item = remoteItem(result) {
+                            selectedDetail = FindTrackDetails.remote(
+                                item,
+                                appState: appState,
+                                playlistName: result.remoteSource?.title)
+                        }
                     case .play:
                         Task { await playRemote(result) }
                     }
@@ -129,7 +134,12 @@ struct UnifiedSearchResultsView: View {
                 .buttonStyle(.plain)
             } else if let row = result.localEntry?.rows.first {
                 Button {
-                    Task { await playLocal(row) }
+                    switch remoteTap {
+                    case .details:
+                        selectedDetail = TrackDetail(row: row)
+                    case .play:
+                        Task { await playLocal(row) }
+                    }
                 } label: {
                     rowLabel(result)
                 }
@@ -214,8 +224,8 @@ struct UnifiedSearchResultsView: View {
             switch result.kind {
             case .song:
                 switch remoteTap {
-                case .actions:
-                    return String(localized: "Shows save, playlist, and not interested actions")
+                case .details:
+                    return String(localized: "Opens track details")
                 case .play:
                     return String(localized: "Plays this remote track")
                 }
@@ -224,14 +234,17 @@ struct UnifiedSearchResultsView: View {
             }
         }
         switch result.kind {
-        case .song: return String(localized: "Plays this track")
+        case .song:
+            return remoteTap == .details
+                ? String(localized: "Opens track details")
+                : String(localized: "Plays this track")
         case .artist: return String(localized: "Opens this artist")
         case .album: return String(localized: "Opens this album")
         }
     }
 
     private func trailingIcon(_ result: UnifiedSearchResult) -> String {
-        if result.remoteHit != nil, remoteTap == .actions, result.kind == .song {
+        if result.kind == .song, remoteTap == .details {
             return "ellipsis.circle"
         }
         return result.kind == .song ? "play.circle.fill" : "chevron.right"

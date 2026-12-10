@@ -38,7 +38,7 @@ import Testing
         let s = try String(contentsOf: repo.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                            encoding: .utf8)
         #expect(s.contains("UnifiedSearchResultsView("))
-        #expect(s.contains("remoteTap: .play"))
+        #expect(s.contains("remoteTap: .details"))
         #expect(!s.contains("findScopeOptions"))
         #expect(!s.contains("browseMode"))
     }

@@ -107,7 +107,7 @@ struct AppleMusicRestrictionsSection: View {
                 title: "Platterhead EQ, crossfade, and ReplayGain",
                 message: "Apple Music plays through MusicKit's player, so Platterhead's audio effects, transitions, and level matching don't apply.")
             AppleMusicRestrictionRow(
-                icon: "text.badge.plus",
+                icon: "list.bullet",
                 title: "Queue and playlists, not My Music",
                 message: "Apple Music items join your queue and explicit playlists. They are not added to My Music or used for recommendations, Mixes, or Keep Playing.")
             AppleMusicRestrictionRow(

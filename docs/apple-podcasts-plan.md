@@ -71,9 +71,9 @@ This is the easy, compliant win:
 - Tap a show to open the show page.
 - Show page: artwork, publisher, genre, "Follow" toggle, latest episodes,
   "Listen on Apple Podcasts" outbound link.
-- Tap an episode to play it immediately through `RemoteFindActions.play`,
-  persist it under the show's `.podcast` source, and add it to the show's
-  automatic playlist.
+- Tap an episode to open the shared detail sheet; Play Now, Play Next, or Add
+  to Queue persists it under the show's `.podcast` source through
+  `RemoteFindActions` and adds it to the show's automatic playlist.
 - Empty state includes search suggestions; failed state names the real error
   and offers Retry.
 

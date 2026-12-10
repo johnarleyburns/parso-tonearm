@@ -61,7 +61,7 @@ struct CuratedCollectionsFindView: View {
     @State private var nodes: [RemoteNode] = []
     @State private var source: Source?
     @State private var existingNodeIDs: Set<String> = []
-    @State private var startingNodeID: String?
+    @State private var detail: TrackDetail?
     @State private var state: LoadState = .idle
 
     private enum LoadState: Equatable {
@@ -87,6 +87,7 @@ struct CuratedCollectionsFindView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: collection.id) { await reload() }
+        .trackDetailSheet(for: $detail)
     }
 
     private var header: some View {
@@ -158,12 +159,14 @@ struct CuratedCollectionsFindView: View {
                         ForEach(Array(visibleNodes.enumerated()), id: \.element.id) { _, node in
                             Button {
                                 guard let source else { return }
-                                play(RemoteFindItem(source: source, node: node), nodeID: node.id)
+                                detail = FindTrackDetails.remote(
+                                    RemoteFindItem(source: source, node: node),
+                                    appState: appState,
+                                    playlistName: collection.collectionTitle)
                             } label: {
                                 CuratedCollectionTrackRow(
                                     node: node,
                                     artworkAsset: collection.artworkAsset,
-                                    isLoading: startingNodeID == node.id,
                                     isInLibrary: existingNodeIDs.contains(node.id))
                             }
                             .buttonStyle(.plain)
@@ -187,17 +190,6 @@ struct CuratedCollectionsFindView: View {
                 }
                 .accessibilityIdentifier("find.collection.\(collection.id).results")
             }
-        }
-    }
-
-    private func play(_ item: RemoteFindItem, nodeID: String) {
-        guard startingNodeID == nil else { return }
-        startingNodeID = nodeID
-        Task {
-            let started = await RemoteFindActions.play(
-                item, appState: appState, playlistName: collection.collectionTitle)
-            if started { _ = existingNodeIDs.insert(nodeID) }
-            startingNodeID = nil
         }
     }
 
@@ -259,7 +251,6 @@ struct CuratedCollectionsFindView: View {
 struct CuratedCollectionTrackRow: View {
     let node: RemoteNode
     let artworkAsset: String
-    let isLoading: Bool
     var isInLibrary = false
 
     var body: some View {
@@ -286,17 +277,10 @@ struct CuratedCollectionTrackRow: View {
                 }
             }
             Spacer(minLength: 8)
-            if isLoading {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(Palette.accent)
-                    .accessibilityLabel(Text("Starting track"))
-            } else {
-                Image(systemName: "ellipsis.circle")
-                    .font(Typography.headline)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .accessibilityHidden(true)
-            }
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
         .frame(minHeight: 48, alignment: .leading)
@@ -304,6 +288,6 @@ struct CuratedCollectionTrackRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
             "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))\(isInLibrary ? String(localized: ", Already in library") : "")"))
-        .accessibilityHint(Text("Plays this track and adds it to your Classical playlist"))
+        .accessibilityHint(Text("Opens track details"))
     }
 }

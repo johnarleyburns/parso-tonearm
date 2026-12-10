@@ -10,7 +10,7 @@ struct ClassicalFindView: View {
 
     @EnvironmentObject private var appState: AppState
     @State private var groups: [LoadedClassicalGroup] = []
-    @State private var startingNodeID: String?
+    @State private var detail: TrackDetail?
     @State private var state: LoadState = .idle
 
     private enum LoadState: Equatable {
@@ -48,6 +48,7 @@ struct ClassicalFindView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task { await reload() }
+        .trackDetailSheet(for: $detail)
     }
 
     private var header: some View {
@@ -117,12 +118,14 @@ struct ClassicalFindView: View {
                             groupHeader(visible.group)
                             ForEach(visible.nodes, id: \.id) { node in
                                 Button {
-                                    play(group: visible.group, node: node)
+                                    detail = FindTrackDetails.remote(
+                                        RemoteFindItem(source: visible.group.source, node: node),
+                                        appState: appState,
+                                        playlistName: visible.group.collection.collectionTitle)
                                 } label: {
                                     CuratedCollectionTrackRow(
                                         node: node,
                                         artworkAsset: visible.group.collection.artworkAsset,
-                                        isLoading: startingNodeID == node.id,
                                         isInLibrary: false)
                                 }
                                 .buttonStyle(.plain)
@@ -164,18 +167,6 @@ struct ClassicalFindView: View {
                 || (node.metadata?.artist?.localizedCaseInsensitiveContains(trimmedQuery) ?? false)
                 || (node.metadata?.album?.localizedCaseInsensitiveContains(trimmedQuery) ?? false)
                 || group.collection.collectionTitle.localizedCaseInsensitiveContains(trimmedQuery)
-        }
-    }
-
-    private func play(group: LoadedClassicalGroup, node: RemoteNode) {
-        guard startingNodeID == nil else { return }
-        startingNodeID = node.id
-        Task {
-            _ = await RemoteFindActions.play(
-                RemoteFindItem(source: group.source, node: node),
-                appState: appState,
-                playlistName: group.collection.collectionTitle)
-            startingNodeID = nil
         }
     }
 

@@ -2,9 +2,9 @@ import Foundation
 import TonearmCore
 
 /// One remote Find row. Shared by Jamendo, archive.org collections, radio, and
-/// remote library search hits. Tapping one plays it immediately and files it in
-/// the source's automatic playlist; "Not interested" remains a long-press
-/// action.
+/// remote library search hits. Tapping one opens the shared detail sheet; the
+/// selected action persists it and files it in the source's automatic playlist.
+/// "Not interested" remains a long-press action.
 struct RemoteFindItem: Identifiable, Equatable, Sendable {
     var source: Source
     var node: RemoteNode
@@ -13,6 +13,18 @@ struct RemoteFindItem: Identifiable, Equatable, Sendable {
     var artworkURL: String?
 
     var id: String { "\(source.id ?? -1):\(node.kind.rawValue):\(node.id)" }
+
+    /// Artwork for the detail sheet. Prefer the provider's full artwork value
+    /// (it may carry auth headers); fall back to the persisted public URL.
+    var displayArtwork: RemoteArtwork? {
+        if let artwork = node.metadata?.artwork, artwork.url != nil {
+            return artwork
+        }
+        if let artworkURL, let url = URL(string: artworkURL) {
+            return RemoteArtwork(url: url)
+        }
+        return nil
+    }
 
     init(source: Source, node: RemoteNode, subtitle: String? = nil, artworkURL: String? = nil) {
         self.source = source
@@ -55,7 +67,7 @@ enum RemoteFindActions {
             transient, prefetchBytes: prefetchBytes)
     }
 
-    /// Tap-to-play for every Find surface. Saves the remote item (so play
+    /// Play Now from the shared detail sheet. Saves the remote item (so play
     /// history/favorites/queue restore have a durable row), files it in the
     /// source's automatic playlist, and starts it in the mini player without
     /// waiting for the full file to download.
@@ -63,14 +75,9 @@ enum RemoteFindActions {
     static func play(_ item: RemoteFindItem,
                      appState: AppState,
                      playlistName: String? = nil) async -> Bool {
-        guard let row = await save(item, appState: appState, prefetchBytes: false) else {
-            ToastCenter.shared.info(String(localized: "Couldn't start this track"))
-            return false
-        }
-        let playlist = await appState.addToAutomaticSourcePlaylist(
-            row, sourceName: playlistName ?? item.source.title)
-        let fresh = await appState.freshenedForPlayback(row)
-        AudioPlayer.shared.play(tracks: [fresh], startAt: 0, source: .source(item.source))
+        guard let (row, playlist) = await prepare(
+            item, appState: appState, playlistName: playlistName) else { return false }
+        AudioPlayer.shared.play(tracks: [row], startAt: 0, source: .source(item.source))
         if let playlist {
             ToastCenter.shared.info(
                 String(localized: "Playing · added to \(playlist.title)"),
@@ -78,6 +85,47 @@ enum RemoteFindActions {
                 tag: "find.play")
         }
         return true
+    }
+
+    /// Play Next from the shared detail sheet. The item is persisted first so
+    /// the queue can restore it, but current playback is not interrupted.
+    @discardableResult
+    static func playNext(_ item: RemoteFindItem,
+                         appState: AppState,
+                         playlistName: String? = nil) async -> Bool {
+        guard let (row, _) = await prepare(
+            item, appState: appState, playlistName: playlistName) else { return false }
+        AudioPlayer.shared.insertNext(row)
+        return true
+    }
+
+    /// Add to Queue from the shared detail sheet. Appends to the existing
+    /// unified queue without interrupting what is playing.
+    @discardableResult
+    static func addToQueue(_ item: RemoteFindItem,
+                           appState: AppState,
+                           playlistName: String? = nil) async -> Bool {
+        guard let (row, _) = await prepare(
+            item, appState: appState, playlistName: playlistName) else { return false }
+        AudioPlayer.shared.appendToQueue(row)
+        return true
+    }
+
+    /// Persists the remote item and files it in the source's automatic
+    /// playlist. Returns the playable (freshened) row and that playlist.
+    private static func prepare(
+        _ item: RemoteFindItem,
+        appState: AppState,
+        playlistName: String?
+    ) async -> (TrackRow, Playlist?)? {
+        guard let row = await save(item, appState: appState, prefetchBytes: false) else {
+            ToastCenter.shared.info(String(localized: "Couldn't start this track"))
+            return nil
+        }
+        let playlist = await appState.addToAutomaticSourcePlaylist(
+            row, sourceName: playlistName ?? item.source.title)
+        let fresh = await appState.freshenedForPlayback(row)
+        return (fresh, playlist)
     }
 
     static func markNotInterested(_ item: RemoteFindItem, appState: AppState) async {

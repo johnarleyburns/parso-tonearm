@@ -96,6 +96,12 @@ struct ArtworkView: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .task(id: fetchKey) {
+                // The task is keyed by track/identifier, so a new key means the
+                // old image belongs to a different item. Clear it before the
+                // await; otherwise a failed lookup keeps showing the previous
+                // track's cover (visible when the miniplayer advances from a
+                // local track to an Apple Music one).
+                fetchedImage = nil
                 if let id = identifier, !id.isEmpty {
                     // Identifier-based lookups (source/collection tiles) are
                     // never rendered by the thousands in one scrolling list

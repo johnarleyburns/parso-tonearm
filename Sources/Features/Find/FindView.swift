@@ -97,14 +97,15 @@ struct FindView: View {
                             FilteredMusicResultsView(
                                 filter: filter,
                                 query: appState.searchText,
-                                identifier: "find.results")
+                                identifier: "find.results",
+                                tap: .details)
                         } else {
                             UnifiedSearchResultsView(
                                 query: appState.searchText,
                                 results: appState.unifiedSearchResults,
                                 isSearching: appState.isUnifiedSearching,
                                 remoteFailures: appState.remoteSearchFailures,
-                                remoteTap: .play,
+                                remoteTap: .details,
                                 identifier: "find.results")
                         }
                     } else {

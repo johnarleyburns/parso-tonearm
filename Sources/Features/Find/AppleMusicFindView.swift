@@ -8,9 +8,9 @@ import UIKit
 /// library: the explanation, subscription state, limits, and attribution live
 /// behind the info button so the first thing on screen is music they can play.
 ///
-/// Tapping a row plays it immediately through the standard Platterhead queue
-/// and miniplayer. The trailing + adds the same tracks to the end of the
-/// existing queue without interrupting what is playing.
+/// Tapping any row opens the shared Listen-style detail sheet; it never starts
+/// playback on tap. Play Now, Play Next, and Add to Queue all feed the standard
+/// Platterhead queue and miniplayer.
 struct AppleMusicFindView: View {
     @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var appState: AppState
@@ -18,6 +18,7 @@ struct AppleMusicFindView: View {
     @State private var scope: AppleMusicController.BrowseScope = .songs
     @State private var adding = false
     @State private var showInfo = false
+    @State private var detail: TrackDetail?
 
     var body: some View {
         ScrollView {
@@ -66,6 +67,7 @@ struct AppleMusicFindView: View {
             AppleMusicInfoSheet()
                 .sheetDismissChrome()
         }
+        .trackDetailSheet(for: $detail)
         .accessibilityIdentifier("find.appleMusic")
     }
 
@@ -219,15 +221,12 @@ struct AppleMusicFindView: View {
     private func songList(_ songs: [Song]) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(songs) { song in
-                HStack(spacing: 4) {
-                    Button {
-                        Task { await playNow(songs: [song]) }
-                    } label: {
-                        songRow(song)
-                    }
-                    .buttonStyle(.plain)
-                    addToQueueButton(songs: [song])
+                Button {
+                    showDetail(song)
+                } label: {
+                    songRow(song)
                 }
+                .buttonStyle(.plain)
                 .padding(.vertical, 7)
                 Divider().overlay(Palette.hairline)
             }
@@ -238,19 +237,16 @@ struct AppleMusicFindView: View {
     private func albumList(_ albums: [MusicKit.Album]) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(albums) { album in
-                HStack(spacing: 4) {
-                    Button {
-                        Task { await playAlbum(album) }
-                    } label: {
-                        mediaRow(
-                            artwork: album.artwork,
-                            title: album.title,
-                            subtitle: album.artistName,
-                            detail: "\(album.trackCount) songs")
-                    }
-                    .buttonStyle(.plain)
-                    addAlbumToQueueButton(album)
+                Button {
+                    showDetail(album)
+                } label: {
+                    mediaRow(
+                        artwork: album.artwork,
+                        title: album.title,
+                        subtitle: album.artistName,
+                        detail: "\(album.trackCount) songs")
                 }
+                .buttonStyle(.plain)
                 .padding(.vertical, 7)
                 Divider().overlay(Palette.hairline)
             }
@@ -261,19 +257,16 @@ struct AppleMusicFindView: View {
     private func artistList(_ artists: [MusicKit.Artist]) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(artists) { artist in
-                HStack(spacing: 4) {
-                    Button {
-                        Task { await playArtist(artist) }
-                    } label: {
-                        mediaRow(
-                            artwork: artist.artwork,
-                            title: artist.name,
-                            subtitle: "Artist",
-                            detail: nil)
-                    }
-                    .buttonStyle(.plain)
-                    addArtistToQueueButton(artist)
+                Button {
+                    showDetail(artist)
+                } label: {
+                    mediaRow(
+                        artwork: artist.artwork,
+                        title: artist.name,
+                        subtitle: "Artist",
+                        detail: nil)
                 }
+                .buttonStyle(.plain)
                 .padding(.vertical, 7)
                 Divider().overlay(Palette.hairline)
             }
@@ -309,11 +302,15 @@ struct AppleMusicFindView: View {
                     .font(.caption2)
                     .foregroundStyle(Palette.inkTertiary)
             }
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: "\(song.title), \(song.artistName)"))
-        .accessibilityHint(Text("Plays this Apple Music song immediately"))
+        .accessibilityHint(Text("Opens track details"))
         .accessibilityIdentifier("applemusic.song.\(song.id.rawValue)")
     }
 
@@ -343,44 +340,15 @@ struct AppleMusicFindView: View {
                 }
             }
             Spacer(minLength: 6)
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: title))
-        .accessibilityHint(Text("Plays these Apple Music songs immediately"))
-    }
-
-    private func addToQueueButton(songs: [Song]) -> some View {
-        addQueueButton(disabled: songs.isEmpty || adding) {
-            Task { await addToQueue(songs: songs) }
-        }
-    }
-
-    private func addAlbumToQueueButton(_ album: MusicKit.Album) -> some View {
-        addQueueButton(disabled: adding) {
-            Task { await addAlbumToQueue(album) }
-        }
-    }
-
-    private func addArtistToQueueButton(_ artist: MusicKit.Artist) -> some View {
-        addQueueButton(disabled: adding) {
-            Task { await addArtistToQueue(artist) }
-        }
-    }
-
-    private func addQueueButton(disabled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: "plus.circle.fill")
-                .font(.title3)
-                .foregroundStyle(Palette.accent)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(disabled)
-        .accessibilityLabel("Add to Queue")
-        .accessibilityHint(Text("Adds these Apple Music songs to the end of your queue"))
-        .accessibilityIdentifier("applemusic.addToQueue")
+        .accessibilityHint(Text("Opens track details"))
     }
 
     private func sectionLabel(_ title: LocalizedStringKey) -> some View {
@@ -410,6 +378,68 @@ struct AppleMusicFindView: View {
         .accessibilityIdentifier("applemusic.browse.empty")
     }
 
+    // MARK: - Detail sheet
+
+    private func showDetail(_ song: Song) {
+        dismissFindSearch()
+        detail = TrackDetail(
+            id: "applemusic-song-\(song.id.rawValue)",
+            title: song.title,
+            artist: song.artistName,
+            duration: song.duration,
+            location: "Apple Music",
+            artwork: Self.artwork(song.artwork, id: song.id.rawValue),
+            source: .actions(TrackDetailActions { action in
+                switch action {
+                case .playNow: await playNow(songs: [song])
+                case .playNext: await playNext(songs: [song])
+                case .addToQueue: await addToQueue(songs: [song])
+                }
+            }))
+    }
+
+    private func showDetail(_ album: MusicKit.Album) {
+        dismissFindSearch()
+        detail = TrackDetail(
+            id: "applemusic-album-\(album.id.rawValue)",
+            title: album.title,
+            artist: album.artistName,
+            duration: nil,
+            location: "Apple Music",
+            artwork: Self.artwork(album.artwork, id: album.id.rawValue),
+            source: .actions(TrackDetailActions { action in
+                switch action {
+                case .playNow: await playAlbum(album)
+                case .playNext: await playNextAlbum(album)
+                case .addToQueue: await addAlbumToQueue(album)
+                }
+            }))
+    }
+
+    private func showDetail(_ artist: MusicKit.Artist) {
+        dismissFindSearch()
+        detail = TrackDetail(
+            id: "applemusic-artist-\(artist.id.rawValue)",
+            title: artist.name,
+            artist: String(localized: "Artist"),
+            duration: nil,
+            location: "Apple Music",
+            artwork: Self.artwork(artist.artwork, id: artist.id.rawValue),
+            source: .actions(TrackDetailActions { action in
+                switch action {
+                case .playNow: await playArtist(artist)
+                case .playNext: await playNextArtist(artist)
+                case .addToQueue: await addArtistToQueue(artist)
+                }
+            }))
+    }
+
+    private static func artwork(_ artwork: Artwork?, id: String) -> TrackDetail.Artwork {
+        guard let artwork,
+              let url = artwork.url(width: 600, height: 600) else { return .none }
+        return .remote(RemoteArtwork(id: id, url: url))
+    }
+
     // MARK: - Actions
 
     private func playNow(songs: [Song]) async {
@@ -427,6 +457,21 @@ struct AppleMusicFindView: View {
         }
     }
 
+    private func playNext(songs: [Song]) async {
+        dismissFindSearch()
+        guard !adding else { return }
+        guard !songs.isEmpty else {
+            ToastCenter.shared.info("No Apple Music songs were available")
+            return
+        }
+        adding = true
+        defer { adding = false }
+        let queued = await controller.playNext(songs)
+        if queued == 0 {
+            ToastCenter.shared.error("Couldn't add that Apple Music song")
+        }
+    }
+
     private func addToQueue(songs: [Song]) async {
         dismissFindSearch()
         guard !adding else { return }
@@ -438,7 +483,7 @@ struct AppleMusicFindView: View {
             let label = songs.first?.title ?? ""
             ToastCenter.shared.success(
                 "Added \(label) to queue",
-                icon: "text.badge.plus")
+                icon: "list.bullet")
         } else {
             ToastCenter.shared.error("Couldn't add that Apple Music song")
         }
@@ -455,6 +500,17 @@ struct AppleMusicFindView: View {
         await playNow(songs: songs)
     }
 
+    private func playNextAlbum(_ album: MusicKit.Album) async {
+        dismissFindSearch()
+        guard !adding else { return }
+        let songs = await controller.songs(for: album)
+        guard !songs.isEmpty else {
+            ToastCenter.shared.info("No Apple Music songs were available for this album")
+            return
+        }
+        await playNext(songs: songs)
+    }
+
     private func playArtist(_ artist: MusicKit.Artist) async {
         dismissFindSearch()
         let songs = controller.songs(for: artist)
@@ -463,6 +519,16 @@ struct AppleMusicFindView: View {
             return
         }
         await playNow(songs: songs)
+    }
+
+    private func playNextArtist(_ artist: MusicKit.Artist) async {
+        dismissFindSearch()
+        let songs = controller.songs(for: artist)
+        guard !songs.isEmpty else {
+            ToastCenter.shared.info("No Apple Music songs were available for this artist")
+            return
+        }
+        await playNext(songs: songs)
     }
 
     private func addAlbumToQueue(_ album: MusicKit.Album) async {

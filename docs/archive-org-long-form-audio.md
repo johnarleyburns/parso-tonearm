@@ -73,6 +73,6 @@ Live Music Archive (`etree`) is removed.
 - **78 RPM** is filtered to US recordings published through 1925 or an explicit
   public-domain/CC0 tag, and excludes `georgeblood` and `unlockedrecordings`
   server-side and again in code (`ArchiveRightsPolicy.publicDomainOrPre1926`).
-- Tapping a Find track plays it immediately in the mini player; the first tap
-  saves it to My Music and files it in an automatic playlist named after the
-  source library or show.
+- Tapping a Find track opens the shared detail sheet. Play Now, Play Next, or
+  Add to Queue then saves it to My Music and files it in an automatic playlist
+  named after the source library or show.

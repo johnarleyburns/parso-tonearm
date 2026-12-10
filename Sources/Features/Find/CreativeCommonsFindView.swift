@@ -17,7 +17,7 @@ struct CreativeCommonsFindView: View {
     @State private var genre: JamendoGenreNode?
     @State private var nodes: [RemoteNode] = []
     @State private var existingNodeIDs: Set<String> = []
-    @State private var startingNodeID: String?
+    @State private var detail: TrackDetail?
     @State private var state: LoadState = .idle
     @State private var showGenrePicker = false
     @State private var usedChartFallback = false
@@ -50,6 +50,7 @@ struct CreativeCommonsFindView: View {
                 showGenrePicker = false
             }
         }
+        .trackDetailSheet(for: $detail)
     }
 
     private var genreSelector: some View {
@@ -135,10 +136,12 @@ struct CreativeCommonsFindView: View {
     private var resultButtons: some View {
         ForEach(nodes, id: \.id) { node in
             Button {
-                play(node)
+                detail = FindTrackDetails.remote(
+                    RemoteFindItem(source: Self.source, node: node),
+                    appState: appState,
+                    playlistName: "Jamendo")
             } label: {
                 CreativeCommonsTrackRow(node: node,
-                                        isLoading: startingNodeID == node.id,
                                         isInLibrary: existingNodeIDs.contains(node.id))
             }
             .buttonStyle(.plain)
@@ -165,19 +168,6 @@ struct CreativeCommonsFindView: View {
         #else
         false
         #endif
-    }
-
-    private func play(_ node: RemoteNode) {
-        guard startingNodeID == nil else { return }
-        startingNodeID = node.id
-        Task {
-            let started = await RemoteFindActions.play(
-                RemoteFindItem(source: Self.source, node: node),
-                appState: appState,
-                playlistName: "Jamendo")
-            if started { _ = existingNodeIDs.insert(node.id) }
-            startingNodeID = nil
-        }
     }
 
     private func reload() async {
@@ -286,7 +276,6 @@ struct CreativeCommonsFindView: View {
 
 private struct CreativeCommonsTrackRow: View {
     let node: RemoteNode
-    let isLoading: Bool
     var isInLibrary = false
 
     var body: some View {
@@ -311,17 +300,10 @@ private struct CreativeCommonsTrackRow: View {
                 }
             }
             Spacer(minLength: 8)
-            if isLoading {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(Palette.accent)
-                    .accessibilityLabel("Starting track")
-            } else {
-                Image(systemName: "play.circle.fill")
-                    .font(Typography.headline)
-                    .foregroundStyle(Palette.accent)
-                    .accessibilityHidden(true)
-            }
+            Image(systemName: "ellipsis.circle")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
         .frame(minHeight: 48, alignment: .leading)
@@ -329,7 +311,7 @@ private struct CreativeCommonsTrackRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
             "\(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))\(isInLibrary ? String(localized: ", Already in library") : "")"))
-        .accessibilityHint(Text("Plays this track and adds it to your Jamendo playlist"))
+        .accessibilityHint(Text("Opens track details"))
     }
 }
 

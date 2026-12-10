@@ -17,6 +17,18 @@ extension AppState {
         return rows
     }
 
+    /// Inserts the selection immediately after the current item. Reversing the
+    /// insertion order keeps multi-song albums/artists in their original order.
+    @discardableResult
+    func playAppleMusicTracksNext(_ references: [AppleMusicTrackReference]) async -> [TrackRow] {
+        let rows = await persistAppleMusicTracks(references)
+        guard !rows.isEmpty else { return [] }
+        for row in rows.reversed() {
+            AudioPlayer.shared.insertNext(row)
+        }
+        return rows
+    }
+
     @discardableResult
     func addAppleMusicTracks(_ references: [AppleMusicTrackReference]) async -> [TrackRow] {
         let rows = await persistAppleMusicTracks(references)

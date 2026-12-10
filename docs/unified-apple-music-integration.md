@@ -1,6 +1,6 @@
 # Unified Apple Music integration
 
-Status: implemented on `feat/unified-apple-music`.
+Status: implemented on `main` (PRs #550, #553, #555 and #556).
 
 This document supersedes the session-only Apple Music MVP described in
 `docs/apple-music-mvp.md` and the non-goals in `docs/musickit-feasibility.md`.
@@ -14,9 +14,12 @@ user playlists. It is not a library source, a recommendation source, or an
 analysis source.
 
 - A user can browse Apple Music inline under **Find → Apple Music**.
-- Tapping a song, album, or artist plays it immediately and starts a fresh
-  Platterhead queue. The trailing **+** appends the same tracks to the existing
-  queue without interrupting playback.
+- Tapping any row opens the shared Listen-style detail sheet (artwork, title,
+  artist, duration, source) with **Play Now**, **Play Next**, **Add to Queue**,
+  and **Dismiss**. No Find tap starts playback on its own, and Find has no
+  **+** controls.
+- Play Now starts a fresh Platterhead queue; Play Next inserts directly after
+  the current item; Add to Queue appends without interrupting playback.
 - The queue and playlists may mix Apple Music with local, archive.org, podcast,
   Jamendo, and remote-library tracks.
 - Playback uses MusicKit's `ApplicationMusicPlayer` when the current queue item
@@ -73,15 +76,18 @@ library browsing, and playback. It does not own the queue.
 2. Authorized users immediately see their Apple Music library as Songs, Albums,
    and Artists. A text query searches `MusicCatalogSearchRequest` and can be
    filtered to library matches.
-3. Tapping a row resolves the underlying `Song` values and calls
-   `AppState.playAppleMusicTracks(_:)`; the trailing **+** calls
-   `AppState.addAppleMusicTracks(_:)` without interrupting playback.
+3. Tapping a row opens the shared detail sheet and resolves nothing yet. The
+   chosen action resolves the underlying `Song` values and calls
+   `AppState.playAppleMusicTracks(_:)` (Play Now),
+   `AppState.playAppleMusicTracksNext(_:)` (Play Next), or
+   `AppState.addAppleMusicTracks(_:)` (Add to Queue).
 4. `AppState` asks `LibraryStore` to upsert one hidden track/asset per song.
-   Play-now replaces the queue with the selected rows and starts the first one
-   immediately; queue-add appends the hydrated `TrackRow`s through the normal
-   `appendToQueue` path.
-5. Nothing starts playing on a plain queue-add; the standard miniplayer and
-   Now Playing screen own the transport.
+   Play-now replaces the queue and starts the first row; Play Next inserts
+   directly after the current item; Add to Queue appends without interrupting
+   playback.
+5. A later MusicKit response without artwork never erases an already-stored
+   cover. If MusicKit supplies no cover at all, the artwork service falls back
+   to an artist/album/title iTunes lookup for Now Playing and the miniplayer.
 
 ### Queue and playlist persistence
 
@@ -154,9 +160,11 @@ reported when the user actually tries to play it.
 - Inline browse replaces the system `musicPicker` sheet:
   - segmented **Songs / Albums / Artists**;
   - rows show artwork, title, artist, album, and duration;
-  - tapping a row plays it immediately in the standard miniplayer;
-  - the trailing **+** adds it to the end of the current queue;
-  - album/artist taps play or queue every matching library song;
+  - tapping any row opens the shared detail sheet with **Play Now**, **Play
+    Next**, **Add to Queue**, and **Dismiss**;
+  - album/artist rows use the same sheet and resolve every matching library
+    song only when an action is chosen;
+  - no row starts playback on tap and Find has no **+** controls;
   - a query searches the catalog and library.
 - There is no Apple Music overflow menu or add-to-playlist sheet in Find.
   Apple Music joins explicit playlists later from the standard Now Playing

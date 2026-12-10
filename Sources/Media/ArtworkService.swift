@@ -33,7 +33,7 @@ actor ArtworkService {
 
     /// Bump to wipe stale disk/mem caches on next launch (e.g. after fixing
     /// cover-resolution logic so old waveform images re-resolve).
-    static let cacheGeneration = 2
+    static let cacheGeneration = 3
 
     private let diskCacheDir: URL = {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -338,7 +338,9 @@ actor ArtworkService {
             return (image, true)
         }
 
-        let isRemote = row.asset?.kind == .remote
+        let assetKind = row.asset?.kind
+        let isRemote = assetKind == .remote
+        let isAppleMusic = assetKind == .appleMusic
         if let asset = row.asset,
            let result = await remoteProviderArtwork(asset: asset) {
             return result
@@ -364,12 +366,20 @@ actor ArtworkService {
         // For IA tracks the album row carries real artist/title; for local files the
         // album is a placeholder ("Local Files"/folder), so ignore it and rely on
         // embedded tags harvested below.
-        var tagArtist: String? = isRemote ? row.album?.artist : nil
-        var tagAlbum: String? = isRemote ? row.album?.title : nil
+        // Apple Music rows carry real artist/album metadata and can arrive
+        // without a persisted cover URL (MusicKit sometimes omits `artwork` on
+        // library responses). Let the iTunes fallback search those tags too;
+        // otherwise Now Playing and the miniplayer only had a title query and
+        // usually stayed on the gradient.
+        var tagArtist: String? = isRemote || isAppleMusic
+            ? (row.artist?.name ?? row.album?.albumArtist ?? row.album?.artist)
+            : nil
+        var tagAlbum: String? = isRemote || isAppleMusic ? row.album?.title : nil
         var tagTitle: String? = row.track.title
 
         // 2. Local embedded artwork (strong), harvesting tags for a later iTunes query.
-        if let asset = row.asset, !isRemote {
+        // Apple Music rows have no local file to inspect.
+        if let asset = row.asset, !isRemote, !isAppleMusic {
             let trackKey = "local-\(trackId)"
             if let cached = memCache.object(forKey: trackKey as NSString) {
                 if cached !== Self.notFoundSentinel { return (cached, true) }

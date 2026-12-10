@@ -128,6 +128,24 @@ import Testing
         #expect(rows.isEmpty)
     }
 
+    @Test func testAppleMusicUpsertNeverErasesRememberedArtwork() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let withArtwork = Self.reference(id: "78", title: "Covered", album: "Album")
+        let first = try await store.upsertAppleMusicTrack(withArtwork)
+        #expect(first.asset?.persistedArtworkURL == withArtwork.artworkURL)
+
+        let noArtwork = AppleMusicTrackReference(
+            songID: "78",
+            title: "Covered",
+            artistName: "Test Artist",
+            albumTitle: "Album",
+            artworkURL: nil,
+            duration: 200)
+        let refreshed = try await store.upsertAppleMusicTrack(noArtwork)
+        #expect(refreshed.asset?.persistedArtworkURL == withArtwork.artworkURL,
+                "a later MusicKit response without artwork must not erase the stored cover")
+    }
+
     @Test func testHiddenAppleMusicRowNeverEntersSourceManagement() async throws {
         let store = try LibraryStore(inMemory: true)
         _ = try await store.upsertAppleMusicTrack(Self.reference(id: "1", title: "One", album: "A"))
