@@ -484,7 +484,10 @@ else
   launch "find-creative-commons" 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotCreativeCommons 1 -PlatterheadScreenshotSupporter 1
   # Apple Music is a deterministic DEBUG demo because MusicKit does not run in
   # the simulator. It still captures the real Find chrome and localized copy.
-  launch "find-apple-music" 10 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotAppleMusic 1 -PlatterheadScreenshotSupporter 1
+  # The first light capture after seeding can land while the app is still
+  # finishing its launch work. Give the deterministic Apple Music demo enough
+  # time to render; a blank App Store slide is worse than a longer run.
+  launch "find-apple-music" 20 -PlatterheadScreenshotInitialTab find -PlatterheadScreenshotAppleMusic 1 -PlatterheadScreenshotSupporter 1
   # Wait for a real remote track to confirm playback; never capture one of the
   # bundled ambient loops for App Store Now Playing.
   capture_ios_when_ready "$udid" "$capture_prefix" "now-playing" \
