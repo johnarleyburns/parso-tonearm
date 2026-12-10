@@ -76,7 +76,9 @@ extension AudioPlayer {
                 if outgoingNow >= currentDuration { cancelCrossfade(resetVolume: true) }
                 return
             }
+            prepareAudioSessionForPlayback()
             incomingPlayer.play()
+            notePlaybackStarted()
             transitionStartedForCurrentEdge = true
             // Started after the fade began: fade in from here instead of jumping to the curve.
             transitionLateStartPosition = outgoingNow > fadeStart + 0.25 ? outgoingNow : nil
@@ -214,7 +216,11 @@ extension AudioPlayer {
         // advance promotion), or it was promoted at a natural boundary specifically because it
         // was already confirmed `.readyToPlay`. Start it unconditionally rather than leaving a
         // promoted-but-never-started item parked at rate 0 with nothing watching it.
-        if player.rate == 0 { player.play() }
+        if player.rate == 0 {
+            prepareAudioSessionForPlayback()
+            player.play()
+            notePlaybackStarted()
+        }
         isPlaying = true
         let seconds = player.currentTime().seconds
         currentTime = seconds.isFinite ? max(0, seconds) : 0

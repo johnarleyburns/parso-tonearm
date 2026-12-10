@@ -97,7 +97,9 @@ import Testing
         let bridge = try source("Sources/App/SystemPlaybackBridge.swift")
 
         #expect(controller.contains("AudioPlayer.shared.pausePlayback()"))
-        #expect(controller.contains("AudioPlayer.shared.$isPlaying"))
+        #expect(controller.contains("AudioPlayer.shared.$playbackStartGeneration"))
+        #expect(!controller.contains("AudioPlayer.shared.$isPlaying"),
+                "a stale AVPlayer KVO `.playing` mirror must not pause MusicKit")
         #expect(controller.contains("setExternalPlaybackActive(true)"))
         #expect(controller.contains("setExternalPlaybackActive(false)"))
         #expect(controller.contains("private let player = ApplicationMusicPlayer.shared"))
@@ -105,6 +107,128 @@ import Testing
         #expect(controller.contains("player.pause()"))
         #expect(bridge.contains("func setExternalPlaybackActive("))
         #expect(bridge.contains("removeTarget("))
+    }
+
+    @Test func testRemotePlayDoesNotAutoStartARestoredPausedSnapshot() throws {
+        let player = try source("Sources/Audio/AudioPlayer.swift")
+        let persistence = try source("Sources/Audio/AudioPlayer+Persistence.swift")
+        let policy = try source("Sources/Domain/PlaybackAutostartPolicy.swift")
+
+        #expect(player.contains("withRestoredQueue(resumingPlayback: true)"))
+        #expect(persistence.contains("RemotePlayCommandPolicy.shouldResume(after: outcome)"))
+        #expect(persistence.contains("restoredQueueWasPlaying"))
+        #expect(policy.contains("wasPlayingWhenInterruptionBegan"))
+        #expect(policy.contains("systemShouldResume"))
+    }
+
+    @Test func testAudioSessionIsNotActivatedAtLaunch() throws {
+        let player = try source("Sources/Audio/AudioPlayer.swift")
+        let bridge = try source("Sources/App/SystemPlaybackBridge.swift")
+
+        let configure = try slice(bridge, from: "func configureSession()", to: "func activateSessionForPlayback()")
+        #expect(configure.contains("setCategory"))
+        #expect(!configure.contains("setActive(true)"),
+                "launch configuration must not make the app the active audio app")
+
+        let external = try slice(
+            bridge,
+            from: "func setExternalPlaybackActive(",
+            to: "func startObservers(")
+        #expect(!external.contains("clearNowPlaying"),
+                "handoff must not wipe MusicKit's own Now Playing payload")
+        #expect(bridge.contains("guard !isExternalPlaybackActive else { return }"))
+
+        #expect(player.contains("activateSessionForPlayback()"))
+        #expect(player.contains("prepareAudioSessionForPlayback()"))
+    }
+
+    @Test func testRootHostsAnAppleMusicAccessoryAndNowPlayingSheet() throws {
+        let root = try source("Sources/Features/RootView.swift")
+        let accessory = try source("Sources/Features/Chrome/PlayerAccessory.swift")
+        let chrome = try source("Sources/Domain/FindSearchChromeState.swift")
+        let controller = try source("Sources/App/AppleMusicController.swift")
+        let presentations = try source("Sources/Features/AppPresentations.swift")
+
+        #expect(root.contains("hasAppleMusicSession: appleMusic.hasActiveSession"))
+        #expect(controller.contains("hasActiveSession: Bool { hasPickedMusic && ownsExternalPlayback }"))
+        #expect(controller.contains("@Published private(set) var ownsExternalPlayback"))
+        #expect(root.contains("AppleMusicMiniPlayerAccessory()"))
+        #expect(root.contains("switch chrome.accessory"))
+        #expect(root.contains("appState.showAppleMusicNowPlaying"))
+        #expect(chrome.contains("case appleMusic"))
+        #expect(chrome.contains("if hasAppleMusicSession { return .appleMusic }"))
+
+        #expect(accessory.contains("struct AppleMusicMiniPlayerAccessory"))
+        #expect(accessory.contains("AppleMusicController.shared"))
+        #expect(accessory.contains("Text(\"Apple Music\")"))
+        #expect(accessory.contains("mini.appleMusic"))
+        #expect(accessory.contains("mini.appleMusic.playPause"))
+        #expect(!accessory.lowercased().contains("apple music logo"))
+
+        #expect(presentations.contains("AppleMusicNowPlayingView()"))
+        #expect(presentations.contains("showAppleMusicNowPlaying"))
+    }
+
+    @Test func testAppleMusicNowPlayingOffersTransportLimitationsAndExplicitStop() throws {
+        let view = try source("Sources/Features/NowPlaying/AppleMusicNowPlayingView.swift")
+
+        #expect(view.contains("AppleMusicArtworkView"))
+        #expect(view.contains("controller.displayTitle"))
+        #expect(view.contains("controller.displaySubtitle"))
+        #expect(view.contains("controller.displayAlbumTitle"))
+        #expect(view.contains("controller.skipPrevious()"))
+        #expect(view.contains("controller.togglePlayPause()"))
+        #expect(view.contains("controller.skipNext()"))
+        #expect(view.contains("AppleMusicRestrictionsSection()"))
+        #expect(view.contains("AppleMusicCredit()"))
+        #expect(view.contains("controller.stopPlayback()"))
+        #expect(view.contains("controller.clearQueue()"))
+        #expect(view.contains("applemusic.nowPlaying"))
+        #expect(!view.contains(".onDisappear"),
+                "closing or leaving the surface must not stop Apple Music")
+    }
+
+    @Test func testAppleMusicFindDisappearanceNeverStopsPlayback() throws {
+        let view = try source("Sources/Features/Find/AppleMusicFindView.swift")
+        let controller = try source("Sources/App/AppleMusicController.swift")
+
+        #expect(!view.contains(".onDisappear"),
+                "changing Find pills/tabs drops this view; it must not stop MusicKit")
+        #expect(!view.contains("stopPlayback()"))
+        #expect(!controller.contains("scenePhase"),
+                "Tonearm lifecycle code must not pause the MusicKit session")
+        #expect(!controller.contains("didEnterBackground"))
+    }
+
+    @Test func testScreenshotAppleMusicModeRendersADeterministicSurface() throws {
+        let automation = try source("Sources/App/ScreenshotAutomation.swift")
+        let app = try source("Sources/App/TonearmApp.swift")
+        let find = try source("Sources/Features/Find/FindView.swift")
+        let demo = try source("Sources/Features/Find/AppleMusicScreenshotView.swift")
+
+        #expect(automation.contains("-PlatterheadScreenshotAppleMusic"))
+        #expect(app.contains("ScreenshotAutomation.appleMusicRequested"))
+        #expect(find.contains("ScreenshotAutomation.appleMusicRequested"))
+        #expect(find.contains("appleMusicActive = true"))
+        #expect(find.contains("AppleMusicScreenshotView()"))
+        #expect(demo.contains("find.appleMusic"))
+        #expect(demo.contains("Choose Music"))
+        #expect(demo.contains("Picked Music"))
+        #expect(demo.contains("AppleMusicRestrictionsSection()"))
+        #expect(demo.contains("AppleMusicCredit()"))
+        #expect(demo.contains("screenshot-art-"))
+        #expect(demo.contains("Bundle.main.url"))
+        #expect(!demo.contains("MusicAuthorization"))
+        #expect(!demo.contains("ApplicationMusicPlayer"))
+        #expect(!demo.lowercased().contains("\"demo\""))
+        #expect(!demo.lowercased().contains("\"preview\""))
+        #expect(!demo.lowercased().contains("\"placeholder\""))
+    }
+
+    private func slice(_ source: String, from start: String, to end: String) throws -> String {
+        let startRange = try #require(source.range(of: start))
+        let endRange = try #require(source.range(of: end, range: startRange.upperBound..<source.endIndex))
+        return String(source[startRange.lowerBound..<endRange.lowerBound])
     }
 
     @Test func testAppleMusicStaysOutOfTheTonearmLibraryAndPersistenceLayer() throws {
@@ -146,7 +270,9 @@ import Testing
             "Apple Music",
             "Apple Music access is off",
             "Apple Music is controlled inside Platterhead. It isn't part of Platterhead's CarPlay, Watch, widget, or Siri controls, which keep using your Platterhead queue.",
+            "Apple Music doesn't give apps the audio file, so Platterhead can't analyze these tracks or include them in BPM and sound searches.",
             "Apple Music is restricted on this device",
+            "Apple Music plays through MusicKit's player, so Platterhead's audio effects, transitions, and level matching don't apply.",
             "Apple Music subscription and connection",
             "Apple Music subscription ready.",
             "Apple Music couldn't change the queue.",
@@ -163,13 +289,16 @@ import Testing
             "In-app only",
             "Interrupted",
             "Music and artwork come from Apple Music. Playback is provided by MusicKit.",
+            "MusicKit owns Apple Music playback. Tracks can't be transferred to your watch or saved for offline listening in Platterhead.",
             "No Apple Music songs picked yet",
             "Not saved to your Platterhead library",
+            "Now Playing",
             "One player at a time",
             "Open Settings",
             "Pick music and play it inside Platterhead with MusicKit.",
             "Pick one or more songs. Picks stay in this session and are never added to your Platterhead library.",
             "Picked Music",
+            "Picks stay in this session. They aren't added to My Music, playlists, favorites, listening history, or the Platterhead queue.",
             "Paused",
             "Platterhead will ask for access to Apple Music. Playback stays inside Platterhead.",
             "Playing",
@@ -179,6 +308,8 @@ import Testing
             "Next song",
             "Search above finds your Platterhead library; use the music picker for Apple Music.",
             "Seeking",
+            "Starting Apple Music pauses your Platterhead queue. Starting Platterhead pauses Apple Music.",
+            "Stop",
             "Stopped",
             "This clears the picks in this session. It does not change your Apple Music library.",
             "Platterhead EQ, crossfade, and ReplayGain",

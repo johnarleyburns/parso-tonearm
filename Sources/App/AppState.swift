@@ -135,6 +135,9 @@ final class AppState: ObservableObject {
     @Published private(set) var libraryRevision = 0
     @Published var showAddMenu = false
     @Published var showNowPlaying = false
+    /// Apple Music's Now Playing surface is a separate sheet because it is a
+    /// different playback engine with its own queue and transport actions.
+    @Published var showAppleMusicNowPlaying = false
     @Published var showAddSource = false
     @Published var showAddRemoteLibrary = false
     @Published var showCreatePlaylist = false
