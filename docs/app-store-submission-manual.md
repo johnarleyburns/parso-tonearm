@@ -1,30 +1,39 @@
 # App Store submission — manual steps
 
-Status date: **2026-12-07**. This is the owner checklist for the items that
-cannot be completed through the App Store Connect API. It complements
-[`app-store-review.md`](app-store-review.md).
+Status date: **2026-12-07**; docs/metadata sync **2026-12-09**. This is the owner
+checklist for the items that cannot be completed through the App Store Connect
+API. It complements [`app-store-review.md`](app-store-review.md).
 
 ## Already completed through the API
 
 - Build **`1.1.1126`** (accepted 2026-12-07) is attached to the **iOS 1.1**
-  version and is `VALID` and not expired. Confirm it is still attached
-  immediately before submission; attach a newer main build if one exists.
-  App Store Connect requires the build's marketing version (`1.1...`) to match
-  the App Store version.
+  version and is `VALID` and not expired. Build **`1.1.1136`** is the first
+  TestFlight build with both Apple Podcasts and Apple Music; the current
+  TestFlight build as of 2026-12-09 is **`1.1.1138`**. Attach the newest verified
+  build immediately before submission and confirm it is still attached. App
+  Store Connect requires the build's marketing version (`1.1...`) to match the
+  App Store version.
 - The 2026-12-07 light/dark screenshot runs regenerated all seven languages.
-  Each 1.1 localization (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
-  `zh-Hans`) has 10 iPhone 6.9", 10 iPad 13" and 4 Apple Watch 46mm screenshots,
-  all `COMPLETE` with real album artwork. CarPlay screenshots remain local
-  because App Store Connect has no CarPlay screenshot display type.
+  The pending 1.1 screenshot refresh uses 5 light + 5 dark per device: Listen,
+  Now Playing, My Music, Find and Find-Apple-Music (10 iPhone 6.9", 10 iPad 13"
+  and 4 Apple Watch 46mm). The 2026-12-07 uploads predate Apple Music and used the
+  previous set, so re-upload the target set for each 1.1 localization (`en-US`,
+  `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`, `zh-Hans`) and confirm `COMPLETE`.
+  Settings remains a local/website capture and is no longer in the App Store
+  set. CarPlay screenshots remain local because App Store Connect has no CarPlay
+  screenshot display type.
 - The app record has age rating **FOUR_PLUS**, categories **MUSIC** and
   **ENTERTAINMENT**, and content rights `USES_THIRD_PARTY_CONTENT`.
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
   `READY_TO_SUBMIT`, and has a 279-character review note. Confirm its App Review
   screenshot in the web UI; the public API does not return it.
-- App Review notes are 3466 characters and contain the purpose/audience, setup
-  instructions, exactly the 12 shipped remote libraries, external services,
-  regional consistency, content rights and the OAuth provider details. They no
-  longer mention Yandex.Disk or SMB.
+- App Review notes are 3948 bytes (`wc -c`, under the 4000-character limit) and
+  contain the purpose/audience, setup instructions, exactly the 12 shipped
+  remote libraries, external services, regional consistency, content rights,
+  the OAuth provider details, and the optional Podcasts and Apple Music modes
+  with a reviewer test path. They do not mention Yandex.Disk or SMB. The live
+  App Store Connect text still needs the current file pushed with the notes
+  command before submission.
 - Accessibility nutrition-label drafts exist for iPhone, iPad and Apple Watch.
   They cover VoiceOver, Larger Text, Reduce Motion, Dark Interface and
   Sufficient Contrast. Do not publish them until the device QA below passes.
@@ -130,21 +139,24 @@ Emby and Plex without signing in to any cloud drive.
 ## 8. Screenshots
 
 The 2026-12-07 runs regenerated all seven language sets outside the repository
-in `../tonearm-screenshots` and refreshed the localized site assets. All seven
-App Store localization sets are already uploaded and `COMPLETE`. The workflow
-supports `--language` / `language:` for each locale; use it only if a set must be
-replaced.
+in `../tonearm-screenshots` and refreshed the localized site assets. Those
+uploads used the earlier set. The 1.1 target set adds `find-apple-music` and
+drops Settings from the App Store upload; Settings is still generated for the
+website and local use. The workflow supports `--language` / `language:` for each
+locale; use it to replace each set.
 
 1. Open the iOS 1.1 version → a localization → App Store screenshots.
 2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`
-   `listen`, `now-playing`, `my-music`, `find` and `settings` (10 total).
+   `listen`, `now-playing`, `my-music`, `find` and `find-apple-music`
+   (5 light + 5 dark = 10 total).
 3. Replace the iPad 13" set with the matching `ipad-light-`/`ipad-dark-` files
-   (10 total).
+   (5 light + 5 dark = 10 total).
 4. Replace the Apple Watch 46mm set with `watch-light-`/`watch-dark-`
    `home` and `player` (4 total).
-5. Do not upload `find-creative-commons`, `support-purchase` or the CarPlay
-   images: the first two would exceed the 10-per-set limit, and App Store
-   Connect has no CarPlay display type.
+5. Do not upload `settings`, `find-creative-commons`, `support-purchase` or the
+   CarPlay images: Settings remains a local/website capture, the next two would
+   exceed the 10-per-set limit, and App Store Connect has no CarPlay display
+   type. `find-apple-music` is the App Store Find capture.
 6. Repeat for `de-DE` (`de/`), `es-ES` (`es/`), `fr-FR` (`fr/`), `ja` (`ja/`),
    `pt-BR` (`pt/`) and `zh-Hans` (`zh/`).
 7. Inspect every image for third-party Jamendo artwork before saving, and
@@ -162,6 +174,6 @@ replaced.
    - IAP is attached
    - review attachment is present
    - review notes still say **$19.99** and describe the optional OAuth
-     libraries accurately
+     libraries, Podcasts and Apple Music accurately
 3. Click **Add for Review** / **Submit**.
 4. Do not submit the stale macOS 1.0 version.

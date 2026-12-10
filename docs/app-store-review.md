@@ -1,18 +1,22 @@
 # App Store review readiness — Platterhead
 
 Audit date: 2026-12-07 · Build source: `main` after PR #530 (`1.1.1126` uploaded and attached to iOS 1.1)
+· Docs sync: 2026-12-09 after PR #543 (Apple Podcasts #540 and Apple Music #541 shipped on `main`)
 
 This is the submit/review checklist for the iPhone app plus its Watch, widget,
 Share, Siri and CarPlay surfaces. Code-side findings are fixed in the associated
-PR; owner/App Store Connect actions are listed separately.
+PR; owner/App Store Connect actions are listed separately. The 2026-12-07 audit
+details below predate the two optional Apple Find modes; see
+`apple-podcasts-plan.md` and `apple-music-mvp.md` for their boundaries.
 
 **Audit verdict:** repository-side checks are green and no code blocker was
 found. Submission is still gated by owner actions in App Store Connect and by
-physical-device evidence, listed below. The latest CI run passed the full Swift
-suite, structural guards, iOS/watchOS builds and the TestFlight upload
-(`1.1.1126`, accepted 2026-12-07). App Store version **1.1** now has build 1126
-attached and all seven localized screenshot sets uploaded, with real artwork
-throughout.
+physical-device evidence, listed below. The 2026-12-07 CI run passed the full
+Swift suite, structural guards, iOS/watchOS builds and the TestFlight upload
+(`1.1.1126`, accepted 2026-12-07). App Store version **1.1** has build 1126
+attached; TestFlight builds 1.1.1136 (first with Podcasts and Apple Music) and
+1.1.1138 (current as of 2026-12-09) followed. The 2026-12-07 screenshot uploads
+predate Apple Music and need the target refresh described below.
 
 ## Verified in the repository
 
@@ -66,6 +70,23 @@ throughout.
   surface.
 - CarPlay and Siri are optional; the core player does not require them.
 
+### Optional Apple Find modes
+
+- **Podcasts** is an optional Find pill over Apple's public iTunes Search API
+  catalog. Playback is the publisher's public RSS audio through the existing
+  remote path; episodes can be downloaded, queued and transferred to Watch.
+  There is no Apple Podcasts account, library, follow or history access, and no
+  subscriber/DRM or video episodes.
+- **Apple Music** is an optional, user-initiated, in-app-only MusicKit
+  `ApplicationMusicPlayer` mode. It is not a Tonearm source and writes nothing to
+  My Music, playlists, favorites, history or the queue. It has no Platterhead
+  downloads or offline cache (offline playback depends on what Apple Music has
+  already downloaded), no EQ/crossfade/ReplayGain, no BPM/key/energy analysis and
+  no Watch transfer, and catalog playback needs an Apple Music subscription. It
+  is not part of Platterhead's CarPlay, Watch, widget or Siri controls.
+- Neither mode is required to use the app. Both are part of the 1.1 candidate
+  build; their detailed release status is recorded in the two docs above.
+
 ### Accessibility
 
 - Semantic Dynamic Type fonts are used throughout; VoiceOver labels are present
@@ -98,10 +119,10 @@ throughout.
 
 `scripts/generate-app-store-screenshots.sh` (and the **App Store Screenshots**
 workflow) build a Debug app and capture seeded iPhone and iPad sets in light and
-dark mode: Listen, My Music (Songs), Find, Creative Commons, Now Playing,
-Settings and the attempted-contribution confirmation on both devices. Separate
-watchOS and CarPlay captures cover both watch screens and a 1920×1080 CarPlay
-surface.
+dark mode: Listen, My Music (Songs), Find, Apple Music Find, Creative Commons,
+Now Playing, Settings and the attempted-contribution confirmation on both
+devices. Separate watchOS and CarPlay captures cover both watch screens and a
+1920×1080 CarPlay surface.
 
 The generator now has light/dark pair modes that mirror `parso-voxglass`:
 `--mode iphone-pair|ipad-pair|watch-pair|carplay-pair` captures both
@@ -115,12 +136,17 @@ TestFlight` run and uploads the per-mode and combined artifact bundles. Review
 the generated images for accidental explicit Jamendo chart titles/artwork
 before uploading them to App Store Connect.
 
-As of 2026-12-07, every localization has 10 iPhone 6.9"
-(`APP_IPHONE_67`), 10 iPad 13" (`APP_IPAD_PRO_3GEN_129`) and 4 Apple Watch 46mm
-(`APP_WATCH_SERIES_10`) screenshots, all `COMPLETE`. App Store Connect has no
-CarPlay screenshot display type, so the CarPlay captures remain local; use them
-in review notes/support material if useful. The 10-per-set limit also leaves
-`find-creative-commons` and `support-purchase` local-only.
+The App Store target set is 5 light + 5 dark per device: Listen, Now Playing,
+My Music, Find and Find-Apple-Music. That is 10 iPhone 6.9" (`APP_IPHONE_67`)
+and 10 iPad 13" (`APP_IPAD_PRO_3GEN_129`) images, plus 4 Apple Watch 46mm
+(`APP_WATCH_SERIES_10`) images. `find-apple-music` is the App Store Find capture.
+Settings remains generated for website/local use but is no longer part of
+`SCREENSHOT_FILES` in `scripts/app_store_listing.rb`; `find-creative-commons` and
+`support-purchase` also remain local-only extras. The 2026-12-07 uploads predate
+Apple Music and used the previous set, so re-upload the target set for all seven
+localizations and confirm each set reads `COMPLETE`; do not assume the older
+uploads include `find-apple-music`. App Store Connect has no CarPlay screenshot
+display type, so CarPlay captures remain local.
 
 The 2026-12-07 runs regenerated the English, German, Spanish, French, Japanese,
 Portuguese and Chinese sets after the Jamendo artwork fix. Every captured
@@ -152,9 +178,11 @@ The read-only `scripts/app_store_listing.rb` audit reports:
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
   `zh-Hans`) have complete description, keywords, promotional text, support URL
   and marketing URL fields within App Store limits.
-- Review notes are 3466 characters, name only the 12 shipped remote libraries,
-  and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
-  stale-provider checks. The review attachment is absent.
+- The 2026-12-07 review notes were 3466 characters, named only the 12 shipped
+  remote libraries, and passed the no-sign-in, demo-server, IAP, privacy,
+  content-rights, OAuth and stale-provider checks. The review attachment is
+  absent. The current file adds the optional Apple Podcasts and Apple Music
+  text described below.
 - `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
   279-character review note.
 - Accessibility declarations for iPhone, iPad and Apple Watch exist but are all
@@ -179,14 +207,18 @@ current state:
    App Review screenshot in the web UI, then add the IAP in the version's
    **In-App Purchases and Subscriptions** section before the version is
    submitted.
-4. Build `1.1.1126` (accepted 2026-12-07) is attached to the **iOS 1.1**
-   version and is `VALID`. Confirm it is still attached immediately before
-   submission. App Store Connect requires the build's
+4. Build `1.1.1126` (accepted 2026-12-07) was attached to the **iOS 1.1**
+   version and is `VALID`. Build `1.1.1136` is the first TestFlight build with
+   both Apple Podcasts and Apple Music; the current TestFlight build as of
+   2026-12-09 is `1.1.1138`. Attach the newest verified build immediately before
+   submission and confirm it is `VALID`. App Store Connect requires the build's
    `CFBundleShortVersionString` (`1.1...`) to match the App Store version.
-5. The 2026-12-07 light/dark screenshot sets are uploaded to all seven 1.1
-   localizations (10 iPhone 6.9", 10 iPad 13", 4 Apple Watch 46mm each; CarPlay
-   and the two 11th/12th extras stay local). Re-check the Jamendo artwork only if
-   a later run replaces this set.
+5. Replace the 2026-12-07 screenshot uploads with the 1.1 target set in all seven
+   localizations: 5 light + 5 dark (Listen, Now Playing, My Music, Find,
+   Find-Apple-Music) for iPhone 6.9" and iPad 13", plus 4 Apple Watch 46mm.
+   Settings remains a local/website capture; `find-creative-commons`,
+   `support-purchase` and CarPlay stay local. Confirm each set reads `COMPLETE`
+   and inspect the new Jamendo artwork after the run.
 6. Add the Platterhead physical-device review recording and finish the
    Guideline 2.1 packet. The generic `app-review-recording.mp4` currently in the
    workspace is a Voxglass recording, not Platterhead.
@@ -204,11 +236,13 @@ current state:
 ## Review Notes
 
 The canonical App Review notes are in
-[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3466
-characters). They name only the 12 shipped remote libraries (no Yandex.Disk or
-SMB), and cover no-sign-in, the demo servers, IAP, privacy, content rights,
-external services, regional consistency and the OAuth provider sign-in. The live
-App Store Connect text was updated from this file on 2026-12-07.
+[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3948 bytes by
+`wc -c`, under the 4000-character limit). They name only the 12 shipped remote
+libraries (no Yandex.Disk or SMB), and cover no-sign-in, the demo servers, IAP,
+privacy, content rights, external services, regional consistency, the OAuth
+provider sign-in, the optional Podcasts and Apple Music modes, and their reviewer
+test path. The live App Store Connect text was last updated from this file on
+2026-12-07; re-run the notes command below to publish the current copy.
 
 Update the live text from that file with:
 
