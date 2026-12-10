@@ -115,16 +115,21 @@ public enum AppleMusicAvailability: Equatable, Sendable {
 }
 
 public enum AppleMusicAvailabilityPolicy {
+    /// Resolving a song is not the same as proving the current subscription can
+    /// play it. Owned purchases and downloaded library tracks play without a
+    /// catalog subscription, and MusicKit is the only authority on whether a
+    /// particular library item is playable. So the preflight check only answers
+    /// "did we find the item?"; a real playback failure is classified by the
+    /// engine afterwards. Preflight-blocking every catalog match when
+    /// `canPlayCatalogContent` is false produced false "subscription required"
+    /// alerts for purchased tracks that MusicKit could play.
     public static func availability(
         isAuthorized: Bool,
-        canPlayCatalogContent: Bool,
         resolvedFromCatalog: Bool,
         resolvedFromLibrary: Bool
     ) -> AppleMusicAvailability {
         guard isAuthorized else { return .notAuthorized }
-        if resolvedFromLibrary { return .playable }
-        guard resolvedFromCatalog else { return .unavailable }
-        return canPlayCatalogContent ? .playable : .subscriptionRequired
+        return resolvedFromCatalog || resolvedFromLibrary ? .playable : .unavailable
     }
 }
 

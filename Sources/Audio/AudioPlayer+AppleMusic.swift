@@ -25,6 +25,11 @@ extension AudioPlayer {
         stallWatchTask = nil
         appleMusicLoadTask?.cancel()
         appleMusicLoadTask = nil
+        // Advancing from one Apple Music item to another must silence the old
+        // MusicKit song before the new one is resolved. Otherwise a failed
+        // preflight for the new item leaves the previous song audibly playing
+        // while the queue/UI says playback did not start.
+        appleMusicEngine?.stopAppleMusic()
         if let obs = itemEndObserver {
             NotificationCenter.default.removeObserver(obs)
             itemEndObserver = nil
@@ -214,9 +219,11 @@ extension AudioPlayer {
 
     // MARK: - Engine callbacks
 
-    /// Real elapsed time from MusicKit's player. Ignored if the queue moved on.
+    /// Real elapsed time from MusicKit's player. Ignored if the queue moved on
+    /// or the current attempt already failed.
     public func appleMusicPlaybackProgress(time: Double, duration: Double) {
-        guard currentIsAppleMusic else { return }
+        guard currentIsAppleMusic,
+              appleMusicLoadedSongID != nil || isLoadingCurrentTrack else { return }
         let clamped = time.isFinite ? max(0, time) : 0
         currentTime = clamped
         if duration.isFinite, duration > 0 {
@@ -228,8 +235,11 @@ extension AudioPlayer {
 
     /// MusicKit's actual pause/play state. This is the source of truth for
     /// buffering and interruptions, just like AVPlayer's timeControlStatus.
+    /// Late callbacks from a failed or superseded attempt are ignored so the
+    /// transport cannot say "playing" after the queue reported a failure.
     public func appleMusicPlaybackStateChanged(isPlaying: Bool) {
-        guard currentIsAppleMusic else { return }
+        guard currentIsAppleMusic,
+              appleMusicLoadedSongID != nil || isLoadingCurrentTrack else { return }
         if isPlaying, !self.isPlaying {
             notePlaybackStarted()
         }
@@ -268,6 +278,9 @@ extension AudioPlayer {
 
         appleMusicLoadTask?.cancel()
         appleMusicLoadTask = nil
+        // A failed attempt must never leave MusicKit audio running behind a
+        // blocking alert or a paused transport button.
+        appleMusicEngine?.stopAppleMusic()
         appleMusicLoadedSongID = nil
         appleMusicNeedsLoad = true
         isLoadingCurrentTrack = false

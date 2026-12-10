@@ -4,37 +4,39 @@ import SwiftUI
 import TonearmCore
 import UIKit
 
-/// Find's Apple Music scope. This is an inline MusicKit browser, not a system
-/// picker sheet: authorized users immediately see their songs, albums, and
-/// artists. Tapping any item resolves it and appends the matching Apple Music
-/// rows to Platterhead's one unified queue.
+/// Find's Apple Music scope. The browser is deliberately just the user's
+/// library: the explanation, subscription state, limits, and attribution live
+/// behind the info button so the first thing on screen is music they can play.
+///
+/// Tapping a row plays it immediately through the standard Platterhead queue
+/// and miniplayer. The trailing + adds the same tracks to the end of the
+/// existing queue without interrupting what is playing.
 struct AppleMusicFindView: View {
     @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var appState: AppState
-    @EnvironmentObject private var player: AudioPlayer
     @ObservedObject private var controller = AppleMusicController.shared
     @State private var scope: AppleMusicController.BrowseScope = .songs
-    @State private var pendingPlaylistSongs: [Song] = []
-    @State private var showAddToPlaylist = false
     @State private var adding = false
+    @State private var showInfo = false
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 16) {
-                header
-                if let message = controller.errorMessage {
-                    errorBanner(message)
-                }
-                accessSection
+            LazyVStack(alignment: .leading, spacing: 14) {
                 if controller.isAuthorized {
-                    subscriptionSection
-                    queueSummary
+                    libraryHeader
+                    if let message = controller.errorMessage {
+                        errorBanner(message)
+                    }
                     browser
-                    restrictionsSection
+                } else {
+                    accessSection
+                    if let message = controller.errorMessage {
+                        errorBanner(message)
+                    }
                 }
-                AppleMusicCredit()
             }
             .padding(.horizontal, 16)
+            .padding(.top, 4)
             .padding(.bottom, 160)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -60,54 +62,39 @@ struct AppleMusicFindView: View {
             guard !Task.isCancelled else { return }
             await controller.search(query)
         }
-        .sheet(isPresented: $showAddToPlaylist) {
-            AddToPlaylistDialog(
-                title: "Add to playlist",
-                subtitle: "The Apple Music songs will join this explicit playlist."
-            ) { target in
-                let playlist: TonearmCore.Playlist?
-                switch target {
-                case .existing(let existing):
-                    playlist = existing
-                case .create(let name):
-                    playlist = await appState.makePlaylist(title: name)
-                }
-                guard let playlist else { return }
-                let added = await controller.addToPlaylist(pendingPlaylistSongs, playlist: playlist)
-                ToastCenter.shared.success(
-                    "Added \(added) to playlist",
-                    icon: "text.badge.plus")
-                pendingPlaylistSongs = []
-            }
-            .sheetDismissChrome()
+        .sheet(isPresented: $showInfo) {
+            AppleMusicInfoSheet()
+                .sheetDismissChrome()
         }
         .accessibilityIdentifier("find.appleMusic")
     }
 
-    private var header: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "music.note.list")
-                .font(.title2)
-                .foregroundStyle(Palette.accent)
-                .frame(width: 44, height: 44)
-                .background(Palette.accent.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 10))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Apple Music")
-                    .font(Typography.title)
-                    .foregroundStyle(Palette.ink)
-                Text("Browse Apple Music and add songs to the same Platterhead queue and playlists as everything else.")
-                    .font(Typography.callout)
+    /// The one always-visible heading. The info button is right-justified on
+    /// the same row, so the explanation never pushes the library down.
+    private var libraryHeader: some View {
+        HStack(alignment: .center, spacing: 8) {
+            Text(headerTitle)
+                .font(Typography.title)
+                .foregroundStyle(Palette.ink)
+            Spacer(minLength: 0)
+            Button {
+                showInfo = true
+            } label: {
+                Image(systemName: "info.circle")
+                    .font(.title3)
                     .foregroundStyle(Palette.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("Search above also searches the Apple Music catalog while this tab is open.")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("About Apple Music")
+            .accessibilityIdentifier("applemusic.info")
         }
         .padding(.top, 8)
+    }
+
+    private var headerTitle: LocalizedStringKey {
+        controller.isSearching || hasSearchQuery ? "Search Results" : "Your Apple Music Library"
     }
 
     @ViewBuilder
@@ -158,95 +145,8 @@ struct AppleMusicFindView: View {
     }
 
     @ViewBuilder
-    private var subscriptionSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if controller.isRefreshingSubscription && !controller.didCheckSubscription {
-                HStack(spacing: 8) {
-                    ProgressView().tint(Palette.accent)
-                    Text("Checking your Apple Music subscription…")
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkSecondary)
-                }
-                .accessibilityIdentifier("applemusic.subscription.checking")
-            } else if let subscriptionError = controller.subscriptionError {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text("Couldn't check your Apple Music subscription.")
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkSecondary)
-                    Text(verbatim: subscriptionError)
-                        .font(.caption2)
-                        .foregroundStyle(Palette.inkTertiary)
-                    Button("Retry") {
-                        Task { await controller.refreshSubscription() }
-                    }
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.accent)
-                }
-                .accessibilityIdentifier("applemusic.subscription.error")
-            } else if !controller.canPlayCatalogContent {
-                Text("Catalog playback needs an active Apple Music subscription. Music already in your library can still play.")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("applemusic.subscription.limited")
-            } else {
-                Label("Apple Music subscription ready.", systemImage: "checkmark.circle")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkSecondary)
-                    .accessibilityIdentifier("applemusic.subscription.ready")
-            }
-
-            if controller.didCheckSubscription && !controller.hasCloudLibraryEnabled {
-                Text("iCloud Music Library is off. Only music already on this device may be available.")
-                    .font(.caption2)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var queueSummary: some View {
-        if let current = player.currentTrack {
-            HStack(spacing: 11) {
-                ArtworkView(trackRow: current,
-                            seed: current.album?.title ?? current.track.title,
-                            cornerRadius: Metrics.cornerSmall)
-                    .frame(width: 42, height: 42)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("In your queue")
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.accent)
-                    Text(verbatim: current.track.title)
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.ink)
-                        .lineLimit(1)
-                    Text(verbatim: current.isAppleMusic ? "Apple Music" : (current.album?.title ?? ""))
-                        .font(.caption2)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .lineLimit(1)
-                }
-                Spacer(minLength: 0)
-                Button("Open") { appState.showNowPlaying = true }
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.accent)
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("applemusic.queue.open")
-            }
-            .padding(11)
-            .background(Palette.ink.opacity(0.04),
-                        in: RoundedRectangle(cornerRadius: 12))
-            .accessibilityIdentifier("applemusic.queue.summary")
-        }
-    }
-
-    @ViewBuilder
     private var browser: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(controller.isSearching ? "Search Results" : "Your Apple Music Library")
-                .font(Typography.headline)
-                .foregroundStyle(Palette.ink)
-
             if controller.isSearching {
                 HStack(spacing: 8) {
                     ProgressView().tint(Palette.accent)
@@ -296,8 +196,7 @@ struct AppleMusicFindView: View {
     private var searchResults: some View {
         if controller.catalogSongs.isEmpty
             && controller.catalogAlbums.isEmpty
-            && controller.catalogArtists.isEmpty
-            && !controller.isSearching {
+            && controller.catalogArtists.isEmpty {
             emptyBrowser(
                 title: "No Apple Music matches",
                 message: "Try another title or artist name.")
@@ -320,14 +219,14 @@ struct AppleMusicFindView: View {
     private func songList(_ songs: [Song]) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(songs) { song in
-                HStack(spacing: 10) {
+                HStack(spacing: 4) {
                     Button {
-                        Task { await queue(songs: [song], label: song.title) }
+                        Task { await playNow(songs: [song]) }
                     } label: {
                         songRow(song)
                     }
                     .buttonStyle(.plain)
-                    playlistMenu(songs: [song])
+                    addToQueueButton(songs: [song])
                 }
                 .padding(.vertical, 7)
                 Divider().overlay(Palette.hairline)
@@ -339,9 +238,9 @@ struct AppleMusicFindView: View {
     private func albumList(_ albums: [MusicKit.Album]) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(albums) { album in
-                HStack(spacing: 10) {
+                HStack(spacing: 4) {
                     Button {
-                        Task { await queueAlbum(album) }
+                        Task { await playAlbum(album) }
                     } label: {
                         mediaRow(
                             artwork: album.artwork,
@@ -350,7 +249,7 @@ struct AppleMusicFindView: View {
                             detail: "\(album.trackCount) songs")
                     }
                     .buttonStyle(.plain)
-                    playlistMenu(songs: controller.songs(for: album))
+                    addAlbumToQueueButton(album)
                 }
                 .padding(.vertical, 7)
                 Divider().overlay(Palette.hairline)
@@ -362,9 +261,9 @@ struct AppleMusicFindView: View {
     private func artistList(_ artists: [MusicKit.Artist]) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(artists) { artist in
-                HStack(spacing: 10) {
+                HStack(spacing: 4) {
                     Button {
-                        Task { await queueArtist(artist) }
+                        Task { await playArtist(artist) }
                     } label: {
                         mediaRow(
                             artwork: artist.artwork,
@@ -373,7 +272,7 @@ struct AppleMusicFindView: View {
                             detail: nil)
                     }
                     .buttonStyle(.plain)
-                    playlistMenu(songs: controller.songs(for: artist))
+                    addArtistToQueueButton(artist)
                 }
                 .padding(.vertical, 7)
                 Divider().overlay(Palette.hairline)
@@ -410,15 +309,11 @@ struct AppleMusicFindView: View {
                     .font(.caption2)
                     .foregroundStyle(Palette.inkTertiary)
             }
-            Image(systemName: "plus.circle.fill")
-                .font(.title3)
-                .foregroundStyle(Palette.accent)
-                .accessibilityHidden(true)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: "\(song.title), \(song.artistName)"))
-        .accessibilityHint(Text("Adds this Apple Music song to your queue"))
+        .accessibilityHint(Text("Plays this Apple Music song immediately"))
         .accessibilityIdentifier("applemusic.song.\(song.id.rawValue)")
     }
 
@@ -448,34 +343,44 @@ struct AppleMusicFindView: View {
                 }
             }
             Spacer(minLength: 6)
-            Image(systemName: "plus.circle.fill")
-                .font(.title3)
-                .foregroundStyle(Palette.accent)
-                .accessibilityHidden(true)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: title))
-        .accessibilityHint(Text("Adds these Apple Music songs to your queue"))
+        .accessibilityHint(Text("Plays these Apple Music songs immediately"))
     }
 
-    private func playlistMenu(songs: [Song]) -> some View {
-        Menu {
-            Button {
-                pendingPlaylistSongs = songs
-                showAddToPlaylist = true
-            } label: {
-                Label("Add to Playlist", systemImage: "text.badge.plus")
-            }
-            .disabled(songs.isEmpty)
-        } label: {
-            Image(systemName: "ellipsis.circle")
+    private func addToQueueButton(songs: [Song]) -> some View {
+        addQueueButton(disabled: songs.isEmpty || adding) {
+            Task { await addToQueue(songs: songs) }
+        }
+    }
+
+    private func addAlbumToQueueButton(_ album: MusicKit.Album) -> some View {
+        addQueueButton(disabled: adding) {
+            Task { await addAlbumToQueue(album) }
+        }
+    }
+
+    private func addArtistToQueueButton(_ artist: MusicKit.Artist) -> some View {
+        addQueueButton(disabled: adding) {
+            Task { await addArtistToQueue(artist) }
+        }
+    }
+
+    private func addQueueButton(disabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: "plus.circle.fill")
                 .font(.title3)
-                .foregroundStyle(Palette.inkSecondary)
+                .foregroundStyle(Palette.accent)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
-        .accessibilityIdentifier("applemusic.playlist")
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .accessibilityLabel("Add to Queue")
+        .accessibilityHint(Text("Adds these Apple Music songs to the end of your queue"))
+        .accessibilityIdentifier("applemusic.addToQueue")
     }
 
     private func sectionLabel(_ title: LocalizedStringKey) -> some View {
@@ -505,18 +410,32 @@ struct AppleMusicFindView: View {
         .accessibilityIdentifier("applemusic.browse.empty")
     }
 
-    private var restrictionsSection: some View {
-        AppleMusicRestrictionsSection()
-    }
-
     // MARK: - Actions
 
-    private func queue(songs: [Song], label: String) async {
+    private func playNow(songs: [Song]) async {
+        dismissFindSearch()
         guard !adding else { return }
+        guard !songs.isEmpty else {
+            ToastCenter.shared.info("No Apple Music songs were available")
+            return
+        }
+        adding = true
+        defer { adding = false }
+        let played = await controller.playNow(songs)
+        if played == 0 {
+            ToastCenter.shared.error("Couldn't play that Apple Music song")
+        }
+    }
+
+    private func addToQueue(songs: [Song]) async {
+        dismissFindSearch()
+        guard !adding else { return }
+        guard !songs.isEmpty else { return }
         adding = true
         defer { adding = false }
         let added = await controller.addToQueue(songs)
         if added > 0 {
+            let label = songs.first?.title ?? ""
             ToastCenter.shared.success(
                 "Added \(label) to queue",
                 icon: "text.badge.plus")
@@ -525,22 +444,54 @@ struct AppleMusicFindView: View {
         }
     }
 
-    private func queueAlbum(_ album: MusicKit.Album) async {
-        let songs = controller.songs(for: album)
+    private func playAlbum(_ album: MusicKit.Album) async {
+        dismissFindSearch()
+        guard !adding else { return }
+        let songs = await controller.songs(for: album)
         guard !songs.isEmpty else {
             ToastCenter.shared.info("No Apple Music songs were available for this album")
             return
         }
-        await queue(songs: songs, label: album.title)
+        await playNow(songs: songs)
     }
 
-    private func queueArtist(_ artist: MusicKit.Artist) async {
+    private func playArtist(_ artist: MusicKit.Artist) async {
+        dismissFindSearch()
         let songs = controller.songs(for: artist)
         guard !songs.isEmpty else {
             ToastCenter.shared.info("No Apple Music songs were available for this artist")
             return
         }
-        await queue(songs: songs, label: artist.name)
+        await playNow(songs: songs)
+    }
+
+    private func addAlbumToQueue(_ album: MusicKit.Album) async {
+        dismissFindSearch()
+        guard !adding else { return }
+        let songs = await controller.songs(for: album)
+        guard !songs.isEmpty else {
+            ToastCenter.shared.info("No Apple Music songs were available for this album")
+            return
+        }
+        await addToQueue(songs: songs)
+    }
+
+    private func addArtistToQueue(_ artist: MusicKit.Artist) async {
+        dismissFindSearch()
+        let songs = controller.songs(for: artist)
+        guard !songs.isEmpty else {
+            ToastCenter.shared.info("No Apple Music songs were available for this artist")
+            return
+        }
+        await addToQueue(songs: songs)
+    }
+
+    /// The user tapped a result: release the Find search field so the standard
+    /// miniplayer is not hidden by the keyboard/focused-search chrome.
+    private func dismissFindSearch() {
+        appState.findQueryFocused = false
+        UIApplication.shared.sendAction(
+            #selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 
     // MARK: - Shared cards
@@ -593,85 +544,5 @@ struct AppleMusicFindView: View {
         .background(Palette.danger.opacity(0.10),
                     in: RoundedRectangle(cornerRadius: 10))
         .accessibilityIdentifier("applemusic.error")
-    }
-}
-
-struct AppleMusicRestrictionsSection: View {
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Why Apple Music works differently")
-                .font(Typography.headline)
-                .foregroundStyle(Palette.ink)
-
-            AppleMusicRestrictionRow(
-                icon: "waveform.path.ecg",
-                title: "BPM, key, and energy analysis",
-                message: "Apple Music doesn't give apps the audio file, so Platterhead can't analyze these tracks or include them in BPM and sound searches.")
-            AppleMusicRestrictionRow(
-                icon: "applewatch",
-                title: "Apple Watch transfers and downloads",
-                message: "MusicKit owns Apple Music playback. Tracks can't be transferred to your watch or saved for offline listening in Platterhead.")
-            AppleMusicRestrictionRow(
-                icon: "slider.horizontal.3",
-                title: "Platterhead EQ, crossfade, and ReplayGain",
-                message: "Apple Music plays through MusicKit's player, so Platterhead's audio effects, transitions, and level matching don't apply.")
-            AppleMusicRestrictionRow(
-                icon: "text.badge.plus",
-                title: "Queue and playlists, not My Music",
-                message: "Apple Music items join your queue and explicit playlists. They are not added to My Music or used for recommendations, Mixes, or Keep Playing.")
-            AppleMusicRestrictionRow(
-                icon: "arrow.triangle.swap",
-                title: "One queue, two engines",
-                message: "Platterhead switches between MusicKit and its own audio engine automatically while keeping one queue and one player UI.")
-            AppleMusicRestrictionRow(
-                icon: "iphone",
-                title: "In-app only",
-                message: "Apple Music is controlled inside Platterhead. It isn't part of Platterhead's CarPlay, Watch, widget, or Siri controls, which keep using your Platterhead library.")
-            AppleMusicRestrictionRow(
-                icon: "wifi",
-                title: "Apple Music subscription and connection",
-                message: "Catalog songs need an active Apple Music subscription and a connection. Music already in your library may play without a subscription.")
-        }
-        .padding(.top, 4)
-        .accessibilityIdentifier("applemusic.restrictions")
-    }
-}
-
-struct AppleMusicCredit: View {
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Music and artwork come from Apple Music. Playback is provided by MusicKit.")
-            Text("Apple Music is a trademark of Apple Inc., registered in the U.S. and other countries.")
-        }
-        .font(.caption2)
-        .foregroundStyle(Palette.inkTertiary)
-        .padding(.top, 8)
-        .accessibilityIdentifier("applemusic.credit")
-    }
-}
-
-struct AppleMusicRestrictionRow: View {
-    let icon: String
-    let title: LocalizedStringKey
-    let message: LocalizedStringKey
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: icon)
-                .font(Typography.caption)
-                .foregroundStyle(Palette.accent)
-                .frame(width: 24, height: 24)
-                .background(Palette.accent.opacity(0.12), in: Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.ink)
-                Text(message)
-                    .font(.caption2)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
     }
 }

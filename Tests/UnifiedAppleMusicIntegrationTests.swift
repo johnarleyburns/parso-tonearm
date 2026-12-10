@@ -39,22 +39,23 @@ import Testing
         #expect(AppleMusicTrackReference.songID(fromLocator: "applemusic://song/a%20b") == "a b")
     }
 
-    @Test func testAppleMusicAvailabilityExplainsEveryUnplayableCase() {
+    @Test func testAppleMusicAvailabilityOnlyRejectsUnresolvedOrUnauthorizedItems() {
         #expect(AppleMusicAvailabilityPolicy.availability(
-            isAuthorized: false, canPlayCatalogContent: false,
+            isAuthorized: false,
             resolvedFromCatalog: false, resolvedFromLibrary: false) == .notAuthorized)
         #expect(AppleMusicAvailabilityPolicy.availability(
-            isAuthorized: true, canPlayCatalogContent: false,
-            resolvedFromCatalog: true, resolvedFromLibrary: false) == .subscriptionRequired)
+            isAuthorized: true,
+            resolvedFromCatalog: true, resolvedFromLibrary: false) == .playable,
+                "a catalog match may be an owned purchase; MusicKit decides at play time")
         #expect(AppleMusicAvailabilityPolicy.availability(
-            isAuthorized: true, canPlayCatalogContent: true,
+            isAuthorized: true,
             resolvedFromCatalog: false, resolvedFromLibrary: false) == .unavailable)
         #expect(AppleMusicAvailabilityPolicy.availability(
-            isAuthorized: true, canPlayCatalogContent: false,
+            isAuthorized: true,
             resolvedFromCatalog: false, resolvedFromLibrary: true) == .playable)
         #expect(AppleMusicAvailabilityPolicy.availability(
-            isAuthorized: true, canPlayCatalogContent: true,
-            resolvedFromCatalog: true, resolvedFromLibrary: false) == .playable)
+            isAuthorized: true,
+            resolvedFromCatalog: true, resolvedFromLibrary: true) == .playable)
     }
 
     @Test func testUnavailableCopyIsExplicitAndNamesTheTrack() {
@@ -246,6 +247,14 @@ import Testing
         #expect(player.playbackNotice?.title.contains("Gone Song") == true)
         #expect(player.playbackNotice?.message.contains("no longer available") == true)
         #expect(engine.playCalls.count == 1, "a failed attempt must not silently skip to the next row")
+        #expect(engine.stopCount >= 1, "a failed attempt must silence MusicKit")
+
+        // A late MusicKit state/progress callback from the failed attempt must
+        // not make the transport claim playback started behind the alert.
+        player.appleMusicPlaybackStateChanged(isPlaying: true)
+        player.appleMusicPlaybackProgress(time: 30, duration: 200)
+        #expect(!player.isPlaying)
+        #expect(player.currentTime == 0)
     }
 
     @MainActor

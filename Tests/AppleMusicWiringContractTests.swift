@@ -39,7 +39,7 @@ import Testing
         #expect(find.contains("proxy.scrollTo(\"find.scope.appleMusic\", anchor: .trailing)"))
     }
 
-    @Test func testAppleMusicBrowserIsInlineAndQueuesThroughTheUnifiedPlayer() throws {
+    @Test func testAppleMusicBrowserIsInlineAndPlaysOrQueuesThroughTheUnifiedPlayer() throws {
         let view = try source("Sources/Features/Find/AppleMusicFindView.swift")
         let controller = try source("Sources/App/AppleMusicController.swift")
         let appState = try source("Sources/App/AppState+AppleMusic.swift")
@@ -49,17 +49,29 @@ import Testing
         #expect(view.contains("applemusic.browse.songs"))
         #expect(view.contains("applemusic.browse.albums"))
         #expect(view.contains("applemusic.browse.artists"))
-        #expect(view.contains("controller.addToQueue"))
-        #expect(view.contains("appState.showNowPlaying = true"),
-                "the Apple Music surface must open the standard Now Playing screen")
+        #expect(view.contains("Your Apple Music Library"))
+        #expect(view.contains("applemusic.info"),
+                "the library heading carries the right-justified info button")
+        #expect(view.contains("controller.playNow"),
+                "tapping a row plays it immediately")
+        #expect(view.contains("controller.addToQueue"),
+                "the trailing + still adds to the queue")
+        #expect(!view.contains("AddToPlaylistDialog"))
+        #expect(!view.contains("ellipsis.circle"),
+                "the Apple Music overflow menu was removed")
+        #expect(!view.contains("applemusic.playlist"))
         #expect(controller.contains("MusicLibraryRequest<Song>"))
+        #expect(controller.contains("libraryRequest.filter(matching: \\.id, equalTo: id)"),
+                "library membership is checked exactly by ID, not by a 500-item slice")
         #expect(controller.contains("MusicCatalogSearchRequest"))
         #expect(controller.contains("MusicCatalogResourceRequest<Song>"))
         #expect(controller.contains("ApplicationMusicPlayer.shared"))
         #expect(controller.contains("extension AppleMusicController: AppleMusicPlaybackEngine"))
         #expect(appState.contains("store.upsertAppleMusicTrack"))
+        #expect(appState.contains("AudioPlayer.shared.play(tracks: rows, startAt: 0"),
+                "a Find row tap starts the unified queue immediately")
         #expect(appState.contains("AudioPlayer.shared.appendToQueue(row)"),
-                "browse taps must enter the one Platterhead queue")
+                "the + action still enters the one Platterhead queue")
     }
 
     @Test func testAppleMusicIsNotAParallelSessionAndQueuesPersistThroughNormalRows() throws {
@@ -111,7 +123,7 @@ import Testing
     }
 
     @Test func testAppleMusicRestrictionsCoverTheUnifiedBoundaries() throws {
-        let view = try source("Sources/Features/Find/AppleMusicFindView.swift")
+        let view = try source("Sources/Features/Find/AppleMusicInfoSheet.swift")
 
         for phrase in [
             "BPM, key, and energy analysis",
@@ -125,6 +137,23 @@ import Testing
         ] {
             #expect(view.contains(phrase), "missing restriction/attribution copy: \(phrase)")
         }
+    }
+
+    @Test func testAddToPlaylistSheetUsesStandardSheetChromeAndASearchableList() throws {
+        let dialog = try source("Sources/Features/Playlists/AddToPlaylistDialog.swift")
+
+        #expect(dialog.contains("NavigationStack"))
+        #expect(dialog.contains(".searchable("),
+                "playlist lists need search once the library grows")
+        #expect(dialog.contains(".presentationDetents([.medium, .large])"))
+        #expect(dialog.contains(".presentationDragIndicator(.visible)"))
+        #expect(!dialog.contains(".presentationBackground(.ultraThinMaterial)"),
+                "sheets adopt Liquid Glass themselves; content must not replace it")
+        #expect(!dialog.contains("Picker(\"Playlist\""),
+                "a menu picker hides the list and forces a second Add step")
+        #expect(!dialog.contains("Capsule().fill"))
+        #expect(dialog.contains("ContentUnavailableView"))
+        #expect(dialog.contains("New Playlist"))
     }
 
     @Test func testAppleMusicUnavailableTrackIsAnExplicitAlert() throws {
@@ -236,13 +265,14 @@ import Testing
     @Test func testCoreAppleMusicCopyIsTranslatedInEveryLanguage() throws {
         let strings = try catalog("Resources/Localizable.xcstrings")
         let keys = [
+            "About Apple Music",
             "Apple Music",
             "Apple Music access is off",
             "Apple Music is restricted on this device",
             "Apple Music subscription and connection",
             "Apple Music subscription ready.",
             "BPM, key, and energy analysis",
-            "Catalog playback needs an active Apple Music subscription. Music already in your library can still play.",
+            "Catalog playback needs an active Apple Music subscription. Purchased music and downloads can still play.",
             "Checking your Apple Music subscription…",
             "Couldn't check your Apple Music subscription.",
             "iCloud Music Library is off. Only music already on this device may be available.",
@@ -250,7 +280,9 @@ import Testing
             "Open Settings",
             "Platterhead will ask for access to Apple Music. Playback stays inside Platterhead.",
             "Platterhead EQ, crossfade, and ReplayGain",
+            "Search playlists",
             "Why Apple Music works differently",
+            "Your Apple Music Library",
         ]
 
         for key in keys {

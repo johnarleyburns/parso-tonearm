@@ -6,8 +6,28 @@ import TonearmCore
 /// goes through the same append/playlist paths as local and remote music.
 @MainActor
 extension AppState {
+    /// Plays the tapped Find result immediately as a fresh queue. The hidden
+    /// rows are persisted first, then the normal queue owner starts the first
+    /// one, so the standard miniplayer/Now Playing surface takes over at once.
+    @discardableResult
+    func playAppleMusicTracks(_ references: [AppleMusicTrackReference]) async -> [TrackRow] {
+        let rows = await persistAppleMusicTracks(references)
+        guard !rows.isEmpty else { return [] }
+        AudioPlayer.shared.play(tracks: rows, startAt: 0, source: .library)
+        return rows
+    }
+
     @discardableResult
     func addAppleMusicTracks(_ references: [AppleMusicTrackReference]) async -> [TrackRow] {
+        let rows = await persistAppleMusicTracks(references)
+        guard !rows.isEmpty else { return [] }
+        for row in rows {
+            AudioPlayer.shared.appendToQueue(row)
+        }
+        return rows
+    }
+
+    private func persistAppleMusicTracks(_ references: [AppleMusicTrackReference]) async -> [TrackRow] {
         var rows: [TrackRow] = []
         for reference in references {
             do {
@@ -20,40 +40,6 @@ extension AppState {
                     "Adding Apple Music song \(reference.songID, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
             }
         }
-        guard !rows.isEmpty else { return [] }
-
-        for row in rows {
-            AudioPlayer.shared.appendToQueue(row)
-        }
         return rows
-    }
-
-    @discardableResult
-    func addAppleMusicTracks(
-        _ references: [AppleMusicTrackReference],
-        to playlist: Playlist
-    ) async -> Int {
-        guard let playlistID = playlist.id else { return 0 }
-        var added = 0
-        for reference in references {
-            do {
-                let row = try await store.upsertAppleMusicTrack(reference)
-                try await store.addToPlaylist(playlistId: playlistID, trackId: row.id)
-                added += 1
-            } catch {
-                AppLogger.app.error(
-                    "Adding Apple Music song \(reference.songID, privacy: .public) to playlist failed: \(error.localizedDescription, privacy: .public)")
-            }
-        }
-        if added > 0 {
-            WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
-        }
-        return added
-    }
-
-    /// Persists the row for a browsed Apple Music row without queueing it.
-    /// Used by Add to Playlist from the Apple Music browser.
-    func persistAppleMusicTrack(_ reference: AppleMusicTrackReference) async -> TrackRow? {
-        try? await store.upsertAppleMusicTrack(reference)
     }
 }
