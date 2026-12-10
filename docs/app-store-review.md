@@ -79,10 +79,11 @@ predate Apple Music and need the target refresh described below.
   subscriber/DRM or video episodes.
 - **Apple Music** is an optional, user-initiated, in-app-only MusicKit
   `ApplicationMusicPlayer` mode. It is not a Tonearm source and writes nothing to
-  My Music, playlists, favorites, history or the queue. It has no downloads,
-  offline playback, EQ/crossfade/ReplayGain, BPM/key/energy analysis or Watch
-  transfer, and catalog playback needs an Apple Music subscription. It is not
-  part of Platterhead's CarPlay, Watch, widget or Siri controls.
+  My Music, playlists, favorites, history or the queue. It has no Platterhead
+  downloads or offline cache (offline playback depends on what Apple Music has
+  already downloaded), no EQ/crossfade/ReplayGain, no BPM/key/energy analysis and
+  no Watch transfer, and catalog playback needs an Apple Music subscription. It
+  is not part of Platterhead's CarPlay, Watch, widget or Siri controls.
 - Neither mode is required to use the app. Both are part of the 1.1 candidate
   build; their detailed release status is recorded in the two docs above.
 
@@ -235,7 +236,7 @@ current state:
 ## Review Notes
 
 The canonical App Review notes are in
-[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3996 bytes by
+[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3948 bytes by
 `wc -c`, under the 4000-character limit). They name only the 12 shipped remote
 libraries (no Yandex.Disk or SMB), and cover no-sign-in, the demo servers, IAP,
 privacy, content rights, external services, regional consistency, the OAuth
