@@ -25,7 +25,7 @@ API. It complements [`app-store-review.md`](app-store-review.md).
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
   `READY_TO_SUBMIT`, and has a 279-character review note. Confirm its App Review
   screenshot in the web UI; the public API does not return it.
-- App Review notes are 3951 bytes (`wc -c`, under the 4000-character limit) and
+- App Review notes are 3969 bytes (`wc -c`, under the 4000-character limit) and
   contain the purpose/audience, setup instructions, exactly the 12 shipped
   remote libraries, external services, regional consistency, content rights,
   the OAuth provider details, and the optional Podcasts and Apple Music modes

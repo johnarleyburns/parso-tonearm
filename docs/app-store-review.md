@@ -187,7 +187,7 @@ The read-only `scripts/app_store_listing.rb` audit reports:
   `zh-Hans`) have complete description, keywords, promotional text, support URL
   and marketing URL fields within App Store limits. Their screenshot sets are
   `COMPLETE` but predate the Apple Music polish.
-- The 2026-12-10 review notes are 3951 bytes, name only the 12 shipped remote
+- The 2026-12-10 review notes are 3969 bytes, name only the 12 shipped remote
   libraries, include “Skip for now” and the Apple Music detail-sheet behavior,
   and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
   stale-provider checks. The live App Store Connect copy is still the older
@@ -245,7 +245,7 @@ current state:
 ## Review Notes
 
 The canonical App Review notes are in
-[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3951 bytes by
+[`docs/app-store-review-notes.txt`](app-store-review-notes.txt) (3969 bytes by
 `wc -c`, under the 4000-character limit). They name only the 12 shipped remote
 libraries (no Yandex.Disk or SMB), and cover no-sign-in, the demo servers, IAP,
 privacy, content rights, external services, regional consistency, the OAuth

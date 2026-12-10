@@ -20,7 +20,7 @@ Content rights: Bundled ambient loops are CC0/Freesound; background videos use M
 
 External services: archive.org, Jamendo, Apple's iTunes Search API (podcast catalog), MusicKit/Apple Music (optional), Apple Speech (on-device, optional CarPlay voice search), StoreKit, and only remote libraries the user connects.
 
-Reviewer test path: Find > Apple Music; connect and tap a song; confirm the detail sheet appears and Play Now keeps playback in Platterhead. Then Find > Podcasts; search a show and tap a public episode.
+Reviewer test path: Find > Apple Music; connect and tap a song; confirm the detail sheet appears and Play Now keeps playback in Platterhead. Then Find > Podcasts; search a show, tap a public episode, and choose Play Now.
 
 Regional differences: None. The app ships in English, German, Spanish, French, Japanese, Brazilian Portuguese and Simplified Chinese.
 
