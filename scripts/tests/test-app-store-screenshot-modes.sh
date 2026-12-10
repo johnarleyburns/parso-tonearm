@@ -9,6 +9,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 script="$root/scripts/generate-app-store-screenshots.sh"
 workflow="$root/.github/workflows/app-store-screenshots.yml"
+listing="$root/scripts/app_store_listing.rb"
 
 fail() {
   echo "App Store screenshot pair modes: $*" >&2
@@ -27,6 +28,16 @@ grep -Fq 'carplay-pair) pair_modes=(carplay-light carplay-dark)' "$script" \
   || fail "carplay-pair must capture light then dark"
 grep -Fq 'all-pairs) pair_modes=(iphone-pair ipad-pair watch-pair carplay-pair)' "$script" \
   || fail "all-pairs must run every device pair"
+
+grep -Fq 'find-apple-music' "$script" \
+  || fail "the iPhone/iPad capture must include the Apple Music Find demo"
+grep -Fq 'PlatterheadScreenshotAppleMusic 1' "$script" \
+  || fail "the Apple Music capture must use the DEBUG screenshot mode"
+grep -Fq 'iphone-light-find-apple-music.png' "$listing" \
+  || fail "the App Store iPhone set must include the Apple Music Find capture"
+if grep -Fq 'iphone-light-settings.png' "$listing"; then
+  fail "the App Store iPhone set must stay within 5 light + 5 dark screenshots"
+fi
 
 grep -Fq 'all) echo '\''modes=["iphone-pair","ipad-pair","watch-pair","carplay-pair"]'\''' "$workflow" \
   || fail "workflow all must fan out light/dark pair jobs"
