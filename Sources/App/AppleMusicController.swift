@@ -221,6 +221,7 @@ final class AppleMusicController: ObservableObject {
     var appleMusicCanPlayCatalogContent: Bool { canPlayCatalogContent }
 
     func playAppleMusic(_ reference: AppleMusicTrackReference, startAt: Double) async throws {
+        authorizationStatus = MusicAuthorization.currentStatus
         guard isAuthorized else { throw AppleMusicPlaybackError.notAuthorized }
         errorMessage = nil
         isPreparing = true
@@ -287,6 +288,7 @@ final class AppleMusicController: ObservableObject {
     }
 
     func resumeAppleMusic() async throws {
+        authorizationStatus = MusicAuthorization.currentStatus
         guard isAuthorized else { throw AppleMusicPlaybackError.notAuthorized }
         do {
             try await player.play()
