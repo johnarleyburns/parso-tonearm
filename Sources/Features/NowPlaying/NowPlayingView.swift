@@ -753,15 +753,17 @@ private struct NowPlayingActionsMenu: View {
                 }
                 .accessibilityIdentifier("np.shuffle")
 
-                Button {
-                    guard let row = player.currentTrack else { return }
-                    Task { await AppState.shared?.toggleFavorite(row) }
-                } label: {
-                    Label(isFavorite ? String(localized: "Remove from Favorites") : String(localized: "Favorite"),
-                          systemImage: isFavorite ? "heart.fill" : "heart")
+                if !isAppleMusic {
+                    Button {
+                        guard let row = player.currentTrack else { return }
+                        Task { await AppState.shared?.toggleFavorite(row) }
+                    } label: {
+                        Label(isFavorite ? String(localized: "Remove from Favorites") : String(localized: "Favorite"),
+                              systemImage: isFavorite ? "heart.fill" : "heart")
+                    }
+                    .disabled(!hasCurrentTrack)
+                    .accessibilityIdentifier("np.favorite")
                 }
-                .disabled(!hasCurrentTrack)
-                .accessibilityIdentifier("np.favorite")
 
                 Button { showAddToPlaylist() } label: {
                     Label("Add to Playlist", systemImage: "text.badge.plus")
