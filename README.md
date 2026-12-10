@@ -68,23 +68,22 @@ endorsement.
 
 ### Apple Music
 
-The **Apple Music** pill is a separate in-app playback mode. It is not a `SourceKind`, an
-`Asset`, or a `LibraryStore` provider: MusicKit owns authorization, the queue and playback,
-and `ApplicationMusicPlayer` plays inside Platterhead. Only one engine plays at a time — starting
-Apple Music pauses Platterhead, and starting Platterhead pauses Apple Music. MusicKit handles
-Now Playing and remote commands while it is active. Playback continues while you browse other
-tabs or leave Find: a dedicated Apple Music miniplayer stays in the tab bar, including while
-paused, and opens a full Apple Music Now Playing sheet with transport, Stop and Clear. Opening
-Find never starts playback by itself; use Choose Music or the Apple Music transport controls.
+The **Apple Music** pill is an inline MusicKit browser. It immediately lists the user's Apple
+Music songs, albums and artists; tapping an item adds it to the same Platterhead queue and
+explicit playlists as local, archive.org, podcast, Jamendo and remote-library music. The queue
+owner stays `AudioPlayer`: it routes the current row to MusicKit's `ApplicationMusicPlayer` when
+the row is Apple Music and to Platterhead's `AVPlayer` stack otherwise. The standard miniplayer,
+Now Playing screen and Up Next list are used for both engines, and mixed queues/playlists survive
+relaunches through the normal queue snapshot and playlist-item rows.
 
-Apple Music picks are session-only. They are not written to My Music, playlists, favorites,
-listening history or the Platterhead queue, and there is no Apple Music library import. Because
-MusicKit does not expose the audio file, Platterhead cannot analyze Apple Music tracks for
-BPM/key/energy, apply its EQ, crossfade or ReplayGain, cache them for offline use, download
-them, or transfer them to Apple Watch. Apple Music is controlled inside the app only, not from
-Platterhead's CarPlay, Watch, widget or Siri controls. Catalog playback needs an active Apple
-Music subscription and a connection; music already available to the device may still play
-without one. Apple Music is optional and is not required for any other feature.
+Only identifying metadata is stored: title, artist, album, artwork URL, duration and the Apple
+Music IDs needed to re-resolve playback. Nothing is written back to the user's Apple Music
+library. If a stored track was removed or a subscription lapsed, playback stops with an explicit
+alert instead of silently skipping. Because MusicKit does not expose the audio file, Platterhead
+cannot analyze Apple Music tracks for BPM/key/energy, apply its EQ, crossfade or ReplayGain,
+cache them for offline use, download them, transfer them to Apple Watch, or include them in
+CarPlay collections, widgets, Siri queues, Mixes or Keep Playing. Apple Music is optional and is
+not required for any other feature.
 
 ## TestFlight and human QA
 
