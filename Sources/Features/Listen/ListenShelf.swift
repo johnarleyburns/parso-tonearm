@@ -104,6 +104,10 @@ struct ListenShelfCell: View {
                         .lineLimit(1)
                 }
                 Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(Typography.caption)
+                    .foregroundStyle(Palette.inkTertiary)
+                    .accessibilityHidden(true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())

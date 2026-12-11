@@ -517,6 +517,7 @@ private struct OnMyWatchMusicView: View {
     @EnvironmentObject var player: AudioPlayer
     @State private var removal: PhoneWatchManagementPresenter.WatchTrackRow?
     @State private var pendingRemovalIDs: Set<String> = []
+    @State private var detail: TrackDetail?
     /// A dismissed failure badge stays dismissed for this batch. A new failure count (or a clean
     /// slate that later fails again) is a new, actionable condition and may show the badge once.
     @AppStorage("watch.failureBadgeDismissedCount.v1") private var dismissedFailureCount = 0
@@ -623,8 +624,8 @@ private struct OnMyWatchMusicView: View {
                 .padding(.vertical, 4)
                 .contentShape(Rectangle())
                 .onTapGesture {
-                    if row.isInstalled, let artworkRow = row.artworkRow {
-                        Task { await play(artworkRow) }
+                    if let artworkRow = row.artworkRow {
+                        detail = TrackDetail(row: artworkRow)
                     }
                 }
                 .accessibilityIdentifier("mymusic.watch.track.\(row.id)")
@@ -643,6 +644,7 @@ private struct OnMyWatchMusicView: View {
             }
         }
         .listStyle(.plain)
+        .trackDetailSheet(for: $detail)
         .onChange(of: appState.watchManagement.watchTracks.map(\.id)) { _, ids in
             // A later re-download of the same stable ID is not the old pending removal.
             pendingRemovalIDs.formIntersection(Set(ids))

@@ -97,8 +97,10 @@ import Testing
         let browse = try block(text, from: "struct JamendoBrowseView: View {",
                                to: "private struct JamendoTrackContextMenu: ViewModifier")
         #expect(!browse.contains("@EnvironmentObject var player: AudioPlayer"),
-                "Jamendo browsing only performs playback actions; observing currentTime rebuilt its row menu")
-        #expect(browse.contains("AudioPlayer.shared.play"))
+                "Jamendo browsing only opens the detail sheet; observing currentTime rebuilt its row menu")
+        #expect(!browse.contains("AudioPlayer.shared.play"),
+                "a Jamendo row opens the shared detail sheet, which performs the playback action")
+        #expect(browse.contains("detail = FindTrackDetails.remote("))
 
         let menu = try block(text, from: "private struct JamendoTrackContextMenu: ViewModifier",
                              to: "private struct JamendoBrowseGenrePicker")

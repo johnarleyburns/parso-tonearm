@@ -666,6 +666,7 @@ struct PodcastsLibraryView: View {
             Image(systemName: "chevron.right")
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
         .frame(minHeight: 48, alignment: .leading)

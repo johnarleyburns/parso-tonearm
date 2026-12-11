@@ -482,7 +482,7 @@ struct ListenView: View {
         selectedRemoteDetail = FindTrackDetails.remote(
             RemoteFindItem(source: Self.topTracksSource, node: topTracks[index]),
             appState: appState,
-            location: "Creative Commons Top 40")
+            location: String(localized: "Creative Commons Top 40"))
     }
 }
 

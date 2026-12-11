@@ -29,6 +29,8 @@ import Testing
         let rest = myMusic[favorites.lowerBound...]
         #expect(!rest.contains("tapsResumePlayback: true"),
                 "Favorites and Unlabeled must open the detail sheet")
+        #expect(myMusic.contains("detail = TrackDetail(row: artworkRow)"),
+                "an On My Watch row opens the sheet; its own Play button still plays")
     }
 
     @Test func testLibraryAndPlaylistRowsOpenTheDetailSheet() throws {
@@ -80,6 +82,9 @@ import Testing
         #expect(listen.contains("player.resumePlayback()"),
                 "Continue Listening is the resume exception")
         #expect(listen.contains("ContinueListeningCard(presentation:"))
+        #expect(try source("Sources/Features/Listen/ListenShelf.swift")
+            .contains("chevron.right"),
+            "shelf rows disclose that they open a sheet or another screen")
     }
 
     @Test func testSearchAndFilteredRowsDefaultToDetails() throws {

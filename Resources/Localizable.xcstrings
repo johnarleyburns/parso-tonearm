@@ -20257,6 +20257,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在扫描…在 %lld 个文件夹中找到 %lld 首曲目" } }
       }
     },
+    "Loading" : {
+      "comment" : "Listen Top 40 loading label",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wird geladen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Chargement" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み込み中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carregando" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在加载" } }
+      }
+    },
     "Loading…" : {
       "comment" : "Curated archive.org collection screen",
       "localizations" : {
@@ -20843,6 +20855,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアルバムを開きます" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre este álbum" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开此专辑" } }
+      }
+    },
+    "Opens episode details" : {
+      "comment" : "Podcast rows open the shared detail sheet",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffnet Episodendetails" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens episode details" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre los detalles del episodio" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvre les détails de l’épisode" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "エピソードの詳細を開きます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre os detalhes do episódio" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开单集详情" } }
       }
     },
     "Opens track details" : {
