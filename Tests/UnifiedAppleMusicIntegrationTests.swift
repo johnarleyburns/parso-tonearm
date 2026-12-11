@@ -328,7 +328,134 @@ import Testing
         #expect(snapshot.currentIndex == 0)
     }
 
+    // MARK: - Queue continuation after an Apple Music track
+
+    /// Regression: `maybeExtendKeepPlayingQueue()` used to return immediately
+    /// for any queue containing an Apple Music row, so a one-song Play Now had
+    /// no context and ended in dead air. Keep Playing now extends it exactly
+    /// like any other queue.
+    @MainActor
+    @Test func testKeepPlayingExtendsAQueueAfterAnAppleMusicTrack() async {
+        let player = AudioPlayer.makeForTesting()
+        let engine = FakeAppleMusicEngine()
+        player.appleMusicEngine = engine
+        player.prefetchDepth = 0
+        player.prefetchLoaderEnabled = false
+        player.ordinaryBuildItemHook = { _ in
+            (AVPlayerItem(url: URL(fileURLWithPath: "/tmp/tonearm-apple-music-test.mp3")), nil)
+        }
+        player.keepPlayingFallbackOrder = { $0 }
+        player.keepPlayingLibrary = Self.keepPlayingLibrary(
+            [Self.localRow(id: 950), Self.localRow(id: 951)])
+
+        player.keepPlayingEnabled = false
+        player.play(tracks: [Self.appleMusicRow(id: "20")], startAt: 0, source: .library)
+        player.keepPlayingEnabled = true
+        await player.extendKeepPlayingQueueForTesting()
+
+        #expect(player.queue.map(\.id) == [20, 950, 951])
+        let tailIsKeepPlaying = player.queueEntries.dropFirst().allSatisfy {
+            $0.origin.isKeepPlaying
+        }
+        #expect(tailIsKeepPlaying)
+    }
+
+    /// Loading an Apple Music row must arm Keep Playing immediately. MusicKit
+    /// reports no end-of-song event, so an extension that only started when
+    /// the song ended would always miss the boundary.
+    @MainActor
+    @Test func testLoadingAnAppleMusicTrackArmsKeepPlayingBeforeTheSongEnds() async {
+        let player = AudioPlayer.makeForTesting()
+        let engine = FakeAppleMusicEngine()
+        player.appleMusicEngine = engine
+        player.prefetchDepth = 0
+        player.prefetchLoaderEnabled = false
+        player.ordinaryBuildItemHook = { _ in
+            (AVPlayerItem(url: URL(fileURLWithPath: "/tmp/tonearm-apple-music-test.mp3")), nil)
+        }
+        player.keepPlayingFallbackOrder = { $0 }
+        player.keepPlayingLibrary = Self.keepPlayingLibrary(
+            [Self.localRow(id: 950), Self.localRow(id: 951)])
+        player.keepPlayingEnabled = true
+
+        player.play(tracks: [Self.appleMusicRow(id: "21")], startAt: 0, source: .library)
+
+        await eventually { player.queue.map(\.id) == [21, 950, 951] }
+        #expect(player.playbackNotice == nil, "the continuation is not a failure")
+    }
+
+    /// Manual entries always come before Keep Playing's tail, including after
+    /// an Apple Music song: choosing something yourself is never queued behind
+    /// automatic picks.
+    @MainActor
+    @Test func testManualQueueEntriesPlayBeforeKeepPlayingAfterAnAppleMusicTrack() async {
+        let player = AudioPlayer.makeForTesting()
+        let engine = FakeAppleMusicEngine()
+        player.appleMusicEngine = engine
+        player.prefetchDepth = 0
+        player.prefetchLoaderEnabled = false
+        player.ordinaryBuildItemHook = { _ in
+            (AVPlayerItem(url: URL(fileURLWithPath: "/tmp/tonearm-apple-music-test.mp3")), nil)
+        }
+        player.keepPlayingFallbackOrder = { $0 }
+        player.keepPlayingLibrary = Self.keepPlayingLibrary(
+            [Self.localRow(id: 950), Self.localRow(id: 951)])
+
+        player.keepPlayingEnabled = false
+        player.play(tracks: [Self.appleMusicRow(id: "22")], startAt: 0, source: .library)
+        player.keepPlayingEnabled = true
+        await player.extendKeepPlayingQueueForTesting()
+        #expect(player.queue.map(\.id) == [22, 950, 951])
+
+        player.appendToQueue(Self.localRow(id: 970))
+        #expect(player.queue.map(\.id) == [22, 970, 950, 951],
+                "Add to Queue must land ahead of the automatic tail")
+
+        player.next()
+        #expect(player.currentTrack?.id == 970)
+    }
+
+    /// The boundary itself must never be dead air: if no continuation was
+    /// appended yet, `next()` waits for the in-flight extension and resumes
+    /// as soon as real rows land.
+    @MainActor
+    @Test func testAppleMusicQueueBoundaryWaitsForKeepPlayingInsteadOfGoingSilent() async {
+        let player = AudioPlayer.makeForTesting()
+        let engine = FakeAppleMusicEngine()
+        player.appleMusicEngine = engine
+        player.prefetchDepth = 0
+        player.prefetchLoaderEnabled = false
+        player.ordinaryBuildItemHook = { _ in
+            (AVPlayerItem(url: URL(fileURLWithPath: "/tmp/tonearm-apple-music-test.mp3")), nil)
+        }
+        player.keepPlayingFallbackOrder = { $0 }
+        player.keepPlayingLibrary = Self.keepPlayingLibrary(
+            [Self.localRow(id: 950), Self.localRow(id: 951)])
+
+        player.keepPlayingEnabled = false
+        player.play(tracks: [Self.appleMusicRow(id: "23")], startAt: 0, source: .library)
+        await eventually { engine.playCalls.count == 1 && player.isPlaying }
+        player.keepPlayingEnabled = true
+
+        player.appleMusicPlaybackEnded()
+
+        await eventually { player.currentTrack?.id == 950 && player.isPlaying }
+        #expect(player.index == 1)
+        #expect(player.queue.map(\.id) == [23, 950, 951])
+    }
+
     // MARK: - Fixtures
+
+    /// A Keep Playing library backed by exactly these rows, so the Apple Music
+    /// continuation tests never depend on the shared on-disk store.
+    private static func keepPlayingLibrary(_ rows: [TrackRow]) -> KeepPlayingLibrary {
+        KeepPlayingLibrary(
+            allTrackRows: { rows },
+            tracksForSource: { _ in rows },
+            trackRow: { id in rows.first { $0.track.id == id } },
+            excludedTrackIDs: { [] },
+            djLoadTrackInfo: { _ in [:] })
+    }
 
     private static func reference(id: String, title: String, album: String) -> AppleMusicTrackReference {
         AppleMusicTrackReference(

@@ -2,10 +2,11 @@ import SwiftUI
 import TonearmCore
 import TonearmDiscovery
 
-enum FilteredMusicTap {
-    /// My Music keeps immediate playback for a filtered search.
+enum FilteredMusicTap: Equatable {
+    /// Legacy immediate playback. No surface opts in any more: the shared
+    /// detail sheet is the single tap contract everywhere.
     case play
-    /// Find opens the shared detail sheet instead.
+    /// Opens the shared Play Now / Play Next detail sheet instead.
     case details
 }
 
@@ -16,7 +17,7 @@ struct FilteredMusicResultsView: View {
     let filter: MyMusicFilter
     let query: String
     var identifier = "filteredMusic"
-    var tap: FilteredMusicTap = .play
+    var tap: FilteredMusicTap = .details
 
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var player: AudioPlayer
@@ -66,7 +67,8 @@ struct FilteredMusicResultsView: View {
                                 Task { await play(startAt: index) }
                             }
                         } label: {
-                            TrackRowView(row: row, showArtwork: true)
+                            TrackRowView(row: row, showArtwork: true,
+                                         showsDetailChevron: tap == .details)
                         }
                         .buttonStyle(.plain)
                         Divider().overlay(Palette.hairline)

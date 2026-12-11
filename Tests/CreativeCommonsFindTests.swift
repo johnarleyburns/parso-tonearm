@@ -115,8 +115,8 @@ import Testing
                 "the Keychain-backed Jamendo key must resolve off the main actor")
         #expect(!browser.contains("private let api = JamendoAPI"),
                 "a View initializer must not read the Keychain while the sheet renders")
-        #expect(!browser.contains("Image(systemName: \"chevron.right\")"),
-                "NavigationLink already draws its chevron; a manual one doubles it")
+        #expect(browser.components(separatedBy: "Image(systemName: \"chevron.right\")").count == 2,
+                "the detail-sheet track row draws its own disclosure; NavigationLink rows keep the system chevron")
         #expect(browser.contains("find.jamendo.genre"))
         #expect(browser.contains("Button {\n                select(node)"),
                 "tapping a genre row must select/dismiss immediately, not navigate")

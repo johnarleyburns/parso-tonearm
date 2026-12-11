@@ -50,13 +50,16 @@ struct MyMusicView: View {
         #endif
         case jumpBackIn = "Jump Back In"
         case favorites = "Favorites"
-        case podcasts = "Podcasts"
         case artists = "Artists"
         case albums = "Albums"
         case songs = "Songs"
         case ambient = "Ambient"
         case genres = "Genres"
         case unlabeled = "Unlabeled"
+        // Podcasts moved to the end of the rail: spoken-word content is a
+        // deliberate destination, not part of the music browse scopes.
+        case podcasts = "Podcasts"
+        case appleMusic = "Apple Music"
         var id: String { rawValue }
 
         var title: LocalizedStringKey {
@@ -74,6 +77,7 @@ struct MyMusicView: View {
             case .jumpBackIn: "Jump Back In"
             case .favorites: "Favorites"
             case .podcasts: "Podcasts"
+            case .appleMusic: "Apple Music"
             }
         }
 
@@ -92,6 +96,7 @@ struct MyMusicView: View {
             case .jumpBackIn: return nil
             case .favorites: return nil
             case .podcasts: return nil
+            case .appleMusic: return nil
             }
         }
 
@@ -167,7 +172,7 @@ struct MyMusicView: View {
                             results: appState.unifiedSearchResults,
                             isSearching: appState.isUnifiedSearching,
                             remoteFailures: appState.remoteSearchFailures,
-                            remoteTap: .play,
+                            remoteTap: .details,
                             identifier: "mymusic.search.results")
                     }
                 } else {
@@ -188,7 +193,8 @@ struct MyMusicView: View {
                             emptyMessage: "Your recently played music will appear here.",
                             identifier: "mymusic.content.jumpBackIn",
                             clearAction: { showClearRecentConfirm = true },
-                            showRemoveFromJumpBackIn: true)
+                            showRemoveFromJumpBackIn: true,
+                            tapsResumePlayback: true)
                     case .favorites:
                         MyMusicTrackCollection(
                             rows: AmbientLibraryPolicy.visibleRows(appState.favoriteRows),
@@ -198,6 +204,12 @@ struct MyMusicView: View {
                     case .podcasts:
                         PodcastsLibraryView()
                             .accessibilityIdentifier("mymusic.content.podcasts")
+                    case .appleMusic:
+                        // Find's browser, limited to the user's own Apple
+                        // Music library: this scope never swaps in catalog
+                        // search results.
+                        AppleMusicFindView(libraryOnly: true,
+                                           accessibilityIdentifier: "mymusic.content.appleMusic")
                     case .ambient:
                         AmbientPlaylistView(showsBackButton: false)
                             .accessibilityIdentifier("mymusic.content.ambient")
@@ -505,6 +517,7 @@ private struct OnMyWatchMusicView: View {
     @EnvironmentObject var player: AudioPlayer
     @State private var removal: PhoneWatchManagementPresenter.WatchTrackRow?
     @State private var pendingRemovalIDs: Set<String> = []
+    @State private var detail: TrackDetail?
     /// A dismissed failure badge stays dismissed for this batch. A new failure count (or a clean
     /// slate that later fails again) is a new, actionable condition and may show the badge once.
     @AppStorage("watch.failureBadgeDismissedCount.v1") private var dismissedFailureCount = 0
@@ -611,8 +624,8 @@ private struct OnMyWatchMusicView: View {
                 .padding(.vertical, 4)
                 .contentShape(Rectangle())
                 .onTapGesture {
-                    if row.isInstalled, let artworkRow = row.artworkRow {
-                        Task { await play(artworkRow) }
+                    if let artworkRow = row.artworkRow {
+                        detail = TrackDetail(row: artworkRow)
                     }
                 }
                 .accessibilityIdentifier("mymusic.watch.track.\(row.id)")
@@ -631,6 +644,7 @@ private struct OnMyWatchMusicView: View {
             }
         }
         .listStyle(.plain)
+        .trackDetailSheet(for: $detail)
         .onChange(of: appState.watchManagement.watchTracks.map(\.id)) { _, ids in
             // A later re-download of the same stable ID is not the old pending removal.
             pendingRemovalIDs.formIntersection(Set(ids))

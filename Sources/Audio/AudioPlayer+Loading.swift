@@ -137,6 +137,11 @@ extension AudioPlayer {
         if asset.kind == .appleMusic {
             startAppleMusicLoad(
                 row: row, occurrence: occurrence, generation: generation, autoplay: autoplay)
+            // MusicKit reports no end-of-song event, so Keep Playing must have
+            // already appended its continuation by the time the last Apple
+            // Music row finishes. Local loads reach this same call through
+            // `finishOrdinaryLoad`.
+            maybeExtendKeepPlayingQueue()
             return
         }
         // Every local load takes the engine back from MusicKit.

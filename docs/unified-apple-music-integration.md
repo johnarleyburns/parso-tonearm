@@ -126,10 +126,20 @@ Rules:
 - `AudioPlayer` continues to advance the queue itself. MusicKit is given one
   song at a time, so queue reorder/removal and mixed next/previous always follow
   Platterhead's queue.
-- Repeat-one seeks to zero. End of the last item stops; it does not loop the
-  queue unless repeat-all is on.
-- MusicKit's natural end callback advances `AudioPlayer`; a manual pause/stop
-  never does.
+- Repeat-one seeks to zero. At the end of the last **manual/context** item the
+  queue advances into Keep Playing; with Keep Playing off it stops, and it never
+  loops the queue unless repeat-all is on.
+- MusicKit has no end-of-song callback. `AppleMusicController` infers the end
+  from the 500 ms `playbackTime` poll against the reported duration
+  (`AppleMusicEndOfTrackPolicy`): playing at the duration, stopping at/after it,
+  or pausing with the position wrapped to zero all count as the natural end. A
+  stop that is genuinely early stays a visible failure; a manual pause or an
+  interruption never advances the queue.
+- Keep Playing extends every queue, Apple Music included, so a MusicKit item is
+  never followed by dead air. Manual `Play Next`/`Add to Queue` entries are
+  inserted ahead of the automatic tail, so the user's own choices always play
+  first; with nothing queued, Keep Playing fills the tail from the local
+  library.
 
 ### Unavailable tracks
 
@@ -200,9 +210,11 @@ parallel item table that would need its own reorder, dedupe, and restore rules.
 
 ## Explicit non-goals
 
-- No Apple Music content in My Music, Listen, unified search, sources, CarPlay
-  collections, the Platterhead Watch app, widgets-as-a-library, downloads,
-  offline cache, or smart mixes.
+- No Apple Music content in the **local library scopes**: Listen, unified
+  search, sources, CarPlay collections, the Platterhead Watch app,
+  widgets-as-a-library, downloads, offline cache, or smart mixes. The My Music
+  "Apple Music" scope is a MusicKit-library browser, not a local library
+  projection, and the hidden rows never appear in the other scopes.
 - The Watch app's projection removes Apple Music rows from every queue snapshot
   and reports no session while MusicKit owns the current item. The Watch cannot
   display, browse, or control Apple Music.
@@ -211,8 +223,9 @@ parallel item table that would need its own reorder, dedupe, and restore rules.
   template). That is the single-client handoff, not an Apple Music entry in
   Platterhead's CarPlay library, playlists, or search.
 - No BPM/key/energy analysis or analysis jobs for Apple Music rows.
-- No Keep Playing extension from an Apple Music item and no Apple Music rows in
-  Keep Playing recommendations.
+- Keep Playing continues **after** an Apple Music item, but its picks come from
+  the local library; Apple Music rows are never injected into Keep Playing
+  recommendations.
 - No writing to the user's Apple Music library, favorites, or playlists.
 - No App Store submission in this change.
 

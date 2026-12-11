@@ -12,7 +12,9 @@ import Testing
     @Test func testCollectionIsLazyAndUsesSharedTrackRows() throws {
         let collection = try source("Sources/Features/MyMusic/MyMusicTrackCollection.swift")
         #expect(collection.contains("LazyVStack"))
-        #expect(collection.contains("TrackRowView(row: row, showArtwork: true)"))
+        #expect(collection.contains("TrackRowView(row: row, showArtwork: true"))
+        #expect(collection.contains("showsDetailChevron: !tapsResumePlayback"),
+                "My Music rows show the sheet disclosure unless the scope resumes playback")
         #expect(collection.contains(".trackContextMenu("))
         #expect(collection.contains("freshenedQueueStart(rows, startAt: index)"))
     }

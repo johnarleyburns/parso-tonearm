@@ -412,11 +412,6 @@ struct PodcastShowView: View {
 
     private func episodeRow(_ episode: ApplePodcastEpisode) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "ellipsis.circle")
-                .font(Typography.headline)
-                .foregroundStyle(Palette.accent)
-                .frame(width: 26, height: 26)
-                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(episode.title)
@@ -448,6 +443,10 @@ struct PodcastShowView: View {
                 }
             }
             Spacer(minLength: 8)
+            Image(systemName: "chevron.right")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 8)
         .contentShape(Rectangle())
@@ -502,6 +501,7 @@ struct PodcastShowView: View {
 struct PodcastsLibraryView: View {
     @EnvironmentObject private var appState: AppState
     @State private var unfollowTarget: Source?
+    @State private var detail: TrackDetail?
 
     private var sources: [Source] {
         appState.followedPodcastSources.sorted {
@@ -552,9 +552,9 @@ struct PodcastsLibraryView: View {
 
                 if !recentRows.isEmpty {
                     sectionHeader("Recently Played")
-                    ForEach(Array(recentRows.enumerated()), id: \.element.id) { index, row in
+                    ForEach(Array(recentRows.enumerated()), id: \.element.id) { _, row in
                         Button {
-                            playRecent(index)
+                            detail = TrackDetail(row: row)
                         } label: {
                             recentRow(row)
                         }
@@ -567,6 +567,7 @@ struct PodcastsLibraryView: View {
             .padding(.bottom, 160)
         }
         .accessibilityIdentifier("mymusic.podcasts")
+        .trackDetailSheet(for: $detail)
         .confirmationDialog(
             "Unfollow this podcast?",
             isPresented: unfollowBinding,
@@ -662,27 +663,16 @@ struct PodcastsLibraryView: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 8)
-            Image(systemName: "play.circle.fill")
-                .font(Typography.headline)
-                .foregroundStyle(Palette.accent)
+            Image(systemName: "chevron.right")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
         .frame(minHeight: 48, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: row.track.title))
-        .accessibilityHint(Text("Plays this episode"))
-    }
-
-    private func playRecent(_ index: Int) {
-        guard recentRows.indices.contains(index) else { return }
-        let source = recentRows[index].source
-        Task {
-            let fresh = await appState.freshenedQueueStart(recentRows, startAt: index)
-            AudioPlayer.shared.play(
-                tracks: fresh,
-                startAt: index,
-                source: source.map { QueueSource.source($0) } ?? .library)
-        }
+        .accessibilityHint(Text("Opens episode details"))
     }
 }

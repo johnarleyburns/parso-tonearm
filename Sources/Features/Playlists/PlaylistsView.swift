@@ -156,6 +156,7 @@ struct PlaylistDetailView: View {
     @State private var renameTitle = ""
     @State private var showAddTracks = false
     @State private var pinnedIds: Set<Int64> = PinnedPlaylistsStore.pinnedIds()
+    @State private var detail: TrackDetail?
 
     private var currentPlaylist: Playlist {
         guard let id = playlist.id else { return playlist }
@@ -266,9 +267,10 @@ struct PlaylistDetailView: View {
             List {
                 ForEach(tracks) { item in
                     Button {
-                        play(item)
+                        detail = TrackDetail(row: item.row)
                     } label: {
-                        TrackRowView(row: item.row, showArtwork: true)
+                        TrackRowView(row: item.row, showArtwork: true,
+                                     showsDetailChevron: true)
                     }
                     .buttonStyle(.plain)
                     .trackContextMenu(item.row)
@@ -284,6 +286,7 @@ struct PlaylistDetailView: View {
         .foregroundStyle(Palette.ink)
         .background(Palette.libraryBackground.ignoresSafeArea())
         .navigationBarBackButtonHidden()
+        .trackDetailSheet(for: $detail)
         .task(id: currentPlaylist.id) {
             await loadTracks()
         }
@@ -303,11 +306,6 @@ struct PlaylistDetailView: View {
             submit: { playlist, title in
                 Task { await appState.renamePlaylist(playlist, title: title) }
             })
-    }
-
-    private func play(_ item: PlaylistTrackRow) {
-        guard let index = tracks.firstIndex(where: { $0.id == item.id }) else { return }
-        AudioPlayer.shared.play(tracks: tracks.map(\.row), startAt: index, source: .playlist(currentPlaylist))
     }
 
     private func playAll() {

@@ -33,6 +33,9 @@ final class AppleMusicController: ObservableObject {
     private var isStopping = false
     private var hasObservedPlaying = false
     private var lastKnownTime: Double = 0
+    /// Latches this attempt's natural end so the 500 ms poll and MusicKit's
+    /// own status changes can never advance the unified queue twice.
+    private var hasReportedEnd = false
 
     @Published private(set) var authorizationStatus: MusicAuthorization.Status
     @Published private(set) var canPlayCatalogContent = false
@@ -280,6 +283,7 @@ final class AppleMusicController: ObservableObject {
         let song = resolution.song
         isStopping = false
         hasObservedPlaying = false
+        hasReportedEnd = false
         lastKnownTime = max(0, startAt)
         currentSong = song
         player.stop()
@@ -334,6 +338,7 @@ final class AppleMusicController: ObservableObject {
         refreshPlayerSnapshot()
         isStopping = false
         hasObservedPlaying = false
+        hasReportedEnd = false
         lastKnownTime = 0
     }
 
@@ -455,27 +460,79 @@ final class AppleMusicController: ObservableObject {
         case .paused, .interrupted:
             AudioPlayer.shared.appleMusicPlaybackStateChanged(isPlaying: false)
         case .stopped:
-            guard !isStopping else { return }
-            if hasObservedPlaying {
-                hasObservedPlaying = false
-                AudioPlayer.shared.appleMusicPlaybackStateChanged(isPlaying: false)
-                finishOrReportStoppedPlayback()
-            }
+            guard !isStopping, hasObservedPlaying else { return }
+            AudioPlayer.shared.appleMusicPlaybackStateChanged(isPlaying: false)
         @unknown default:
             break
         }
+        evaluatePlaybackEnd()
+        if playbackStatus == .stopped { hasObservedPlaying = false }
     }
 
-    private func finishOrReportStoppedPlayback() {
-        let expected = currentSong?.duration ?? AudioPlayer.shared.duration
-        let reachedEnd = expected <= 0 || lastKnownTime == 0 || lastKnownTime >= max(0, expected - 2)
-        if reachedEnd {
-            AudioPlayer.shared.appleMusicPlaybackEnded()
-        } else if let row = AudioPlayer.shared.currentTrack {
-            AudioPlayer.shared.failAppleMusicPlayback(
-                AppleMusicPlaybackError.playbackFailed(
-                    String(localized: "Apple Music stopped before the track finished.")),
-                row: row)
+    /// Standard MusicKit workaround: infer the natural end from the progress
+    /// poll and the reported duration instead of waiting for a status change
+    /// that may never arrive. Called from every status update and every 500 ms
+    /// tick; `hasReportedEnd` makes the decision idempotent.
+    private func evaluatePlaybackEnd() {
+        let decision = AppleMusicEndOfTrackPolicy.decision(for: AppleMusicEndSnapshot(
+            status: Self.policyStatus(for: playbackStatus),
+            time: player.playbackTime,
+            lastKnownTime: lastKnownTime,
+            duration: resolvedDuration,
+            hasObservedPlaying: hasObservedPlaying,
+            hasReportedEnd: hasReportedEnd,
+            isStopping: isStopping || isPreparing))
+        switch decision {
+        case .ignore:
+            return
+        case .ended:
+            finishCurrentSong()
+        case .stoppedEarly:
+            reportStoppedBeforeEnd()
+        }
+    }
+
+    private var resolvedDuration: Double {
+        if let duration = currentSong?.duration, duration.isFinite, duration > 0 {
+            return duration
+        }
+        return AudioPlayer.shared.duration
+    }
+
+    /// Advances the unified queue exactly once for this MusicKit attempt and
+    /// lets `AudioPlayer` decide where playback continues (the user's manual
+    /// queue first, then Keep Playing).
+    private func finishCurrentSong() {
+        guard !hasReportedEnd else { return }
+        hasReportedEnd = true
+        hasObservedPlaying = false
+        AudioPlayer.shared.appleMusicPlaybackEnded()
+    }
+
+    /// A stop that is genuinely early stays a visible failure instead of a
+    /// silent skip, so it is never mistaken for the end of the song.
+    private func reportStoppedBeforeEnd() {
+        guard !hasReportedEnd else { return }
+        hasReportedEnd = true
+        hasObservedPlaying = false
+        guard let row = AudioPlayer.shared.currentTrack else { return }
+        AudioPlayer.shared.failAppleMusicPlayback(
+            AppleMusicPlaybackError.playbackFailed(
+                String(localized: "Apple Music stopped before the track finished.")),
+            row: row)
+    }
+
+    private static func policyStatus(
+        for status: MusicPlayer.PlaybackStatus
+    ) -> AppleMusicEndStatus {
+        switch status {
+        case .playing: return .playing
+        case .paused: return .paused
+        case .interrupted: return .interrupted
+        case .stopped: return .stopped
+        case .seekingForward: return .seekingForward
+        case .seekingBackward: return .seekingBackward
+        @unknown default: return .unknown
         }
     }
 
@@ -484,13 +541,20 @@ final class AppleMusicController: ObservableObject {
         progressTask = Task { @MainActor [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
-                if self.isPlaying {
+                if !self.isStopping, !self.isPreparing {
                     let time = self.player.playbackTime
-                    self.lastKnownTime = max(self.lastKnownTime, time)
-                    let duration = self.currentSong?.duration ?? AudioPlayer.shared.duration
-                    AudioPlayer.shared.appleMusicPlaybackProgress(
-                        time: time, duration: duration)
+                    // Track the highest position even while a transient pause
+                    // is reported: the last 500 ms of a song must still count
+                    // as "reached the end" when MusicKit then stops.
+                    if time.isFinite, time > 0 {
+                        self.lastKnownTime = max(self.lastKnownTime, time)
+                    }
+                    if self.isPlaying {
+                        AudioPlayer.shared.appleMusicPlaybackProgress(
+                            time: time, duration: self.resolvedDuration)
+                    }
                 }
+                self.evaluatePlaybackEnd()
                 try? await Task.sleep(for: .milliseconds(500))
             }
         }
