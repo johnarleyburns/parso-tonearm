@@ -21,8 +21,11 @@ import Testing
         #expect(collection.contains("showsDetailChevron: !tapsResumePlayback"))
 
         let myMusic = try source("Sources/Features/MyMusic/MyMusicView.swift")
-        let jump = try #require(myMusic.range(of: "case .jumpBackIn:"))
-        let favorites = try #require(myMusic.range(of: "case .favorites:"))
+        let switchStart = try #require(myMusic.range(of: "switch scope {"))
+        let jump = try #require(myMusic.range(of: "case .jumpBackIn:",
+                                              range: switchStart.upperBound..<myMusic.endIndex))
+        let favorites = try #require(myMusic.range(of: "case .favorites:",
+                                                   range: jump.upperBound..<myMusic.endIndex))
         let jumpBody = myMusic[jump.lowerBound..<favorites.lowerBound]
         #expect(jumpBody.contains("tapsResumePlayback: true"),
                 "Jump Back In is the one My Music list that still resumes on tap")
