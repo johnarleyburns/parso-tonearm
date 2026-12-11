@@ -5,6 +5,10 @@ import TonearmCore
 /// Find keeps this behind one right-justified info button so the browser itself
 /// is nothing but the user's library.
 struct AppleMusicInfoSheet: View {
+    /// My Music's Apple Music scope never searches the catalog, so the sheet
+    /// must not promise that it does.
+    var libraryOnly = false
+
     @ObservedObject private var controller = AppleMusicController.shared
 
     var body: some View {
@@ -16,7 +20,9 @@ struct AppleMusicInfoSheet: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Browse Apple Music and add songs to the same Platterhead queue and playlists as everything else.")
-                    Text("Search above also searches the Apple Music catalog while this tab is open.")
+                    if !libraryOnly {
+                        Text("Search above also searches the Apple Music catalog while this tab is open.")
+                    }
                 }
                 .font(Typography.callout)
                 .foregroundStyle(Palette.inkSecondary)

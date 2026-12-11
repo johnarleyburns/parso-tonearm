@@ -50,13 +50,16 @@ struct MyMusicView: View {
         #endif
         case jumpBackIn = "Jump Back In"
         case favorites = "Favorites"
-        case podcasts = "Podcasts"
         case artists = "Artists"
         case albums = "Albums"
         case songs = "Songs"
         case ambient = "Ambient"
         case genres = "Genres"
         case unlabeled = "Unlabeled"
+        // Podcasts moved to the end of the rail: spoken-word content is a
+        // deliberate destination, not part of the music browse scopes.
+        case podcasts = "Podcasts"
+        case appleMusic = "Apple Music"
         var id: String { rawValue }
 
         var title: LocalizedStringKey {
@@ -74,6 +77,7 @@ struct MyMusicView: View {
             case .jumpBackIn: "Jump Back In"
             case .favorites: "Favorites"
             case .podcasts: "Podcasts"
+            case .appleMusic: "Apple Music"
             }
         }
 
@@ -92,6 +96,7 @@ struct MyMusicView: View {
             case .jumpBackIn: return nil
             case .favorites: return nil
             case .podcasts: return nil
+            case .appleMusic: return nil
             }
         }
 
@@ -198,6 +203,12 @@ struct MyMusicView: View {
                     case .podcasts:
                         PodcastsLibraryView()
                             .accessibilityIdentifier("mymusic.content.podcasts")
+                    case .appleMusic:
+                        // Find's browser, limited to the user's own Apple
+                        // Music library: this scope never swaps in catalog
+                        // search results.
+                        AppleMusicFindView(libraryOnly: true,
+                                           accessibilityIdentifier: "mymusic.content.appleMusic")
                     case .ambient:
                         AmbientPlaylistView(showsBackButton: false)
                             .accessibilityIdentifier("mymusic.content.ambient")

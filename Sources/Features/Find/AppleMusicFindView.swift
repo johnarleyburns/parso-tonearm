@@ -12,6 +12,14 @@ import UIKit
 /// playback on tap. Play Now, Play Next, and Add to Queue all feed the standard
 /// Platterhead queue and miniplayer.
 struct AppleMusicFindView: View {
+    /// Find browses the catalog when the shared search field has a query. My
+    /// Music's Apple Music scope sets this so only the user's own library is
+    /// ever shown, even if a query is left behind in the shared field.
+    var libraryOnly = false
+    /// Surface-specific automation hook. Find keeps its published identifier;
+    /// My Music points at its own content identifier.
+    var accessibilityIdentifier = "find.appleMusic"
+
     @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var appState: AppState
     @ObservedObject private var controller = AppleMusicController.shared
@@ -53,6 +61,7 @@ struct AppleMusicFindView: View {
             }
         }
         .task(id: appState.searchText) {
+            guard !libraryOnly else { return }
             guard controller.isAuthorized else { return }
             let query = appState.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !query.isEmpty else {
@@ -64,11 +73,11 @@ struct AppleMusicFindView: View {
             await controller.search(query)
         }
         .sheet(isPresented: $showInfo) {
-            AppleMusicInfoSheet()
+            AppleMusicInfoSheet(libraryOnly: libraryOnly)
                 .sheetDismissChrome()
         }
         .trackDetailSheet(for: $detail)
-        .accessibilityIdentifier("find.appleMusic")
+        .accessibilityIdentifier(accessibilityIdentifier)
     }
 
     /// The one always-visible heading. The info button is right-justified on
@@ -96,7 +105,7 @@ struct AppleMusicFindView: View {
     }
 
     private var headerTitle: LocalizedStringKey {
-        controller.isSearching || hasSearchQuery ? "Search Results" : "Your Apple Music Library"
+        hasSearchQuery ? "Search Results" : "Your Apple Music Library"
     }
 
     @ViewBuilder
@@ -149,12 +158,16 @@ struct AppleMusicFindView: View {
     @ViewBuilder
     private var browser: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if controller.isSearching {
-                HStack(spacing: 8) {
-                    ProgressView().tint(Palette.accent)
-                    Text("Searching Apple Music…")
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkSecondary)
+            if hasSearchQuery {
+                if controller.isSearching {
+                    HStack(spacing: 8) {
+                        ProgressView().tint(Palette.accent)
+                        Text("Searching Apple Music…")
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkSecondary)
+                    }
+                } else {
+                    searchResults
                 }
             } else if controller.isLoadingLibrary && !controller.didLoadLibrary {
                 HStack(spacing: 8) {
@@ -163,8 +176,6 @@ struct AppleMusicFindView: View {
                         .font(Typography.caption)
                         .foregroundStyle(Palette.inkSecondary)
                 }
-            } else if hasSearchQuery {
-                searchResults
             } else {
                 scopePicker
                 switch scope {
@@ -180,8 +191,13 @@ struct AppleMusicFindView: View {
         .accessibilityIdentifier("applemusic.browse")
     }
 
+    private var browseDestination: AppleMusicBrowseDestination {
+        AppleMusicBrowsePolicy.destination(libraryOnly: libraryOnly,
+                                           query: appState.searchText)
+    }
+
     private var hasSearchQuery: Bool {
-        !appState.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        browseDestination == .catalogSearch
     }
 
     private var scopePicker: some View {
