@@ -135,6 +135,33 @@ import Testing
         }
     }
 
+    @Test func testAppleMusicEndIsInferredAndKeepPlayingContinuesTheQueue() throws {
+        let controller = try source("Sources/App/AppleMusicController.swift")
+        let policy = try source("Sources/Domain/AppleMusicEndOfTrackPolicy.swift")
+        let keepPlaying = try source("Sources/Audio/AudioPlayer+KeepPlaying.swift")
+        let loading = try source("Sources/Audio/AudioPlayer+Loading.swift")
+
+        #expect(controller.contains("AppleMusicEndOfTrackPolicy.decision(for:"),
+                "the app-target controller must use the tested end-of-track policy")
+        #expect(controller.contains("hasReportedEnd"),
+                "one song ending must never advance the queue twice")
+        #expect(controller.contains("self.lastKnownTime = max(self.lastKnownTime, time)"),
+                "the final progress tick counts even if a transient pause precedes the stop")
+        #expect(policy.contains("case .paused:"),
+                "MusicKit can report a natural end as .paused")
+        #expect(!keepPlaying.contains("guard !queue.contains(where: \\.isAppleMusic)"),
+                "Keep Playing must extend MusicKit queues too, never dead air")
+        #expect(keepPlaying.contains("Keep Playing continues every queue"))
+
+        let loadStart = try #require(loading.range(of: "if asset.kind == .appleMusic {"))
+        let localStart = try #require(loading.range(
+            of: "// Every local load takes the engine back from MusicKit",
+            range: loadStart.upperBound..<loading.endIndex))
+        let appleMusicLoad = loading[loadStart.lowerBound..<localStart.lowerBound]
+        #expect(appleMusicLoad.contains("maybeExtendKeepPlayingQueue()"),
+                "an Apple Music load arms the continuation before the song ends")
+    }
+
     @Test func testAppleMusicRestrictionsCoverTheUnifiedBoundaries() throws {
         let view = try source("Sources/Features/Find/AppleMusicInfoSheet.swift")
 

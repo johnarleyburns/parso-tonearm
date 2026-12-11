@@ -76,9 +76,10 @@ extension AudioPlayer {
     /// repeatedly since `keepPlayingLastExtensionAttemptIndex` guards against
     /// firing twice for the same position.
     func maybeExtendKeepPlayingQueue() {
-        // Apple Music is explicit-queue/playlist only: never extend a queue
-        // that contains MusicKit rows with automatic library picks.
-        guard !queue.contains(where: \.isAppleMusic) else { return }
+        // Keep Playing continues every queue, MusicKit included. MusicKit has
+        // no end-of-song callback, so the continuation must already be in
+        // place when an Apple Music row ends; otherwise the unified queue
+        // runs dry and the player goes silent between songs.
         guard KeepPlayingPicker.shouldAttemptExtension(
             enabled: keepPlayingEnabled, isAmbient: isAmbient, repeatMode: repeatMode,
             queueCount: queue.count, index: index,
