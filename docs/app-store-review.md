@@ -1,7 +1,7 @@
 # App Store review readiness — Platterhead
 
-Audit date: 2026-12-10 · Build source: `main` after PR #556 (`1.1.1148` submission candidate)
-· Docs sync: 2026-12-10 after PR #556 (one Find detail sheet and Apple Music artwork)
+Audit date: 2026-12-11 · Build source: `main` after PR #556 (`1.1.1148` submission candidate)
+· Docs sync: 2026-12-11 after build 1148 attach and the seven-locale screenshot refresh
 
 This is the submit/review checklist for the iPhone app plus its Watch, widget,
 Share, Siri and CarPlay surfaces. Code-side findings are fixed in the associated
@@ -13,10 +13,10 @@ current boundaries are in `apple-podcasts-plan.md` and
 **Audit verdict:** repository-side checks are green and no code blocker was
 found. Submission is still gated by owner actions in App Store Connect and by
 physical-device evidence, listed below. PR #556 is the 1.1 submission candidate;
-its squash merge produces build **1.1.1148**. App Store version **1.1** currently
-has build **1143** attached and the pre-Apple-Music screenshots, so attach 1148
-and upload the refreshed sets before submitting. The 2026-12-10 screenshot runs
-regenerate all seven languages from the PR #556 code.
+its squash merge produces build **1.1.1148**. App Store version **1.1** now has
+build **1148** attached and `VALID`, and all seven localizations carry the
+2026-12-10 screenshot sets regenerated from the PR #556 code. Submission is
+gated only by the owner actions listed below.
 
 ## Verified in the repository
 
@@ -179,20 +179,19 @@ The read-only `scripts/app_store_listing.rb` audit reports:
   `USES_THIRD_PARTY_CONTENT`.
 - Version **1.1** is `PREPARE_FOR_SUBMISSION`, release type `AFTER_APPROVAL`,
   copyright “2026 John Arley Burns”.
-- Build **1143** is currently attached and `VALID`, not expired, and declares
-  `usesNonExemptEncryption=false`. Replace it with build **1148** after the PR
-  #556 TestFlight upload is accepted.
+- Build **1148** is attached and `VALID`, not expired, and declares
+  `usesNonExemptEncryption=false`.
 - Age rating **FOUR_PLUS**; categories **MUSIC** and **ENTERTAINMENT**.
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
   `zh-Hans`) have complete description, keywords, promotional text, support URL
-  and marketing URL fields within App Store limits. Their screenshot sets are
-  `COMPLETE` but predate the Apple Music polish.
+  and marketing URL fields within App Store limits. Every screenshot set is
+  `COMPLETE`: 10 iPhone 6.9", 10 iPad 13" and 4 Apple Watch 46mm, all refreshed
+  from build 1148.
 - The 2026-12-10 review notes are 3969 bytes, name only the 12 shipped remote
   libraries, include “Skip for now” and the Apple Music detail-sheet behavior,
   and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
-  stale-provider checks. The live App Store Connect copy is still the older
-  2026-12-07 text until the notes command below runs; the physical-device
-  recording attachment is still absent.
+  stale-provider checks. The live App Store Connect copy matches the repository;
+  the physical-device recording attachment is still absent.
 - `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
   279-character review note.
 - Accessibility declarations for iPhone, iPad and Apple Watch exist but are all
@@ -217,17 +216,14 @@ current state:
    App Review screenshot in the web UI, then add the IAP in the version's
    **In-App Purchases and Subscriptions** section before the version is
    submitted.
-4. Build `1.1.1148` is the PR #556 squash-merge candidate and must be attached
-   to the **iOS 1.1** version after TestFlight accepts it. App Store Connect
-   currently has build `1.1.1143` attached. Confirm 1148 is `VALID` immediately
-   before submission and that its `CFBundleShortVersionString` (`1.1...`)
-   matches the App Store version.
-5. Replace the older screenshot uploads with the 2026-12-10 target set in all
-   seven localizations: 5 light + 5 dark (Listen, Now Playing, My Music, Find,
-   Find-Apple-Music) for iPhone 6.9" and iPad 13", plus 4 Apple Watch 46mm.
-   Settings remains a local/website capture; `find-creative-commons`,
-   `support-purchase` and CarPlay stay local. Confirm each set reads `COMPLETE`
-   and inspect the new Jamendo artwork after the run.
+4. Build `1.1.1148` is attached to the **iOS 1.1** version and reports `VALID`.
+   Re-confirm it is still `VALID` immediately before submission and that its
+   `CFBundleShortVersionString` (`1.1.1148`) matches the App Store version.
+5. Screenshot refresh is complete: every localization has 5 light + 5 dark
+   (Listen, Now Playing, My Music, Find, Find-Apple-Music) for iPhone 6.9" and
+   iPad 13", plus 4 Apple Watch 46mm, all regenerated from build 1148. Settings
+   remains a local/website capture; `find-creative-commons`, `support-purchase`
+   and CarPlay stay local.
 6. Add the Platterhead physical-device review recording and finish the
    Guideline 2.1 packet. The generic `app-review-recording.mp4` currently in the
    workspace is a Voxglass recording, not Platterhead.
