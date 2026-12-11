@@ -1,25 +1,22 @@
 # App Store submission — manual steps
 
-Status date: **2026-12-10**; docs/metadata sync **2026-12-10**. This is the owner
+Status date: **2026-12-11**; docs/metadata sync **2026-12-11**. This is the owner
 checklist for the items that cannot be completed through the App Store Connect
 API. It complements [`app-store-review.md`](app-store-review.md).
 
 ## Already completed through the API
 
-- Build **`1.1.1148`** is the PR #556 squash-merge candidate. App Store Connect
-  currently has **`1.1.1143`** attached to the **iOS 1.1** version; replace it
-  with 1148 once TestFlight accepts the new upload and confirm it is `VALID` and
-  not expired. App Store Connect requires the build's marketing version
-  (`1.1...`) to match the App Store version.
-- The 2026-12-10 light/dark screenshot runs regenerate all seven languages from
-  build 1148. The 1.1 set is 5 light + 5 dark per device: Listen, Now Playing,
-  My Music, Find and Find-Apple-Music (10 iPhone 6.9", 10 iPad 13" and 4 Apple
-  Watch 46mm). The existing uploads predate the Apple Music polish, so re-upload
-  the target set for each 1.1 localization (`en-US`, `de-DE`, `es-ES`, `fr-FR`,
-  `ja`, `pt-BR`, `zh-Hans`) and confirm `COMPLETE`. Settings remains a
-  local/website capture and is no longer in the App Store set. CarPlay
-  screenshots remain local because App Store Connect has no CarPlay screenshot
-  display type.
+- Build **`1.1.1148`** is attached to the **iOS 1.1** version and reports
+  `VALID`, not expired. Re-confirm it immediately before submitting; App Store
+  Connect requires the build's marketing version (`1.1.1148`) to match the App
+  Store version.
+- The 2026-12-10 light/dark screenshot runs regenerated all seven languages from
+  build 1148 and every set is uploaded: 5 light + 5 dark per device — Listen,
+  Now Playing, My Music, Find and Find-Apple-Music (10 iPhone 6.9", 10 iPad 13"
+  and 4 Apple Watch 46mm) for `en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`
+  and `zh-Hans`. Settings remains a local/website capture and is no longer in
+  the App Store set. CarPlay screenshots remain local because App Store Connect
+  has no CarPlay screenshot display type.
 - The app record has age rating **FOUR_PLUS**, categories **MUSIC** and
   **ENTERTAINMENT**, and content rights `USES_THIRD_PARTY_CONTENT`.
 - `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
@@ -136,11 +133,12 @@ Emby and Plex without signing in to any cloud drive.
 
 ## 8. Screenshots
 
-The 2026-12-10 runs regenerate all seven language sets from build 1148 and
-refresh the localized site assets. The 1.1 target set adds `find-apple-music`
-and drops Settings from the App Store upload; Settings is still generated for
-the website and local use. The workflow supports `--language` / `language:` for
-each locale; use it to replace each set.
+The 2026-12-10 runs regenerated all seven language sets from build 1148, and
+they are uploaded to App Store Connect through the App Store Listing workflow;
+the localized site assets were refreshed the same day. The 1.1 target set adds
+`find-apple-music` and drops Settings from the App Store upload; Settings is
+still generated for the website and local use. The workflow supports
+`--language` / `language:` for each locale if a set ever needs replacing.
 
 1. Open the iOS 1.1 version → a localization → App Store screenshots.
 2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`
