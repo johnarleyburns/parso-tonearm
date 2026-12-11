@@ -354,7 +354,10 @@ import Testing
         await player.extendKeepPlayingQueueForTesting()
 
         #expect(player.queue.map(\.id) == [20, 950, 951])
-        #expect(player.queueEntries.dropFirst().allSatisfy(\.origin.isKeepPlaying))
+        let tailIsKeepPlaying = player.queueEntries.dropFirst().allSatisfy {
+            $0.origin.isKeepPlaying
+        }
+        #expect(tailIsKeepPlaying)
     }
 
     /// Loading an Apple Music row must arm Keep Playing immediately. MusicKit
