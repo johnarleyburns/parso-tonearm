@@ -172,7 +172,7 @@ struct MyMusicView: View {
                             results: appState.unifiedSearchResults,
                             isSearching: appState.isUnifiedSearching,
                             remoteFailures: appState.remoteSearchFailures,
-                            remoteTap: .play,
+                            remoteTap: .details,
                             identifier: "mymusic.search.results")
                     }
                 } else {
@@ -193,7 +193,8 @@ struct MyMusicView: View {
                             emptyMessage: "Your recently played music will appear here.",
                             identifier: "mymusic.content.jumpBackIn",
                             clearAction: { showClearRecentConfirm = true },
-                            showRemoveFromJumpBackIn: true)
+                            showRemoveFromJumpBackIn: true,
+                            tapsResumePlayback: true)
                     case .favorites:
                         MyMusicTrackCollection(
                             rows: AmbientLibraryPolicy.visibleRows(appState.favoriteRows),

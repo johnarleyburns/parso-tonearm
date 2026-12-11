@@ -219,8 +219,8 @@ struct RadioTalkFindView: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 8)
-            Image(systemName: "ellipsis.circle")
-                .font(Typography.headline)
+            Image(systemName: "chevron.right")
+                .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .accessibilityHidden(true)
         }

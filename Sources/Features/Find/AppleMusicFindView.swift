@@ -318,8 +318,8 @@ struct AppleMusicFindView: View {
                     .font(.caption2)
                     .foregroundStyle(Palette.inkTertiary)
             }
-            Image(systemName: "ellipsis.circle")
-                .font(Typography.headline)
+            Image(systemName: "chevron.right")
+                .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .accessibilityHidden(true)
         }
@@ -356,8 +356,8 @@ struct AppleMusicFindView: View {
                 }
             }
             Spacer(minLength: 6)
-            Image(systemName: "ellipsis.circle")
-                .font(Typography.headline)
+            Image(systemName: "chevron.right")
+                .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .accessibilityHidden(true)
         }

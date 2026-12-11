@@ -10,6 +10,9 @@ struct RemoteNodeRow: View {
     var title: String
     var subtitle: String?
     var artwork: RemoteArtwork?
+    /// Audio rows open the shared detail sheet and folders navigate; both are
+    /// disclosure, so the row says so. The Back row opts out.
+    var showsDisclosure = true
 
     var body: some View {
         HStack(spacing: 12) {
@@ -30,6 +33,12 @@ struct RemoteNodeRow: View {
                 }
             }
             Spacer()
+            if showsDisclosure {
+                Image(systemName: "chevron.right")
+                    .font(Typography.caption)
+                    .foregroundStyle(Palette.inkTertiary)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.vertical, 9)
         .contentShape(Rectangle())

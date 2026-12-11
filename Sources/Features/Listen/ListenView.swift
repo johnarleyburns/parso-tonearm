@@ -12,6 +12,7 @@ struct ListenView: View {
     /// this screen sets this instead of calling `AudioPlayer.shared.play(...)`
     /// directly.
     @State private var selectedTrackForDetail: TrackRow?
+    @State private var selectedRemoteDetail: TrackDetail?
     @State private var showSettings = false
     @State private var yourListeningText: String?
     @State private var lastYourListeningSignature: String?
@@ -90,6 +91,7 @@ struct ListenView: View {
         }
         #endif
         .trackDetailSheet(for: $selectedTrackForDetail)
+        .trackDetailSheet(for: $selectedRemoteDetail)
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
@@ -449,7 +451,7 @@ struct ListenView: View {
                     let visible = Array(topTracks.prefix(5))
                     ForEach(Array(visible.enumerated()), id: \.element.id) { index, node in
                         TopTrackRow(node: node, index: index) {
-                            Task { await playTopTrack(at: index) }
+                            openTopTrack(at: index)
                         }
                         Divider().overlay(Palette.hairline)
                     }
@@ -475,24 +477,12 @@ struct ListenView: View {
         }
     }
 
-    private func playTopTrack(at index: Int) async {
+    private func openTopTrack(at index: Int) {
         guard topTracks.indices.contains(index) else { return }
-        let provider = JamendoGenreProvider(clientID: JamendoAppConfig.clientID)
-        var rows: [TrackRow] = []
-        rows.reserveCapacity(topTracks.count)
-        for (offset, node) in topTracks.enumerated() {
-            guard let resolved = try? await provider.resolve(node: node) else { continue }
-            rows.append(RemoteTrackRowFactory.row(
-                source: Self.topTracksSource,
-                node: node,
-                resolved: resolved,
-                index: offset))
-        }
-        guard !rows.isEmpty else { return }
-        AudioPlayer.shared.play(
-            tracks: rows,
-            startAt: min(index, rows.count - 1),
-            source: .source(Self.topTracksSource))
+        selectedRemoteDetail = FindTrackDetails.remote(
+            RemoteFindItem(source: Self.topTracksSource, node: topTracks[index]),
+            appState: appState,
+            location: "Creative Commons Top 40")
     }
 }
 
@@ -555,11 +545,11 @@ private struct TopTrackRow: View {
                     ProgressView()
                         .controlSize(.small)
                         .tint(Palette.accent)
-                        .accessibilityLabel("Starting track")
+                        .accessibilityLabel("Loading")
                 } else {
-                    Image(systemName: "play.circle.fill")
-                        .font(Typography.headline)
-                        .foregroundStyle(Palette.accent)
+                    Image(systemName: "chevron.right")
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.inkTertiary)
                         .accessibilityHidden(true)
                 }
             }
@@ -570,7 +560,7 @@ private struct TopTrackRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
             Text(verbatim: "\(index + 1). \(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))"))
-        .accessibilityHint(Text("Plays this track"))
+        .accessibilityHint(Text("Opens track details"))
         .accessibilityIdentifier("listen.top40.track.\(node.id)")
     }
 }

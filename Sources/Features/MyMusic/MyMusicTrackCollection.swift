@@ -13,6 +13,12 @@ struct MyMusicTrackCollection: View {
     var clearAction: (() -> Void)? = nil
     var showRemoveFromJumpBackIn = false
     var showNeverRecommend = false
+    /// Only Jump Back In resumes playback on tap. Every other My Music track
+    /// list opens the shared Play Now / Play Next sheet instead of starting
+    /// audio, so identical-looking rows never behave differently.
+    var tapsResumePlayback = false
+
+    @State private var detail: TrackDetail?
 
     var body: some View {
         ScrollView {
@@ -63,17 +69,23 @@ struct MyMusicTrackCollection: View {
             .padding(.bottom, 160)
         }
         .accessibilityIdentifier(identifier)
+        .trackDetailSheet(for: $detail)
     }
 
     private func trackButton(_ row: TrackRow, index: Int) -> some View {
         Button {
-            Task {
-                guard let appState = AppState.shared else { return }
-                let fresh = await appState.freshenedQueueStart(rows, startAt: index)
-                AudioPlayer.shared.play(tracks: fresh, startAt: index, source: .library)
+            if tapsResumePlayback {
+                Task {
+                    guard let appState = AppState.shared else { return }
+                    let fresh = await appState.freshenedQueueStart(rows, startAt: index)
+                    AudioPlayer.shared.play(tracks: fresh, startAt: index, source: .library)
+                }
+            } else {
+                detail = TrackDetail(row: row)
             }
         } label: {
-            TrackRowView(row: row, showArtwork: true)
+            TrackRowView(row: row, showArtwork: true,
+                         showsDetailChevron: !tapsResumePlayback)
         }
         .buttonStyle(.plain)
         .trackContextMenu(

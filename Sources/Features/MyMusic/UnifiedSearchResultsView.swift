@@ -187,7 +187,9 @@ struct UnifiedSearchResultsView: View {
             Spacer(minLength: 8)
             Image(systemName: trailingIcon(result))
                 .font(Typography.caption)
-                .foregroundStyle(result.kind == .song ? Palette.accent : Palette.inkTertiary)
+                .foregroundStyle(
+                    result.kind == .song && remoteTap == .play
+                        ? Palette.accent : Palette.inkTertiary)
                 .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
@@ -244,10 +246,10 @@ struct UnifiedSearchResultsView: View {
     }
 
     private func trailingIcon(_ result: UnifiedSearchResult) -> String {
-        if result.kind == .song, remoteTap == .details {
-            return "ellipsis.circle"
+        if result.kind == .song {
+            return remoteTap == .details ? "chevron.right" : "play.circle.fill"
         }
-        return result.kind == .song ? "play.circle.fill" : "chevron.right"
+        return "chevron.right"
     }
 
     private func remoteItem(_ result: UnifiedSearchResult) -> RemoteFindItem? {

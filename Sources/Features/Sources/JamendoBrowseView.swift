@@ -37,6 +37,7 @@ struct JamendoBrowseView: View {
     @State private var loadedGenrePath: String?
     @State private var showGenrePicker = false
     @State private var loadGeneration = UUID()
+    @State private var detail: TrackDetail?
     #if os(iOS)
     @State private var watchDownloadNode: RemoteNode?
     @State private var confirmWatchDownload = false
@@ -98,6 +99,7 @@ struct JamendoBrowseView: View {
         }
         #endif
         .navigationBarBackButtonHidden()
+        .trackDetailSheet(for: $detail)
         .sheet(isPresented: $showGenrePicker) {
             JamendoBrowseGenrePicker { genre in
                 selectedGenre = genre
@@ -194,7 +196,7 @@ struct JamendoBrowseView: View {
                 } else {
                     ForEach(Array(nodes.enumerated()), id: \.element.id) { index, node in
                         VStack(spacing: 0) {
-                        resultRow(node: node, index: index)
+                        resultRow(node: node)
                         .onAppear {
                             guard index == nodes.count - 1 else { return }
                             Task { await loadMore() }
@@ -271,25 +273,18 @@ struct JamendoBrowseView: View {
         return JamendoGenreProvider.nodes(from: page.tracks)
     }
 
-    private func play(node: RemoteNode, index: Int) async {
-        do {
-            let resolved = try await provider.resolve(node: node)
-            let source = JamendoQueueSource.makeSource(query: activeQuery, genre: selectedGenre)
-            let row = RemoteTrackRowFactory.row(source: source, node: node, resolved: resolved, index: index)
-            let continuation = JamendoQueueSource(provider: provider, source: source,
-                                                  query: activeQuery, genre: selectedGenre,
-                                                  nextOffset: index + 1)
-            AudioPlayer.shared.play(tracks: [row], startAt: 0, source: .continuation(continuation))
-        } catch {
-            errorText = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-        }
+    private func openDetail(_ node: RemoteNode) {
+        let source = JamendoQueueSource.makeSource(query: activeQuery, genre: selectedGenre)
+        detail = FindTrackDetails.remote(
+            RemoteFindItem(source: source, node: node),
+            appState: appState)
     }
 
     @ViewBuilder
-    private func resultRow(node: RemoteNode, index: Int) -> some View {
+    private func resultRow(node: RemoteNode) -> some View {
         if allowsImport {
             HStack(spacing: 8) {
-                Button { Task { await play(node: node, index: index) } } label: {
+                Button { openDetail(node) } label: {
                     JamendoTrackRow(node: node)
                 }
                 .buttonStyle(.plain)
@@ -309,7 +304,7 @@ struct JamendoBrowseView: View {
                 .accessibilityIdentifier("mymusic.jamendo.import.\(node.id)")
             }
         } else {
-            Button { Task { await play(node: node, index: index) } } label: {
+            Button { openDetail(node) } label: {
                 JamendoTrackRow(node: node)
             }
             .buttonStyle(.plain)
@@ -496,6 +491,10 @@ private struct JamendoTrackRow: View {
                     .font(Typography.mono)
                     .foregroundStyle(Palette.inkTertiary)
             }
+            Image(systemName: "chevron.right")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkTertiary)
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 9)
         .contentShape(Rectangle())

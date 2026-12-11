@@ -32,6 +32,7 @@ struct LibraryView: View {
     @State private var renderedSections: [LibraryBrowse.Section] = []
     @State private var renderedPlaybackRows: [TrackRow] = []
     @State private var isRendering = true
+    @State private var detail: TrackDetail?
 
     init(ownsNavigationStack: Bool = true, externalMode: Binding<LibraryBrowseMode>? = nil,
          filter: MyMusicFilter = .init(), searchRows: [TrackRow]? = nil,
@@ -81,6 +82,7 @@ struct LibraryView: View {
                 content
             }
         }
+        .trackDetailSheet(for: $detail)
     }
 
     @ViewBuilder
@@ -267,16 +269,9 @@ struct LibraryView: View {
     private func entryRow(_ entry: LibraryBrowse.Entry, playbackRows: [TrackRow]) -> some View {
         if entry.kind == .song, let row = entry.rows.first {
             Button {
-                if let idx = playbackRows.firstIndex(where: { $0.id == row.id }) {
-                    Task {
-                        let fresh = await appState.freshenedQueueStart(playbackRows, startAt: idx)
-                        AudioPlayer.shared.playLibraryResult(fresh, startAt: idx) { text in
-                            ToastCenter.shared.info(text, tag: AudioPlayer.queueReplacedToastTag)
-                        }
-                    }
-                }
+                detail = TrackDetail(row: row)
             } label: {
-                TrackRowView(row: row, showArtwork: true)
+                TrackRowView(row: row, showArtwork: true, showsDetailChevron: true)
             }
             .buttonStyle(.plain)
             .trackContextMenu(row)
@@ -418,6 +413,7 @@ struct LibraryGroupDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showArtworkPicker = false
     @State private var showRemoveArtworkAlert = false
+    @State private var detail: TrackDetail?
 
     init(entry: LibraryBrowse.Entry) {
         _entry = State(initialValue: entry)
@@ -489,6 +485,7 @@ struct LibraryGroupDetailView: View {
         .background(Palette.libraryBackground.ignoresSafeArea())
         .foregroundStyle(Palette.ink)
         .navigationBarBackButtonHidden()
+        .trackDetailSheet(for: $detail)
         .task(id: appState.libraryRevision) {
             // This screen owns a value snapshot from navigation. After a
             // metadata edit, resolve the same group id against the fresh
@@ -514,12 +511,9 @@ struct LibraryGroupDetailView: View {
 
     private func detailTrackButton(_ row: TrackRow, index: Int) -> some View {
         Button {
-            Task {
-                let fresh = await appState.freshenedQueueStart(entry.rows, startAt: index)
-                AudioPlayer.shared.play(tracks: fresh, startAt: index, source: .library)
-            }
+            detail = TrackDetail(row: row)
         } label: {
-            TrackRowView(row: row, showArtwork: true)
+            TrackRowView(row: row, showArtwork: true, showsDetailChevron: true)
         }
         .buttonStyle(.plain)
         .trackContextMenu(row)

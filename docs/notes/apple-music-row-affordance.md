@@ -1,8 +1,8 @@
-# Row affordance: ellipsis vs. chevron
+# Row affordance: chevron, not ellipsis
 
-Status: research note for the My Music "Apple Music" scope
-(`feat/my-music-apple-music-pill`). No behavior change here; this records the
-tradeoff so the row indicator can be fixed in one app-wide pass.
+Status: implemented on `fix/apple-music-queue-autoplay` (the single 1.1 PR).
+Every row that opens the shared detail sheet now ends with `chevron.right`;
+`ellipsis` is reserved for real `Menu` controls.
 
 ## The interaction being described
 
@@ -13,19 +13,20 @@ shared `TrackDetail` sheet (`trackDetailSheet(for: $detail)` in
 to Queue live inside that sheet, not in a row menu. Tapping never pushes a new
 screen and never starts playback on the first tap.
 
-Today those rows end with `Image(systemName: "ellipsis.circle")`, marked
+Today those rows end with `Image(systemName: "chevron.right")`, marked
 `.accessibilityHidden(true)`, while the row's accessibility hint says
 "Opens track details":
 
 ```swift
-Image(systemName: "ellipsis.circle")
-    .font(Typography.headline)
+Image(systemName: "chevron.right")
+    .font(Typography.caption)
     .foregroundStyle(Palette.inkTertiary)
     .accessibilityHidden(true)
 ```
 
 The same pattern is used by Find's Radio Talk, Podcasts (episode rows),
-Curated Collections, Creative Commons, and Archive Collections browsers.
+Curated Collections, Creative Commons, and Archive Collections browsers, and
+by every ordinary track row in My Music, Playlists, Libraries and Listen.
 
 ## What the two glyphs mean on Apple platforms
 
@@ -37,11 +38,11 @@ Curated Collections, Creative Commons, and Archive Collections browsers.
   available here". Conventionally it opens a `Menu` or contextual actions for
   the item. It is a control, not a destination marker.
 
-Using the ellipsis for "opens a detail sheet" is a false affordance: a
+Using the ellipsis for "opens a detail sheet" was a false affordance: a
 sighted user expects a popover of actions, and a VoiceOver user who explores
 the row may expect an adjustable "Actions" element that does not exist. The
-glyph currently hidden from accessibility, so nothing is *broken* for
-VoiceOver, but the visual promise is still wrong for everyone else.
+glyph was hidden from accessibility, so nothing was *broken* for VoiceOver,
+but the visual promise was still wrong for everyone else.
 
 ## Tap → detail-sheet model is the reason this is ambiguous
 
@@ -69,13 +70,12 @@ The app already splits cleanly by interaction type:
 | Row behavior | Indicator used today | Examples |
 | --- | --- | --- |
 | Pushes another screen | `chevron.right` | `SourcesView`, `PlaylistsView` playlist rows, `PodcastsFindView` show rows, Watch/Settings links, Archive show rows |
-| Opens a detail/actions sheet | `ellipsis.circle` | Find Apple Music, Radio Talk, Curated, Creative Commons, Archive track rows |
+| Opens a detail/actions sheet | `chevron.right` | Find Apple Music, Radio Talk, Curated, Creative Commons, Archive track rows, and every ordinary My Music/Listen/Playlist/Library track row |
 | Opens an overflow `Menu` | `ellipsis` | `LibraryView` album actions, `PlaylistsView` playlist overflow, `NowPlayingView` actions |
 
-The middle row is the outlier. The same tap model (open a sheet) is drawn
-three different ways across Find, and the new My Music scope inherits it
-unchanged. Aligning the middle row to `chevron.right` makes the whole app read
-as: chevron = go look at this, ellipsis = do something to this.
+The middle row used to be the outlier. Aligning it to `chevron.right` makes
+the whole app read as: chevron = go look at this, ellipsis = do something to
+this.
 
 ## Accessibility
 
@@ -91,12 +91,12 @@ as: chevron = go look at this, ellipsis = do something to this.
 
 ## Recommendation
 
-1. In the Apple Music browser (Find and My Music's new scope) and the other
-   Find browsers that open `TrackDetail` on tap, replace the trailing
-   `ellipsis.circle` with `chevron.right`, keep it `.accessibilityHidden(true)`
-   and keep the row's existing "Opens track details" hint.
-2. Reserve `ellipsis` / `ellipsis.circle` for real `Menu` controls, as
+1. In the Apple Music browser (Find and My Music's new scope) and every other
+   row that opens `TrackDetail` on tap, the trailing affordance is now
+   `chevron.right`, kept `.accessibilityHidden(true)`, with the row's existing
+   "Opens track details" hint.
+2. `ellipsis` / `ellipsis.circle` stays reserved for real `Menu` controls, as
    `LibraryView`, `PlaylistsView`, and `NowPlayingView` already do.
-3. Do this as one follow-up sweep over the Find browsers so the new My Music
-   pill does not ship a different convention from the rest of the app. It is
-   a visual-only change; no model, policy, or queue behavior moves.
+3. This shipped as one sweep so the new My Music pill cannot drift from the
+   rest of the app. It is a visual-only change; no model, policy, or queue
+   behavior moved with it.

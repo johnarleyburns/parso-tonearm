@@ -34,6 +34,7 @@ struct SourceDetailView: View {
     @State private var showRemoveArtworkAlert = false
     @State var showLibrarySettings = false
     @State private var showAddFolderToLibrary = false
+    @State var detail: TrackDetail?
     /// When a search hit targets a specific remote artist/album node, open
     /// there rather than at the source's remembered root path.
     let initialRemotePath: String?
@@ -56,6 +57,7 @@ struct SourceDetailView: View {
         .background(Palette.sourcesBackground.ignoresSafeArea())
         .foregroundStyle(Palette.ink)
         .navigationBarBackButtonHidden()
+        .trackDetailSheet(for: $detail)
         .refreshable {
             await refreshRemote()
         }
@@ -112,11 +114,11 @@ struct SourceDetailView: View {
     }
 
     private var localTrackList: some View {
-        ForEach(Array(tracks.enumerated()), id: \.element.id) { idx, row in
+        ForEach(Array(tracks.enumerated()), id: \.element.id) { _, row in
             Button {
-                AudioPlayer.shared.play(tracks: tracks, startAt: idx, source: .source(source))
+                detail = TrackDetail(row: row)
             } label: {
-                TrackRowView(row: row)
+                TrackRowView(row: row, showsDetailChevron: true)
             }
             .buttonStyle(.plain)
             Divider().overlay(Palette.hairline)
@@ -134,7 +136,8 @@ struct SourceDetailView: View {
                         title: remoteBackStack.isEmpty
                             ? String(localized: "Back to library")
                             : String(localized: "Back"),
-                        subtitle: nil)
+                        subtitle: nil,
+                        showsDisclosure: false)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("source.remoteBack")

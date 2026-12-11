@@ -313,6 +313,10 @@ struct TrackRowView: View {
     /// request ("in playlists, I'd like to show a small artwork icon to the
     /// left of the track name").
     var showArtwork = false
+    /// Tappable rows open the shared Play Now / Play Next detail sheet; the
+    /// chevron says so, so a row can never look like it starts playback.
+    /// Resume-only rows (Jump Back In) leave it off.
+    var showsDetailChevron = false
     @EnvironmentObject var appState: AppState
 
     var body: some View {
@@ -348,6 +352,12 @@ struct TrackRowView: View {
             }
             if showCacheGlyph {
                 phoneDownloadGlyph
+            }
+            if showsDetailChevron {
+                Image(systemName: "chevron.right")
+                    .font(Typography.caption)
+                    .foregroundStyle(Palette.inkTertiary)
+                    .accessibilityHidden(true)
             }
         }
         .padding(.vertical, 6)

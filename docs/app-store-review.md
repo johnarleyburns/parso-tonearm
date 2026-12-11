@@ -89,10 +89,11 @@ gated only by the owner actions listed below.
   playback depends on what Apple Music has already downloaded), no
   EQ/crossfade/ReplayGain, no BPM/key/energy analysis and no Watch transfer, and
   catalog playback needs an Apple Music subscription. Apple Music rows are
-  excluded from Watch, CarPlay collections, widgets, Siri queues, Mixes and Keep
-  Playing. Artwork is stored in `asset.persistedArtworkURL`; when MusicKit omits
-  a cover, Now Playing and the miniplayer use an artist/album/title iTunes
-  lookup.
+  excluded from Watch, CarPlay collections, widgets, Siri queues and Mixes; Keep
+  Playing continues after an Apple Music item using local-library picks and
+  never suggests Apple Music rows. Artwork is stored in
+  `asset.persistedArtworkURL`; when MusicKit omits a cover, Now Playing and the
+  miniplayer use an artist/album/title iTunes lookup.
 - Neither mode is required to use the app. Both are part of the 1.1 candidate
   build; their detailed release status is recorded in the two docs above.
 

@@ -81,9 +81,9 @@ extension SourceDetailView {
             remoteBackStack.append(remotePath)
             await loadRemote(path: node.path)
         case .audio:
-            let audioNodes = remoteNodes.filter { $0.kind == .audio }
-            guard let start = audioNodes.firstIndex(where: { $0.id == node.id }) else { return }
-            await playRemote(nodes: audioNodes, startAt: start, shuffled: false)
+            detail = FindTrackDetails.remote(
+                RemoteFindItem(source: source, node: node),
+                appState: appState)
         case .item:
             break
         }

@@ -78,11 +78,13 @@ import Testing
         #expect(view.contains("showDetail(artist)"))
         #expect(!view.contains("addToQueueButton"))
         #expect(!view.contains("addQueueButton"))
-        #expect(view.contains("ellipsis.circle"),
-                "Apple Music rows keep the shared Find details affordance, never a +")
+        #expect(view.contains("chevron.right"),
+                "Apple Music rows use the shared Find disclosure affordance, never a +")
         #expect(try source("Sources/Features/Find/AppleMusicScreenshotView.swift")
-            .contains("ellipsis.circle"),
+            .contains("chevron.right"),
                 "the App Store fixture must show the same row affordance as the app")
+        #expect(!view.contains("ellipsis.circle"),
+                "an action-menu glyph promises a menu these rows never show")
         #expect(view.contains("controller.playNow(songs)"),
                 "Play Now is still reachable from the sheet")
         #expect(view.contains("controller.playNext"))
