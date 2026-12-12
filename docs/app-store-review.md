@@ -190,7 +190,10 @@ The read-only `scripts/app_store_listing.rb` audit reports:
   `zh-Hans`) have complete description, keywords, promotional text, support URL
   and marketing URL fields within App Store limits. Every screenshot set is
   `COMPLETE`: 10 iPhone 6.9", 10 iPad 13" and 4 Apple Watch 46mm, with the
-  iPhone/iPad Listen and Find captures refreshed from build 1153.
+  iPhone/iPad Listen and Find captures refreshed from build 1153. The Find
+  description bullet now names Jamendo, Radio & Talk, Classical, archive
+  collections, Podcasts and Apple Music in every localization, and the live
+  App Store Connect description lengths match `marketing/<locale>.json`.
 - The 2026-12-10 review notes are 3969 bytes, name only the 12 shipped remote
   libraries, include “Skip for now” and the Apple Music detail-sheet behavior,
   and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
