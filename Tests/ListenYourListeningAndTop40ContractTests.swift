@@ -122,7 +122,7 @@ import Testing
     @Test func testMyMusicPlusLosesTheExtraGlassCircle() throws {
         let music = try source("Sources/Features/MyMusic/MyMusicView.swift")
         let plus = try #require(music.range(of: "Image(systemName: \"plus\")"))
-        let block = music[plus.lowerBound...].prefix(180)
+        let block = music[plus.lowerBound...].prefix(260)
         #expect(!block.contains("glassSurface"))
         #expect(block.contains(".frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)"))
     }
