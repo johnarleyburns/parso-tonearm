@@ -35,8 +35,8 @@ browse by artist, album and genre · queue and playlist editing · local import 
 widgets, Shortcuts, share extension · listening stats · Keep Playing ·
 **all 12 remote-library providers (archive.org, Dropbox, Google Drive, OneDrive, pCloud, Box,
 Subsonic/Navidrome, WebDAV, Jellyfin, Emby, Plex and Jamendo genre libraries)** ·
-Find pills for Jamendo, Podcasts, Apple Music, Radio & Talk, Classical and curated archive.org
-collections · BPM/key/energy analysis · zero telemetry, no account.
+Find pills for Jamendo, Radio & Talk, Classical, curated archive.org collections, Podcasts and
+Apple Music · BPM/key/energy analysis · zero telemetry, no account.
 
 Apple Music is optional. Catalog playback requires an active Apple Music subscription and a
 connection, purchased from Apple; it is not sold or bundled by Platterhead. Podcasts, local
@@ -48,9 +48,10 @@ Keep Playing extends the queue when it is about to run out. It looks up to 10 tr
 
 ## Find
 
-Find is the discovery surface. Its pill rail now includes Jamendo, Podcasts, Apple Music,
-Radio & Talk, Classical, and the curated archive.org collections. Name search stays unified
-across the local catalog and every connected remote library.
+Find is the discovery surface. Its pill rail starts with Jamendo, Radio & Talk, Classical,
+and the curated archive.org collections, then ends with Podcasts and Apple Music, matching
+My Music's scope rail. Name search stays unified across the local catalog and every connected
+remote library.
 
 ### Apple Podcasts
 

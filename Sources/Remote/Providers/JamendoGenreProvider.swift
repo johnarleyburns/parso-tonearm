@@ -441,12 +441,12 @@ extension JamendoTrack {
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id)
-        name = try c.decode(String.self, forKey: .name)
+        name = try c.decode(String.self, forKey: .name).jamendoHTMLEntityDecoded
         duration = (try? c.decode(Int.self, forKey: .duration))
             ?? (try? c.decode(String.self, forKey: .duration)).flatMap(Int.init)
         artistID = try c.decodeIfPresent(String.self, forKey: .artistID)
-        artistName = try c.decodeIfPresent(String.self, forKey: .artistName)
-        albumName = try c.decodeIfPresent(String.self, forKey: .albumName)
+        artistName = try c.decodeIfPresent(String.self, forKey: .artistName)?.jamendoHTMLEntityDecoded
+        albumName = try c.decodeIfPresent(String.self, forKey: .albumName)?.jamendoHTMLEntityDecoded
         albumID = try c.decodeIfPresent(String.self, forKey: .albumID)
         licenseCcurl = try c.decodeIfPresent(String.self, forKey: .licenseCcurl)
         audio = try c.decodeIfPresent(String.self, forKey: .audio)
@@ -460,15 +460,41 @@ extension JamendoTrack {
     /// not on each nested track. Chart rows need both for display and for
     /// artist-level genre lookups.
     func withArtist(inheritedID: String?, name inheritedName: String?) -> JamendoTrack {
-        JamendoTrack(
+        // Nested track names already went through the decoder above; only the
+        // inherited wrapper name still needs Jamendo's HTML entities decoded.
+        let resolvedArtistName = artistName ?? inheritedName?.jamendoHTMLEntityDecoded
+        return JamendoTrack(
             id: id, name: name, duration: duration,
             artistID: artistID ?? inheritedID,
-            artistName: artistName ?? inheritedName,
+            artistName: resolvedArtistName,
             albumName: albumName, albumID: albumID,
             licenseCcurl: licenseCcurl, audio: audio,
             audiodownload: audiodownload,
             audiodownloadAllowed: audiodownloadAllowed,
             albumImage: albumImage, musicinfo: musicinfo)
+    }
+}
+
+private extension String {
+    /// Jamendo returns HTML-escaped metadata (`Eric Klip &amp; Alwaro`) even
+    /// though the API is JSON. Decode the named entities the catalogue uses in
+    /// one pass. `&amp;` is replaced last so a literal `&amp;quot;` is not
+    /// decoded twice into a quote.
+    var jamendoHTMLEntityDecoded: String {
+        guard contains("&") else { return self }
+        var result = self
+        for (entity, replacement) in [
+            ("&quot;", "\""),
+            ("&#39;", "'"),
+            ("&apos;", "'"),
+            ("&lt;", "<"),
+            ("&gt;", ">"),
+            ("&nbsp;", " "),
+            ("&amp;", "&"),
+        ] {
+            result = result.replacingOccurrences(of: entity, with: replacement)
+        }
+        return result
     }
 }
 

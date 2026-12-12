@@ -65,6 +65,13 @@ import Testing
         #expect(shelf.contains("@State private var isExpanded = false"))
         #expect(shelf.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
         #expect(!shelf.contains("UIDevice.current.userInterfaceIdiom"))
+        #expect(shelf.contains(".padding(.vertical, Metrics.rowVerticalPadding)"),
+                "shelf rows use the shared list row spacing instead of touching artwork")
+        #expect(shelf.contains(".frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)"))
+        #expect(shelf.contains("Divider().overlay(Palette.hairline)"),
+                "shelf rows need the same faint separator as My Music and Find")
+        #expect(shelf.contains("HStack(spacing: Metrics.spacingS)"))
+        #expect(!shelf.contains("HStack(spacing: 9)"))
     }
 
     @Test func testSongAndAlbumEntriesShowPlayCounts() throws {

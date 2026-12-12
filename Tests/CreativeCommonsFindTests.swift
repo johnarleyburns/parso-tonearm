@@ -60,19 +60,23 @@ import Testing
             untagged, query: "", genre: electronic))
     }
 
-    @Test func testFindOrdersJamendoPodcastsThenRadioClassicalThen78RPM() throws {
+    @Test func testFindOrdersJamendoRadioClassicalThen78RPMThenPodcastsAndAppleMusic() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let find = try String(contentsOf: root.appendingPathComponent("Sources/Features/Find/FindView.swift"),
                               encoding: .utf8)
         let jamendo = try #require(find.range(of: "\"Jamendo\""))
-        let podcasts = try #require(find.range(of: "\"Podcasts\""))
         let radio = try #require(find.range(of: "\"Radio & Talk\""))
         let classical = try #require(find.range(of: "\"Classical\""))
         let archive = try #require(find.range(of: "ForEach(ArchiveCollection.all)"))
-        #expect(jamendo.lowerBound < podcasts.lowerBound)
-        #expect(podcasts.lowerBound < radio.lowerBound)
+        let podcasts = try #require(find.range(of: "\"Podcasts\""))
+        let appleMusic = try #require(find.range(of: "\"Apple Music\""))
+        #expect(jamendo.lowerBound < radio.lowerBound)
         #expect(radio.lowerBound < classical.lowerBound)
         #expect(classical.lowerBound < archive.lowerBound)
+        #expect(archive.lowerBound < podcasts.lowerBound,
+                "Podcasts must sit at the far right, after the archive collections")
+        #expect(podcasts.lowerBound < appleMusic.lowerBound,
+                "Apple Music must follow Podcasts as the final Find pill, matching My Music")
         #expect(find.contains("find.scope.jamendo"))
         #expect(find.contains("find.scope.podcasts"))
         #expect(find.contains("find.scope.radioTalk"))
