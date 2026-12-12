@@ -248,10 +248,11 @@ struct FindView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    /// Jamendo, Apple's Podcasts catalog, Apple Music's in-app picker, Radio &
-    /// Talk, the single Classical umbrella, then the rights-filtered 78 RPM
-    /// shelf. Local Songs/Artists/Albums scopes are intentionally gone: name
-    /// search is one unified list now.
+    /// Jamendo, Radio & Talk, the single Classical umbrella, the
+    /// rights-filtered archive collections, then Podcasts and Apple Music at
+    /// the far right, matching My Music's scope order. Local
+    /// Songs/Artists/Albums scopes are intentionally gone: name search is one
+    /// unified list now.
     private var discoveryPillRail: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
@@ -269,36 +270,6 @@ struct FindView: View {
                         selectedArchiveCollection = nil
                         selectedCollection = nil
                         jamendoActive = !wasActive
-                    }
-
-                    pill(
-                        title: "Podcasts",
-                        selected: podcastActive,
-                        identifier: "find.scope.podcasts"
-                    ) {
-                        let wasActive = podcastActive
-                        jamendoActive = false
-                        appleMusicActive = false
-                        radioTalkActive = false
-                        classicalActive = false
-                        selectedArchiveCollection = nil
-                        selectedCollection = nil
-                        podcastActive = !wasActive
-                    }
-
-                    pill(
-                        title: "Apple Music",
-                        selected: appleMusicActive,
-                        identifier: "find.scope.appleMusic"
-                    ) {
-                        let wasActive = appleMusicActive
-                        jamendoActive = false
-                        podcastActive = false
-                        radioTalkActive = false
-                        classicalActive = false
-                        selectedArchiveCollection = nil
-                        selectedCollection = nil
-                        appleMusicActive = !wasActive
                     }
 
                     pill(
@@ -347,6 +318,36 @@ struct FindView: View {
                             selectedCollection = nil
                             selectedArchiveCollection = wasSelected ? nil : collection
                         }
+                    }
+
+                    pill(
+                        title: "Podcasts",
+                        selected: podcastActive,
+                        identifier: "find.scope.podcasts"
+                    ) {
+                        let wasActive = podcastActive
+                        jamendoActive = false
+                        appleMusicActive = false
+                        radioTalkActive = false
+                        classicalActive = false
+                        selectedArchiveCollection = nil
+                        selectedCollection = nil
+                        podcastActive = !wasActive
+                    }
+
+                    pill(
+                        title: "Apple Music",
+                        selected: appleMusicActive,
+                        identifier: "find.scope.appleMusic"
+                    ) {
+                        let wasActive = appleMusicActive
+                        jamendoActive = false
+                        podcastActive = false
+                        radioTalkActive = false
+                        classicalActive = false
+                        selectedArchiveCollection = nil
+                        selectedCollection = nil
+                        appleMusicActive = !wasActive
                     }
                 }
                 .padding(.horizontal, 16)

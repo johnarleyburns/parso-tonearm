@@ -260,6 +260,21 @@ private func artistMusicInfoEnvelope(_ ids: [String]) -> String {
         #expect(track.id == "2330946")
     }
 
+    @Test func testJamendoMetadataDecodesHTMLEntitiesOnce() throws {
+        let json = #"{"id":"1","name":"Eric Klip &amp; Alwaro","artist_name":"A &amp; B &quot;C&quot; &#39;D&#39; &lt;E&gt; F&nbsp;G","album_name":"C &amp; D","duration":100,"audio":"https://example.test/1.mp3"}"#
+        let track = try JSONDecoder().decode(JamendoTrack.self, from: Data(json.utf8))
+        #expect(track.name == "Eric Klip & Alwaro")
+        #expect(track.artistName == "A & B \"C\" 'D' <E> F G")
+        #expect(track.albumName == "C & D")
+    }
+
+    @Test func testJamendoInheritedArtistNameDecodesHTMLEntities() throws {
+        let json = #"{"id":"1","name":"Track","duration":100,"audio":"https://example.test/1.mp3"}"#
+        let track = try JSONDecoder().decode(JamendoTrack.self, from: Data(json.utf8))
+        let inherited = track.withArtist(inheritedID: "9", name: "Eric Klip &amp; Alwaro")
+        #expect(inherited.artistName == "Eric Klip & Alwaro")
+    }
+
     @Test func testChartDetailsInheritArtistIDForGenreLookups() async throws {
         JamendoStubProtocol.body = artistTracksEnvelope(["1", "2"])
         let tracks = try await makeAPI().chartTrackDetails(ids: ["1", "2"])

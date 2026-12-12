@@ -36,6 +36,7 @@ struct ListenShelfSection: View {
                 ForEach(visibleItems) { item in
                     ListenShelfCell(item: item)
                         .accessibilityIdentifier("\(identifier).item.\(item.id)")
+                    Divider().overlay(Palette.hairline)
                 }
             }
 
@@ -64,7 +65,7 @@ struct ListenShelfCell: View {
 
     var body: some View {
         Button(action: item.action) {
-            HStack(spacing: 9) {
+            HStack(spacing: Metrics.spacingS) {
                 ArtworkView(
                     trackRow: item.artworkRow,
                     seed: item.artworkRow.album?.title ?? item.title,
@@ -88,6 +89,8 @@ struct ListenShelfCell: View {
                     .foregroundStyle(Palette.inkTertiary)
                     .accessibilityHidden(true)
             }
+            .padding(.vertical, Metrics.rowVerticalPadding)
+            .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
