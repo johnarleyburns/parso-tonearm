@@ -60,8 +60,9 @@ collections with no clear rights.
 
 ## What this PR ships
 
-The Find pill rail exposes Jamendo, **Radio & Talk**, **Classical**, and 78 RPM.
-Live Music Archive (`etree`) is removed.
+The Find pill rail starts with Jamendo, **Radio & Talk**, **Classical**, and the
+curated archive collections (including 78 RPM), then ends with Podcasts and
+Apple Music. Live Music Archive (`etree`) is removed.
 
 - **Radio & Talk** groups Radio Ecoshock, Michael Slate, All Things Cage, and
   Art Waves. A member is listed only when its item-level license is public

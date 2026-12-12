@@ -1,7 +1,7 @@
 # App Store review readiness — Platterhead
 
-Audit date: 2026-12-11 · Build source: `main` after PR #556 (`1.1.1148` submission candidate)
-· Docs sync: 2026-12-11 after build 1148 attach and the seven-locale screenshot refresh
+Audit date: 2026-12-12 · Build source: `main` after PR #562 (`1.1.1153` TestFlight candidate)
+· Docs sync: 2026-12-12 after build 1153 and the Listen/Find screenshot refresh
 
 This is the submit/review checklist for the iPhone app plus its Watch, widget,
 Share, Siri and CarPlay surfaces. Code-side findings are fixed in the associated
@@ -12,11 +12,12 @@ current boundaries are in `apple-podcasts-plan.md` and
 
 **Audit verdict:** repository-side checks are green and no code blocker was
 found. Submission is still gated by owner actions in App Store Connect and by
-physical-device evidence, listed below. PR #556 is the 1.1 submission candidate;
-its squash merge produces build **1.1.1148**. App Store version **1.1** now has
-build **1148** attached and `VALID`, and all seven localizations carry the
-2026-12-10 screenshot sets regenerated from the PR #556 code. Submission is
-gated only by the owner actions listed below.
+physical-device evidence, listed below. PR #562 is the latest TestFlight
+candidate; its squash merge produces build **1.1.1153**. Build **1153** is
+`VALID` in TestFlight and available to attach, while App Store version **1.1**
+still has build **1148** attached and `VALID`. All seven localizations carry the
+2026-12-12 Listen/Find screenshot refresh from build 1153; every App Store set
+is `COMPLETE`. Submission is gated only by the owner actions listed below.
 
 ## Verified in the repository
 
@@ -150,15 +151,16 @@ The App Store target set is 5 light + 5 dark per device: Listen, Now Playing,
 My Music, Find and Find-Apple-Music. That is 10 iPhone 6.9" (`APP_IPHONE_67`)
 and 10 iPad 13" (`APP_IPAD_PRO_3GEN_129`) images, plus 4 Apple Watch 46mm
 (`APP_WATCH_SERIES_10`) images. `find-apple-music` is the App Store Find capture
-and shows the post-PR-#556 browser with artwork and no **+** controls. Settings
+and shows the post-PR-#562 browser with artwork and no **+** controls. Settings
 remains generated for website/local use but is no longer part of
 `SCREENSHOT_FILES` in `scripts/app_store_listing.rb`; `find-creative-commons` and
-`support-purchase` also remain local-only extras. The 2026-12-10 runs regenerate
-all seven languages from build 1148 and must replace the older App Store sets;
-confirm each set reads `COMPLETE` after upload. App Store Connect has no CarPlay
-screenshot display type, so CarPlay captures remain local.
+`support-purchase` also remain local-only extras. The 2026-12-12 runs refresh
+Listen and the Find captures for all seven languages from build 1153, replacing
+the iPhone and iPad sets; the Watch sets remain complete. Confirm every set
+reads `COMPLETE` after upload. App Store Connect has no CarPlay screenshot
+display type, so CarPlay captures remain local.
 
-The 2026-12-10 runs use real album artwork in every captured library row; the
+The 2026-12-12 runs use real album artwork in every captured library row; the
 fallback Now Playing capture uses the public-domain 1914 "St. Louis Blues"
 sheet-music cover, and the German captures use the original 78 rpm label scans.
 The same assets refresh the localized website screenshot sections.
@@ -172,7 +174,7 @@ The Now Playing capture starts a bundled CC0 track so its timer and
 progress are genuinely moving even when a live Jamendo stream is still
 resolving; every other screen keeps the live Creative Commons chart content.
 
-## Live App Store Connect audit (2026-12-10)
+## Live App Store Connect audit (2026-12-12)
 
 The read-only `scripts/app_store_listing.rb` audit reports:
 
@@ -181,13 +183,17 @@ The read-only `scripts/app_store_listing.rb` audit reports:
 - Version **1.1** is `PREPARE_FOR_SUBMISSION`, release type `AFTER_APPROVAL`,
   copyright “2026 John Arley Burns”.
 - Build **1148** is attached and `VALID`, not expired, and declares
-  `usesNonExemptEncryption=false`.
+  `usesNonExemptEncryption=false`. Build **1153** is also `VALID` in TestFlight
+  and available to attach.
 - Age rating **FOUR_PLUS**; categories **MUSIC** and **ENTERTAINMENT**.
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
   `zh-Hans`) have complete description, keywords, promotional text, support URL
   and marketing URL fields within App Store limits. Every screenshot set is
-  `COMPLETE`: 10 iPhone 6.9", 10 iPad 13" and 4 Apple Watch 46mm, all refreshed
-  from build 1148.
+  `COMPLETE`: 10 iPhone 6.9", 10 iPad 13" and 4 Apple Watch 46mm, with the
+  iPhone/iPad Listen and Find captures refreshed from build 1153. The Find
+  description bullet now names Jamendo, Radio & Talk, Classical, archive
+  collections, Podcasts and Apple Music in every localization, and the live
+  App Store Connect description lengths match `marketing/<locale>.json`.
 - The 2026-12-10 review notes are 3969 bytes, name only the 12 shipped remote
   libraries, include “Skip for now” and the Apple Music detail-sheet behavior,
   and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
@@ -218,13 +224,16 @@ current state:
    **In-App Purchases and Subscriptions** section before the version is
    submitted.
 4. Build `1.1.1148` is attached to the **iOS 1.1** version and reports `VALID`.
-   Re-confirm it is still `VALID` immediately before submission and that its
-   `CFBundleShortVersionString` (`1.1.1148`) matches the App Store version.
+   Build `1.1.1153` is the latest code-bearing `VALID` TestFlight build and includes the
+   Find/Listen fixes; attach it if it is the intended submission candidate.
+   Re-confirm the attached build is still `VALID` immediately before submission
+   and that its `CFBundleShortVersionString` matches the App Store version.
 5. Screenshot refresh is complete: every localization has 5 light + 5 dark
    (Listen, Now Playing, My Music, Find, Find-Apple-Music) for iPhone 6.9" and
-   iPad 13", plus 4 Apple Watch 46mm, all regenerated from build 1148. Settings
-   remains a local/website capture; `find-creative-commons`, `support-purchase`
-   and CarPlay stay local.
+   iPad 13", plus 4 Apple Watch 46mm. The iPhone/iPad sets were fully re-uploaded
+   from build 1153 with the refreshed Listen/Find captures; the Watch sets remain
+   complete. Settings remains a local/website capture; `find-creative-commons`,
+   `support-purchase` and CarPlay stay local.
 6. Add the Platterhead physical-device review recording and finish the
    Guideline 2.1 packet. The generic `app-review-recording.mp4` currently in the
    workspace is a Voxglass recording, not Platterhead.
@@ -270,7 +279,7 @@ or run the **App Store Listing** workflow with `command=notes` and
   the app does not ship.
 - The screenshots seed live Jamendo chart tracks. Their album artwork can change
   between runs and is third-party content; inspect any replacement set before
-  upload. The 2026-12-10 sets were regenerated from build 1148 with real album
+  upload. The 2026-12-12 Listen/Find refresh uses build 1153 with real album
   artwork in every library row. The Apple Music fixture uses bundled
   public-domain 78 rpm art, never Apple Music branding. The offline fallback
   uses only the bundled CC0 ambient tracks.
