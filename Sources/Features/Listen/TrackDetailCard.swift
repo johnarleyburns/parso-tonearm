@@ -173,11 +173,11 @@ struct TrackDetailCard: View {
     private var artwork: some View {
         switch detail.artwork {
         case .track(let row):
-            ArtworkView(trackRow: row, seed: detail.title, cornerRadius: 12)
+            ArtworkView(trackRow: row, seed: detail.title, cornerRadius: Metrics.cornerCompact)
         case .remote(let artwork):
-            RemoteArtworkImageView(artwork: artwork, seed: detail.title, cornerRadius: 12)
+            RemoteArtworkImageView(artwork: artwork, seed: detail.title, cornerRadius: Metrics.cornerCompact)
         case .none:
-            ArtworkView(seed: detail.title, cornerRadius: 12)
+            ArtworkView(seed: detail.title, cornerRadius: Metrics.cornerCompact)
         }
     }
 

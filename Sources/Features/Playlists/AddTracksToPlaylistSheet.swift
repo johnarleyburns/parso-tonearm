@@ -21,20 +21,17 @@ struct AddTracksToPlaylistSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5).padding(.top, 14)
-            Text("Add to \(playlist.title)").font(Typography.headline).padding(.vertical, 12)
+            SheetHeader(title: Text("Add to \(playlist.title)"))
             SearchField(text: $filter, placeholder: "Search all your music…")
-                .padding(.horizontal, 20).padding(.bottom, 10)
+                .padding(.horizontal, 20).padding(.bottom, Metrics.spacingM)
             List(filteredTracks) { row in
                 Button { toggle(row.id) } label: {
-                    HStack(spacing: 11) {
+                    HStack(spacing: Metrics.spacingS) {
                         Image(systemName: selected.contains(row.id) ? "checkmark.circle.fill" : "circle")
                             .foregroundStyle(selected.contains(row.id) ? Palette.accent : Palette.inkTertiary)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(row.track.title).lineLimit(1)
-                            Text(row.album?.artist ?? row.album?.title ?? "")
-                                .font(.caption).foregroundStyle(Palette.inkTertiary).lineLimit(1)
-                        }
+                            .frame(minWidth: Metrics.minimumHitTarget, minHeight: Metrics.minimumHitTarget)
+                        MediaRowText(title: row.track.title,
+                                     subtitle: row.album?.artist ?? row.album?.title ?? "")
                         Spacer()
                     }.contentShape(Rectangle())
                 }
@@ -44,7 +41,7 @@ struct AddTracksToPlaylistSheet: View {
             }
             .listStyle(.plain).scrollContentBackground(.hidden)
             HStack {
-                Text("\(selected.count) selected").font(.caption).foregroundStyle(Palette.inkSecondary)
+                Text("\(selected.count) selected").font(Typography.caption).foregroundStyle(Palette.inkSecondary)
                 Spacer()
                 Button {
                     Task {
@@ -56,10 +53,8 @@ struct AddTracksToPlaylistSheet: View {
                     }
                 } label: {
                     Text(selected.isEmpty ? "Add tracks" : "Add \(selected.count) tracks")
-                        .font(Typography.body).foregroundStyle(Palette.accentOnFill)
-                        .padding(.horizontal, 20).frame(height: 44)
-                        .background(Palette.accent, in: Capsule())
                 }
+                .buttonStyle(.primaryActionCompact)
                 .disabled(selected.isEmpty)
                 .accessibilityIdentifier("playlist.add.confirm")
             }.padding(20)

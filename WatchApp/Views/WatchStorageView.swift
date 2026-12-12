@@ -14,7 +14,7 @@ struct WatchStorageView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Storage").font(.caption2).foregroundStyle(.secondary)
+                    Text("Storage").font(WatchTypography.caption).foregroundStyle(.secondary)
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Color.white.opacity(0.18))
@@ -29,7 +29,7 @@ struct WatchStorageView: View {
                             Text("\(WatchTimeFmt.megabytes(free)) free")
                         }
                     }
-                    .font(.caption2).foregroundStyle(.secondary).monospacedDigit()
+                    .font(WatchTypography.caption).foregroundStyle(.secondary).monospacedDigit()
                 }
                 .padding(.vertical, 4)
                 .watchCardRow()
@@ -50,7 +50,7 @@ struct WatchStorageView: View {
 
             Section("Diagnostics") {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Last playback").font(.caption2).foregroundStyle(.secondary)
+                    Text("Last playback").font(WatchTypography.caption).foregroundStyle(.secondary)
                     Text(lastPlaybackLine).font(WatchTypography.code)
                 }
                 .watchCardRow()
@@ -67,7 +67,7 @@ struct WatchStorageView: View {
 
             if let notice = model.recoveryNotice {
                 Section {
-                    Text(notice).font(.caption2).foregroundStyle(.secondary)
+                    Text(notice).font(WatchTypography.caption).foregroundStyle(.secondary)
                 }
             }
 

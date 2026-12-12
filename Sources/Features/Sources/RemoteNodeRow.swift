@@ -15,23 +15,18 @@ struct RemoteNodeRow: View {
     var showsDisclosure = true
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Metrics.spacingS) {
             if let artwork {
-                RemoteArtworkImageView(artwork: artwork, seed: title, cornerRadius: 9)
-                    .frame(width: 36, height: 36)
+                RemoteArtworkImageView(artwork: artwork, seed: title, cornerRadius: Metrics.cornerIcon)
+                    .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
             } else {
                 Image(systemName: icon)
                     .font(Typography.body)
                     .foregroundStyle(Palette.accent)
-                    .frame(width: 36, height: 36)
-                    .glassSurface(cornerRadius: 18)
+                    .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
+                    .glassSurface(cornerRadius: Metrics.cornerS)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Typography.callout).lineLimit(1)
-                if let subtitle {
-                    Text(subtitle).font(Typography.caption).foregroundStyle(Palette.inkTertiary).lineLimit(1)
-                }
-            }
+            MediaRowText(title: title, subtitle: subtitle)
             Spacer()
             if showsDisclosure {
                 Image(systemName: "chevron.right")
@@ -40,7 +35,8 @@ struct RemoteNodeRow: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(.vertical, 9)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
         .contentShape(Rectangle())
     }
 }

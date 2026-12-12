@@ -55,7 +55,7 @@ struct MyMusicTrackCollection: View {
                                 .padding(.horizontal, 6)
                                 .background(
                                     Palette.surface.opacity(0.55),
-                                    in: RoundedRectangle(cornerRadius: 10))
+                                    in: RoundedRectangle(cornerRadius: Metrics.cornerSmall))
                         }
                     }
                 } else {

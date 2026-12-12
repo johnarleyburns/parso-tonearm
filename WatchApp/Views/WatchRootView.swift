@@ -49,13 +49,13 @@ struct WatchRootView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "info.circle")
-                        .font(.caption)
+                        .font(WatchTypography.caption)
                         .foregroundStyle(WatchPalette.accent)
                         .frame(width: 20)
                         .accessibilityHidden(true)
                     Text("About")
                 }
-                .font(.footnote)
+                .font(WatchTypography.footnote)
                 .padding(.vertical, 1)
             }
             .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
@@ -85,7 +85,7 @@ struct WatchRootView: View {
                     .accessibilityHidden(true)
                 Text(connectionToast)
             }
-            .font(.caption2.weight(.semibold))
+            .font(WatchTypography.captionStrong)
             .foregroundStyle(.primary)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
@@ -144,14 +144,14 @@ struct WatchRootView: View {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: systemImage)
-                    .font(.caption)
+                    .font(WatchTypography.caption)
                     .foregroundStyle(WatchPalette.accent)
                     .frame(width: 20)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(title).font(.footnote)
+                    Text(title).font(WatchTypography.footnote)
                     if let detail {
-                        Text(detail).font(.caption2).foregroundStyle(.secondary)
+                        Text(detail).font(WatchTypography.caption).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -184,10 +184,10 @@ struct WatchRootView: View {
     /// H4 — empty states always end in an action.
     private var firstRunCard: some View {
         VStack(spacing: 6) {
-            Image(systemName: "applewatch").font(.title3).foregroundStyle(WatchPalette.accent)
-            Text("Nothing on this watch yet").font(.headline).multilineTextAlignment(.center)
+            Image(systemName: "applewatch").font(WatchTypography.title).foregroundStyle(WatchPalette.accent)
+            Text("Nothing on this watch yet").font(WatchTypography.headline).multilineTextAlignment(.center)
             Text("Send music from My Music on your iPhone. Manage it in On My Watch.")
-                .font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                .font(WatchTypography.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .padding(10)
         .frame(maxWidth: .infinity)
@@ -209,10 +209,10 @@ struct WatchHomeHero: View {
                     VStack(alignment: .leading, spacing: 6) {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(hero.title)
-                                .font(.subheadline.weight(.semibold))
+                                .font(WatchTypography.bodyStrong)
                                 .lineLimit(1)
                             if !hero.subtitle.isEmpty {
-                                Text(hero.subtitle).font(.caption2)
+                                Text(hero.subtitle).font(WatchTypography.caption)
                                     .foregroundStyle(.white.opacity(0.75)).lineLimit(1)
                             }
                         }
@@ -232,7 +232,7 @@ struct WatchHomeHero: View {
                     hero.toggle()
                 } label: {
                     Image(systemName: hero.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.caption.weight(.bold))
+                        .font(WatchTypography.captionStrong)
                         .frame(width: 28, height: 28)
                         .background(Circle().fill(Color.white.opacity(0.22)))
                 }
@@ -312,7 +312,7 @@ struct WatchAboutView: View {
                     .accessibilityIdentifier("watch.about.reset")
                 if resetPending {
                     Text("Reset scheduled. Close Platterhead from the watch app switcher, then reopen it.")
-                        .font(.caption2)
+                        .font(WatchTypography.caption)
                 }
             }
         }
@@ -349,19 +349,19 @@ struct WatchSyncStatusView: View {
                 .disabled(state.isSyncing || !state.phoneReachable)
                 .accessibilityIdentifier("watch.sync.refresh")
                 if !state.phoneReachable {
-                    Text("Sync Now available when connected to iPhone.").font(.caption2)
+                    Text("Sync Now available when connected to iPhone.").font(WatchTypography.caption)
                 }
                 if state.isSyncing { ProgressView("Syncing with iPhone…") }
                 if let result = state.syncResult {
-                    Text(result.displayMessage).font(.caption2)
+                    Text(result.displayMessage).font(WatchTypography.caption)
                         .accessibilityIdentifier("watch.sync.result")
                 }
             }
             Section("Connection") {
                 Text(state.phoneReachable ? "iPhone connected" : "iPhone not connected")
-                    .font(.caption).accessibilityIdentifier("watch.sync.connection")
+                    .font(WatchTypography.caption).accessibilityIdentifier("watch.sync.connection")
                 Text("This is Platterhead's live messaging status, not the watch's Bluetooth connection. Background metadata and audio use separate Apple queues.")
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(WatchTypography.caption).foregroundStyle(.secondary)
             }
             Section("Sync History") {
                 history("Last catalog update", date: state.lastCatalogSyncAt)
@@ -375,7 +375,7 @@ struct WatchSyncStatusView: View {
             Section("Audio File Transfers") {
                 if state.isDownloadStatusStale(at: Date()) {
                     Text("iPhone progress report is out of date. Percentages below are last reported, not live progress.")
-                        .font(.caption2).foregroundStyle(.orange)
+                        .font(WatchTypography.caption).foregroundStyle(.orange)
                 }
                 count("Installed on this watch", value: model.tracks.filter(\.isReady).count)
                     .accessibilityIdentifier("watch.sync.installedCount")
@@ -390,7 +390,7 @@ struct WatchSyncStatusView: View {
                     count("Failed", value: downloads.failedCount)
                 } else {
                     Text("No download report received from iPhone yet.")
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(WatchTypography.caption).foregroundStyle(.secondary)
                 }
             }
             if let downloads = state.downloads, !downloads.activities.isEmpty {
@@ -398,26 +398,26 @@ struct WatchSyncStatusView: View {
                     ForEach(downloads.activities) { activity in
                         VStack(alignment: .leading, spacing: 3) {
                             Text(activity.title.isEmpty ? (model.track(id: activity.id)?.title ?? "Track") : activity.title)
-                                .font(.caption).lineLimit(2)
-                            Text(stageText(activity.stage)).font(.caption2).foregroundStyle(.secondary)
+                                .font(WatchTypography.caption).lineLimit(2)
+                            Text(stageText(activity.stage)).font(WatchTypography.caption).foregroundStyle(.secondary)
                             if activity.stage == .awaitingInstallation {
                                 Text("iPhone no longer lists an active transfer. Installation on this watch is unconfirmed.")
-                                    .font(.caption2).foregroundStyle(.secondary)
+                                    .font(WatchTypography.caption).foregroundStyle(.secondary)
                             }
                             if let fraction = activity.fractionComplete, let count = activity.receivedChunkCount, let total = activity.totalChunkCount {
                                 ProgressView(value: fraction)
-                                Text("\(Int(fraction * 100))% saved · \(count)/\(total) chunks").font(.caption2)
-                                Text("Resumes from saved chunks").font(.caption2).foregroundStyle(.secondary)
+                                Text("\(Int(fraction * 100))% saved · \(count)/\(total) chunks").font(WatchTypography.caption)
+                                Text("Resumes from saved chunks").font(WatchTypography.caption).foregroundStyle(.secondary)
                             } else if activity.stage == .transferring, let fraction = activity.fractionComplete {
                                 if state.isDownloadStatusStale(at: Date()) {
-                                    Text("Last reported: \(Int(fraction * 100))% transferred").font(.caption2)
+                                    Text("Last reported: \(Int(fraction * 100))% transferred").font(WatchTypography.caption)
                                 } else {
                                     ProgressView(value: fraction)
-                                    Text("\(Int(fraction * 100))% transferred").font(.caption2)
+                                    Text("\(Int(fraction * 100))% transferred").font(WatchTypography.caption)
                                 }
                             }
                             if let message = activity.message {
-                                Text(message).font(.caption2).foregroundStyle(.orange)
+                                Text(message).font(WatchTypography.caption).foregroundStyle(.orange)
                             }
                         }
                     }
@@ -426,17 +426,17 @@ struct WatchSyncStatusView: View {
             Section {
                 if let requested = state.lastRequestedAt {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Sync requested").font(.caption)
+                        Text("Sync requested").font(WatchTypography.caption)
                         Text(requested.formatted(date: .omitted, time: .shortened))
-                            .font(.caption2).foregroundStyle(.secondary)
+                            .font(WatchTypography.caption).foregroundStyle(.secondary)
                         Text("Metadata checks do not restart audio transfers. Downloads are confirmed only after installation.")
-                            .font(.caption2).foregroundStyle(.secondary)
+                            .font(WatchTypography.caption).foregroundStyle(.secondary)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("watch.sync.requested")
                 }
                 Text("Start, retry, or remove downloads in My Music → On My Watch on your iPhone.")
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(WatchTypography.caption).foregroundStyle(.secondary)
             }
         }
         .listStyle(.plain).navigationTitle("Sync Status")
@@ -452,14 +452,14 @@ struct WatchSyncStatusView: View {
 
     private func history(_ title: LocalizedStringKey, date: Date?) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.caption2).foregroundStyle(.secondary)
-            if let date { Text(date.formatted(date: .abbreviated, time: .shortened)).font(.caption) }
-            else { Text("Not yet").font(.caption) }
+            Text(title).font(WatchTypography.caption).foregroundStyle(.secondary)
+            if let date { Text(date.formatted(date: .abbreviated, time: .shortened)).font(WatchTypography.caption) }
+            else { Text("Not yet").font(WatchTypography.caption) }
         }
     }
 
     private func count(_ title: LocalizedStringKey, value: Int) -> some View {
-        HStack { Text(title).font(.caption2); Spacer(); Text("\(value)").font(.caption) }
+        HStack { Text(title).font(WatchTypography.caption); Spacer(); Text("\(value)").font(WatchTypography.caption) }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(title))
             .accessibilityValue(Text("\(value)"))

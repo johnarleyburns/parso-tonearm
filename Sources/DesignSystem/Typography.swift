@@ -1,27 +1,30 @@
 import SwiftUI
 
+/// One type scale, three sizes: title, body, footnote.
+///
+/// Every call site keeps its semantic name (`callout`, `caption`, `micro`, …)
+/// so behavior and intent stay readable, but each alias resolves to one of the
+/// three sizes above. Weight and monospacing are modifiers of those sizes, not
+/// additional text sizes. This is the phone-side half of the Watch's matching
+/// `WatchTypography` scale.
 enum Typography {
-    static let display = Font.largeTitle.weight(.heavy)
     static let title = Font.title2.weight(.bold)
-    static let headline = Font.headline
     static let body = Font.body
-    static let callout = Font.callout
-    static let calloutStrong = Font.callout.weight(.semibold)
-    static let caption = Font.caption
-    static let captionStrong = Font.caption.weight(.semibold)
-    static let micro = Font.caption2
-    static let microStrong = Font.caption2.weight(.semibold)
-    static let mono = Font.caption.monospacedDigit()
-    static let monoStrong = Font.caption.weight(.semibold).monospacedDigit()
-    static let bodyStrong = Font.body.weight(.semibold)
-    static let titleStrong = Font.title2.weight(.bold)
-}
+    static let footnote = Font.footnote
 
-struct Metrics {
-    static let cornerSmall: CGFloat = 10
-    static let glassCornerRadius: CGFloat = 18
-    static let minimumHitTarget: CGFloat = 44
-    static let artworkSmall: CGFloat = 44
-    static let rowHeight: CGFloat = 56
-    static let chipHeight: CGFloat = 30
+    // Display and headline are weights/roles of the three sizes.
+    static let display = title.weight(.heavy)
+    static let headline = body.weight(.semibold)
+    static let titleStrong = title
+    static let bodyStrong = body.weight(.semibold)
+
+    // Legacy semantic aliases intentionally converge on the three sizes.
+    static let callout = body
+    static let calloutStrong = bodyStrong
+    static let caption = footnote
+    static let captionStrong = footnote.weight(.semibold)
+    static let micro = footnote
+    static let microStrong = footnote.weight(.semibold)
+    static let mono = footnote.monospacedDigit()
+    static let monoStrong = footnote.weight(.semibold).monospacedDigit()
 }

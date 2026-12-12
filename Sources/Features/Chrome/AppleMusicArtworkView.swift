@@ -7,8 +7,8 @@ import SwiftUI
 struct AppleMusicArtworkView: View {
     let artwork: Artwork?
     let size: CGFloat
-    var cornerRadius: CGFloat = 8
-    var iconFont: Font = .headline
+    var cornerRadius: CGFloat = Metrics.cornerS
+    var iconFont: Font = Typography.headline
 
     var body: some View {
         Group {

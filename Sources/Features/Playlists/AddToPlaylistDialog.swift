@@ -138,7 +138,7 @@ struct AddToPlaylistDialog: View {
                 .font(Typography.callout)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 36, height: 36)
-                .background(Palette.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
+                .background(Palette.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: Metrics.cornerIcon))
                 .accessibilityHidden(true)
             Text(playlist.title)
                 .font(Typography.callout)

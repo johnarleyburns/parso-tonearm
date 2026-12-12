@@ -140,6 +140,7 @@ struct OnboardingView: View {
         }
         .sheet(item: $pickedFolder) { url in
             AddFolderSheet(folderURL: url, folderBookmark: pickedFolderBookmark)
+                .sheetDismissChrome()
         }
     }
 
@@ -203,7 +204,7 @@ struct OnboardingView: View {
             Spacer()
             Image(systemName: "chevron.right").font(Typography.caption).foregroundStyle(Palette.inkTertiary)
         }
-        .padding(14).glassSurface(cornerRadius: 14)
+        .padding(14).glassSurface(cornerRadius: Metrics.cornerMedium)
     }
 
     private var sourcesPage: some View {
@@ -233,7 +234,7 @@ struct OnboardingView: View {
                                 }
                                 Spacer()
                             }
-                            .padding(14).glassSurface(cornerRadius: 14)
+                            .padding(14).glassSurface(cornerRadius: Metrics.cornerMedium)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -251,16 +252,17 @@ struct OnboardingView: View {
         VStack(spacing: 10) {
             if page < lastPage {
                 Button { Motion.perform { page += 1 } } label: {
-                    primaryLabel("Continue")
+                    Text("Continue")
                 }
+                .buttonStyle(.primaryAction)
             } else {
                 Button { Task { await finish() } } label: {
                     Group {
                         if isFinishing { ProgressView().tint(Palette.accentOnFill) }
                         else { Text(selectedCount > 0 ? "Add \(selectedCount) & Get Started" : "Get Started") }
                     }
-                    .modifier(PrimaryLabelStyle())
                 }
+                .buttonStyle(.primaryAction)
                 .disabled(isFinishing)
             }
             Button("Skip for now") { Task { await skip() } }
@@ -300,10 +302,6 @@ struct OnboardingView: View {
     }
 
     private var selectedCount: Int { options.filter { $0.selected }.count }
-
-    private func primaryLabel(_ text: LocalizedStringKey) -> some View {
-        Text(text).modifier(PrimaryLabelStyle())
-    }
 
     private func finish() async {
         isFinishing = true
@@ -347,16 +345,5 @@ struct OnboardingView: View {
 
     private func skip() async {
         appState.didOnboard = true
-    }
-}
-
-struct PrimaryLabelStyle: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .font(Typography.body)
-            .foregroundStyle(Palette.accentOnFill)
-            .frame(maxWidth: .infinity).frame(height: 50)
-            .background(LinearGradient(colors: [Palette.accent, Palette.accent],
-                                       startPoint: .top, endPoint: .bottom), in: Capsule())
     }
 }

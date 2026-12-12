@@ -52,18 +52,20 @@ struct AddServerSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5).padding(.top, 14)
-            RemoteProviderIconView(connector: connector, cornerRadius: 12)
-                .frame(width: 46, height: 46)
-                .padding(.top, 12)
-            Text(reconnectingSource != nil ? "Reconnect \(connector.title)" : fixedConnector == nil ? "Add Remote Library" : "Connect \(connector.title)")
-                .font(Typography.headline).padding(.top, 8)
-            Text(connector.subtitle)
-                .font(Typography.callout).foregroundStyle(Palette.inkSecondary)
-                .multilineTextAlignment(.center).padding(.top, 5)
+            SheetHeader(
+                title: Text(reconnectingSource != nil
+                    ? LocalizedStringKey("Reconnect \(connector.title)")
+                    : fixedConnector == nil
+                        ? LocalizedStringKey("Add Remote Library")
+                        : LocalizedStringKey("Connect \(connector.title)")),
+                subtitle: Text(connector.subtitle)
+            ) {
+                RemoteProviderIconView(connector: connector, cornerRadius: Metrics.cornerMedium)
+                    .frame(width: 46, height: 46)
+            }
 
             if fixedConnector == nil {
-                providerPicker.padding(.top, 16)
+                providerPicker.padding(.top, Metrics.spacingL)
             }
             guideButton.padding(.top, 10)
             fields.padding(.top, 16)
@@ -80,6 +82,7 @@ struct AddServerSheet: View {
                 Button { showGenrePicker = true } label: {
                     actionLabel(title: "Choose Genres", icon: "music.note.list")
                 }
+                .buttonStyle(.primaryAction)
             } else {
                 Button {
                     Task { await connect() }
@@ -92,8 +95,8 @@ struct AddServerSheet: View {
                         else { actionLabel(title: LocalizedStringKey(actionTitle), icon: authKind == .oauth ? "person.crop.circle.badge.checkmark" : "checkmark") }
                     }
                 }
+                .buttonStyle(.primaryAction)
                 .disabled(!canSubmit || isConnecting)
-                .opacity(canSubmit ? 1 : 0.5)
             }
 
             Text(footerText)
@@ -181,12 +184,7 @@ struct AddServerSheet: View {
                                     .font(Typography.caption)
                             }
                         }
-                        .font(Typography.caption)
-                        .foregroundStyle(option.id == selectedConnectorID ? Palette.accentOnFill : Palette.inkSecondary)
-                        .padding(.horizontal, 11)
-                        .frame(height: 34)
-                        .background(option.id == selectedConnectorID ? Palette.accent : Palette.ink.opacity(0.08),
-                                    in: Capsule())
+                        .modifier(FilterPillLabel(selected: option.id == selectedConnectorID))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(CatalogueAccountAccessibility.connectorLabel(
@@ -213,8 +211,8 @@ struct AddServerSheet: View {
             .font(Typography.callout)
             .foregroundStyle(Palette.inkSecondary)
             .padding(.horizontal, 13)
-            .frame(height: 38)
-            .background(Palette.ink.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
+            .frame(minHeight: Metrics.fieldHeight)
+            .background(Palette.ink.opacity(0.07), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
         }
         .buttonStyle(.plain)
     }
@@ -234,8 +232,8 @@ struct AddServerSheet: View {
                     Spacer()
                 }
                 .padding(.horizontal, 14).padding(.vertical, 12)
-                .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
+                .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+                .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.ink.opacity(0.12)))
             }
             if needsURL {
                 textField(label: isIAConnector ? "ARCHIVE.ORG URL" : "SERVER URL",
@@ -271,8 +269,8 @@ struct AddServerSheet: View {
                     Spacer()
                 }
                 .padding(.horizontal, 14).padding(.vertical, 12)
-                .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
+                .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+                .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.ink.opacity(0.12)))
             }
         }
     }
@@ -292,11 +290,11 @@ struct AddServerSheet: View {
                 keyboardType: keyboardType,
                 accessibilityIdentifier: "Add Remote Library \(identifier)"
             )
-                .frame(height: 28)
+                .frame(minHeight: 28)
         }
         .padding(.horizontal, 14).padding(.vertical, 11)
-        .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
+        .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.ink.opacity(0.12)))
     }
 
     private func secureField(label: LocalizedStringKey, identifier: String, prompt: String,
@@ -312,7 +310,7 @@ struct AddServerSheet: View {
                     keyboardType: .default,
                     accessibilityIdentifier: "Add Remote Library \(identifier)"
                 )
-                    .frame(height: 28)
+                    .frame(minHeight: 28)
 
                 Button {
                     reveal.wrappedValue.toggle()
@@ -320,7 +318,7 @@ struct AddServerSheet: View {
                     Image(systemName: reveal.wrappedValue ? "eye.slash" : "eye")
                         .font(Typography.body)
                         .foregroundStyle(Palette.inkSecondary)
-                        .frame(width: 32, height: 32)
+                        .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -329,21 +327,15 @@ struct AddServerSheet: View {
             }
         }
         .padding(.horizontal, 14).padding(.vertical, 11)
-        .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
+        .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.ink.opacity(0.12)))
     }
 
     private func actionLabel(title: LocalizedStringKey, icon: String) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Metrics.spacingS) {
             Image(systemName: icon)
             Text(title)
         }
-        .font(Typography.body)
-        .foregroundStyle(Palette.accentOnFill)
-        .frame(maxWidth: .infinity).frame(height: 48)
-        .background(LinearGradient(colors: [Palette.accent, Palette.accent],
-                                   startPoint: .top, endPoint: .bottom),
-                    in: Capsule())
     }
 
     private var canSubmit: Bool {

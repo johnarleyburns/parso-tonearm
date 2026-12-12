@@ -20,42 +20,43 @@ struct SettingsRow: View {
     var tint: Color = Palette.accent
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Metrics.spacingM) {
             Image(systemName: icon)
                 .font(Typography.callout)
                 .foregroundStyle(tint)
-                .frame(width: 32, height: 32)
+                .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
                 .background {
-                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    RoundedRectangle(cornerRadius: Metrics.cornerSmall, style: .continuous)
                         .fill(tint.opacity(0.14))
                 }
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Typography.callout).minimumScaleFactor(0.82)
+            VStack(alignment: .leading, spacing: Metrics.spacingXXS) {
+                Text(title).font(Typography.body)
                 if let detail {
                     detail.font(Typography.caption).foregroundStyle(Palette.inkTertiary)
                         .contentTransition(.numericText())
                 }
             }
 
-            Spacer(minLength: 10)
+            Spacer(minLength: Metrics.spacingM)
 
             if let count {
                 Text("\(count)")
                     .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
-                    .padding(.horizontal, 8)
-                    .frame(height: 22)
+                    .padding(.horizontal, Metrics.spacingS)
+                    .padding(.vertical, Metrics.spacingXXS)
                     .background(Palette.ink.opacity(0.07), in: Capsule())
             }
 
             if let trailingIcon {
                 Image(systemName: trailingIcon)
-                    .font(Typography.callout)
+                    .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
                     .accessibilityHidden(true)
             }
         }
+        .frame(minHeight: Metrics.minimumHitTarget)
     }
 }

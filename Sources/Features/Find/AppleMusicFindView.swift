@@ -92,9 +92,9 @@ struct AppleMusicFindView: View {
                 showInfo = true
             } label: {
                 Image(systemName: "info.circle")
-                    .font(.title3)
+                    .font(Typography.title)
                     .foregroundStyle(Palette.inkSecondary)
-                    .frame(width: 44, height: 44)
+                    .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -122,9 +122,9 @@ struct AppleMusicFindView: View {
                         await controller.loadLibrary()
                     }
                 } label: {
-                    primaryActionLabel("Connect Apple Music", systemImage: "link")
+                    Label("Connect Apple Music", systemImage: "link")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.primaryActionCompact)
                 .accessibilityIdentifier("applemusic.connect")
             }
         case .denied:
@@ -134,9 +134,9 @@ struct AppleMusicFindView: View {
                 systemImage: "hand.raised") {
                 if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                     Link(destination: settingsURL) {
-                        primaryActionLabel("Open Settings", systemImage: "gearshape")
+                        Label("Open Settings", systemImage: "gearshape")
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.primaryActionCompact)
                     .accessibilityIdentifier("applemusic.settings")
                 }
             }
@@ -295,7 +295,7 @@ struct AppleMusicFindView: View {
             AppleMusicArtworkView(
                 artwork: song.artwork,
                 size: 48,
-                cornerRadius: 8)
+                cornerRadius: Metrics.cornerS)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: song.title)
                     .font(Typography.callout)
@@ -307,7 +307,7 @@ struct AppleMusicFindView: View {
                     .lineLimit(1)
                 if let album = song.albumTitle, !album.isEmpty {
                     Text(verbatim: album)
-                        .font(.caption2)
+                        .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(1)
                 }
@@ -315,7 +315,7 @@ struct AppleMusicFindView: View {
             Spacer(minLength: 6)
             if let duration = song.duration {
                 Text(TimeFmt.mmss(duration))
-                    .font(.caption2)
+                    .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
             }
             Image(systemName: "chevron.right")
@@ -337,7 +337,7 @@ struct AppleMusicFindView: View {
         detail: String?
     ) -> some View {
         HStack(spacing: 10) {
-            AppleMusicArtworkView(artwork: artwork, size: 48, cornerRadius: 8)
+            AppleMusicArtworkView(artwork: artwork, size: 48, cornerRadius: Metrics.cornerS)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: title)
                     .font(Typography.callout)
@@ -351,7 +351,7 @@ struct AppleMusicFindView: View {
                 }
                 if let detail, !detail.isEmpty {
                     Text(verbatim: detail)
-                        .font(.caption2)
+                        .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                 }
             }
@@ -379,7 +379,7 @@ struct AppleMusicFindView: View {
     private func emptyBrowser(title: LocalizedStringKey, message: LocalizedStringKey) -> some View {
         VStack(spacing: 8) {
             Image(systemName: "music.note")
-                .font(.title2)
+                .font(Typography.title)
                 .foregroundStyle(Palette.accent)
             Text(title)
                 .font(Typography.headline)
@@ -601,16 +601,7 @@ struct AppleMusicFindView: View {
         }
         .padding(14)
         .background(Palette.ink.opacity(0.04),
-                    in: RoundedRectangle(cornerRadius: 14))
-    }
-
-    private func primaryActionLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
-        Label(title, systemImage: systemImage)
-            .font(Typography.calloutStrong)
-            .foregroundStyle(Palette.accentOnFill)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 9)
-            .background(Palette.accent, in: Capsule())
+                    in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
     }
 
     private func errorBanner(_ message: String) -> some View {
@@ -624,7 +615,7 @@ struct AppleMusicFindView: View {
         }
         .padding(10)
         .background(Palette.danger.opacity(0.10),
-                    in: RoundedRectangle(cornerRadius: 10))
+                    in: RoundedRectangle(cornerRadius: Metrics.cornerSmall))
         .accessibilityIdentifier("applemusic.error")
     }
 }

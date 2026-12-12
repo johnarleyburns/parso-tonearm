@@ -94,7 +94,7 @@ import Testing
         let hero = String(home[start.lowerBound..<end.lowerBound])
         #expect(!hero.contains("WatchArtTile"))
         #expect(!hero.contains("WatchTargetChip"))
-        #expect(hero.contains(".font(.subheadline.weight(.semibold))"))
+        #expect(hero.contains(".font(WatchTypography.bodyStrong)"))
         #expect(hero.contains(".frame(width: 28, height: 28)"))
     }
 }

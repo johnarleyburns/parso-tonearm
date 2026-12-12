@@ -185,13 +185,9 @@ struct MyMusicSearchControls: View {
     private func chip(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(Typography.caption)
-                .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
-                            in: Capsule())
+                .modifier(FilterPillLabel(selected: selected))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

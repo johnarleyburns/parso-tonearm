@@ -50,9 +50,9 @@ struct AmbientPlaylistView: View {
                         LoopingVideoView(url: videoURL, isPlaying: true)
                             .allowsHitTesting(false)
                             .frame(width: 68, height: 68)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerMedium))
                     } else {
-                        ArtworkView(seed: ambient.title, cornerRadius: 14)
+                        ArtworkView(seed: ambient.title, cornerRadius: Metrics.cornerMedium)
                             .frame(width: 68, height: 68)
                     }
                 }
@@ -83,7 +83,7 @@ struct AmbientPlaylistView: View {
                     .foregroundStyle(Palette.accent)
             }
             .padding(12)
-            .glassSurface(cornerRadius: 18)
+            .glassSurface(cornerRadius: Metrics.glassCornerRadius)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("ambient.track.\(ambient.channelId)")

@@ -40,15 +40,15 @@ struct WatchUpNextView: View {
         HStack(spacing: 8) {
             if isCurrent {
                 Image(systemName: isPlaying ? "play.fill" : "pause.fill")
-                    .font(.caption2).foregroundStyle(WatchPalette.accent)
+                    .font(WatchTypography.caption).foregroundStyle(WatchPalette.accent)
                     .accessibilityLabel((isPlaying ? Text("Now playing") : Text("Paused here")))
             } else {
                 WatchArtTile(tint: WatchArtTint.color(for: title), size: 28)
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.footnote).lineLimit(1)
+                Text(title).font(WatchTypography.footnote).lineLimit(1)
                 if !detail.isEmpty {
-                    Text(detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    Text(detail).font(WatchTypography.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
             Spacer(minLength: 2)

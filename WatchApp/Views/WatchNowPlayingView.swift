@@ -173,11 +173,11 @@ struct WatchNowPlayingView: View {
                           previous: player.previous, toggle: player.togglePlayPause, next: player.next)
                 if isLocalBusy {
                     Text(localStepLabel)
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(WatchTypography.caption).foregroundStyle(.secondary)
                         .accessibilityIdentifier("watch.now.step")
                 } else if let hint = player.routeHint {
                     Label(hint, systemImage: "exclamationmark.triangle")
-                        .font(.caption2).foregroundStyle(WatchPalette.warning)
+                        .font(WatchTypography.caption).foregroundStyle(WatchPalette.warning)
                         .accessibilityIdentifier("watch.now.routeHint")
                 }
             } else {
@@ -209,7 +209,7 @@ struct WatchNowPlayingView: View {
     private func alwaysOnElapsed(_ elapsed: Double) -> some View {
         TimelineView(.everyMinute) { _ in
             Text(WatchTimeFmt.mmss((elapsed / 60).rounded(.down) * 60))
-                .font(.caption2).foregroundStyle(.secondary).monospacedDigit()
+                .font(WatchTypography.caption).foregroundStyle(.secondary).monospacedDigit()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 4)
                 .padding(.top, 8)
@@ -225,12 +225,12 @@ struct WatchNowPlayingView: View {
             }
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
-                    .font(.headline)
+                    .font(WatchTypography.headline)
                     .lineLimit(dynamicTypeSize >= .accessibility1 ? 2 : 1)
                     .accessibilityIdentifier("watch.now.title")
                 if !subtitle.isEmpty && dynamicTypeSize < .accessibility1 {
                     Text(subtitle)
-                        .font(.footnote)
+                        .font(WatchTypography.footnote)
                         .foregroundStyle(.white.opacity(0.75))
                         .lineLimit(1)
                 }
@@ -265,10 +265,10 @@ struct WatchNowPlayingView: View {
 
     private func emptyState(systemImage: String, title: LocalizedStringKey, message: String?) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: systemImage).font(.title2).foregroundStyle(.secondary)
-            Text(title).font(.headline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Image(systemName: systemImage).font(WatchTypography.title).foregroundStyle(.secondary)
+            Text(title).font(WatchTypography.headline).foregroundStyle(.secondary).multilineTextAlignment(.center)
             if let message {
-                Text(message).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                Text(message).font(WatchTypography.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
         }
         .padding(.top, 18)
@@ -292,7 +292,7 @@ struct WatchNowPlayingView: View {
                                         pendingDownloadTrackID: $pendingDownloadTrackID)
             } label: {
                 Image(systemName: "ellipsis")
-                    .font(.caption.weight(.semibold))
+                    .font(WatchTypography.captionStrong)
                     .frame(width: WatchMetrics.toolButton, height: WatchMetrics.toolButton)
                     .background(Circle().fill(WatchPalette.control))
             }
@@ -317,10 +317,10 @@ struct WatchNowPlayingView: View {
     private var volumeOverlay: some View {
         VStack(spacing: 8) {
             Image(systemName: volumeSymbol)
-                .font(.title2)
+                .font(WatchTypography.title)
                 .foregroundStyle(.white)
             Text("\(Int((player.volume * 100).rounded()))%")
-                .font(.title3.weight(.semibold))
+                .font(WatchTypography.title)
                 .monospacedDigit()
                 .foregroundStyle(.white)
             ZStack(alignment: .leading) {
@@ -402,7 +402,7 @@ struct WatchNowPlayingView: View {
                 Text(verbatim: "error \(code)").accessibilityIdentifier("watch.now.debugError")
             }
         }
-        .font(.system(size: 7, design: .monospaced))
+        .font(WatchTypography.code)
         .foregroundStyle(.secondary)
         .accessibilityElement(children: .contain)
     }
@@ -417,7 +417,7 @@ struct WatchOutputSheet: View {
         NavigationStack {
             VStack(spacing: 4) {
                 if let name = player.outputName {
-                    Text("Now: \(name)").font(.caption2).foregroundStyle(.secondary)
+                    Text("Now: \(name)").font(WatchTypography.caption).foregroundStyle(.secondary)
                 }
                 NowPlayingView()
             }

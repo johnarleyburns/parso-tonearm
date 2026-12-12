@@ -117,26 +117,21 @@ private struct PurchaseConfirmationSheet: View {
                         dismiss()
                     }
                 } label: {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Metrics.spacingS) {
                         if isPurchasing {
                             ProgressView().tint(Palette.accentOnFill)
                         }
                         Text("Continue")
                     }
-                    .font(Typography.headline)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 50)
-                    .foregroundStyle(Palette.accentOnFill)
-                    .background(Palette.accent, in: Capsule())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.primaryAction)
                 .disabled(isPurchasing)
                 .accessibilityIdentifier("purchase.continue")
 
                 Button("Cancel", role: .cancel) { dismiss() }
                     .font(Typography.callout)
                     .foregroundStyle(Palette.inkSecondary)
-                    .frame(minHeight: 44)
+                    .frame(minHeight: Metrics.minimumHitTarget)
                     .accessibilityIdentifier("purchase.cancel")
             }
             .padding(24)

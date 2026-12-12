@@ -255,7 +255,7 @@ struct MyMusicView: View {
                         Button { appState.showCreatePlaylist = true } label: {
                             Image(systemName: "plus")
                                 .font(Typography.body).foregroundStyle(Palette.accent)
-                                .frame(width: 44, height: 44)
+                                .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                         }
                         .accessibilityLabel("Create Playlist")
                         .accessibilityIdentifier("playlists.create")
@@ -267,7 +267,7 @@ struct MyMusicView: View {
                         Button { showWatchMusicPicker = true } label: {
                             Image(systemName: "plus")
                                 .font(Typography.body).foregroundStyle(Palette.accent)
-                                .frame(width: 44, height: 44)
+                                .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                         }
                         .accessibilityLabel("Add Music to Apple Watch")
                         .accessibilityIdentifier("mymusic.watch.add")
@@ -480,15 +480,11 @@ struct MyMusicView: View {
                         let selected = candidate == scope
                         Button { scope = candidate } label: {
                             Text(candidate.title)
-                                .font(Typography.callout)
-                                .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 8)
-                                .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
-                                            in: Capsule())
+                                .modifier(FilterPillLabel(selected: selected))
                         }
                         .buttonStyle(.plain)
                         .id(candidate)
+                        .accessibilityAddTraits(selected ? .isSelected : [])
                         .accessibilityIdentifier("mymusic.scope.\(candidate.rawValue.lowercased().replacingOccurrences(of: " ", with: ""))")
                     }
                 }
@@ -575,7 +571,7 @@ private struct OnMyWatchMusicView: View {
                                 trackRow: artworkRow,
                                 seed: artworkRow.album?.title ?? artworkRow.track.title,
                                 cornerRadius: Metrics.cornerSmall,
-                                thumbnailMaxDimension: 40)
+                                thumbnailMaxDimension: Metrics.artworkCard)
                                 .frame(width: 40, height: 40)
                                 .accessibilityHidden(true)
                         } else {

@@ -61,7 +61,7 @@ struct CarPlayScreenshotView: View {
                 .padding(.horizontal, 18)
                 .background(
                     tab.0 == "Listen" ? accent.opacity(0.16) : .clear,
-                    in: RoundedRectangle(cornerRadius: 14))
+                    in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
             }
             Spacer()
             HStack(spacing: 10) {
@@ -106,7 +106,7 @@ struct CarPlayScreenshotView: View {
                             ArtworkView(
                                 trackRow: row,
                                 seed: row.album?.title ?? row.track.title,
-                                cornerRadius: 10,
+                                cornerRadius: Metrics.cornerSmall,
                                 thumbnailMaxDimension: 70)
                                 .frame(width: 74, height: 74)
                             VStack(alignment: .leading, spacing: 5) {
@@ -127,7 +127,7 @@ struct CarPlayScreenshotView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
-                        .background(surface, in: RoundedRectangle(cornerRadius: 16))
+                        .background(surface, in: RoundedRectangle(cornerRadius: Metrics.cornerCard))
                     }
                 }
             }

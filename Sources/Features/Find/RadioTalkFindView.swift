@@ -100,7 +100,7 @@ struct RadioTalkFindView: View {
                 .foregroundStyle(Palette.accent)
                 .frame(width: 54, height: 54)
                 .background(Palette.accent.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            in: RoundedRectangle(cornerRadius: Metrics.cornerSmall, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text("Radio & Talk")
                     .font(Typography.callout)
@@ -203,18 +203,18 @@ struct RadioTalkFindView: View {
                     id: member.identifier,
                     url: URL(string: "https://archive.org/services/img/\(member.identifier)")),
                 seed: member.title ?? member.identifier,
-                cornerRadius: 6)
+                cornerRadius: Metrics.cornerTiny)
                 .frame(width: 36, height: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(member.title ?? SourceService.prettify(member.identifier))
-                    .font(.footnote)
+                    .font(Typography.footnote)
                     .foregroundStyle(Palette.ink)
                     .lineLimit(2)
                 Text([member.creator, member.year]
                     .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
                     .filter { !$0.isEmpty }
                     .joined(separator: " · "))
-                    .font(.caption2)
+                    .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
                     .lineLimit(1)
             }

@@ -78,7 +78,7 @@ struct ArchiveCollectionFindView: View {
                 .foregroundStyle(Palette.accent)
                 .frame(width: 54, height: 54)
                 .background(Palette.accent.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            in: RoundedRectangle(cornerRadius: Metrics.cornerSmall, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(collection.title)
                     .font(Typography.callout)
@@ -162,35 +162,28 @@ struct ArchiveCollectionFindView: View {
     }
 
     private func row(_ member: IAMember) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Metrics.spacingS) {
             RemoteArtworkImageView(
                 artwork: RemoteArtwork(
                     id: member.identifier,
                     url: URL(string: "https://archive.org/services/img/\(member.identifier)")),
                 seed: member.title ?? member.identifier,
-                cornerRadius: 6)
-                .frame(width: 36, height: 36)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(member.title ?? member.identifier)
-                    .font(.footnote)
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-                Text([member.creator, member.year]
+                cornerRadius: Metrics.cornerTiny)
+                .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
+            MediaRowText(
+                title: member.title ?? member.identifier,
+                subtitle: [member.creator, member.year]
                     .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
                     .filter { !$0.isEmpty }
                     .joined(separator: " · "))
-                    .font(.caption2)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 8)
+            Spacer(minLength: Metrics.spacingS)
             Image(systemName: "chevron.right")
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .accessibilityHidden(true)
         }
-        .padding(.vertical, 6)
-        .frame(minHeight: 48, alignment: .leading)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:
@@ -265,7 +258,7 @@ struct ArchiveItemFindView: View {
                     id: identifier,
                     url: URL(string: "https://archive.org/services/img/\(identifier)")),
                 seed: itemTitle ?? identifier,
-                cornerRadius: 10)
+                cornerRadius: Metrics.cornerSmall)
                 .frame(width: 54, height: 54)
             VStack(alignment: .leading, spacing: 2) {
                 Text(itemTitle ?? SourceService.prettify(identifier))
@@ -361,7 +354,7 @@ struct ArchiveItemFindView: View {
     private func row(_ node: RemoteNode) -> some View {
         HStack(spacing: 10) {
             if let artwork = node.metadata?.artwork {
-                RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
+                RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: Metrics.cornerTiny)
                     .frame(width: 36, height: 36)
             } else {
                 Image(systemName: "waveform")
@@ -369,20 +362,20 @@ struct ArchiveItemFindView: View {
                     .foregroundStyle(Palette.accent)
                     .frame(width: 36, height: 36)
                     .background(Palette.accent.opacity(0.12),
-                                in: RoundedRectangle(cornerRadius: 6))
+                                in: RoundedRectangle(cornerRadius: Metrics.cornerTiny))
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(node.title)
-                    .font(.footnote)
+                    .font(Typography.footnote)
                     .foregroundStyle(Palette.ink)
                     .lineLimit(1)
                 Text(node.metadata?.artist ?? String(localized: "Unknown Artist"))
-                    .font(.caption2)
+                    .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
                     .lineLimit(1)
                 if existingNodeIDs.contains(node.id) {
                     Text("Already in library")
-                        .font(.caption2)
+                        .font(Typography.caption)
                         .foregroundStyle(Palette.accent)
                 }
             }

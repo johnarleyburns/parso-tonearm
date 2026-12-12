@@ -39,7 +39,7 @@ public struct GenrePickerSheet: View {
 
     public var body: some View {
         VStack(spacing: 0) {
-            Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5)
+            SheetGrabber()
                 .padding(.top, 14)
             header.padding(.top, 14)
 
@@ -89,12 +89,8 @@ public struct GenrePickerSheet: View {
                 dismiss()
             } label: {
                 Text(context == .firstRun ? "Skip — I have my own music" : "Cancel")
-                    .font(Typography.body)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 48)
-                    .background(Palette.ink.opacity(0.08), in: Capsule())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.secondaryAction)
 
             Button {
                 Task {
@@ -110,18 +106,9 @@ public struct GenrePickerSheet: View {
                         Text("Add \(model.selectedGenres.count) libraries")
                     }
                 }
-                .font(Typography.body)
-                .foregroundStyle(Palette.accentOnFill)
-                .frame(maxWidth: .infinity)
-                .frame(height: 48)
-                .background(
-                    LinearGradient(colors: [Palette.accent, Palette.accent.opacity(0.82)],
-                                   startPoint: .top, endPoint: .bottom),
-                    in: Capsule())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.primaryAction)
             .disabled(model.selectedGenres.isEmpty || model.isAdding)
-            .opacity(model.selectedGenres.isEmpty ? 0.5 : 1)
             .accessibilityIdentifier("genre.add")
         }
     }
@@ -146,7 +133,7 @@ public struct GenrePickerContent: View {
                     .foregroundStyle(.orange)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
-                    .background(Palette.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+                    .background(Palette.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: Metrics.cornerCompact))
                     .accessibilityIdentifier("genre.error")
             }
 
@@ -245,8 +232,8 @@ public struct GenrePickerContent: View {
                 .padding(.bottom, 12)
             }
         }
-        .background(Palette.ink.opacity(0.045), in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Palette.ink.opacity(0.07), lineWidth: 1))
+        .background(Palette.ink.opacity(0.045), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).stroke(Palette.ink.opacity(0.07), lineWidth: 1))
     }
 
     private var summaryCard: some View {
@@ -290,8 +277,8 @@ public struct GenrePickerContent: View {
                 .lineSpacing(2)
         }
         .padding(14)
-        .background(Palette.ink.opacity(0.03), in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Palette.ink.opacity(0.07), lineWidth: 1))
+        .background(Palette.ink.opacity(0.03), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).stroke(Palette.ink.opacity(0.07), lineWidth: 1))
         .accessibilityIdentifier("genre.summary")
     }
 }

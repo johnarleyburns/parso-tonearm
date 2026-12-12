@@ -15,7 +15,7 @@ struct BackChevronButton: View {
             Image(systemName: "chevron.left")
                 .font(Typography.body)
                 .foregroundStyle(Palette.accent)
-                .frame(width: 44, height: 44)
+                .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -36,7 +36,7 @@ struct HeaderIconGroup<Content: View>: View {
 
     var body: some View {
         HStack(spacing: 0) { content() }
-            .glassSurface(cornerRadius: 22)
+            .glassSurface(cornerRadius: Metrics.cornerPill)
     }
 }
 
@@ -110,7 +110,7 @@ struct ScreenHeader: View {
                     Image(systemName: actionIcon)
                         .font(Typography.body)
                         .foregroundStyle(Palette.accent)
-                        .frame(width: 44, height: 44)
+                        .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel(actionAccessibilityLabel)
@@ -157,12 +157,136 @@ struct SearchField: View {
         }
         .onDisappear { isFocused?.wrappedValue = false }
         .font(Typography.body)
-        .padding(.horizontal, 14)
-        .frame(height: 40)
-        .glassSurface(cornerRadius: 20)
+        .padding(.horizontal, Metrics.cornerMedium)
+        .frame(minHeight: Metrics.fieldHeight)
+        .glassSurface(cornerRadius: Metrics.cornerPill)
         // The whole pill is tappable and focuses the field, even when the text is empty.
         .contentShape(Rectangle())
         .onTapGesture { fieldFocused = true }
+    }
+}
+
+/// One two-line text stack for track, album, artist, search, queue, and
+/// library rows. Titles are the body size and secondary lines are footnote;
+/// no row invents its own type scale.
+struct MediaRowText: View {
+    let title: String
+    var subtitle: String? = nil
+    var detail: String? = nil
+    var titleColor: Color = Palette.ink
+    var subtitleColor: Color = Palette.inkSecondary
+    var titleLineLimit: Int = 1
+    var subtitleLineLimit: Int = 1
+    var detailLineLimit: Int = 1
+    var detailColor: Color = Palette.inkTertiary
+    var detailAccessibilityIdentifier: String? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Metrics.spacingXXS) {
+            Text(title)
+                .font(Typography.body)
+                .foregroundStyle(titleColor)
+                .lineLimit(titleLineLimit)
+            if let subtitle, !subtitle.isEmpty {
+                Text(subtitle)
+                    .font(Typography.footnote)
+                    .foregroundStyle(subtitleColor)
+                    .lineLimit(subtitleLineLimit)
+            }
+            if let detail, !detail.isEmpty {
+                detailText(detail)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func detailText(_ detail: String) -> some View {
+        let text = Text(detail)
+            .font(Typography.footnote)
+            .foregroundStyle(detailColor)
+            .lineLimit(detailLineLimit)
+        if let detailAccessibilityIdentifier {
+            text.accessibilityIdentifier(detailAccessibilityIdentifier)
+        } else {
+            text
+        }
+    }
+}
+
+/// The shared row thumbnail: one artwork size, one corner radius, and a
+/// persistent small thumbnail cache for the thousands of rows that can appear
+/// in a library or search list.
+struct TrackRowThumbnail: View {
+    var trackRow: TrackRow?
+    let seed: String
+    var fallbackIcon: String? = nil
+    var size: CGFloat = Metrics.artworkSmall
+
+    var body: some View {
+        ArtworkView(trackRow: trackRow,
+                    seed: seed,
+                    cornerRadius: Metrics.cornerTiny,
+                    fallbackIcon: fallbackIcon,
+                    thumbnailMaxDimension: size)
+            .frame(width: size, height: size)
+    }
+}
+
+/// One sheet title treatment: grabber, optional icon, headline title, and an
+/// optional body-size subtitle. The title is exposed as a VoiceOver header.
+struct SheetGrabber: View {
+    var body: some View {
+        Capsule()
+            .fill(Palette.ink.opacity(0.35))
+            .frame(width: 36, height: 5)
+            .accessibilityHidden(true)
+    }
+}
+
+struct SheetHeader<Icon: View>: View {
+    let title: Text
+    var subtitle: Text?
+    var showsGrabber: Bool
+    private let icon: Icon
+
+    init(title: Text,
+         subtitle: Text? = nil,
+         showsGrabber: Bool = true,
+         @ViewBuilder icon: () -> Icon) {
+        self.title = title
+        self.subtitle = subtitle
+        self.showsGrabber = showsGrabber
+        self.icon = icon()
+    }
+
+    var body: some View {
+        VStack(spacing: Metrics.spacingS) {
+            if showsGrabber {
+                SheetGrabber()
+                    .padding(.top, Metrics.cornerMedium)
+            }
+            icon
+            VStack(spacing: Metrics.spacingXS) {
+                title
+                    .font(Typography.headline)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                if let subtitle {
+                    subtitle
+                        .font(Typography.body)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .multilineTextAlignment(.center)
+                }
+            }
+        }
+    }
+}
+
+extension SheetHeader where Icon == EmptyView {
+    init(title: Text, subtitle: Text? = nil, showsGrabber: Bool = true) {
+        self.init(title: title, subtitle: subtitle, showsGrabber: showsGrabber) {
+            EmptyView()
+        }
     }
 }
 
@@ -196,8 +320,8 @@ struct AddRemoteLibraryButton: View {
             }
             .padding(.horizontal, compact ? 12 : 14)
             .padding(.vertical, compact ? 10 : 12)
-            .background(Palette.ink.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.1)))
+            .background(Palette.ink.opacity(0.07), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+            .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.ink.opacity(0.1)))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -320,23 +444,16 @@ struct TrackRowView: View {
     @EnvironmentObject var appState: AppState
 
     var body: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Metrics.spacingS) {
             if showArtwork {
-                ArtworkView(trackRow: row, seed: row.album?.title ?? row.track.title,
-                            cornerRadius: 6, thumbnailMaxDimension: 32)
-                    .frame(width: 32, height: 32)
+                TrackRowThumbnail(trackRow: row,
+                                  seed: row.album?.title ?? row.track.title)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(titleLine)
-                    .font(.footnote)
-                    .foregroundStyle(row.asset?.unsupportedReason != nil ? Palette.inkTertiary : Palette.ink)
-                    .lineLimit(1)
-                Text(subtitle)
-                    .font(.caption2)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 8)
+            MediaRowText(title: titleLine,
+                         subtitle: subtitle,
+                         titleColor: row.asset?.unsupportedReason != nil
+                             ? Palette.inkTertiary : Palette.ink)
+            Spacer(minLength: Metrics.spacingS)
             Button {
                 Task { await appState.toggleFavorite(row) }
             } label: {
@@ -360,8 +477,8 @@ struct TrackRowView: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(.vertical, 6)
-        .frame(minHeight: 44, alignment: .leading)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
         .contentShape(Rectangle())
     }
 

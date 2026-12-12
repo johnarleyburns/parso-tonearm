@@ -14,14 +14,11 @@ struct AddSourceSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5).padding(.top, 14)
-            Text("Add archive.org Library")
-                .font(Typography.headline).padding(.top, 12)
-            Text("Paste a link to an item, a public list or\nfavorites page, or a collection.")
-                .font(Typography.callout).foregroundStyle(Palette.inkSecondary)
-                .multilineTextAlignment(.center).padding(.top, 5)
+            SheetHeader(
+                title: Text("Add archive.org Library"),
+                subtitle: Text("Paste a link to an item, a public list or\nfavorites page, or a collection."))
 
-            urlField.padding(.top, 16)
+            urlField.padding(.top, Metrics.spacingL)
 
             if isResolving {
                 ProgressView().tint(Palette.accent).padding(.top, 20)
@@ -44,15 +41,9 @@ struct AddSourceSheet: View {
                         if isAdding { ProgressView().tint(Palette.accentOnFill) }
                         else { Text("Add to Music") }
                 }
-                .font(Typography.body)
-                .foregroundStyle(Palette.accentOnFill)
-                .frame(maxWidth: .infinity).frame(height: 48)
-                .background(LinearGradient(colors: [Palette.accent, Palette.accent],
-                                           startPoint: .top, endPoint: .bottom),
-                            in: Capsule())
             }
+            .buttonStyle(.primaryAction)
             .disabled(preview == nil || isAdding)
-            .opacity(preview == nil ? 0.5 : 1)
 
             Text("Platterhead streams this music and keeps a temporary cache.\nNothing is stored permanently and nothing is searched for you.")
                 .font(Typography.caption).foregroundStyle(Palette.inkTertiary)
@@ -69,19 +60,19 @@ struct AddSourceSheet: View {
             Text("URL").font(Typography.caption).kerning(1)
                 .foregroundStyle(Palette.inkTertiary)
             PasteCapableTextField(text: $urlText, prompt: "https://archive.org/details/…", isSecure: false, keyboardType: .url)
-                .frame(height: 28)
+                .frame(minHeight: 28)
                 .onChange(of: urlText) { _, _ in
                     Task { await resolve() }
                 }
         }
         .padding(.horizontal, 14).padding(.vertical, 11)
-        .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
+        .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.ink.opacity(0.12)))
     }
 
     private func previewCard(_ p: SourcePreview) -> some View {
         HStack(spacing: 12) {
-            ArtworkView(seed: p.title, cornerRadius: 12).frame(width: 56, height: 56)
+            ArtworkView(seed: p.title, cornerRadius: Metrics.cornerCompact).frame(width: Metrics.artworkSheet, height: Metrics.artworkSheet)
             VStack(alignment: .leading, spacing: 3) {
                 Text(p.title).font(Typography.callout).lineLimit(2)
                 Text(p.subtitle).font(Typography.caption).foregroundStyle(Palette.inkSecondary)
@@ -97,8 +88,8 @@ struct AddSourceSheet: View {
             }
             Spacer()
         }
-        .padding(12)
-        .glassSurface(cornerRadius: 16)
+        .padding(Metrics.spacingM)
+        .glassSurface(cornerRadius: Metrics.cornerCard)
     }
 
     private var followToggle: some View {
@@ -112,7 +103,7 @@ struct AddSourceSheet: View {
                 .accessibilityLabel("Follow list updates")
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
-        .glassSurface(cornerRadius: 14)
+        .glassSurface(cornerRadius: Metrics.cornerMedium)
     }
 
     private func resolve() async {

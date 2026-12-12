@@ -35,8 +35,7 @@ struct SiriSettingsCard: View {
                     }
                 }
                 .disabled(requesting)
-                .buttonStyle(.bordered)
-                .tint(Palette.accent)
+                .buttonStyle(.secondaryActionCompact)
                 .accessibilityIdentifier("settings.siri.allow")
             } else {
                 Text(status == .authorized ? "On" : "Off")

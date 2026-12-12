@@ -29,7 +29,7 @@ struct WatchTransportButton: View {
                         .tint(role == .primary ? .black : .primary)
                 } else {
                     Image(systemName: systemImage)
-                        .font(role == .primary ? .title2.weight(.bold) : .title3.weight(.semibold))
+                        .font(role == .primary ? WatchTypography.title.weight(.bold) : WatchTypography.title)
                         .foregroundStyle(role == .primary ? Color.black : Color.primary)
                 }
             }
@@ -59,7 +59,7 @@ struct WatchToolButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.caption.weight(.semibold))
+                .font(WatchTypography.captionStrong)
                 .foregroundStyle(isOn ? WatchPalette.accent : Color.primary)
                 .frame(width: WatchMetrics.toolButton, height: WatchMetrics.toolButton)
                 .background(Circle().fill(isOn ? WatchPalette.accentSoft : WatchPalette.control))

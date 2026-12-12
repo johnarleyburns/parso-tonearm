@@ -391,12 +391,7 @@ struct FindView: View {
                       action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(LocalizedStringKey(title))
-                .font(Typography.caption)
-                .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
-                            in: Capsule())
+                .modifier(FilterPillLabel(selected: selected))
         }
         .buttonStyle(.plain)
         .id(identifier)

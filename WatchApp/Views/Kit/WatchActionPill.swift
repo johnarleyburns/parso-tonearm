@@ -10,12 +10,13 @@ struct WatchPillButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font((small ? Font.footnote : Font.body).weight(.semibold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .font(small ? WatchTypography.captionStrong : WatchTypography.bodyStrong)
+            .lineLimit(2)
+            .multilineTextAlignment(.center)
             .foregroundStyle(foreground)
-            .frame(maxWidth: .infinity, minHeight: small ? WatchMetrics.smallPillHeight : WatchMetrics.pillHeight)
-            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity,
+                   minHeight: small ? WatchMetrics.smallPillHeight : WatchMetrics.pillHeight)
+            .padding(.horizontal, WatchMetrics.horizontalPadding)
             .background(Capsule().fill(background))
             .contentShape(Capsule())
             .opacity(configuration.isPressed ? 0.7 : 1)

@@ -107,7 +107,7 @@ extension SettingsView {
             }
         }
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     func presetButton(_ label: String, _ bytes: Int64) -> some View {
@@ -118,12 +118,10 @@ extension SettingsView {
             Task { await AudioCache.setLimit(bytes); await refresh() }
         } label: {
             Text(label)
-            .font(Typography.caption)
-            .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
-            .frame(maxWidth: .infinity).padding(.vertical, 8)
-            .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
-                        in: RoundedRectangle(cornerRadius: 11))
+            .modifier(FilterPillLabel(selected: selected, fullWidth: true))
         }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     var customPresetButton: some View {
@@ -134,14 +132,11 @@ extension SettingsView {
             showCustomCacheLimit = true
         } label: {
             Text(selected ? TimeFmt.megabytes(cacheLimit) : String(localized: "Custom"))
-                .font(Typography.caption)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .foregroundStyle(selected ? Palette.accentOnFill : Palette.inkSecondary)
-                .frame(maxWidth: .infinity).padding(.vertical, 8)
-                .background(selected ? Palette.accent : Palette.ink.opacity(0.07),
-                            in: RoundedRectangle(cornerRadius: 11))
+                .modifier(FilterPillLabel(selected: selected, fullWidth: true))
         }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     /// "Where does my music come from?" — moved here from its own root tab

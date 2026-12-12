@@ -47,7 +47,7 @@ struct WatchNowPlayingMoreView: View {
 
     private var switchRow: some View {
         Text("Playback is local to this Apple Watch.")
-            .font(.caption2).foregroundStyle(.secondary)
+            .font(WatchTypography.caption).foregroundStyle(.secondary)
     }
 
     // MARK: Shuffle / repeat
