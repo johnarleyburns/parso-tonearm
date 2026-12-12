@@ -93,7 +93,7 @@ struct UnifiedSearchResultsView: View {
                                 .padding(.vertical, 4)
                                 .padding(.horizontal, 6)
                                 .background(Palette.surface.opacity(0.55),
-                                            in: RoundedRectangle(cornerRadius: 10))
+                                            in: RoundedRectangle(cornerRadius: Metrics.cornerSmall))
                         }
                     }
                 } else {
@@ -166,25 +166,17 @@ struct UnifiedSearchResultsView: View {
     }
 
     private func rowLabel(_ result: UnifiedSearchResult) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Metrics.spacingS) {
             artwork(result)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(result.title)
-                    .font(.footnote)
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-                Text(result.subtitle)
-                    .font(.caption2)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .lineLimit(1)
-                if result.isInLibrary, result.remoteHit != nil {
-                    Text("Already in library")
-                        .font(.caption2)
-                        .foregroundStyle(Palette.accent)
-                        .accessibilityIdentifier("\(identifier).alreadyInLibrary.\(result.id)")
-                }
-            }
-            Spacer(minLength: 8)
+            MediaRowText(
+                title: result.title,
+                subtitle: result.subtitle,
+                detail: result.isInLibrary && result.remoteHit != nil
+                    ? String(localized: "Already in library") : nil,
+                detailColor: Palette.accent,
+                detailAccessibilityIdentifier: result.isInLibrary && result.remoteHit != nil
+                    ? "\(identifier).alreadyInLibrary.\(result.id)" : nil)
+            Spacer(minLength: Metrics.spacingS)
             Image(systemName: trailingIcon(result))
                 .font(Typography.caption)
                 .foregroundStyle(
@@ -192,8 +184,8 @@ struct UnifiedSearchResultsView: View {
                         ? Palette.accent : Palette.inkTertiary)
                 .accessibilityHidden(true)
         }
-        .padding(.vertical, 6)
-        .frame(minHeight: 48, alignment: .leading)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("\(identifier).result.\(result.id)")
@@ -204,19 +196,18 @@ struct UnifiedSearchResultsView: View {
     @ViewBuilder
     private func artwork(_ result: UnifiedSearchResult) -> some View {
         if let remote = result.remoteHit, let artwork = remote.artwork {
-            RemoteArtworkImageView(artwork: artwork, seed: result.title, cornerRadius: 6)
-                .frame(width: 36, height: 36)
+            RemoteArtworkImageView(artwork: artwork, seed: result.title,
+                                   cornerRadius: Metrics.cornerTiny)
+                .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
         } else if let row = result.localEntry?.rows.first {
-            ArtworkView(trackRow: row, seed: result.title,
-                        cornerRadius: 6, thumbnailMaxDimension: 36)
-                .frame(width: 36, height: 36)
+            TrackRowThumbnail(trackRow: row, seed: result.title)
         } else {
             Image(systemName: result.kind == .artist ? "person.fill" : "square.stack")
                 .font(Typography.callout)
                 .foregroundStyle(Palette.accent)
-                .frame(width: 36, height: 36)
+                .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
                 .background(Palette.accent.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 6))
+                            in: RoundedRectangle(cornerRadius: Metrics.cornerTiny))
                 .accessibilityHidden(true)
         }
     }

@@ -11,34 +11,33 @@ import Testing
 
     @Test func testPhoneTrackRowsUseTheCompactDensity() throws {
         let components = try source("Sources/Features/Components.swift")
-        #expect(components.contains("Text(titleLine)"))
-        #expect(components.contains(".font(.footnote)"))
-        #expect(components.contains(".padding(.vertical, 6)"))
-        #expect(components.contains(".frame(minHeight: 44, alignment: .leading)"))
-        #expect(!components.contains("thumbnailMaxDimension: 36"),
-                "the old larger song thumbnail size was reduced")
+        #expect(components.contains("struct MediaRowText: View"))
+        #expect(components.contains(".font(Typography.body)"))
+        #expect(components.contains(".font(Typography.footnote)"))
+        #expect(components.contains(".padding(.vertical, Metrics.rowVerticalPadding)"))
+        #expect(components.contains(".frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)"))
 
         let library = try source("Sources/Features/Library/LibraryView.swift")
-        #expect(library.contains(".padding(.vertical, 6)"))
-        #expect(library.contains(".frame(minHeight: 44, alignment: .leading)"))
+        #expect(library.contains(".padding(.vertical, Metrics.rowVerticalPadding)"))
+        #expect(library.contains(".frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)"))
 
         let creativeCommons = try source("Sources/Features/Find/CreativeCommonsFindView.swift")
-        #expect(creativeCommons.contains(".font(.footnote)"))
-        #expect(creativeCommons.contains(".padding(.vertical, 6)"))
+        #expect(creativeCommons.contains("MediaRowText("))
+        #expect(creativeCommons.contains(".padding(.vertical, Metrics.rowVerticalPadding)"))
     }
 
     @Test func testWatchListsUseCompactRows() throws {
         let home = try source("WatchApp/Views/WatchRootView.swift")
-        #expect(home.contains("Text(title).font(.footnote)"))
+        #expect(home.contains("Text(title).font(WatchTypography.footnote)"))
         #expect(home.contains(".listRowInsets(EdgeInsets(top: 1"))
         #expect(home.contains(".padding(.vertical, 1)"))
 
         let collection = try source("WatchApp/Views/WatchCollectionViews.swift")
-        #expect(collection.contains("Text(title).font(.footnote)"))
+        #expect(collection.contains("Text(title).font(WatchTypography.footnote)"))
         #expect(collection.contains(".padding(.vertical, 1)"))
 
         let queue = try source("WatchApp/Views/WatchUpNextView.swift")
-        #expect(queue.contains("Text(title).font(.footnote)"))
+        #expect(queue.contains("Text(title).font(WatchTypography.footnote)"))
     }
 
     @Test func testIPadNowPlayingUsesAWideTwoColumnLayout() throws {

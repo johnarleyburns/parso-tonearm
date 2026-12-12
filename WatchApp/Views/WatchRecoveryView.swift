@@ -14,17 +14,17 @@ struct WatchRecoveryView: View {
     var body: some View {
         VStack(spacing: 10) {
             Image(systemName: symbol).font(WatchTypography.iconLarge).foregroundStyle(.tint)
-            Text(title).font(.system(.headline, design: .default)).multilineTextAlignment(.center)
+            Text(title).font(WatchTypography.headline).multilineTextAlignment(.center)
             if let notice = model.recoveryNotice {
                 Text(notice)
-                    .font(.system(.caption2)).foregroundStyle(.secondary)
+                    .font(WatchTypography.caption).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
             Button("Continue") { dismiss() }
                 .accessibilityIdentifier("watch.store.continue")
             Button("View Details") { showDetails = true }
                 .accessibilityIdentifier("watch.store.details")
-                .font(.system(.caption2))
+                .font(WatchTypography.caption)
         }
         .padding(.horizontal, 12)
         .navigationTitle("Recovery")

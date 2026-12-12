@@ -326,26 +326,24 @@ struct LibraryCatalogRow: View {
                     .padding(7)
                     .frame(width: 42, height: 42)
                     .background(Color(red: 0.97, green: 0.97, blue: 0.98),
-                                in: RoundedRectangle(cornerRadius: 9))
-                    .overlay(RoundedRectangle(cornerRadius: 9)
+                                in: RoundedRectangle(cornerRadius: Metrics.cornerIcon))
+                    .overlay(RoundedRectangle(cornerRadius: Metrics.cornerIcon)
                         .strokeBorder(Palette.hairline))
             } else {
                 Image(systemName: icon)
                     .font(Typography.body)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 42, height: 42)
-                    .glassSurface(cornerRadius: 9)
+                    .glassSurface(cornerRadius: Metrics.cornerIcon)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Typography.callout).lineLimit(1)
-                Text(subtitle).font(Typography.caption).foregroundStyle(Palette.inkTertiary).lineLimit(1)
-            }
+            MediaRowText(title: title, subtitle: subtitle)
             Spacer()
             Image(systemName: isEnabled ? "checkmark.circle.fill" : "questionmark.circle")
                 .font(Typography.body)
                 .foregroundStyle(isEnabled ? Palette.success : Palette.inkTertiary)
         }
-        .padding(.vertical, 9)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget)
         .contentShape(Rectangle())
         .foregroundStyle(Palette.ink)
         .accessibilityElement(children: .combine)
@@ -361,15 +359,15 @@ struct SourceRow: View {
     var body: some View {
         HStack(spacing: 12) {
             if let connector = RemoteConnectorCatalog.connector(for: source.kind) {
-                RemoteProviderIconView(connector: connector, cornerRadius: 9)
+                RemoteProviderIconView(connector: connector, cornerRadius: Metrics.cornerIcon)
                     .frame(width: 42, height: 42)
             } else if let logo = ProviderLogo.assetName(for: source.kind) {
                 RemoteProviderIconView(assetName: logo,
                                        fallbackIcon: ProviderLogo.fallbackIcon(for: source.kind),
-                                       cornerRadius: 9)
+                                       cornerRadius: Metrics.cornerIcon)
                     .frame(width: 42, height: 42)
             } else {
-                SourceArtworkView(source: source, cornerRadius: 9)
+                SourceArtworkView(source: source, cornerRadius: Metrics.cornerIcon)
                     .frame(width: 42, height: 42)
             }
             VStack(alignment: .leading, spacing: 2) {
@@ -455,6 +453,7 @@ struct ProviderInstancesView: View {
         .navigationTitle(connector.title)
         .sheet(item: $connectingConnector) { connector in
             AddServerSheet(fixedConnector: connector, onConnected: onConnected)
+                .sheetDismissChrome()
         }
     }
 }

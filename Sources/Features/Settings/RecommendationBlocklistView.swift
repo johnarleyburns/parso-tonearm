@@ -39,9 +39,9 @@ struct RecommendationBlocklistView: View {
                     }
                     .padding(.horizontal, 14)
                     .background(Palette.surfaceRaised,
-                                in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                in: RoundedRectangle(cornerRadius: Metrics.glassCornerRadius, style: .continuous))
                     .overlay {
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        RoundedRectangle(cornerRadius: Metrics.glassCornerRadius, style: .continuous)
                             .stroke(Palette.hairline, lineWidth: 1)
                     }
 
@@ -87,7 +87,7 @@ struct RecommendationBlocklistView: View {
                 RemoteArtworkImageView(
                     artwork: RemoteArtwork(id: exclusion.remoteNodeID, url: url),
                     seed: exclusion.primaryText,
-                    cornerRadius: 6)
+                    cornerRadius: Metrics.cornerTiny)
                     .frame(width: 36, height: 36)
             } else {
                 Image(systemName: "hand.raised")
@@ -95,7 +95,7 @@ struct RecommendationBlocklistView: View {
                     .foregroundStyle(Palette.accent)
                     .frame(width: 36, height: 36)
                     .background(Palette.accent.opacity(0.12),
-                                in: RoundedRectangle(cornerRadius: 6))
+                                in: RoundedRectangle(cornerRadius: Metrics.cornerTiny))
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(exclusion.primaryText)

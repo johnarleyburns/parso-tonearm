@@ -83,7 +83,7 @@ extension SourceDetailView {
                         .buttonStyle(.plain)
                     }
                 }
-                .glassSurface(cornerRadius: 14)
+                .glassSurface(cornerRadius: Metrics.cornerMedium)
                 .padding(16)
             }
             .background(Palette.sourcesBackground.ignoresSafeArea())
@@ -113,6 +113,7 @@ extension SourceDetailView {
                     source = updated
                     Task { await load(); await loadStats() }
                 }
+                .sheetDismissChrome()
             }
         }
     }

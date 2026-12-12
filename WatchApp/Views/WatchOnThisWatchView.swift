@@ -25,7 +25,7 @@ struct WatchDownloadsView: View {
             }
             Section {
                 Text("Send or remove music using My Music → On My Watch on your iPhone.")
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(WatchTypography.caption).foregroundStyle(.secondary)
                 NavigationLink(value: WatchNav.storage) {
                     Label("Storage & Diagnostics", systemImage: "internaldrive")
                 }.watchCardRow().accessibilityIdentifier("watch.downloads.storage")

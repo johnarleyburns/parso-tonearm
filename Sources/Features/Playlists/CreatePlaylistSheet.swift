@@ -24,16 +24,16 @@ struct CreatePlaylistSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5).padding(.top, 14)
-            Text("New Playlist").font(Typography.headline).padding(.top, 12)
+            SheetHeader(title: Text("New Playlist"))
 
             TextField("", text: $name, prompt: Text("Playlist name").foregroundStyle(Palette.inkTertiary))
                 .font(Typography.body)
                 .platformAutocapitalization(.words)
-                .padding(.horizontal, 14).frame(height: 46)
-                .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.ink.opacity(0.12)))
-                .padding(.top, 16)
+                .padding(.horizontal, Metrics.cornerMedium)
+                .frame(minHeight: Metrics.fieldHeight)
+                .background(Palette.ink.opacity(0.3), in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+                .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.ink.opacity(0.12)))
+                .padding(.top, Metrics.spacingL)
 
             HStack {
                 Text(selected.isEmpty ? "Add tracks (optional)" : "\(selected.count) selected")
@@ -48,14 +48,12 @@ struct CreatePlaylistSheet: View {
             List {
                 ForEach(filteredTracks) { row in
                     Button { toggle(row.id) } label: {
-                        HStack(spacing: 11) {
+                        HStack(spacing: Metrics.spacingS) {
                             Image(systemName: selected.contains(row.id) ? "checkmark.circle.fill" : "circle")
                                 .foregroundStyle(selected.contains(row.id) ? Palette.accent : Palette.inkTertiary)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(row.track.title).font(Typography.callout).lineLimit(1)
-                                Text(row.album?.artist ?? row.album?.title ?? "")
-                                    .font(Typography.caption).foregroundStyle(Palette.inkTertiary).lineLimit(1)
-                            }
+                                .frame(minWidth: Metrics.minimumHitTarget, minHeight: Metrics.minimumHitTarget)
+                            MediaRowText(title: row.track.title,
+                                         subtitle: row.album?.artist ?? row.album?.title ?? "")
                             Spacer()
                         }
                         .contentShape(Rectangle())
@@ -75,15 +73,10 @@ struct CreatePlaylistSheet: View {
                 }
             } label: {
                 Text("Create Playlist")
-                    .font(Typography.body)
-                    .foregroundStyle(Palette.accentOnFill)
-                    .frame(maxWidth: .infinity).frame(height: 48)
-                    .background(LinearGradient(colors: [Palette.accent, Palette.accent],
-                                               startPoint: .top, endPoint: .bottom), in: Capsule())
             }
+            .buttonStyle(.primaryAction)
             .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
-            .opacity(name.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
-            .padding(.top, 8)
+            .padding(.top, Metrics.spacingS)
         }
         .padding(.horizontal, 20).padding(.bottom, 20)
         .foregroundStyle(Palette.ink)

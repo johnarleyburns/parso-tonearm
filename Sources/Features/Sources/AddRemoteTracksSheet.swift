@@ -18,10 +18,8 @@ struct AddRemoteTracksSheet: View {
     private var available: Int { nodes.count }
 
     var body: some View {
-        VStack(spacing: 14) {
-            Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5)
-            Text("Add tracks to playlist").font(.headline)
-            Text(scopeTitle).font(.caption).foregroundStyle(Palette.inkTertiary)
+        VStack(spacing: Metrics.cornerMedium) {
+            SheetHeader(title: Text("Add tracks to playlist"), subtitle: Text(scopeTitle))
             Stepper("Add \(count) of \(available) tracks", value: $count,
                     in: 1...max(1, available))
                 .accessibilityIdentifier("remoteAdd.count")
@@ -44,7 +42,7 @@ struct AddRemoteTracksSheet: View {
             }
             if isAdding { ProgressView("Adding \(done) of \(count)…", value: Double(done), total: Double(count)) }
             if let resultText {
-                Text(resultText).font(.caption).foregroundStyle(Palette.inkSecondary)
+                Text(resultText).font(Typography.caption).foregroundStyle(Palette.inkSecondary)
                     .accessibilityIdentifier("remoteAdd.result")
             }
             Spacer()
@@ -52,8 +50,10 @@ struct AddRemoteTracksSheet: View {
                 Button(isAdding ? "Cancel" : "Close") {
                     if isAdding { cancelled = true } else { dismiss() }
                 }
+                .buttonStyle(.secondaryActionCompact)
                 Spacer()
                 Button("Add") { Task { await add() } }
+                    .buttonStyle(.primaryActionCompact)
                     .disabled(isAdding || available == 0 || (playlistID == -1 && playlistName.trimmingCharacters(in: .whitespaces).isEmpty))
                     .accessibilityIdentifier("remoteAdd.confirm")
             }

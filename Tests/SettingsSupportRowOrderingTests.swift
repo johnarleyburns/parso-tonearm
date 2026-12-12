@@ -97,8 +97,8 @@ import Testing
         #expect(!f.contains("Image(systemName"))
         #expect(!f.contains("Divider()"))
         #expect(!s.contains("sectionIcon"))
-        #expect(f.contains("cornerRadius: 20"))
-        #expect(!f.contains("cornerRadius: 18"))
+        #expect(f.contains("cornerRadius: Metrics.cornerLarge"))
+        #expect(!f.contains("cornerRadius: Metrics.glassCornerRadius"))
         #expect(f.contains(".stroke(Palette.hairline, lineWidth: 1)"))
     }
 

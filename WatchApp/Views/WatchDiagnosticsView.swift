@@ -26,43 +26,43 @@ struct WatchDiagnosticsView: View {
                     if isLoading {
                         ProgressView("Loading diagnostics…")
                     } else {
-                        Text("Audio receipt").font(.headline)
+                        Text("Audio receipt").font(WatchTypography.headline)
                         if let event = events.last(where: { $0.category == .installResult && !$0.stateCode.hasPrefix("artwork") }) {
-                            Text(audioSummary(event.stateCode)).font(.caption)
-                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(.caption2)
+                            Text(audioSummary(event.stateCode)).font(WatchTypography.caption)
+                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(WatchTypography.caption)
                         } else {
-                            Text("No audio receipt recorded this session.").font(.caption)
+                            Text("No audio receipt recorded this session.").font(WatchTypography.caption)
                         }
-                        Text("Artwork receipt").font(.headline)
+                        Text("Artwork receipt").font(WatchTypography.headline)
                         if let event = events.last(where: { $0.category == .installResult && $0.stateCode.hasPrefix("artwork") }) {
-                            Text("Artwork processed; this does not confirm downloaded audio.").font(.caption)
-                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(.caption2)
+                            Text("Artwork processed; this does not confirm downloaded audio.").font(WatchTypography.caption)
+                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(WatchTypography.caption)
                         } else {
-                            Text("No artwork receipt recorded this session.").font(.caption)
+                            Text("No artwork receipt recorded this session.").font(WatchTypography.caption)
                         }
-                        Text("Watch report").font(.headline)
+                        Text("Watch report").font(WatchTypography.headline)
                         if let event = events.last(where: { $0.category == .manifestConvergence }) {
                             Text(reportSummary(event.stateCode))
-                                .font(.caption)
-                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(.caption2)
+                                .font(WatchTypography.caption)
+                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(WatchTypography.caption)
                         } else {
-                            Text("No watch report recorded this session.").font(.caption)
+                            Text("No watch report recorded this session.").font(WatchTypography.caption)
                         }
                         Text("History covers this app session, not previous launches.")
-                            .font(.caption2).foregroundStyle(.secondary)
-                        Text("Last native delivery").font(.headline)
+                            .font(WatchTypography.caption).foregroundStyle(.secondary)
+                        Text("Last native delivery").font(WatchTypography.headline)
                         if let event = events.last(where: { $0.stateCode.hasPrefix("native") }) {
-                            Text(nativeSummary(event.stateCode)).font(.caption)
-                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(.caption2)
+                            Text(nativeSummary(event.stateCode)).font(WatchTypography.caption)
+                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(WatchTypography.caption)
                         } else {
-                            Text("No native delivery recorded this session.").font(.caption)
+                            Text("No native delivery recorded this session.").font(WatchTypography.caption)
                         }
-                        Text("Metadata check").font(.headline)
+                        Text("Metadata check").font(WatchTypography.headline)
                         if let event = events.last(where: { $0.category == .request && $0.stateCode.hasPrefix("metadata") }) {
-                            Text(metadataSummary(event.stateCode)).font(.caption)
-                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(.caption2)
+                            Text(metadataSummary(event.stateCode)).font(WatchTypography.caption)
+                            Text(event.timestamp.formatted(date: .omitted, time: .standard)).font(WatchTypography.caption)
                         } else {
-                            Text("No metadata check recorded this session.").font(.caption)
+                            Text("No metadata check recorded this session.").font(WatchTypography.caption)
                         }
                     }
                 }
@@ -74,7 +74,7 @@ struct WatchDiagnosticsView: View {
                 .accessibilityIdentifier("watch.diagnostics.raw")
                 if showRawCodes {
                     Text(json)
-                        .font(.system(.caption2, design: .monospaced))
+                        .font(WatchTypography.code)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityIdentifier("watch.diagnostics.json")
                         .accessibilityValue("\(eventCount) events")

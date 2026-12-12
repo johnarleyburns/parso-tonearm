@@ -24,10 +24,8 @@ struct AddFolderToLibrarySheet: View {
     private enum Phase: Equatable { case scanning, confirming, importing, done }
 
     var body: some View {
-        VStack(spacing: 14) {
-            Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5)
-            Text("Add Folder to My Music").font(.headline)
-            Text(scopeTitle).font(.caption).foregroundStyle(Palette.inkTertiary)
+        VStack(spacing: Metrics.cornerMedium) {
+            SheetHeader(title: Text("Add Folder to My Music"), subtitle: Text(scopeTitle))
 
             switch phase {
             case .scanning:
@@ -44,7 +42,7 @@ struct AddFolderToLibrarySheet: View {
                     .accessibilityIdentifier("addFolder.importing")
             case .done:
                 if let resultText {
-                    Text(resultText).font(.caption).foregroundStyle(Palette.inkSecondary)
+                    Text(resultText).font(Typography.caption).foregroundStyle(Palette.inkSecondary)
                         .accessibilityIdentifier("addFolder.result")
                 }
             }
@@ -54,10 +52,12 @@ struct AddFolderToLibrarySheet: View {
                 Button(phase == .scanning ? "Cancel" : "Close") {
                     if phase == .scanning { cancelled = true } else { dismiss() }
                 }
+                .buttonStyle(.secondaryActionCompact)
                 .accessibilityIdentifier("addFolder.cancel")
                 Spacer()
                 if phase == .confirming, tracksFound > 0 {
                     Button("Add") { Task { await addAll() } }
+                        .buttonStyle(.primaryActionCompact)
                         .accessibilityIdentifier("addFolder.confirm")
                 }
             }

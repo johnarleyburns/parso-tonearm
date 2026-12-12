@@ -42,7 +42,7 @@ struct WatchSearchView: View {
             } else if rows.isEmpty {
                 Text(presenter.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                      ? "Search audio downloaded to this watch." : "No matching downloaded music.")
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(WatchTypography.caption).foregroundStyle(.secondary)
             } else {
                 ForEach(rows) { row in
                     if row.kind == .artist {
@@ -86,7 +86,7 @@ struct WatchSearchView: View {
                               size: 30, systemImage: WatchSearchGroup.icon(for: row.kind))
             VStack(alignment: .leading, spacing: 1) {
                 Text(row.title).lineLimit(1)
-                if let subtitle = row.subtitle { Text(subtitle).font(.caption2).foregroundStyle(.secondary) }
+                if let subtitle = row.subtitle { Text(subtitle).font(WatchTypography.caption).foregroundStyle(.secondary) }
             }
         }
     }

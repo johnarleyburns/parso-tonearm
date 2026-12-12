@@ -35,9 +35,9 @@ struct AppleMusicScreenshotView: View {
                         .foregroundStyle(Palette.ink)
                     Spacer(minLength: 0)
                     Image(systemName: "info.circle")
-                        .font(.title3)
+                        .font(Typography.title)
                         .foregroundStyle(Palette.inkSecondary)
-                        .frame(width: 44, height: 44)
+                        .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                         .accessibilityHidden(true)
                 }
                 .padding(.top, 8)
@@ -52,7 +52,7 @@ struct AppleMusicScreenshotView: View {
                 LazyVStack(spacing: 0) {
                     ForEach(Array(songs.enumerated()), id: \.element.id) { index, song in
                         HStack(spacing: 10) {
-                            sampleArtwork(index: index, size: 48, cornerRadius: 8)
+                            sampleArtwork(index: index, size: 48, cornerRadius: Metrics.cornerS)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(verbatim: song.name)
                                     .font(Typography.callout)
@@ -63,13 +63,13 @@ struct AppleMusicScreenshotView: View {
                                     .foregroundStyle(Palette.inkSecondary)
                                     .lineLimit(1)
                                 Text(verbatim: song.albumName)
-                                    .font(.caption2)
+                                    .font(Typography.caption)
                                     .foregroundStyle(Palette.inkTertiary)
                                     .lineLimit(1)
                             }
                             Spacer(minLength: 6)
                             Text(TimeFmt.mmss(song.duration))
-                                .font(.caption2)
+                                .font(Typography.caption)
                                 .foregroundStyle(Palette.inkTertiary)
                             Image(systemName: "chevron.right")
                                 .font(Typography.caption)
@@ -109,7 +109,7 @@ struct AppleMusicScreenshotView: View {
                     )
                     .overlay {
                         Image(systemName: "music.note")
-                            .font(.title2)
+                            .font(Typography.title)
                             .foregroundStyle(Palette.accentOnFill.opacity(0.9))
                     }
             }

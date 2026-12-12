@@ -50,6 +50,8 @@ check_ratchet color_literals 'Color\.(white|black)|Color\(hex:' 'color literals'
 check_ratchet preferred_dark 'preferredColorScheme\(\.dark\)' 'forced dark mode'
 check_ratchet print_calls '\bprint\(' 'print calls'
 check_ratchet animation_calls 'withAnimation|\.animation\(' 'animation calls'
+check_ratchet text_shrink 'minimumScaleFactor' 'text shrinking'
+check_ratchet raw_text_styles '\.font\(\.(caption2|caption|footnote|callout|subheadline|headline|title3|title2|title|largeTitle|body)' 'raw text styles'
 while IFS='|' read -r kind file token reason; do
   [ "$kind" = "allowlist" ] || continue
   if [ -z "$file" ] || [ -z "$token" ] || [ -z "$reason" ]; then
@@ -58,6 +60,22 @@ while IFS='|' read -r kind file token reason; do
   fi
 done < "$ratchet_file"
 [ "$ratchet_ok" = "1" ] && echo "    OK"
+
+# ── Watch UI consistency ───────────────────────────────────────────────────
+# The Watch target cannot link the phone design module, but it must obey the
+# same rules: no text shrinking and no raw system text styles outside its
+# WatchTypography tokens.
+echo "==> Watch UI consistency"
+WATCH_SHRINK=$(rg -n --glob '*.swift' 'minimumScaleFactor' WatchApp/Views 2>/dev/null || true)
+WATCH_RAW_TEXT=$(rg -n --glob '*.swift' '\.font\(\.(caption2|caption|footnote|callout|subheadline|headline|title3|title2|title|largeTitle|body)' WatchApp/Views 2>/dev/null || true)
+if [ -n "$WATCH_SHRINK$WATCH_RAW_TEXT" ]; then
+  echo "$WATCH_SHRINK"
+  echo "$WATCH_RAW_TEXT"
+  echo "    Watch UI must use WatchTypography and minimum-height controls"
+  status=1
+else
+  echo "    OK"
+fi
 
 # ── Dynamic palette asset names ─────────────────────────────────────────────
 # Palette colors live inside the `Palette` asset-catalog group, but the group

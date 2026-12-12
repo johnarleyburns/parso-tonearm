@@ -162,7 +162,7 @@ struct AppStatusBanners: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
             .padding(.horizontal, 16)
             .padding(.top, 8)
 
@@ -183,7 +183,7 @@ struct AppStatusBanners: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
             .padding(.horizontal, 16)
             .padding(.top, 8)
 

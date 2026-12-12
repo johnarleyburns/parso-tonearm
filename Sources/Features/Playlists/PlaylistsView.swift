@@ -187,7 +187,7 @@ struct PlaylistDetailView: View {
                     Image(systemName: "play.fill")
                         .font(Typography.callout)
                         .foregroundStyle(Palette.accentOnFill)
-                        .frame(width: 44, height: 44)
+                        .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                         .background(Palette.accent, in: Circle())
                 }
                 .accessibilityLabel("Play Playlist")
@@ -210,7 +210,7 @@ struct PlaylistDetailView: View {
                         Image(systemName: "arrow.up.arrow.down")
                             .font(Typography.callout)
                             .foregroundStyle(Palette.accent)
-                            .frame(width: 44, height: 44)
+                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                     }
                     .accessibilityLabel("Sort by BPM order")
                     .accessibilityHint("Requires at least one analyzed BPM")
@@ -221,7 +221,7 @@ struct PlaylistDetailView: View {
                     Button { showAddTracks = true } label: {
                         Image(systemName: "plus")
                             .font(Typography.body).foregroundStyle(Palette.accent)
-                            .frame(width: 44, height: 44)
+                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                             .contentShape(Rectangle())
                     }
                     .accessibilityLabel("Add tracks")
@@ -419,7 +419,7 @@ private struct PlaylistOverflowMenu: View {
         } label: {
             Image(systemName: "ellipsis")
                 .font(Typography.callout).foregroundStyle(Palette.accent)
-                .frame(width: 44, height: 44)
+                .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                 .contentShape(Rectangle())
         }
         .accessibilityLabel("More")
@@ -501,15 +501,15 @@ struct NavigationRow: View {
     var body: some View {
         HStack(spacing: 12) {
             if let leadingArtwork {
-                ArtworkView(trackRow: leadingArtwork, seed: title, cornerRadius: 10,
-                            fallbackIcon: icon, thumbnailMaxDimension: 84)
+                ArtworkView(trackRow: leadingArtwork, seed: title, cornerRadius: Metrics.cornerSmall,
+                            fallbackIcon: icon, thumbnailMaxDimension: Metrics.artworkPlaylist)
                     .frame(width: 42, height: 42)
             } else {
                 Image(systemName: icon)
                     .font(Typography.body)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 42, height: 42)
-                    .glassSurface(cornerRadius: 10)
+                    .glassSurface(cornerRadius: Metrics.cornerSmall)
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(Typography.callout)

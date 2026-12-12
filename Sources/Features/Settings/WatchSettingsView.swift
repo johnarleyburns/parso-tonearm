@@ -81,7 +81,7 @@ struct WatchSettingsView: View {
             }
         }
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
         .accessibilityIdentifier("settings.watch.storage")
     }
 
@@ -96,7 +96,7 @@ struct WatchSettingsView: View {
                 .foregroundStyle(Palette.inkTertiary)
         }
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     private var syncHistoryCard: some View {
@@ -115,8 +115,7 @@ struct WatchSettingsView: View {
                 }
             }
             .disabled(syncingMetadata || !snapshot.pairing.isPaired)
-            .buttonStyle(.borderedProminent)
-            .tint(Palette.accent)
+            .buttonStyle(.primaryActionCompact)
             .accessibilityIdentifier("settings.watch.syncNow")
             syncDate("Last watch report received", snapshot.syncHistory.lastWatchReportAt)
             syncDate("Last catalog queued on iPhone", snapshot.syncHistory.lastCatalogSentAt)
@@ -126,7 +125,7 @@ struct WatchSettingsView: View {
             Text("Sync updates your watch's music list and status. Audio files transfer separately; submitted files count as downloaded only after installation.")
                 .font(Typography.caption).foregroundStyle(Palette.inkTertiary)
         }
-        .padding(15).glassSurface(cornerRadius: 18)
+        .padding(15).glassSurface(cornerRadius: Metrics.glassCornerRadius)
         .accessibilityIdentifier("settings.watch.syncStatus")
     }
 
@@ -146,7 +145,7 @@ struct WatchSettingsView: View {
                 .font(Typography.caption).foregroundStyle(Palette.inkTertiary)
         }
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     // MARK: - Management
@@ -175,7 +174,7 @@ struct WatchSettingsView: View {
             }
         }
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
         .confirmationDialog("Remove all downloads from Apple Watch?",
                             isPresented: $confirmRemoveAll, titleVisibility: .visible) {
             Button("Remove All", role: .destructive) {

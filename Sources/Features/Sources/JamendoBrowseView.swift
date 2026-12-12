@@ -125,18 +125,18 @@ struct JamendoBrowseView: View {
             if showsBackButton {
                 BackChevronButton { dismiss() }
             } else {
-                Color.clear.frame(width: 44, height: 44)
+                Color.clear.frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
             }
             Spacer()
             HStack(spacing: 8) {
                 RemoteProviderIconView(assetName: ProviderLogo.jamendo,
                                        fallbackIcon: "dot.radiowaves.left.and.right",
-                                       cornerRadius: 8)
+                                       cornerRadius: Metrics.cornerS)
                     .frame(width: 30, height: 30)
                 Text("Jamendo").font(Typography.headline)
             }
             Spacer()
-            Color.clear.frame(width: 44, height: 44)
+            Color.clear.frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
         }
         .padding(.top, 8)
         .padding(.horizontal, 18)
@@ -167,8 +167,8 @@ struct JamendoBrowseView: View {
             }
             .foregroundStyle(Palette.accent)
             .padding(.horizontal, 14)
-            .frame(height: 36)
-            .glassSurface(cornerRadius: 18)
+            .frame(minHeight: Metrics.minimumHitTarget)
+            .glassSurface(cornerRadius: Metrics.glassCornerRadius)
         }
         .padding(.horizontal, 18)
         .padding(.top, 12)
@@ -296,7 +296,7 @@ struct JamendoBrowseView: View {
                     Image(systemName: importedIDs.contains(node.id) ? "checkmark.circle.fill" : "plus.circle")
                         .font(Typography.headline)
                         .foregroundStyle(importedIDs.contains(node.id) ? .green : Palette.accent)
-                        .frame(width: 44, height: 44)
+                        .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                 }
                 .buttonStyle(.plain)
                 .disabled(importingIDs.contains(node.id) || importedIDs.contains(node.id))
@@ -462,7 +462,7 @@ private struct JamendoTrackRow: View {
     let node: RemoteNode
 
     var body: some View {
-        HStack(spacing: 11) {
+        HStack(spacing: Metrics.spacingS) {
             // Jamendo results are remote `RemoteNode`s, not yet-imported
             // `TrackRow`s — this never routed through `ArtworkView`/
             // `TrackRowView` at all, so it never showed artwork even though
@@ -472,20 +472,12 @@ private struct JamendoTrackRow: View {
             // browser already uses for exactly this "artwork for a node
             // that isn't imported yet" case.
             if let artwork = node.metadata?.artwork {
-                RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
-                    .frame(width: 36, height: 36)
+                RemoteArtworkImageView(artwork: artwork, seed: node.title,
+                                       cornerRadius: Metrics.cornerTiny)
+                    .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(node.title)
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-                Text(subtitle)
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 8)
+            MediaRowText(title: node.title, subtitle: subtitle)
+            Spacer(minLength: Metrics.spacingS)
             if let durationSec = node.durationSec {
                 Text(formattedDuration(durationSec))
                     .font(Typography.mono)
@@ -496,7 +488,8 @@ private struct JamendoTrackRow: View {
                 .foregroundStyle(Palette.inkTertiary)
                 .accessibilityHidden(true)
         }
-        .padding(.vertical, 9)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
         .contentShape(Rectangle())
     }
 

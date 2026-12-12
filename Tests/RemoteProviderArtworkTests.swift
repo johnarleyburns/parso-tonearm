@@ -27,9 +27,9 @@ import Testing
 
     @Test func testSourceListAndDetailUseProviderArtwork() throws {
         let sources = try source("Sources/Features/Sources/SourcesView.swift")
-        #expect(sources.contains("RemoteProviderIconView(connector: connector, cornerRadius: 9)"))
+        #expect(sources.contains("RemoteProviderIconView(connector: connector, cornerRadius: Metrics.cornerIcon)"))
         let detail = try source("Sources/Features/Sources/SourceDetailView.swift")
-        #expect(detail.contains("RemoteProviderIconView(connector: connector, cornerRadius: 18)"))
+        #expect(detail.contains("RemoteProviderIconView(connector: connector, cornerRadius: Metrics.glassCornerRadius)"))
         let components = try source("Sources/Features/Components.swift")
         #expect(components.contains("AsyncImage(url: url)"))
         #expect(components.contains("connector.artworkURL"))

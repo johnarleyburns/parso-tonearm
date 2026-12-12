@@ -58,12 +58,11 @@ struct IndexStatusView: View {
                                 .font(Typography.caption)
                                 .foregroundStyle(Palette.inkSecondary)
                             Button("Retry") { Task { await model.refresh() } }
-                                .buttonStyle(.borderedProminent)
-                                .tint(Palette.accent)
+                                .buttonStyle(.primaryActionCompact)
                         }
                         .padding(15)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .glassSurface(cornerRadius: 18)
+                        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
                     } else {
                         // No spinner: a read that never completes must not look
                         // like progress. Say what is happening and let the
@@ -78,12 +77,11 @@ struct IndexStatusView: View {
                                 .font(Typography.caption)
                                 .foregroundStyle(Palette.inkSecondary)
                             Button("Retry") { Task { await model.refresh() } }
-                                .buttonStyle(.borderedProminent)
-                                .tint(Palette.accent)
+                                .buttonStyle(.primaryActionCompact)
                         }
                         .padding(15)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .glassSurface(cornerRadius: 18)
+                        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
                     }
                     activityCard
                 }
@@ -175,7 +173,7 @@ struct IndexStatusView: View {
         }
         .padding(15)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     /// Real report: "what track is being indexed, the % progress of the INDIVIDUAL TRACK as it's
@@ -204,7 +202,7 @@ struct IndexStatusView: View {
             }
             .padding(15)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassSurface(cornerRadius: 18)
+            .glassSurface(cornerRadius: Metrics.glassCornerRadius)
             .accessibilityElement(children: .combine)
         }
     }
@@ -221,7 +219,7 @@ struct IndexStatusView: View {
             tappableRow("Failed", p.failedCount, bucket: .failed)
         }
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
         .sheet(item: $trackListBucket) { bucket in
             IndexTrackListSheet(model: model, bucket: bucket)
         }
@@ -294,7 +292,7 @@ struct IndexStatusView: View {
         }
         .disabled(model.isBusy)
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     /// Real, ongoing network-data cost — off by default (plan:
@@ -355,7 +353,7 @@ struct IndexStatusView: View {
             .padding(.vertical, 10)
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Palette.hairline, in: RoundedRectangle(cornerRadius: 12))
+            .background(Palette.hairline, in: RoundedRectangle(cornerRadius: Metrics.cornerCompact))
         }
         .buttonStyle(.plain)
     }
@@ -373,7 +371,7 @@ struct IndexStatusView: View {
         }
         .padding(15)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     private func line(_ label: LocalizedStringKey, _ date: Date?) -> some View {

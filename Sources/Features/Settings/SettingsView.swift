@@ -162,9 +162,9 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 14) { content() }
                 .padding(15)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Palette.surfaceRaised, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .background(Palette.surfaceRaised, in: RoundedRectangle(cornerRadius: Metrics.cornerLarge, style: .continuous))
                 .overlay {
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    RoundedRectangle(cornerRadius: Metrics.cornerLarge, style: .continuous)
                         .stroke(Palette.hairline, lineWidth: 1)
                 }
         }

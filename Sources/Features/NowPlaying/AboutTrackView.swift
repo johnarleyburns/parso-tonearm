@@ -136,7 +136,7 @@ struct AboutTrackView: View {
 
     private var header: some View {
         HStack(spacing: 14) {
-            ArtworkView(trackRow: row, seed: row.track.title, cornerRadius: 12)
+            ArtworkView(trackRow: row, seed: row.track.title, cornerRadius: Metrics.cornerCompact)
                 .frame(width: 76, height: 76)
             VStack(alignment: .leading, spacing: 3) {
                 Text(row.track.title)
@@ -166,7 +166,7 @@ struct AboutTrackView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .glassSurface(cornerRadius: 12)
+        .glassSurface(cornerRadius: Metrics.cornerCompact)
     }
 }
 

@@ -58,7 +58,7 @@ struct ClassicalFindView: View {
                 .foregroundStyle(Palette.accent)
                 .frame(width: 54, height: 54)
                 .background(Palette.accent.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            in: RoundedRectangle(cornerRadius: Metrics.cornerSmall, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text("Classical")
                     .font(Typography.callout)

@@ -98,7 +98,7 @@ struct PodcastsFindView: View {
     private var searchPrompt: some View {
         VStack(spacing: 14) {
             Image(systemName: "mic.circle")
-                .font(.largeTitle)
+                .font(Typography.display)
                 .foregroundStyle(Palette.accent)
             Text("Search Apple Podcasts")
                 .font(Typography.headline)
@@ -132,40 +132,40 @@ struct PodcastsFindView: View {
                 RemoteArtworkImageView(
                     artwork: RemoteArtwork(id: show.id, url: artworkURL),
                     seed: show.title,
-                    cornerRadius: 8)
-                    .frame(width: 56, height: 56)
+                    cornerRadius: Metrics.cornerS)
+                    .frame(width: Metrics.artworkSheet, height: Metrics.artworkSheet)
             } else {
                 Image(systemName: "mic.circle.fill")
-                    .font(.title2)
+                    .font(Typography.title)
                     .foregroundStyle(Palette.accent)
-                    .frame(width: 56, height: 56)
+                    .frame(width: Metrics.artworkSheet, height: Metrics.artworkSheet)
                     .background(Palette.accent.opacity(0.12),
-                                in: RoundedRectangle(cornerRadius: 8))
+                                in: RoundedRectangle(cornerRadius: Metrics.cornerS))
             }
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(show.title)
-                        .font(.footnote)
+                        .font(Typography.footnote)
                         .foregroundStyle(Palette.ink)
                         .lineLimit(2)
                     if show.isExplicit {
                         Text("Explicit")
-                            .font(.caption2)
+                            .font(Typography.caption)
                             .foregroundStyle(Palette.inkSecondary)
                             .padding(.horizontal, 5)
                             .padding(.vertical, 1)
-                            .background(Palette.ink.opacity(0.08), in: RoundedRectangle(cornerRadius: 4))
+                            .background(Palette.ink.opacity(0.08), in: RoundedRectangle(cornerRadius: Metrics.cornerMicro))
                     }
                 }
                 if let publisher = show.publisher {
                     Text(publisher)
-                        .font(.caption2)
+                        .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(1)
                 }
                 if let genre = show.genre {
                     Text(genre)
-                        .font(.caption2)
+                        .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(1)
                 }
@@ -277,15 +277,15 @@ struct PodcastShowView: View {
                 RemoteArtworkImageView(
                     artwork: RemoteArtwork(id: show.id, url: artworkURL),
                     seed: show.title,
-                    cornerRadius: 12)
+                    cornerRadius: Metrics.cornerCompact)
                     .frame(width: 104, height: 104)
             } else {
                 Image(systemName: "mic.circle.fill")
-                    .font(.largeTitle)
+                    .font(Typography.display)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 104, height: 104)
                     .background(Palette.accent.opacity(0.12),
-                                in: RoundedRectangle(cornerRadius: 12))
+                                in: RoundedRectangle(cornerRadius: Metrics.cornerCompact))
             }
             VStack(alignment: .leading, spacing: 6) {
                 Text(show.title)
@@ -327,26 +327,16 @@ struct PodcastShowView: View {
                 Task { _ = await appState.followPodcast(show) }
             } label: {
                 Label("Follow", systemImage: "bell")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.accentOnFill)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Palette.accent, in: Capsule())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.primaryActionCompact)
             .accessibilityIdentifier("podcast.follow")
         } else {
             Button {
                 showUnfollowConfirm = true
             } label: {
                 Label("Following", systemImage: "checkmark")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.accent)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Palette.accent.opacity(0.12), in: Capsule())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.secondaryActionCompact)
             .accessibilityIdentifier("podcast.following")
         }
     }
@@ -415,12 +405,12 @@ struct PodcastShowView: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(episode.title)
-                        .font(.footnote)
+                        .font(Typography.footnote)
                         .foregroundStyle(Palette.ink)
                         .lineLimit(2)
                     if episode.isExplicit {
                         Text("Explicit")
-                            .font(.caption2)
+                            .font(Typography.caption)
                             .foregroundStyle(Palette.inkSecondary)
                     }
                 }
@@ -432,11 +422,11 @@ struct PodcastShowView: View {
                         Text(TimeFmt.mmss(duration))
                     }
                 }
-                .font(.caption2)
+                .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 if let notes = episode.notes, !notes.isEmpty {
                     Text(notes)
-                        .font(.caption2)
+                        .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                         .lineLimit(2)
                         .padding(.top, 1)
@@ -460,7 +450,7 @@ struct PodcastShowView: View {
             Text("Catalog from Apple Podcasts. Episode audio is streamed from the publisher's public feed.")
             Text("Apple and Apple Podcasts are trademarks of Apple Inc., registered in the U.S. and other countries.")
         }
-        .font(.caption2)
+        .font(Typography.caption)
         .foregroundStyle(Palette.inkTertiary)
         .padding(.top, 8)
     }
@@ -586,7 +576,7 @@ struct PodcastsLibraryView: View {
     private var emptyState: some View {
         VStack(spacing: 12) {
             Image(systemName: "mic.circle")
-                .font(.largeTitle)
+                .font(Typography.display)
                 .foregroundStyle(Palette.accent)
             Text("No podcasts followed yet")
                 .font(Typography.headline)
@@ -618,19 +608,19 @@ struct PodcastsLibraryView: View {
     private func sourceRow(_ source: Source) -> some View {
         HStack(spacing: 11) {
             Image(systemName: "mic.circle.fill")
-                .font(.title2)
+                .font(Typography.title)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 48, height: 48)
                 .background(Palette.accent.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 8))
+                            in: RoundedRectangle(cornerRadius: Metrics.cornerS))
             VStack(alignment: .leading, spacing: 2) {
                 Text(source.title)
-                    .font(.footnote)
+                    .font(Typography.footnote)
                     .foregroundStyle(Palette.ink)
                     .lineLimit(1)
                 let count = episodeCounts[source.id ?? -1] ?? 0
                 Text("Episodes: \(count)")
-                    .font(.caption2)
+                    .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
             }
             Spacer(minLength: 8)
@@ -649,16 +639,16 @@ struct PodcastsLibraryView: View {
         HStack(spacing: 10) {
             ArtworkView(trackRow: row,
                         seed: row.album?.title ?? row.track.title,
-                        cornerRadius: 6,
-                        thumbnailMaxDimension: 40)
+                        cornerRadius: Metrics.cornerTiny,
+                        thumbnailMaxDimension: Metrics.artworkCard)
                 .frame(width: 40, height: 40)
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.track.title)
-                    .font(.footnote)
+                    .font(Typography.footnote)
                     .foregroundStyle(Palette.ink)
                     .lineLimit(1)
                 Text(row.album?.title ?? row.source?.title ?? String(localized: "Podcast"))
-                    .font(.caption2)
+                    .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
                     .lineLimit(1)
             }

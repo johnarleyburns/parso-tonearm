@@ -72,7 +72,7 @@ struct EQView: View {
             }
         }
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     private var bands: some View {
@@ -82,7 +82,7 @@ struct EQView: View {
                     Text(gainLabel(settings.bands[index]))
                         .font(Typography.caption)
                         .foregroundStyle(Palette.inkSecondary)
-                        .frame(height: 14)
+                        .frame(minHeight: 14)
                         .monospacedDigit()
                     Slider(value: Binding(
                         get: { Double(settings.bands[index]) },
@@ -100,24 +100,23 @@ struct EQView: View {
                     Text(frequencyLabel(EQEngine.bandFrequencies[index]))
                         .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
-                        .frame(width: 34)
-                        .minimumScaleFactor(0.7)
+                        .frame(minWidth: 34)
                 }
             }
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 10)
         .padding(.vertical, 16)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     private var savePreset: some View {
         VStack(alignment: .leading, spacing: 10) {
             TextField("Preset name", text: $presetName)
                 .platformAutocapitalization(.words)
-                .padding(.horizontal, 12)
-                .frame(height: 42)
-                .background(Palette.ink.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
+                .padding(.horizontal, Metrics.spacingM)
+                .frame(minHeight: Metrics.fieldHeight)
+                .background(Palette.ink.opacity(0.07), in: RoundedRectangle(cornerRadius: Metrics.cornerSmall))
 
             Button {
                 guard let preset = store.userPreset(named: presetName, settings: settings) else { return }
@@ -128,16 +127,12 @@ struct EQView: View {
                 commit(settings)
             } label: {
                 Label("Save preset", systemImage: "square.and.arrow.down")
-                    .font(Typography.callout)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 42)
-                    .background(Palette.accent, in: RoundedRectangle(cornerRadius: 10))
             }
+            .buttonStyle(.primaryAction)
             .disabled(presetName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            .opacity(presetName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.5 : 1)
         }
         .padding(15)
-        .glassSurface(cornerRadius: 18)
+        .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
     private func commit(_ next: EQSettings) {

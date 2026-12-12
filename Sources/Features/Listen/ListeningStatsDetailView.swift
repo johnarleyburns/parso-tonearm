@@ -75,7 +75,7 @@ struct ListeningStatsDetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .glassSurface(cornerRadius: 10)
+        .glassSurface(cornerRadius: Metrics.cornerSmall)
     }
 
     private var weeklyChart: some View {
@@ -101,7 +101,7 @@ struct ListeningStatsDetailView: View {
             HStack(alignment: .bottom, spacing: 8) {
                 ForEach(Array(bars.enumerated()), id: \.offset) { _, bar in
                     VStack(spacing: 6) {
-                        RoundedRectangle(cornerRadius: 4, style: .continuous)
+                        RoundedRectangle(cornerRadius: Metrics.cornerMicro, style: .continuous)
                             .fill(LinearGradient(
                                 colors: [Palette.accent, Palette.accent.opacity(0.72)],
                                 startPoint: .top,
@@ -117,7 +117,7 @@ struct ListeningStatsDetailView: View {
             .frame(height: 150, alignment: .bottom)
         }
         .padding(14)
-        .glassSurface(cornerRadius: 10)
+        .glassSurface(cornerRadius: Metrics.cornerSmall)
     }
 
     private func termsCard(
@@ -141,6 +141,6 @@ struct ListeningStatsDetailView: View {
             }
         }
         .padding(14)
-        .glassSurface(cornerRadius: 10)
+        .glassSurface(cornerRadius: Metrics.cornerSmall)
     }
 }

@@ -24,16 +24,16 @@ struct WatchProblemCard: View {
     var body: some View {
         VStack(spacing: 6) {
             Image(systemName: systemImage)
-                .font(.title3)
+                .font(WatchTypography.title)
                 .foregroundStyle(WatchPalette.accent)
                 .accessibilityHidden(true)
             Text(title)
-                .font(.headline)
+                .font(WatchTypography.headline)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if let message {
                 Text(message)
-                    .font(.caption2)
+                    .font(WatchTypography.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)

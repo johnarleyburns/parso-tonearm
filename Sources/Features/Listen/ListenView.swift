@@ -18,9 +18,10 @@ struct ListenView: View {
     @State private var lastYourListeningSignature: String?
     @State private var showFullYourListening = false
     @State private var showListeningStats = false
-    /// Four caption-sized rows. Reserving them before generation means the
-    /// section does not change height when the final text arrives.
-    @ScaledMetric(relativeTo: .caption) private var yourListeningTextHeight: CGFloat = 64
+    /// Four caption-sized rows. Reserving a minimum before generation means
+    /// the section does not collapse, while a minimum (rather than a fixed
+    /// height) still lets larger Dynamic Type grow it without clipping.
+    @ScaledMetric(relativeTo: .caption) private var yourListeningTextMinHeight: CGFloat = 64
     @State private var topTracks: [RemoteNode] = []
     @State private var topTracksState: TopTracksState = .idle
     @State private var topTracksAreStale = false
@@ -163,7 +164,7 @@ struct ListenView: View {
                         .accessibilityIdentifier("listen.yourListening.loading")
                 }
             }
-            .frame(height: yourListeningTextHeight, alignment: .topLeading)
+            .frame(minHeight: yourListeningTextMinHeight, alignment: .topLeading)
         }
         .padding(.bottom, 22)
         .sheet(isPresented: $showFullYourListening) {
@@ -343,7 +344,7 @@ struct ListenView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .glassSurface(cornerRadius: 8)
+        .glassSurface(cornerRadius: Metrics.cornerS)
     }
 
     /// A 7-day listening-time bar chart, in the style of the parso-voxglass sibling app's
@@ -386,7 +387,7 @@ struct ListenView: View {
         }
         .frame(height: 58, alignment: .bottom)
         .padding(12)
-        .glassSurface(cornerRadius: 8)
+        .glassSurface(cornerRadius: Metrics.cornerS)
     }
 
     // MARK: - Creative Commons Top 40
@@ -527,7 +528,7 @@ private struct TopTrackRow: View {
                     .foregroundStyle(Palette.inkTertiary)
                     .frame(width: 24, alignment: .trailing)
                 if let artwork = node.metadata?.artwork {
-                    RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
+                    RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: Metrics.cornerTiny)
                         .frame(width: 40, height: 40)
                 }
                 VStack(alignment: .leading, spacing: 2) {

@@ -16,7 +16,7 @@ import Testing
         let components = try source("Sources/Features/Components.swift")
         #expect(components.contains("struct BackChevronButton"))
         #expect(components.contains("foregroundStyle(Palette.accent)"))
-        #expect(components.contains("frame(width: 44, height: 44)"))
+        #expect(components.contains("frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)"))
         #expect(!components.contains("glassSurface(cornerRadius: 16.5)"),
                 "a lone chevron must not get its own circle (HIG toolbar guidance)")
         #expect(components.contains("struct HeaderIconGroup"),

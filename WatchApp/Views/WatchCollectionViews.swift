@@ -22,7 +22,7 @@ struct WatchLocalGroupsView: View {
         List {
             if names.isEmpty {
                 Text(isGenre ? "Genres appear as songs download." : "Artists appear as songs download.")
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(WatchTypography.caption).foregroundStyle(.secondary)
             }
             ForEach(names, id: \.self) { name in
                 NavigationLink(value: isGenre ? WatchNav.genre(name) : WatchNav.artist(name)) {
@@ -282,8 +282,8 @@ struct WatchCollectionDetailView: View {
             HStack(spacing: 8) {
                 WatchLocalArtTile(filename: song.artworkFilename, tintKey: song.albumTitle.isEmpty ? song.title : song.albumTitle)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(song.title).font(.footnote).lineLimit(1)
-                    Text(rowDetail(song)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    Text(song.title).font(WatchTypography.footnote).lineLimit(1)
+                    Text(rowDetail(song)).font(WatchTypography.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
                 Spacer(minLength: 2)
                 locationGlyph(song)
@@ -313,10 +313,10 @@ struct WatchCollectionDetailView: View {
         if requestedDownloads.contains(song.id), !song.isOnWatch {
             WatchTransferRing(fraction: model.transferFraction(forTrackID: song.id), size: 16)
         } else if song.isOnWatch && effectiveTarget != .thisWatch {
-            Image(systemName: "arrow.down.circle.fill").font(.caption2).foregroundStyle(WatchPalette.success)
+            Image(systemName: "arrow.down.circle.fill").font(WatchTypography.caption).foregroundStyle(WatchPalette.success)
                 .accessibilityLabel(Text("On this watch"))
         } else if !song.isOnWatch {
-            Image(systemName: "arrow.down.circle").font(.caption2).foregroundStyle(.secondary)
+            Image(systemName: "arrow.down.circle").font(WatchTypography.caption).foregroundStyle(.secondary)
                 .accessibilityLabel(Text("Available to download"))
         }
     }
@@ -397,7 +397,7 @@ struct WatchTargetChoiceView: View {
             .disabled(watchDetail == nil)
             .accessibilityIdentifier("watch.choice.watch")
             Text("Asked once. Change any time in Now Playing › More.")
-                .font(.caption2).foregroundStyle(.secondary)
+                .font(WatchTypography.caption).foregroundStyle(.secondary)
                 .listRowBackground(Color.clear)
         }
         .navigationTitle(Text("Play “\(itemTitle)”"))
@@ -405,10 +405,10 @@ struct WatchTargetChoiceView: View {
 
     private func choiceRow(systemImage: String, title: LocalizedStringKey, detail: String) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: systemImage).font(.title3).frame(width: 26)
+            Image(systemName: systemImage).font(WatchTypography.title).frame(width: 26)
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.headline)
-                Text(detail).font(.caption2).foregroundStyle(.secondary)
+                Text(title).font(WatchTypography.headline)
+                Text(detail).font(WatchTypography.caption).foregroundStyle(.secondary)
             }
         }
         .padding(.vertical, 3)
@@ -429,12 +429,12 @@ struct WatchCollectionRowLabel: View {
             WatchLocalArtTile(filename: artworkFilename, tintKey: tintKey, size: 32,
                               systemImage: "music.note.list")
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.footnote).lineLimit(1)
-                Text(detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                Text(title).font(WatchTypography.footnote).lineLimit(1)
+                Text(detail).font(WatchTypography.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 2)
             if fullyOnWatch {
-                Image(systemName: "arrow.down.circle.fill").font(.caption2).foregroundStyle(WatchPalette.success)
+                Image(systemName: "arrow.down.circle.fill").font(WatchTypography.caption).foregroundStyle(WatchPalette.success)
                     .accessibilityLabel(Text("On this watch"))
             }
         }

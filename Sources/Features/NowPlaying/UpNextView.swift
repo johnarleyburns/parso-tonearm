@@ -36,7 +36,7 @@ struct UpNextView: View {
                         Image(systemName: "text.badge.xmark")
                             .font(Typography.caption)
                             .foregroundStyle(Palette.inkSecondary)
-                            .frame(width: 44, height: 44)
+                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -51,7 +51,7 @@ struct UpNextView: View {
                         Image(systemName: "xmark.circle")
                             .font(Typography.caption)
                             .foregroundStyle(Palette.inkSecondary)
-                            .frame(width: 44, height: 44)
+                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -69,7 +69,7 @@ struct UpNextView: View {
                         Image(systemName: editMode == .active ? "checkmark" : "line.3.horizontal")
                             .font(Typography.caption)
                             .foregroundStyle(Palette.inkSecondary)
-                            .frame(width: 44, height: 44)
+                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -138,8 +138,8 @@ struct UpNextView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(Palette.surfaceRaised, in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.hairline))
+        .background(Palette.surfaceRaised, in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.hairline))
     }
 
     /// Stable occurrence identity so duplicates stay distinct across advance/insert/remove/reorder.
@@ -205,7 +205,7 @@ struct UpNextView: View {
                     Button { player.removeFromQueue(at: offset) } label: {
                         Image(systemName: "minus.circle.fill")
                             .foregroundStyle(Color.red)
-                            .frame(width: 44, height: 44)
+                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -221,14 +221,14 @@ struct UpNextView: View {
                 if editMode == .active {
                     VStack(spacing: 0) {
                         Button { player.moveQueueItem(from: offset, to: offset - 1) } label: {
-                            Image(systemName: "chevron.up").frame(width: 44, height: 22)
+                            Image(systemName: "chevron.up").frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                                 .contentShape(Rectangle())
                         }
                         .disabled(offset == 0)
                         .accessibilityLabel("Move up")
                         .accessibilityIdentifier("np.queue.moveUp.\(offset)")
                         Button { player.moveQueueItem(from: offset, to: offset + 1) } label: {
-                            Image(systemName: "chevron.down").frame(width: 44, height: 22)
+                            Image(systemName: "chevron.down").frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                                 .contentShape(Rectangle())
                         }
                         .disabled(offset == player.queue.count - 1)
@@ -320,7 +320,7 @@ private struct QueueRow: View {
     let queueIndex: Int
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Metrics.spacingS) {
             Group {
                 if isCurrent {
                     Image(systemName: "speaker.wave.2.fill")
@@ -333,29 +333,15 @@ private struct QueueRow: View {
             .foregroundStyle(isCurrent ? Palette.accent : Palette.inkTertiary)
             .frame(width: 20, alignment: .leading)
 
-            ArtworkView(trackRow: row,
-                        seed: row.album?.title ?? row.track.title,
-                        cornerRadius: 6,
-                        thumbnailMaxDimension: 34)
-                .frame(width: 34, height: 34)
+            TrackRowThumbnail(trackRow: row,
+                              seed: row.album?.title ?? row.track.title,
+                              size: Metrics.artworkSmall)
 
-            VStack(alignment: .leading, spacing: 1) {
-                Text(row.track.title)
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-                Text(TrackArtistDisplayPolicy.artistName(for: row) ?? "")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkSecondary)
-                    .lineLimit(1)
-                if let provenance {
-                    Text(provenance.subtitle)
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .lineLimit(2)
-                        .accessibilityIdentifier("np.queue.provenance")
-                }
-            }
+            MediaRowText(title: row.track.title,
+                         subtitle: TrackArtistDisplayPolicy.artistName(for: row) ?? "",
+                         detail: provenance?.subtitle,
+                         detailLineLimit: 2,
+                         detailAccessibilityIdentifier: "np.queue.provenance")
             Spacer()
             if let dur = row.track.durationSec, dur > 0 {
                 Text(TimeFmt.mmss(dur))
@@ -363,12 +349,12 @@ private struct QueueRow: View {
                     .foregroundStyle(Palette.inkTertiary)
             }
         }
-        .padding(.vertical, 6)
-        .padding(.horizontal, 10)
-        .frame(minHeight: 44)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .padding(.horizontal, Metrics.spacingM)
+        .frame(minHeight: Metrics.minimumHitTarget)
         .background(isCurrent ? Palette.accent.opacity(0.12) : Palette.ink.opacity(0.04),
-                    in: RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12)
+                    in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium)
             .strokeBorder(isCurrent ? Palette.accent : Palette.hairline, lineWidth: isCurrent ? 2 : 1))
         .contentShape(Rectangle())
         .onTapGesture {

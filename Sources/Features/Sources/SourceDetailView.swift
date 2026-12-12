@@ -206,7 +206,7 @@ struct SourceDetailView: View {
                         } label: {
                             Image(systemName: "arrow.clockwise")
                                 .font(Typography.body).foregroundStyle(Palette.accent)
-                                .frame(width: 44, height: 44)
+                                .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                                 .contentShape(Rectangle())
                         }
                         .accessibilityLabel("Refresh library")
@@ -215,7 +215,7 @@ struct SourceDetailView: View {
                     Button { showAddToPlaylist = true } label: {
                         Image(systemName: "plus")
                             .font(Typography.body).foregroundStyle(Palette.accent)
-                            .frame(width: 44, height: 44)
+                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                             .contentShape(Rectangle())
                     }
                     .accessibilityLabel("Add tracks to playlist")
@@ -284,13 +284,13 @@ struct SourceDetailView: View {
         VStack(spacing: 0) {
             Group {
                 if let connector = RemoteConnectorCatalog.connector(for: source.kind) {
-                    RemoteProviderIconView(connector: connector, cornerRadius: 18)
+                    RemoteProviderIconView(connector: connector, cornerRadius: Metrics.glassCornerRadius)
                 } else if let logo = ProviderLogo.assetName(for: source.kind) {
                     RemoteProviderIconView(assetName: logo,
                                            fallbackIcon: ProviderLogo.fallbackIcon(for: source.kind),
-                                           cornerRadius: 18)
+                                           cornerRadius: Metrics.glassCornerRadius)
                 } else {
-                    SourceArtworkView(source: source, cornerRadius: 18)
+                    SourceArtworkView(source: source, cornerRadius: Metrics.glassCornerRadius)
                 }
             }
             .frame(width: 168, height: 168)
@@ -328,7 +328,7 @@ struct SourceDetailView: View {
         }
         .foregroundStyle(Palette.inkSecondary)
         .padding(.horizontal, 11).padding(.vertical, 5)
-        .glassSurface(cornerRadius: 12)
+        .glassSurface(cornerRadius: Metrics.cornerCompact)
     }
 
     private var badgeText: String {
@@ -386,8 +386,9 @@ struct SourceDetailView: View {
         }
         .font(Typography.body)
         .foregroundStyle(Palette.accent)
-        .frame(maxWidth: .infinity).frame(height: 42)
-        .glassSurface(cornerRadius: 21)
+        .frame(maxWidth: .infinity)
+        .frame(minHeight: Metrics.secondaryButtonHeight)
+        .glassSurface(cornerRadius: Metrics.cornerPill)
     }
 }
 
@@ -476,7 +477,7 @@ private struct SourceOverflowMenu: View {
         } label: {
             Image(systemName: "ellipsis")
                 .font(Typography.body).foregroundStyle(Palette.accent)
-                .frame(width: 44, height: 44)
+                .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                 .contentShape(Rectangle())
         }
         .accessibilityLabel("More")

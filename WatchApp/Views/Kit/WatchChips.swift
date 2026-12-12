@@ -16,7 +16,7 @@ struct WatchTargetChip: View {
             Image(systemName: systemImage)
         }
         .labelStyle(.titleAndIcon)
-        .font(.caption2.weight(.semibold))
+        .font(WatchTypography.captionStrong)
         .foregroundStyle(foreground)
         .padding(.horizontal, 8)
         .padding(.vertical, 3)
@@ -59,7 +59,7 @@ struct WatchStatusChip: View {
                 .accessibilityHidden(true)
             Text(title).lineLimit(2).multilineTextAlignment(.center)
         }
-        .font(.caption2.weight(.semibold))
+        .font(WatchTypography.captionStrong)
         .foregroundStyle(color)
         .padding(.horizontal, 9)
         .padding(.vertical, 4)

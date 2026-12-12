@@ -187,13 +187,13 @@ struct NowPlayingView: View {
     private var compactWidthLayout: some View {
         VStack(spacing: 0) {
             // The grabber belongs to the iPhone's swipe-down screen.
-            Capsule().fill(Palette.ink.opacity(0.35))
-                .frame(width: 36, height: 5).padding(.top, 8)
+            SheetGrabber()
+                .padding(.top, 8)
             ArtworkView(
                 image: npArtwork,
                 trackRow: player.currentTrack,
                 seed: player.currentTrack?.album?.title ?? "np",
-                cornerRadius: 16
+                cornerRadius: Metrics.cornerCard
             )
             // Match the scrubber exactly: both live inside the same 24 pt
             // horizontal padding, so no extra width cap on the cover.
@@ -204,11 +204,11 @@ struct NowPlayingView: View {
                 if player.isAmbient, let channelId = player.ambientChannelId,
                    let videoURL = BuiltInContentProvider.bundledVideoURL(forChannelId: channelId) {
                     LoopingVideoView(url: videoURL, isPlaying: player.isPlaying)
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerCard))
                         .allowsHitTesting(false)
                 }
             }
-            .contentShape(RoundedRectangle(cornerRadius: 16))
+            .contentShape(RoundedRectangle(cornerRadius: Metrics.cornerCard))
             .modifier(NowPlayingArtworkContextMenu(
                 canEdit: !player.isAmbient && player.currentTrack != nil,
                 hasArtwork: npArtwork != nil,
@@ -236,7 +236,7 @@ struct NowPlayingView: View {
                 image: npArtwork,
                 trackRow: player.currentTrack,
                 seed: player.currentTrack?.album?.title ?? "np",
-                cornerRadius: 16
+                cornerRadius: Metrics.cornerCard
             )
             .frame(width: 560, height: 560)
             .shadow(color: Palette.ink.opacity(0.55), radius: 30, y: 16)
@@ -245,11 +245,11 @@ struct NowPlayingView: View {
                 if player.isAmbient, let channelId = player.ambientChannelId,
                    let videoURL = BuiltInContentProvider.bundledVideoURL(forChannelId: channelId) {
                     LoopingVideoView(url: videoURL, isPlaying: player.isPlaying)
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerCard))
                         .allowsHitTesting(false)
                 }
             }
-            .contentShape(RoundedRectangle(cornerRadius: 16))
+            .contentShape(RoundedRectangle(cornerRadius: Metrics.cornerCard))
             .modifier(NowPlayingArtworkContextMenu(
                 canEdit: !player.isAmbient && player.currentTrack != nil,
                 hasArtwork: npArtwork != nil,
@@ -379,7 +379,7 @@ struct NowPlayingView: View {
                 Text(qualityChip)
                     .font(Typography.caption).kerning(0.8)
                     .padding(.horizontal, 7).padding(.vertical, 3)
-                    .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Palette.hairline))
+                    .overlay(RoundedRectangle(cornerRadius: Metrics.cornerTiny).strokeBorder(Palette.hairline))
                 Spacer()
                 Text("-" + TimeFmt.mmss(max(0, player.duration - player.currentTime)))
             }
@@ -831,7 +831,7 @@ private struct NowPlayingActionsMenu: View {
             Image(systemName: "ellipsis")
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)
-                .frame(width: 44, height: 44)
+                .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                 .contentShape(Rectangle())
         }
         .accessibilityLabel("Now Playing Actions")

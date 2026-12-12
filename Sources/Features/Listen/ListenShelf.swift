@@ -90,7 +90,7 @@ struct ListenShelfCell: View {
                     trackRow: item.artworkRow,
                     seed: item.artworkRow.album?.title ?? item.title,
                     cornerRadius: Metrics.cornerSmall,
-                    thumbnailMaxDimension: 40)
+                    thumbnailMaxDimension: Metrics.artworkCard)
                     .frame(width: 48, height: 48)
 
                 VStack(alignment: .leading, spacing: 2) {

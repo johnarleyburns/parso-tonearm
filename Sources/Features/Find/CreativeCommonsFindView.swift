@@ -64,8 +64,8 @@ struct CreativeCommonsFindView: View {
                 .font(Typography.callout)
                 .foregroundStyle(Palette.accent)
                 .padding(.horizontal, 14)
-                .frame(height: 36)
-                .glassSurface(cornerRadius: 18)
+                .frame(minHeight: Metrics.minimumHitTarget)
+                .glassSurface(cornerRadius: Metrics.glassCornerRadius)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Jamendo genre")
@@ -279,34 +279,25 @@ private struct CreativeCommonsTrackRow: View {
     var isInLibrary = false
 
     var body: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Metrics.spacingS) {
             if let artwork = node.metadata?.artwork {
-                RemoteArtworkImageView(artwork: artwork, seed: node.title, cornerRadius: 6)
-                    .frame(width: 32, height: 32)
+                RemoteArtworkImageView(artwork: artwork, seed: node.title,
+                                       cornerRadius: Metrics.cornerTiny)
+                    .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(node.title)
-                    .font(.footnote)
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-                Text(node.metadata?.artist ?? String(localized: "Unknown Artist"))
-                    .font(.caption2)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .lineLimit(1)
-                if isInLibrary {
-                    Text("Already in library")
-                        .font(.caption2)
-                        .foregroundStyle(Palette.accent)
-                }
-            }
-            Spacer(minLength: 8)
+            MediaRowText(
+                title: node.title,
+                subtitle: node.metadata?.artist ?? String(localized: "Unknown Artist"),
+                detail: isInLibrary ? String(localized: "Already in library") : nil,
+                detailColor: Palette.accent)
+            Spacer(minLength: Metrics.spacingS)
             Image(systemName: "chevron.right")
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .accessibilityHidden(true)
         }
-        .padding(.vertical, 6)
-        .frame(minHeight: 48, alignment: .leading)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:

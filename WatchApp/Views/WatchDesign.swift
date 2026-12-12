@@ -1,24 +1,32 @@
 import SwiftUI
 
 /// Watch-local semantic tokens. The watch target intentionally does not link
-/// the iPhone design module, but it still needs the same Dynamic Type and
-/// appearance guarantees as the phone UI.
+/// the iPhone design module, but it still needs the same three-size type scale
+/// and appearance guarantees as the phone UI.
 ///
 /// Watch redesign §3 (`docs/plans/watch-redesign/DESIGN.md`): the Watch Listening Kit. Every size
 /// below is a semantic text style or a minimum hit target — never a fixed text size.
 enum WatchTypography {
-    static let display = Font.largeTitle.weight(.bold)
+    // The same three sizes as the phone: title, body, footnote.
     static let title = Font.title2.weight(.semibold)
-    static let headline = Font.headline
     static let body = Font.body
-    static let callout = Font.callout
-    static let caption = Font.caption
-    static let micro = Font.caption2
-    static let iconLarge = Font.title
-    static let iconMedium = Font.callout
-    static let iconSmall = Font.caption
+    static let footnote = Font.footnote
+
+    static let display = title.weight(.bold)
+    static let headline = body.weight(.semibold)
+    static let bodyStrong = body.weight(.semibold)
+
+    // Legacy semantic aliases converge on the three sizes.
+    static let callout = body
+    static let caption = footnote
+    static let captionStrong = footnote.weight(.semibold)
+    static let micro = footnote
+
+    static let iconLarge = title
+    static let iconMedium = body
+    static let iconSmall = footnote
     /// The diagnostic code under a Problem Card.
-    static let code = Font.system(.caption2, design: .monospaced)
+    static let code = footnote.monospaced()
 }
 
 enum WatchPalette {
@@ -40,9 +48,11 @@ enum WatchPalette {
 enum WatchMetrics {
     static let playButton: CGFloat = 58
     static let sideButton: CGFloat = 44
-    static let toolButton: CGFloat = 30
+    static let toolButton: CGFloat = 44
+    static let minimumHitTarget: CGFloat = 44
     static let pillHeight: CGFloat = 40
     static let smallPillHeight: CGFloat = 34
+    static let horizontalPadding: CGFloat = 8
 }
 
 extension Color {

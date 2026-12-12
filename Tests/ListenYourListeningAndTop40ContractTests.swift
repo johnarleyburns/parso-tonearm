@@ -17,9 +17,9 @@ import Testing
         let continueCard = try #require(body.range(of: "ContinueListeningSlot("))
         #expect(continueCard.lowerBound < listening.lowerBound,
                 "Continue your album/queue must sit above Your Listening")
-        #expect(listen.contains("yourListeningTextHeight"))
-        #expect(listen.contains(".frame(height: yourListeningTextHeight, alignment: .topLeading)"),
-                "the four-row block keeps a fixed height while the text types in")
+        #expect(listen.contains("yourListeningTextMinHeight"))
+        #expect(listen.contains(".frame(minHeight: yourListeningTextMinHeight, alignment: .topLeading)"),
+                "the four-row block keeps a minimum height while the text types in, and can grow for Dynamic Type")
         #expect(listen.contains("TypewriterText(text: yourListeningText)"))
         #expect(listen.contains("SectionHeader(title: \"Your Listening\")"))
         #expect(listen.contains(".font(Typography.caption)"))
@@ -122,9 +122,9 @@ import Testing
     @Test func testMyMusicPlusLosesTheExtraGlassCircle() throws {
         let music = try source("Sources/Features/MyMusic/MyMusicView.swift")
         let plus = try #require(music.range(of: "Image(systemName: \"plus\")"))
-        let block = music[plus.lowerBound...].prefix(180)
+        let block = music[plus.lowerBound...].prefix(260)
         #expect(!block.contains("glassSurface"))
-        #expect(block.contains(".frame(width: 44, height: 44)"))
+        #expect(block.contains(".frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)"))
     }
 
     @Test func testScreenshotAutomationSeedsAndNavigatesForBothDevices() throws {
@@ -175,7 +175,7 @@ import Testing
                 "the oversized close chevron must not push the watch face down")
         #expect(watchNow.contains("pageActions"))
         let watchHome = try source("WatchApp/Views/WatchRootView.swift")
-        #expect(watchHome.contains(".font(.footnote)"),
+        #expect(watchHome.contains(".font(WatchTypography.footnote)"),
                 "watch home rows use the compact row type")
         #expect(watchHome.contains(".listRowInsets(EdgeInsets(top: 1"),
                 "watch home rows must not carry large top/bottom margins")

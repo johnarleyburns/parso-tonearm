@@ -176,7 +176,7 @@ struct LibraryView: View {
                                                     .padding(.horizontal, 6)
                                                     .background(
                                                         Palette.surface.opacity(0.55),
-                                                        in: RoundedRectangle(cornerRadius: 10))
+                                                        in: RoundedRectangle(cornerRadius: Metrics.cornerSmall))
                                             }
                                         }
                                         .padding(.bottom, 4)
@@ -257,7 +257,7 @@ struct LibraryView: View {
             Label("Play All", systemImage: "play.fill")
                 .font(Typography.callout)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(Palette.accent, in: RoundedRectangle(cornerRadius: 12))
+                .background(Palette.accent, in: RoundedRectangle(cornerRadius: Metrics.cornerCompact))
                 .foregroundStyle(Palette.accentOnFill)
         }
         .buttonStyle(.plain)
@@ -319,7 +319,7 @@ private struct LibraryBrowseEntryRow: View {
     let entry: LibraryBrowse.Entry
 
     var body: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Metrics.spacingS) {
             // Albums/Artists/Genres previously always showed a generic SF
             // Symbol here — real artwork only ever appeared in the Songs
             // browse mode (TrackRowView), which read as a real bug once
@@ -329,39 +329,22 @@ private struct LibraryBrowseEntryRow: View {
             // row) is a real, meaningful thumbnail for an album or artist;
             // falls back to the same icon as before when there's no art to
             // find.
-            ArtworkView(trackRow: entry.rows.first, seed: entry.title,
-                        cornerRadius: 8, fallbackIcon: icon, thumbnailMaxDimension: 28)
-                .frame(width: 28, height: 28)
-            VStack(alignment: .leading, spacing: 2) {
-                ViewThatFits(in: .horizontal) {
-                    Text(entry.title)
-                        .font(.footnote)
-                        .foregroundStyle(Palette.ink)
-                        .lineLimit(1)
-                    Text(entry.title)
-                        .font(.footnote)
-                        .foregroundStyle(Palette.ink)
-                        .lineLimit(2)
-                }
-                if let subtitle = entry.subtitle {
-                    Text(subtitle)
-                        .font(.caption2)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .lineLimit(1)
-                }
-                if let averageBPM = entry.averageBPM {
-                    Text("AVG \(String(format: "%.1f", averageBPM)) BPM")
-                        .font(Typography.monoStrong)
-                        .foregroundStyle(Palette.accent)
-                }
-            }
-            Spacer(minLength: 8)
+            TrackRowThumbnail(trackRow: entry.rows.first,
+                              seed: entry.title,
+                              fallbackIcon: icon,
+                              size: Metrics.artworkSmall)
+            MediaRowText(
+                title: entry.title,
+                subtitle: entry.subtitle,
+                detail: entry.averageBPM.map { "AVG \(String(format: "%.1f", $0)) BPM" },
+                titleLineLimit: 2)
+            Spacer(minLength: Metrics.spacingS)
             Text("\(entry.rows.count)")
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
         }
-        .padding(.vertical, 6)
-        .frame(minHeight: 44, alignment: .leading)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
         .contentShape(Rectangle())
     }
 
@@ -394,7 +377,7 @@ private struct LibraryAlbumActionsMenu: View {
             Image(systemName: "ellipsis")
                 .font(Typography.body)
                 .foregroundStyle(Palette.accent)
-                .frame(width: 44, height: 44)
+                .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
                 .contentShape(Rectangle())
         }
         .accessibilityLabel("Album actions")
@@ -469,7 +452,7 @@ struct LibraryGroupDetailView: View {
                                 .padding(.horizontal, 6)
                                 .background(
                                     Palette.surface.opacity(0.55),
-                                    in: RoundedRectangle(cornerRadius: 10))
+                                    in: RoundedRectangle(cornerRadius: Metrics.cornerSmall))
                         }
                     }
                 } else {
@@ -595,8 +578,8 @@ struct LibraryGroupDetailView: View {
         .font(Typography.body)
         .foregroundStyle(Palette.accent)
         .frame(maxWidth: .infinity)
-        .frame(height: 42)
-        .glassSurface(cornerRadius: 21)
+        .frame(minHeight: Metrics.secondaryButtonHeight)
+        .glassSurface(cornerRadius: Metrics.cornerPill)
     }
 }
 

@@ -63,7 +63,7 @@ struct WatchProgressHairline: View {
                     Text(verbatim: "-\(WatchTimeFmt.mmss(max(0, duration - shown)))")
                         .accessibilityIdentifier("watch.now.remaining")
                 }
-                .font(.caption2)
+                .font(WatchTypography.caption)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
             }
@@ -131,7 +131,7 @@ struct WatchArtTile: View {
                                             (tint ?? WatchPalette.accent).opacity(0.25)],
                                    startPoint: .topLeading, endPoint: .bottomTrailing)
                     Image(systemName: systemImage)
-                        .font(size > 34 ? .body : .caption)
+                        .font(size > 34 ? WatchTypography.body : WatchTypography.caption)
                         .foregroundStyle(.white.opacity(0.85))
                 }
             }

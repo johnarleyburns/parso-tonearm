@@ -61,7 +61,7 @@ struct AppleMusicInfoSheet: View {
                         .font(Typography.caption)
                         .foregroundStyle(Palette.inkSecondary)
                     Text(verbatim: subscriptionError)
-                        .font(.caption2)
+                        .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)
                     Button("Retry") {
                         Task { await controller.refreshSubscription() }
@@ -85,7 +85,7 @@ struct AppleMusicInfoSheet: View {
 
             if controller.didCheckSubscription && !controller.hasCloudLibraryEnabled {
                 Text("iCloud Music Library is off. Only music already on this device may be available.")
-                    .font(.caption2)
+                    .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -140,7 +140,7 @@ struct AppleMusicCredit: View {
             Text("Music and artwork come from Apple Music. Playback is provided by MusicKit.")
             Text("Apple Music is a trademark of Apple Inc., registered in the U.S. and other countries.")
         }
-        .font(.caption2)
+        .font(Typography.caption)
         .foregroundStyle(Palette.inkTertiary)
         .padding(.top, 8)
         .accessibilityIdentifier("applemusic.credit")
@@ -165,7 +165,7 @@ struct AppleMusicRestrictionRow: View {
                     .font(Typography.caption)
                     .foregroundStyle(Palette.ink)
                 Text(message)
-                    .font(.caption2)
+                    .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
                     .fixedSize(horizontal: false, vertical: true)
             }

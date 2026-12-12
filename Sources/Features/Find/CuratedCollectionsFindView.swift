@@ -96,7 +96,7 @@ struct CuratedCollectionsFindView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 54, height: 54)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerSmall, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(collection.collectionTitle)
                     .font(Typography.callout)
@@ -254,36 +254,26 @@ struct CuratedCollectionTrackRow: View {
     var isInLibrary = false
 
     var body: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Metrics.spacingS) {
             Image(artworkAsset)
                 .resizable()
                 .scaledToFill()
-                .frame(width: 32, height: 32)
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
+                .clipShape(RoundedRectangle(cornerRadius: Metrics.cornerTiny, style: .continuous))
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(node.title)
-                    .font(.footnote)
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-                Text(node.metadata?.artist ?? String(localized: "Unknown Artist"))
-                    .font(.caption2)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .lineLimit(1)
-                if isInLibrary {
-                    Text("Already in library")
-                        .font(.caption2)
-                        .foregroundStyle(Palette.accent)
-                }
-            }
-            Spacer(minLength: 8)
+            MediaRowText(
+                title: node.title,
+                subtitle: node.metadata?.artist ?? String(localized: "Unknown Artist"),
+                detail: isInLibrary ? String(localized: "Already in library") : nil,
+                detailColor: Palette.accent)
+            Spacer(minLength: Metrics.spacingS)
             Image(systemName: "chevron.right")
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkTertiary)
                 .accessibilityHidden(true)
         }
-        .padding(.vertical, 6)
-        .frame(minHeight: 48, alignment: .leading)
+        .padding(.vertical, Metrics.rowVerticalPadding)
+        .frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim:

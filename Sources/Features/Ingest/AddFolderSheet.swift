@@ -18,12 +18,12 @@ struct AddFolderSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Capsule().fill(Palette.ink.opacity(0.35)).frame(width: 36, height: 5).padding(.top, 14)
-            Text("Add Local Folder").font(Typography.headline).padding(.top, 12)
-            Text(folderURL.lastPathComponent).font(Typography.callout).foregroundStyle(Palette.inkSecondary).padding(.top, 5)
+            SheetHeader(
+                title: Text("Add Local Folder"),
+                subtitle: Text(folderURL.lastPathComponent))
 
-                HStack(spacing: 12) {
-                ArtworkView(seed: folderURL.lastPathComponent, cornerRadius: 12).frame(width: 56, height: 56)
+                HStack(spacing: Metrics.spacingM) {
+                ArtworkView(seed: folderURL.lastPathComponent, cornerRadius: Metrics.cornerMedium).frame(width: Metrics.artworkSheet, height: Metrics.artworkSheet)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(folderURL.lastPathComponent).font(Typography.callout)
                     if let err = scanError {
@@ -35,7 +35,7 @@ struct AddFolderSheet: View {
                 }
                 Spacer()
             }
-            .padding(12).glassSurface(cornerRadius: 16).padding(.top, 13)
+            .padding(Metrics.spacingM).glassSurface(cornerRadius: Metrics.cornerCard).padding(.top, 13)
 
             toggle("Keep folder order", "Off sorts by track number & name", $keepOrder).padding(.top, 13)
             toggle("Include subfolders", "Adds nested folders as sections", $includeSubfolders)
@@ -51,11 +51,8 @@ struct AddFolderSheet: View {
                     if isImporting { ProgressView().tint(Palette.accentOnFill) }
                     else { Text("Import \(fileCount) Files") }
                 }
-                .font(Typography.body).foregroundStyle(Palette.accentOnFill)
-                .frame(maxWidth: .infinity).frame(height: 48)
-                .background(LinearGradient(colors: [Palette.accent, Palette.accent],
-                                           startPoint: .top, endPoint: .bottom), in: Capsule())
             }
+            .buttonStyle(.primaryAction)
             .disabled(isImporting)
 
             if let err = importError {
@@ -86,7 +83,7 @@ struct AddFolderSheet: View {
                 .accessibilityLabel("Watch folder for changes")
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
-        .glassSurface(cornerRadius: 14)
+        .glassSurface(cornerRadius: Metrics.cornerMedium)
     }
 
     private func toggle(_ title: LocalizedStringKey, _ sub: LocalizedStringKey, _ binding: Binding<Bool>) -> some View {
@@ -100,7 +97,7 @@ struct AddFolderSheet: View {
                 .accessibilityLabel(Text(title))
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
-        .glassSurface(cornerRadius: 14)
+        .glassSurface(cornerRadius: Metrics.cornerMedium)
     }
 
     private func resolvedURL() -> URL? {

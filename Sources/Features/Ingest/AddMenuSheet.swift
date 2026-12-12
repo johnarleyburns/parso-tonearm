@@ -34,7 +34,7 @@ struct AddMenuSheet: View {
                     }
                 }
             }
-            .glassSurface(cornerRadius: 20)
+            .glassSurface(cornerRadius: Metrics.cornerLarge)
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
