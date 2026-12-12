@@ -7,7 +7,7 @@ API. It complements [`app-store-review.md`](app-store-review.md).
 ## Already completed through the API
 
 - Build **`1.1.1148`** is attached to the **iOS 1.1** version and reports
-  `VALID`, not expired. Build **`1.1.1153`** is the latest `VALID` TestFlight
+  `VALID`, not expired. Build **`1.1.1153`** is the latest code-bearing `VALID` TestFlight
   build and includes the Find/Listen fixes; attach it if it is the intended
   submission candidate. Re-confirm the attached build immediately before
   submitting; App Store Connect requires the build's marketing version to match
@@ -92,8 +92,8 @@ The first In-App Purchase must be linked in the web UI; the public API has no
 
 ## 5. Device QA on the exact submitted build
 
-Use the newest `VALID` build (the latest 1.1 build is `1.1.1153`; use an even
-newer build if one exists).
+Use the newest code-bearing `VALID` build (the latest 1.1 build is `1.1.1153`;
+use an even newer build if one exists).
 
 1. Install it on a physical iPhone and iPad.
 2. Run through launch, local import, playback, queue, Find, My Music, Settings,

@@ -221,7 +221,7 @@ current state:
    **In-App Purchases and Subscriptions** section before the version is
    submitted.
 4. Build `1.1.1148` is attached to the **iOS 1.1** version and reports `VALID`.
-   Build `1.1.1153` is the latest `VALID` TestFlight build and includes the
+   Build `1.1.1153` is the latest code-bearing `VALID` TestFlight build and includes the
    Find/Listen fixes; attach it if it is the intended submission candidate.
    Re-confirm the attached build is still `VALID` immediately before submission
    and that its `CFBundleShortVersionString` matches the App Store version.
