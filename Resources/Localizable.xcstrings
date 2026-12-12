@@ -23054,6 +23054,138 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Criar" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "创建" } }
       }
+    },
+    "Most Listened to Songs" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Meistgehörte Titel" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Most Listened to Songs" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Canciones más escuchadas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Titres les plus écoutés" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "よく聴く曲" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Músicas mais ouvidas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最常听的歌曲" } }
+      }
+    },
+    "Most Listened to Artists" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Meistgehörte Künstler:innen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Most Listened to Artists" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Artistas más escuchados" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Artistes les plus écoutés" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "よく聴くアーティスト" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Artistas mais ouvidos" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最常听的艺人" } }
+      }
+    },
+    "Most Listened to Albums" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Meistgehörte Alben" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Most Listened to Albums" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Álbumes más escuchados" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Albums les plus écoutés" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "よく聴くアルバム" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Álbuns mais ouvidos" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最常听的专辑" } }
+      }
+    },
+    "Show more songs…" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weitere Titel anzeigen …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show more songs…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar más canciones…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Afficher plus de morceaux…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "曲をさらに表示…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar mais músicas…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示更多歌曲…" } }
+      }
+    },
+    "Hide more songs" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weitere Titel ausblenden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hide more songs" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ocultar más canciones" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Masquer plus de morceaux" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "曲を折りたたむ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ocultar mais músicas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "隐藏更多歌曲" } }
+      }
+    },
+    "Show more artists…" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weitere Künstler:innen anzeigen …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show more artists…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar más artistas…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Afficher plus d’artistes…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーティストをさらに表示…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar mais artistas…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示更多艺人…" } }
+      }
+    },
+    "Hide more artists" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weitere Künstler:innen ausblenden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hide more artists" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ocultar más artistas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Masquer plus d’artistes" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーティストを折りたたむ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ocultar mais artistas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "隐藏更多艺人" } }
+      }
+    },
+    "Show more albums…" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weitere Alben anzeigen …" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show more albums…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar más álbumes…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Afficher plus d’albums…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アルバムをさらに表示…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar mais álbuns…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示更多专辑…" } }
+      }
+    },
+    "Hide more albums" : {
+      "comment" : "UI text shown in: Listen View (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weitere Alben ausblenden" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hide more albums" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ocultar más álbumes" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Masquer plus d’albums" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アルバムを折りたたむ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ocultar mais álbuns" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "隐藏更多专辑" } }
+      }
+    },
+    "Phone & Watch" : {
+      "comment" : "UI text shown in: Now Playing View (Sources/Features/NowPlaying/NowPlayingView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "iPhone & Watch" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Phone & Watch" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "iPhone y Watch" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "iPhone et Watch" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "iPhoneとWatch" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "iPhone e Watch" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "iPhone 与 Watch" } }
+      }
+    },
+    "Artwork & EQ" : {
+      "comment" : "UI text shown in: Now Playing View (Sources/Features/NowPlaying/NowPlayingView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Cover & EQ" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Artwork & EQ" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Portada y EQ" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Illustration et EQ" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アートワークとEQ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Capa e EQ" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "插图与均衡器" } }
+      }
     }
   },
   "version" : "1.0"
