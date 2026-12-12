@@ -5,7 +5,6 @@ import TonearmCore
 struct NowPlayingView: View {
     @EnvironmentObject var player: AudioPlayer
     @EnvironmentObject var appState: AppState
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @ObservedObject private var invalidation = ArtworkInvalidation.shared
     @State private var scrubValue: Double = 0
@@ -44,27 +43,27 @@ struct NowPlayingView: View {
                 }
             }
             .foregroundStyle(Palette.ink)
-            // Toolbar content lives in an equatable host: this view's body
-            // observes playback ticks, but the host's inputs do not change
-            // while time advances, so SwiftUI never rebuilds the bar
-            // button/menu twice a second (the owner-visible "menu flashes
-            // every second" bug).
-            NowPlayingToolbarHost(
-                hasArtwork: npArtwork != nil,
-                version: nowPlayingMenuVersion,
-                dismiss: { dismiss() },
-                showAddToPlaylist: { showAddToPlaylist = true },
-                showAirPlayPicker: { showAirPlayPicker = true },
-                requestPhoneDownload: requestPhoneDownload,
-                requestWatchTransfer: requestWatchTransfer,
-                showPhotoPicker: { showPhotoPicker = true },
-                showArtworkDeleteAlert: { showArtworkDeleteAlert = true },
-                showEQ: { showEQ = true }
-            )
-            .equatable()
+            // The top bar is a normal, equatable view rather than toolbar
+            // content. A toolbar hosted inside this playback-observing screen
+            // was re-collected twice a second by UIKit and visibly reset an
+            // open overflow menu; a child view does not.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                NowPlayingTopBar(
+                    hasArtwork: npArtwork != nil,
+                    version: nowPlayingMenuVersion,
+                    showAddToPlaylist: { showAddToPlaylist = true },
+                    showAirPlayPicker: { showAirPlayPicker = true },
+                    requestPhoneDownload: requestPhoneDownload,
+                    requestWatchTransfer: requestWatchTransfer,
+                    showPhotoPicker: { showPhotoPicker = true },
+                    showArtworkDeleteAlert: { showArtworkDeleteAlert = true },
+                    showEQ: { showEQ = true }
+                )
+                .equatable()
+            }
         }
         .presentationDragIndicator(.hidden)
-        .navigationBarBackButtonHidden(true)
+        .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
         .onAppear { LocalPlaybackDiagnostics.shared.record(.nowPlayingAppear, loadID: 0) }
         .onDisappear { LocalPlaybackDiagnostics.shared.record(.nowPlayingDisappear, loadID: 0) }
@@ -591,15 +590,17 @@ struct NowPlayingView: View {
     }
 }
 
-/// Owns the navigation-bar items. Kept as a separate equatable view so the
-/// playback-observing Now Playing screen can publish currentTime twice a
-/// second without re-emitting the toolbar, which is what made an open menu
-/// visibly flash. `version` changes only on track/favorite/repeat/sleep state.
+/// Owns the Now Playing top chrome. Kept as a separate equatable view rather
+/// than toolbar content: the playback-observing screen publishes currentTime
+/// twice a second, and UIKit re-collected toolbar items on every publish,
+/// visibly resetting an open menu. `version` changes only on track/favorite/
+/// repeat/sleep state.
 @MainActor
-private struct NowPlayingToolbarHost: View {
+private struct NowPlayingTopBar: View {
+    @Environment(\.dismiss) private var dismiss
+
     let hasArtwork: Bool
     let version: String
-    let dismiss: () -> Void
     let showAddToPlaylist: () -> Void
     let showAirPlayPicker: () -> Void
     let requestPhoneDownload: () -> Void
@@ -609,40 +610,33 @@ private struct NowPlayingToolbarHost: View {
     let showEQ: () -> Void
 
     var body: some View {
-        Color.clear
-            .frame(width: 1, height: 1)
-            .allowsHitTesting(false)
-            .toolbar {
-                // Owner report: Back belongs where every other dismissable
-                // screen puts it — a "<" in the upper-left — not buried in the
-                // overflow menu.
-                ToolbarItem(placement: .topBarLeading) {
-                    BackChevronButton(identifier: "np.back") { dismiss() }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    NowPlayingActionsMenu(
-                        hasArtwork: hasArtwork,
-                        version: version,
-                        showAddToPlaylist: showAddToPlaylist,
-                        showAirPlayPicker: showAirPlayPicker,
-                        requestPhoneDownload: requestPhoneDownload,
-                        requestWatchTransfer: requestWatchTransfer,
-                        showPhotoPicker: showPhotoPicker,
-                        showArtworkDeleteAlert: showArtworkDeleteAlert,
-                        showEQ: showEQ
-                    )
-                    .equatable()
-                    .transaction { transaction in
-                        transaction.animation = nil
-                        transaction.disablesAnimations = true
-                    }
-                }
+        HStack(spacing: 0) {
+            BackChevronButton(identifier: "np.back") { dismiss() }
+            Spacer(minLength: 0)
+            NowPlayingActionsMenu(
+                hasArtwork: hasArtwork,
+                version: version,
+                showAddToPlaylist: showAddToPlaylist,
+                showAirPlayPicker: showAirPlayPicker,
+                requestPhoneDownload: requestPhoneDownload,
+                requestWatchTransfer: requestWatchTransfer,
+                showPhotoPicker: showPhotoPicker,
+                showArtworkDeleteAlert: showArtworkDeleteAlert,
+                showEQ: showEQ
+            )
+            .equatable()
+            .transaction { transaction in
+                transaction.animation = nil
+                transaction.disablesAnimations = true
             }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
     }
 }
 
-extension NowPlayingToolbarHost: @MainActor Equatable {
-    static func == (lhs: NowPlayingToolbarHost, rhs: NowPlayingToolbarHost) -> Bool {
+extension NowPlayingTopBar: @MainActor Equatable {
+    static func == (lhs: NowPlayingTopBar, rhs: NowPlayingTopBar) -> Bool {
         lhs.hasArtwork == rhs.hasArtwork && lhs.version == rhs.version
     }
 }
@@ -778,17 +772,21 @@ private struct NowPlayingActionsMenu: View {
             .accessibilityIdentifier("np.airplay")
 
             if !isAmbient, !isAppleMusic {
-                Button { requestPhoneDownload() } label: {
-                    Label(phoneDownloadTitle, systemImage: phoneDownloadIcon)
-                }
-                .disabled(!hasCurrentTrack)
-                .accessibilityIdentifier("np.download")
+                Menu {
+                    Button { requestPhoneDownload() } label: {
+                        Label(phoneDownloadTitle, systemImage: phoneDownloadIcon)
+                    }
+                    .disabled(!hasCurrentTrack)
+                    .accessibilityIdentifier("np.download")
 
-                Button { requestWatchTransfer() } label: {
-                    Label(watchTitle, systemImage: "applewatch")
+                    Button { requestWatchTransfer() } label: {
+                        Label(watchTitle, systemImage: "applewatch")
+                    }
+                    .disabled(!hasCurrentTrack)
+                    .accessibilityIdentifier("np.watchDownload")
+                } label: {
+                    Label("Phone & Watch", systemImage: "arrow.down.circle")
                 }
-                .disabled(!hasCurrentTrack)
-                .accessibilityIdentifier("np.watchDownload")
             }
 
             Menu {
@@ -810,19 +808,27 @@ private struct NowPlayingActionsMenu: View {
 
             if !isAmbient, !isAppleMusic, hasCurrentTrack {
                 Divider()
-                Button { showPhotoPicker() } label: {
-                    Label("Change Artwork", systemImage: "photo.badge.plus")
-                }
-                if hasArtwork {
-                    Button(role: .destructive) { showArtworkDeleteAlert() } label: {
-                        Label("Remove Artwork", systemImage: "trash")
+                Menu {
+                    Button { showPhotoPicker() } label: {
+                        Label("Change Artwork", systemImage: "photo.badge.plus")
                     }
+                    if hasArtwork {
+                        Button(role: .destructive) { showArtworkDeleteAlert() } label: {
+                            Label("Remove Artwork", systemImage: "trash")
+                        }
+                    }
+                    Button { showEQ() } label: {
+                        Label("Equalizer", systemImage: "slider.vertical.3")
+                    }
+                    if let shareURL {
+                        ShareLink(item: shareURL) {
+                            Label("Share Artwork", systemImage: "square.and.arrow.up")
+                        }
+                    }
+                } label: {
+                    Label("Artwork & EQ", systemImage: "photo.badge.plus")
                 }
-                Button { showEQ() } label: {
-                    Label("Equalizer", systemImage: "slider.vertical.3")
-                }
-            }
-            if !isAmbient, let shareURL {
+            } else if !isAmbient, let shareURL {
                 ShareLink(item: shareURL) { Label("Share Artwork", systemImage: "square.and.arrow.up") }
             }
         } label: {

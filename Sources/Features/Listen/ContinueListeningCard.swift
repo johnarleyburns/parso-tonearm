@@ -61,7 +61,7 @@ struct ContinueListeningCard: View {
                         Text(presentation.currentTrack.track.title)
                             .font(Typography.headline)
                             .foregroundStyle(Palette.ink)
-                            .lineLimit(1)
+                            .lineLimit(2)
                         Text(artistText)
                             .font(Typography.caption)
                             .foregroundStyle(Palette.inkSecondary)

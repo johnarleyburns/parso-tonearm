@@ -80,10 +80,10 @@ import Testing
                 "Creative Commons Top 40 belongs below Listening Stats")
         #expect(listen.contains("SectionHeader(title: \"Creative Commons Top 40\")"))
         #expect(listen.contains("JamendoTopTracksStore.shared.snapshot"))
-        #expect(listen.contains("topTracks.prefix(5)"),
-                "Listen only previews five Top 40 rows")
-        #expect(listen.contains("listen.top40.more"))
-        #expect(listen.contains("appState.openFindCreativeCommons()"))
+        #expect(listen.contains("topTracks.prefix(40)"),
+                "Listen renders the full Creative Commons Top 40")
+        #expect(!listen.contains("listen.top40.more"))
+        #expect(!listen.contains("topTracks.prefix(5)"))
         #expect(!listen.contains("Text(\"Top 40\")"),
                 "the trailer under the Top 40 list must be gone")
         #expect(listen.contains("showListeningStats"))

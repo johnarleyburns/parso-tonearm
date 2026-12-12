@@ -1,9 +1,9 @@
 import Foundation
 import Testing
 
-/// Listen's home shelves: Continue first, then compact Songs/Artists/Albums
-/// grids with a More jump into the matching My Music scope, and no duplicated
-/// Jump Back In / Favorites rows now that those live in My Music.
+/// Listen's home shelves: Continue first, then vertical Most Listened to
+/// Songs/Artists/Albums lists that expand in place to twenty rows, and no
+/// duplicated Jump Back In / Favorites rows now that those live in My Music.
 @Suite struct ListenHomeShelvesContractTests {
     private func source(_ path: String) throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -20,21 +20,27 @@ import Testing
         #expect(shelves.lowerBound < stats.lowerBound)
 
         // Inside the shelves builder, Songs precedes Artists precedes Albums.
-        let songs = try #require(listen.range(of: "title: \"Songs\", rowCount: 4"))
-        let artists = try #require(listen.range(of: "title: \"Artists\", rowCount: 3"))
-        let albums = try #require(listen.range(of: "title: \"Albums\", rowCount: 2"))
+        let songs = try #require(listen.range(of: "title: \"Most Listened to Songs\""))
+        let artists = try #require(listen.range(of: "title: \"Most Listened to Artists\""))
+        let albums = try #require(listen.range(of: "title: \"Most Listened to Albums\""))
         #expect(songs.lowerBound < artists.lowerBound)
         #expect(artists.lowerBound < albums.lowerBound)
     }
 
-    @Test func testShelfShapesAndMoreDestinations() throws {
+    @Test func testShelfShapesAndInlineExpansion() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
-        #expect(listen.contains("title: \"Songs\", rowCount: 4"))
-        #expect(listen.contains("title: \"Artists\", rowCount: 3"))
-        #expect(listen.contains("title: \"Albums\", rowCount: 2"))
-        #expect(listen.contains("appState.openMyMusic(.songs)"))
-        #expect(listen.contains("appState.openMyMusic(.artists)"))
-        #expect(listen.contains("appState.openMyMusic(.albums)"))
+        #expect(listen.contains("title: \"Most Listened to Songs\""))
+        #expect(listen.contains("title: \"Most Listened to Artists\""))
+        #expect(listen.contains("title: \"Most Listened to Albums\""))
+        #expect(listen.contains("moreLabel: \"Show more songs…\""))
+        #expect(listen.contains("lessLabel: \"Hide more songs\""))
+        #expect(listen.contains("moreLabel: \"Show more artists…\""))
+        #expect(listen.contains("lessLabel: \"Hide more artists\""))
+        #expect(listen.contains("moreLabel: \"Show more albums…\""))
+        #expect(listen.contains("lessLabel: \"Hide more albums\""))
+        #expect(!listen.contains("appState.openMyMusic(.songs)"))
+        #expect(!listen.contains("appState.openMyMusic(.artists)"))
+        #expect(!listen.contains("appState.openMyMusic(.albums)"))
     }
 
     @Test func testJumpBackInAndFavoritesAreGoneFromListen() throws {
@@ -45,25 +51,20 @@ import Testing
         #expect(!listen.contains("clearRecentHistory"))
     }
 
-    @Test func testShelfCellsAreFullWidthAndScrollRight() throws {
+    @Test func testShelfCellsAreFullWidthAndVertical() throws {
         let shelf = try source("Sources/Features/Listen/ListenShelf.swift")
         #expect(shelf.contains("struct ListenShelfCell"))
         #expect(shelf.contains("ArtworkView("))
         #expect(shelf.contains("trackRow: item.artworkRow"))
         #expect(shelf.contains("Text(item.title)"))
         #expect(shelf.contains("Text(item.subtitle)"))
-        #expect(shelf.contains("LazyHGrid("))
-        #expect(shelf.contains("rows: Array("))
-        #expect(shelf.contains(".containerRelativeFrame(.horizontal)"),
-                "each entry takes the full shelf width")
-        #expect(!shelf.contains(".frame(width: 170"),
-                "entries are no longer 170pt cards")
-        #expect(shelf.contains("ScrollView(.horizontal"))
-        #expect(shelf.contains(".scrollTargetLayout()"))
-        #expect(shelf.contains(".scrollTargetBehavior(.viewAligned)"))
+        #expect(!shelf.contains("LazyHGrid("))
+        #expect(!shelf.contains(".containerRelativeFrame(.horizontal)"))
+        #expect(!shelf.contains("ScrollView(.horizontal"))
+        #expect(shelf.contains("private let collapsedCount = 4"))
+        #expect(shelf.contains("@State private var isExpanded = false"))
         #expect(shelf.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
-        #expect(shelf.contains("UIDevice.current.userInterfaceIdiom == .pad"))
-        #expect(shelf.contains("LazyVGrid("))
+        #expect(!shelf.contains("UIDevice.current.userInterfaceIdiom"))
     }
 
     @Test func testSongAndAlbumEntriesShowPlayCounts() throws {

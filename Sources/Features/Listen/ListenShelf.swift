@@ -1,8 +1,5 @@
 import SwiftUI
 import TonearmCore
-#if os(iOS)
-import UIKit
-#endif
 
 /// One shelf entry: small artwork plus exactly two lines of text.
 struct ListenShelfItem: Identifiable {
@@ -13,70 +10,52 @@ struct ListenShelfItem: Identifiable {
     let action: () -> Void
 }
 
-/// A horizontal grid with a fixed row count (2, 3 or 4) and a More action.
-/// Each entry spans the full shelf width, so scrolling right pages through the
-/// next set of rows.
+/// A vertical, four-row listen list with an inline "Show more" expansion.
+/// The top twenty items are already available from ListeningStats; expanding
+/// reveals them in place instead of paging horizontally or jumping tabs.
 struct ListenShelfSection: View {
     let title: LocalizedStringKey
-    let rowCount: Int
     let items: [ListenShelfItem]
     let identifier: String
-    let onMore: () -> Void
+    let moreLabel: LocalizedStringKey
+    let lessLabel: LocalizedStringKey
+
+    @State private var isExpanded = false
+    private let collapsedCount = 4
+    private let expandedCount = 20
+
+    private var visibleItems: [ListenShelfItem] {
+        Array(items.prefix(isExpanded ? expandedCount : collapsedCount))
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                SectionHeader(title: title)
-                Spacer()
-                Button("More", action: onMore)
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.accent)
-                    .accessibilityIdentifier("\(identifier).more")
+        VStack(alignment: .leading, spacing: 6) {
+            SectionHeader(title: title)
+
+            VStack(spacing: 0) {
+                ForEach(visibleItems) { item in
+                    ListenShelfCell(item: item)
+                        .accessibilityIdentifier("\(identifier).item.\(item.id)")
+                }
             }
 
-            if usesTwoColumns {
-                LazyVGrid(
-                    columns: [
-                        GridItem(.flexible(), spacing: 12),
-                        GridItem(.flexible(), spacing: 12),
-                    ],
-                    alignment: .leading,
-                    spacing: 8
-                ) {
-                    ForEach(Array(items.prefix(max(2, rowCount * 2)))) { item in
-                        ListenShelfCell(item: item)
-                            .accessibilityIdentifier("\(identifier).item.\(item.id)")
-                    }
+            if items.count > collapsedCount {
+                Button {
+                    Motion.perform { isExpanded.toggle() }
+                } label: {
+                    Text(isExpanded ? lessLabel : moreLabel)
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.accent)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(minHeight: Metrics.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }
-            } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHGrid(
-                        rows: Array(
-                            repeating: GridItem(.fixed(48), spacing: 8),
-                            count: max(1, rowCount)),
-                        spacing: 12
-                    ) {
-                        ForEach(items) { item in
-                            ListenShelfCell(item: item)
-                                .containerRelativeFrame(.horizontal)
-                                .accessibilityIdentifier("\(identifier).item.\(item.id)")
-                        }
-                    }
-                    .scrollTargetLayout()
-                }
-                .scrollTargetBehavior(.viewAligned)
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("\(identifier).\(isExpanded ? "less" : "more")")
             }
         }
         .padding(.bottom, 20)
         .accessibilityIdentifier(identifier)
-    }
-
-    private var usesTwoColumns: Bool {
-        #if os(iOS)
-        UIDevice.current.userInterfaceIdiom == .pad
-        #else
-        false
-        #endif
     }
 }
 
@@ -97,7 +76,7 @@ struct ListenShelfCell: View {
                     Text(item.title)
                         .font(Typography.callout)
                         .foregroundStyle(Palette.ink)
-                        .lineLimit(1)
+                        .lineLimit(2)
                     Text(item.subtitle)
                         .font(Typography.caption)
                         .foregroundStyle(Palette.inkTertiary)

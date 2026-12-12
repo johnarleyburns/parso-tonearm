@@ -114,11 +114,13 @@ import Testing
         #expect(menu.contains("AudioPlayer.shared"))
         #expect(menu.contains("AppState.shared"))
         #expect(nowPlaying.contains("transaction.disablesAnimations = true"))
-        #expect(nowPlaying.contains("private struct NowPlayingToolbarHost: View"),
-                "the toolbar itself must be isolated from the playback-observing body")
-        #expect(nowPlaying.contains("extension NowPlayingToolbarHost: @MainActor Equatable"))
+        #expect(nowPlaying.contains("NowPlayingTopBar"),
+                "the top chrome itself must be isolated from the playback-observing body")
+        #expect(nowPlaying.contains("extension NowPlayingTopBar: @MainActor Equatable"))
         #expect(nowPlaying.contains("lhs.hasArtwork == rhs.hasArtwork && lhs.version == rhs.version"),
-                "playback ticks must not change the toolbar host's equality")
+                "playback ticks must not change the top bar's equality")
+        #expect(nowPlaying.contains("Phone & Watch"))
+        #expect(nowPlaying.contains("Artwork & EQ"))
         #expect(!nowPlaying.contains("let repeatTitle"),
                 "menu labels must be read live from shared state, not passed in per tick")
     }

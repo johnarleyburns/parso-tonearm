@@ -38,20 +38,25 @@ import Testing
         #expect(!aboutSectionBody.contains(".glassSurface"),
                 "aboutSection is already inside settingsSection's card")
 
-        for name in ["clearCard", "cloudDownloadRepairCard", "customArtworkCard"] {
+        for name in ["clearCard", "customArtworkCard"] {
             let body = try functionBody(name, in: account)
             #expect(!body.contains(".glassSurface"),
                     "\(name) moved under a top-level Settings section — no nested card")
         }
+        let repairStart = try #require(account.range(of: "struct CloudDownloadRepairCard: View"))
+        let repairBody = account[repairStart.lowerBound...]
+        #expect(!repairBody.contains(".glassSurface"),
+                "the cloud repair row moved under a top-level Settings section — no nested card")
     }
 
     @Test func testPlaybackHasOneLayerAndNoDuplicateTitle() throws {
         let library = try source("Sources/Features/Settings/SettingsView+LibrarySections.swift")
-        let form = try functionBody("playbackForm", in: library)
+        let formStart = try #require(library.range(of: "struct PlaybackSettingsView: View"))
+        let form = library[formStart.lowerBound...]
         #expect(!form.contains("Section(\"Playback\")"),
                 "the pushed view's navigation title already says Playback")
         let behaviorBody = try functionBody("behaviorCard", in: library)
-        let keepPlayingBody = try functionBody("keepPlayingCard", in: accountSource())
+        let keepPlayingBody = try functionBody("keepPlayingCard", in: library)
         #expect(!behaviorBody.contains(".glassSurface"))
         #expect(!keepPlayingBody.contains(".glassSurface"))
         let siri = try source("Sources/Features/Settings/SiriSettingsCard.swift")
