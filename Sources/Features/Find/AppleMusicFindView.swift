@@ -201,13 +201,28 @@ struct AppleMusicFindView: View {
     }
 
     private var scopePicker: some View {
-        Picker("Browse Apple Music", selection: $scope) {
-            Text("Songs").tag(AppleMusicController.BrowseScope.songs)
-            Text("Albums").tag(AppleMusicController.BrowseScope.albums)
-            Text("Artists").tag(AppleMusicController.BrowseScope.artists)
+        HStack(spacing: Metrics.spacingS) {
+            ForEach(AppleMusicController.BrowseScope.allCases) { candidate in
+                let selected = candidate == scope
+                Button { scope = candidate } label: {
+                    Text(scopeTitle(candidate))
+                        .modifier(FilterPillLabel(selected: selected))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                .accessibilityIdentifier("applemusic.browse.\(candidate.rawValue)")
+            }
         }
-        .pickerStyle(.segmented)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityIdentifier("applemusic.browse.scope")
+    }
+
+    private func scopeTitle(_ scope: AppleMusicController.BrowseScope) -> LocalizedStringKey {
+        switch scope {
+        case .songs: "Songs"
+        case .albums: "Albums"
+        case .artists: "Artists"
+        }
     }
 
     @ViewBuilder

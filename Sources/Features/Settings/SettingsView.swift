@@ -13,13 +13,12 @@ import UIKit
 /// A single `.sheet(item:)` bound to one optional value doesn't have this
 /// failure mode, since there is only ever one sheet identity to track.
 enum SettingsSheet: Identifiable {
-    case eq, jamendoKey, cacheManagement
+    case jamendoKey, cacheManagement
     var id: Self { self }
 }
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
-    @EnvironmentObject var appState: AppState
     @State var cacheUsed: Int64 = 0
     @State var cacheLimit: Int64 = SparseCacheStore.defaultLimit
     @State var cachedCount: Int = 0
@@ -30,7 +29,6 @@ struct SettingsView: View {
     @State var customCacheLimitMB = ""
     @State var customCacheLimitMessage: String?
     @State var showWatchSettings = false
-    @State var isRepairingCloudDownloads = false
     @AppStorage("appearanceMode") var appearanceMode = AppearanceMode.system.rawValue
     let presets: [(String, Int64)] = [
         ("200 MB", 200 * 1024 * 1024),
@@ -59,7 +57,7 @@ struct SettingsView: View {
                 settingsSection("Storage", identifier: "settings.section.advanced.storage") {
                     clearCard
                     Divider().overlay(Palette.hairline)
-                    cloudDownloadRepairCard
+                    CloudDownloadRepairCard()
                     Divider().overlay(Palette.hairline)
                     customArtworkCard
                 }
@@ -110,7 +108,6 @@ struct SettingsView: View {
         .task { await refresh() }
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
-            case .eq: EQView()
             case .jamendoKey: JamendoCredentialView()
             case .cacheManagement: cacheManagementSheet
             }
@@ -121,7 +118,9 @@ struct SettingsView: View {
                 Task {
                     await AudioCache.shared.clearAll()
                     await ArtworkService.shared.clearAll()
-                    try? await appState.store.clearAllCacheEntries()
+                    if let appState = AppState.shared {
+                        try? await appState.store.clearAllCacheEntries()
+                    }
                     await refresh()
                 }
             }

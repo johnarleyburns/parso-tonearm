@@ -44,15 +44,6 @@ extension SettingsView {
         .backChevronToolbar()
     }
 
-    var keepPlayingCard: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            settingToggle("Keep Playing",
-                          "When your queue is about to end, keep music playing with similar-sounding tracks",
-                          $appState.keepPlayingEnabled, id: "settings.keepPlaying")
-        }
-        .onChange(of: appState.keepPlayingEnabled) { _, _ in appState.applySettingsToPlayer() }
-    }
-
     var clearCard: some View {
         Button { showClearConfirm = true } label: {
             HStack {
@@ -65,44 +56,6 @@ extension SettingsView {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.clearCache")
-    }
-
-    /// Manual, visible entry point for `AppState.repairPoisonedCloudDownloads()` (real report:
-    /// a Dropbox/Google Drive track whose "downloaded" copy was actually an expired-link error
-    /// page, saved and marked complete before the fetch was hardened to check its HTTP status —
-    /// permanently broken until evicted). CLAUDE.md: no silent background work — shows that it's
-    /// running, and its last result, rather than just quietly acting.
-    var cloudDownloadRepairCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Button {
-                Task {
-                    isRepairingCloudDownloads = true
-                    _ = await appState.repairPoisonedCloudDownloads()
-                    isRepairingCloudDownloads = false
-                }
-            } label: {
-                HStack {
-                    Text("Check Downloaded Cloud Tracks").font(Typography.callout)
-                    Spacer()
-                    if isRepairingCloudDownloads {
-                        ProgressView()
-                    }
-                }
-            }
-            .buttonStyle(.plain)
-            .disabled(isRepairingCloudDownloads)
-
-            if let result = appState.lastCacheRepairResult {
-                Text(result.repaired > 0
-                     ? "Checked \(result.checked), repaired \(result.repaired) broken download(s)."
-                     : "Checked \(result.checked), no problems found.")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkTertiary)
-            }
-        }
-        .padding(.vertical, 8)
-        .contentShape(Rectangle())
-        .accessibilityIdentifier("settings.repairCloudDownloads")
     }
 
     var customArtworkCard: some View {
@@ -258,5 +211,49 @@ extension SettingsView {
             let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize).flatMap(Int64.init) ?? 0
             return total + size
         }
+    }
+}
+
+/// Manual, visible entry point for `AppState.repairPoisonedCloudDownloads()`.
+/// Deliberately does not subscribe to AppState: the Settings root scroll view
+/// must not rebuild on every watch/download tick. The last result is cached
+/// locally after each run.
+struct CloudDownloadRepairCard: View {
+    @State private var isRepairing = false
+    @State private var lastResult: AppState.CacheRepairResult?
+
+    private var appState: AppState? { AppState.shared }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                Task {
+                    isRepairing = true
+                    lastResult = await AppState.shared?.repairPoisonedCloudDownloads()
+                    isRepairing = false
+                }
+            } label: {
+                HStack {
+                    Text("Check Downloaded Cloud Tracks").font(Typography.callout)
+                    Spacer()
+                    if isRepairing {
+                        ProgressView()
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            .disabled(isRepairing)
+
+            if let result = lastResult ?? appState?.lastCacheRepairResult {
+                Text(result.repaired > 0
+                     ? "Checked \(result.checked), repaired \(result.repaired) broken download(s)."
+                     : "Checked \(result.checked), no problems found.")
+                    .font(Typography.caption)
+                    .foregroundStyle(Palette.inkTertiary)
+            }
+        }
+        .padding(.vertical, 8)
+        .contentShape(Rectangle())
+        .accessibilityIdentifier("settings.repairCloudDownloads")
     }
 }

@@ -162,14 +162,12 @@ struct JamendoBrowseView: View {
     private var genrePicker: some View {
         Button { showGenrePicker = true } label: {
             HStack(spacing: 6) {
-                Text(selectedGenre.name).font(Typography.callout)
+                Text(selectedGenre.name)
                 Image(systemName: "chevron.down").font(Typography.caption)
             }
-            .foregroundStyle(Palette.accent)
-            .padding(.horizontal, 14)
-            .frame(minHeight: Metrics.minimumHitTarget)
-            .glassSurface(cornerRadius: Metrics.glassCornerRadius)
+            .modifier(FilterPillLabel(selected: false))
         }
+        .buttonStyle(.plain)
         .padding(.horizontal, 18)
         .padding(.top, 12)
         .padding(.bottom, 4)

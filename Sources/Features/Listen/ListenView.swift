@@ -240,24 +240,27 @@ struct ListenView: View {
 
         if !songs.isEmpty {
             ListenShelfSection(
-                title: "Songs", rowCount: 4,
+                title: "Most Listened to Songs",
                 items: songs.map(songShelfItem),
                 identifier: "listen.shelf.songs",
-                onMore: { appState.openMyMusic(.songs) })
+                moreLabel: "Show more songs…",
+                lessLabel: "Hide more songs")
         }
         if !artists.isEmpty {
             ListenShelfSection(
-                title: "Artists", rowCount: 3,
+                title: "Most Listened to Artists",
                 items: artists.compactMap(artistShelfItem),
                 identifier: "listen.shelf.artists",
-                onMore: { appState.openMyMusic(.artists) })
+                moreLabel: "Show more artists…",
+                lessLabel: "Hide more artists")
         }
         if !albums.isEmpty {
             ListenShelfSection(
-                title: "Albums", rowCount: 2,
+                title: "Most Listened to Albums",
                 items: albums.compactMap(albumShelfItem),
                 identifier: "listen.shelf.albums",
-                onMore: { appState.openMyMusic(.albums) })
+                moreLabel: "Show more albums…",
+                lessLabel: "Hide more albums")
         }
     }
 
@@ -408,13 +411,6 @@ struct ListenView: View {
     private var creativeCommonsTop40: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Creative Commons Top 40")
-                .overlay(alignment: .trailing) {
-                    Button("More…") { appState.openFindCreativeCommons() }
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.accent)
-                        .accessibilityIdentifier("listen.top40.more")
-                        .accessibilityHint(Text("Opens the full Creative Commons Top 40 in Find"))
-                }
             if topTracksAreStale {
                 Text("Showing the last saved chart.")
                     .font(Typography.caption)
@@ -449,7 +445,7 @@ struct ListenView: View {
                         .foregroundStyle(Palette.inkTertiary)
                         .padding(.vertical, 12)
                 } else {
-                    let visible = Array(topTracks.prefix(5))
+                    let visible = Array(topTracks.prefix(40))
                     ForEach(Array(visible.enumerated()), id: \.element.id) { index, node in
                         TopTrackRow(node: node, index: index) {
                             openTopTrack(at: index)

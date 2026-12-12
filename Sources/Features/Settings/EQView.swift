@@ -8,6 +8,7 @@ struct EQView: View {
     @State private var settings = EQSettingsPersistence.load()
     @State private var presets = EQSettingsPersistence.allPresets()
     @State private var presetName = ""
+    @ScaledMetric(relativeTo: .body) private var bandSliderHeight: CGFloat = 150
 
     private var store: EQSettingsStore {
         EQSettingsStore(presets: presets)
@@ -76,37 +77,49 @@ struct EQView: View {
     }
 
     private var bands: some View {
-        HStack(alignment: .bottom, spacing: 8) {
-            ForEach(0..<EQEngine.bandCount, id: \.self) { index in
-                VStack(spacing: 8) {
-                    Text(gainLabel(settings.bands[index]))
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkSecondary)
-                        .frame(minHeight: 14)
-                        .monospacedDigit()
-                    Slider(value: Binding(
-                        get: { Double(settings.bands[index]) },
-                        set: { value in
-                            settings = store.updatingBand(at: index, to: Float(value), in: settings)
-                            commit(settings)
-                        }
-                    ), in: Double(EQSettingsStore.minGain)...Double(EQSettingsStore.maxGain), step: 0.5)
-                    .rotationEffect(.degrees(-90))
-                    .frame(width: 144, height: 28)
-                    .frame(width: 30, height: 150)
-                    .tint(Palette.accent)
-                    .accessibilityLabel(Text(frequencyLabel(EQEngine.bandFrequencies[index]) + " band"))
-                    .accessibilityValue(Text(gainLabel(settings.bands[index])))
-                    Text(frequencyLabel(EQEngine.bandFrequencies[index]))
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .frame(minWidth: 34)
+        GeometryReader { geometry in
+            let spacing: CGFloat = 2
+            let horizontalPadding: CGFloat = 6
+            let available = max(0, geometry.size.width - horizontalPadding * 2)
+            let bandCount = CGFloat(EQEngine.bandCount)
+            let bandWidth = max(20, (available - spacing * (bandCount - 1)) / bandCount)
+            HStack(alignment: .bottom, spacing: spacing) {
+                ForEach(0..<EQEngine.bandCount, id: \.self) { index in
+                    VStack(spacing: 6) {
+                        Text(gainLabel(settings.bands[index], compact: bandWidth < 32))
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkSecondary)
+                            .lineLimit(1)
+                            .frame(width: bandWidth)
+                            .frame(minHeight: 14)
+                            .monospacedDigit()
+                        Slider(value: Binding(
+                            get: { Double(settings.bands[index]) },
+                            set: { value in
+                                settings = store.updatingBand(at: index, to: Float(value), in: settings)
+                                commit(settings)
+                            }
+                        ), in: Double(EQSettingsStore.minGain)...Double(EQSettingsStore.maxGain), step: 0.5)
+                        .rotationEffect(.degrees(-90))
+                        .frame(width: max(120, bandSliderHeight), height: 24)
+                        .frame(width: bandWidth, height: bandSliderHeight)
+                        .tint(Palette.accent)
+                        .accessibilityLabel(Text(frequencyLabel(EQEngine.bandFrequencies[index]) + " band"))
+                        .accessibilityValue(Text(gainLabel(settings.bands[index])))
+                        Text(frequencyLabel(EQEngine.bandFrequencies[index]))
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkTertiary)
+                            .lineLimit(1)
+                            .frame(width: bandWidth)
+                    }
+                    .frame(width: bandWidth)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .center)
+            .padding(.horizontal, horizontalPadding)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 16)
+        .frame(height: bandSliderHeight + 64)
+        .padding(.vertical, 12)
         .glassSurface(cornerRadius: Metrics.glassCornerRadius)
     }
 
@@ -140,8 +153,9 @@ struct EQView: View {
         player.updateEQ(settings: settings)
     }
 
-    private func gainLabel(_ gain: Float) -> String {
-        gain == 0 ? "0" : String(format: "%+.1f", gain)
+    private func gainLabel(_ gain: Float, compact: Bool = false) -> String {
+        guard gain != 0 else { return "0" }
+        return String(format: compact ? "%+.0f" : "%+.1f", gain)
     }
 
     private func frequencyLabel(_ frequency: Double) -> String {

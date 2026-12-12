@@ -55,10 +55,14 @@ import Testing
     }
 
     @Test func testSettingsExposesAVisibleManualTrigger() throws {
-        let settingsSource = try source("Sources/Features/Settings/SettingsView+AccountSections.swift")
-        #expect(settingsSource.contains("appState.repairPoisonedCloudDownloads()"),
+        let account = try source("Sources/Features/Settings/SettingsView+AccountSections.swift")
+        #expect(account.contains("struct CloudDownloadRepairCard: View"))
+        #expect(account.contains("repairPoisonedCloudDownloads()"),
             "the repair must be reachable from a real Settings control, not just exist as dead code")
-        #expect(settingsSource.contains("isRepairingCloudDownloads"),
+        #expect(account.contains("isRepairing"),
             "the UI must show that the scan is running, not just its eventual result")
+        let root = try source("Sources/Features/Settings/SettingsView.swift")
+        #expect(root.contains("CloudDownloadRepairCard()"),
+            "the repair card must be mounted in the Settings scroll view")
     }
 }

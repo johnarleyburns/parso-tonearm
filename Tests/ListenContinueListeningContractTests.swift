@@ -15,7 +15,7 @@ import Testing
         #expect(listen.contains("ContinueListeningCard("))
         #expect(listen.contains("player.continueListeningPresentation"))
         let card = try #require(listen.range(of: "ContinueListeningSlot("))
-        let songs = try #require(listen.range(of: "title: \"Songs\", rowCount: 4"))
+        let songs = try #require(listen.range(of: "title: \"Most Listened to Songs\""))
         #expect(card.lowerBound < songs.lowerBound, "the continue card is the first item")
     }
 
@@ -32,7 +32,7 @@ import Testing
 
     /// Owner layout request: drop the inset "section" card so the headline,
     /// artwork and progress track share the Listen page's own 16pt content
-    /// margins, exactly like the shelf titles and their trailing "More" text.
+    /// margins, exactly like the shelf titles.
     /// The artwork is exactly double the 48pt shelf artwork.
     @Test func testContinueCardUsesThePageMarginsAndDoubleSizedArtwork() throws {
         let card = try source("Sources/Features/Listen/ContinueListeningCard.swift")
