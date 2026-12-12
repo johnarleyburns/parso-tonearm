@@ -25,8 +25,10 @@ import Testing
 
     @Test func testNowPlayingHasExactlyOneBackButton() throws {
         let nowPlaying = try source("Sources/Features/NowPlaying/NowPlayingView.swift")
-        #expect(nowPlaying.contains(".navigationBarBackButtonHidden(true)"))
-        #expect(nowPlaying.contains("BackChevronButton(identifier: \"np.back\")"))
+        #expect(nowPlaying.contains(".toolbar(.hidden, for: .navigationBar)"))
+        let backs = nowPlaying.components(
+            separatedBy: "BackChevronButton(identifier: \"np.back\")").count - 1
+        #expect(backs == 1, "the stable top bar owns the only back affordance")
         #expect(!nowPlaying.contains("Label(\"Back\", systemImage: \"chevron.down\")"))
     }
 

@@ -40,9 +40,9 @@ import Testing
             #expect(block.contains("\"\(identifier)\""), "missing \(identifier) in the actions menu")
         }
         let text = try source()
-        #expect(text.contains("ToolbarItem(placement: .topBarLeading)"),
-                "Back belongs in the top-left toolbar, not the actions menu")
-        #expect(text.contains("\"np.back\""))
+        #expect(text.contains(".safeAreaInset(edge: .top"),
+                "Back belongs in the stable top-left bar, not the actions menu")
+        #expect(text.contains("BackChevronButton(identifier: \"np.back\")"))
         #expect(block.contains("Label(\"AirPlay\", systemImage: \"airplayaudio\")"))
     }
 
