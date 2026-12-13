@@ -221,13 +221,17 @@ struct TrackRowThumbnail: View {
     let seed: String
     var fallbackIcon: String? = nil
     var size: CGFloat = Metrics.artworkSmall
+    /// Song lists use `.listRow` (no speculative network, analysis, or
+    /// duotone); album/artist group rows opt into `.groupedListRow`.
+    var presentation: ArtworkPresentation = .listRow
 
     var body: some View {
         ArtworkView(trackRow: trackRow,
                     seed: seed,
                     cornerRadius: Metrics.cornerTiny,
                     fallbackIcon: fallbackIcon,
-                    thumbnailMaxDimension: size)
+                    thumbnailMaxDimension: size,
+                    presentation: presentation)
             .frame(width: size, height: size)
     }
 }
@@ -532,6 +536,11 @@ private struct TrackRowAccessories: View {
         }
         .task(id: "\(row.id)-\(appState.downloadRevision)") {
             guard showCacheGlyph else { return }
+            // A fling should not start one off-actor cache read per track it
+            // passes. Rows that are still visible after the pause resolve;
+            // local rows already paint their glyph from the initial state.
+            try? await Task.sleep(for: .milliseconds(90))
+            guard !Task.isCancelled else { return }
             let resolved = await appState.phoneDownloadStateAsync(for: row)
             guard !Task.isCancelled else { return }
             phoneDownloadState = resolved

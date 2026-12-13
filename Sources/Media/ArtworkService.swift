@@ -203,26 +203,50 @@ actor ArtworkService {
     /// must never collide on one cache entry). `maxDimension` is in points;
     /// the actual pixel size scales for the device's screen scale so the
     /// thumbnail still looks sharp, never blurry, at its real render size.
-    func thumbnail(forTrackRow row: TrackRow, maxDimension: CGFloat) async -> PlatformImage? {
+    /// `allowsNetworkLookup` is false for song rows: one speculative iTunes
+    /// search per track turns a scroll into a network/CPU storm. A miss is
+    /// persisted (with this `cacheVersion`) so the same artless track is not
+    /// re-resolved on every launch or after scrolling past the memory cache.
+    func thumbnail(
+        forTrackRow row: TrackRow,
+        maxDimension: CGFloat,
+        allowsNetworkLookup: Bool = true,
+        cacheVersion: Int = 0
+    ) async -> PlatformImage? {
         let trackId = row.track.id ?? -1
         let screenScale = await resolvedScreenScale()
+        guard !Task.isCancelled else { return nil }
         let pixelDimension = maxDimension * screenScale
-        let cacheKey = "track-\(trackId)-\(Int(pixelDimension))" as NSString
+        let cacheKey = "track-\(trackId)-\(Int(pixelDimension))-v\(cacheVersion)-n\(allowsNetworkLookup ? 1 : 0)" as NSString
+        let cacheKeyString = cacheKey as String
 
         if let cached = thumbnailMemCache.object(forKey: cacheKey) {
             return cached === Self.notFoundSentinel ? nil : cached
         }
-        if let onDisk = readThumbnailDiskCache(key: cacheKey as String) {
+        if let onDisk = readThumbnailDiskCache(key: cacheKeyString) {
             thumbnailMemCache.setObject(onDisk, forKey: cacheKey, cost: thumbnailCost(onDisk))
             return onDisk
         }
-        guard let full = await artwork(forTrackRow: row) else {
+        if readThumbnailMiss(key: cacheKeyString) {
             thumbnailMemCache.setObject(Self.notFoundSentinel, forKey: cacheKey)
             return nil
         }
+        guard let full = await artwork(
+            forTrackRow: row, allowNetworkLookup: allowsNetworkLookup) else {
+            // Only a no-network list row has a definitive miss. A grouped row
+            // that tried iTunes may have failed transiently; let it retry next
+            // session instead of hiding artwork for a month.
+            if !allowsNetworkLookup {
+                writeThumbnailMiss(key: cacheKeyString)
+            }
+            thumbnailMemCache.setObject(Self.notFoundSentinel, forKey: cacheKey)
+            return nil
+        }
+        guard !Task.isCancelled else { return nil }
         let thumb = Self.downsampled(full, maxPixelDimension: pixelDimension)
+        removeThumbnailMiss(key: cacheKeyString)
         thumbnailMemCache.setObject(thumb, forKey: cacheKey, cost: thumbnailCost(thumb))
-        writeThumbnailDiskCache(thumb, key: cacheKey as String)
+        writeThumbnailDiskCache(thumb, key: cacheKeyString)
         return thumb
     }
 
@@ -303,15 +327,54 @@ actor ArtworkService {
         try? data.write(to: thumbnailDiskCacheURL(key: key))
     }
 
+    /// Persistent "this track has no thumbnail" marker, separate from the
+    /// image cache. Without it an artless library repeats the entire artwork
+    /// chain (metadata load, provider requests, iTunes search) on every launch
+    /// and after scrolling past the bounded in-memory cache.
+    private func thumbnailMissDiskCacheURL(key: String) -> URL {
+        let hash = key.utf8.reduce(UInt64(14695981039346656037)) {
+            ($0 ^ UInt64($1)) &* 1099511628211
+        }
+        return thumbnailDiskCacheDir.appendingPathComponent(
+            String(format: "%016llx.missing", hash))
+    }
+
+    private func readThumbnailMiss(key: String) -> Bool {
+        let url = thumbnailMissDiskCacheURL(key: key)
+        guard let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let modified = attrs[.modificationDate] as? Date,
+              Date().timeIntervalSince(modified) < 30 * 86400 else { return false }
+        try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: url.path)
+        return true
+    }
+
+    private func writeThumbnailMiss(key: String) {
+        try? Data([0]).write(to: thumbnailMissDiskCacheURL(key: key), options: .atomic)
+    }
+
+    private func removeThumbnailMiss(key: String) {
+        try? FileManager.default.removeItem(at: thumbnailMissDiskCacheURL(key: key))
+    }
+
     func artwork(forTrackRow row: TrackRow) async -> PlatformImage? {
         await trackArtwork(forTrackRow: row)?.image
+    }
+
+    private func artwork(
+        forTrackRow row: TrackRow, allowNetworkLookup: Bool
+    ) async -> PlatformImage? {
+        await trackArtwork(
+            forTrackRow: row, allowNetworkLookup: allowNetworkLookup)?.image
     }
 
     /// Resolves a track's artwork and reports whether the match is strong enough to
     /// be remembered as a source's representative cover. Embedded art and IA covers
     /// are always persistable; iTunes fallbacks are persistable only on a strong
     /// (artist + album/track aligned) match.
-    func trackArtwork(forTrackRow row: TrackRow) async -> (image: PlatformImage, persistable: Bool)? {
+    func trackArtwork(
+        forTrackRow row: TrackRow, allowNetworkLookup: Bool = true
+    ) async -> (image: PlatformImage, persistable: Bool)? {
+        guard !Task.isCancelled else { return nil }
         let trackId = row.track.id ?? -1
 
         // 0. Custom user-attached artwork (highest priority, persistable).
@@ -338,6 +401,7 @@ actor ArtworkService {
             return (image, true)
         }
 
+        guard !Task.isCancelled else { return nil }
         let assetKind = row.asset?.kind
         let isRemote = assetKind == .remote
         let isAppleMusic = assetKind == .appleMusic
@@ -402,8 +466,11 @@ actor ArtworkService {
             }
         }
 
-        // 3. iTunes fallback (persistable only when strong).
-        if let result = await iTunesArtwork(trackId: trackId, artist: tagArtist,
+        // 3. iTunes fallback (persistable only when strong). List song rows
+        // opt out: the lookup is speculative, per-track, and the dominant
+        // cold-scroll cost on a large library.
+        if allowNetworkLookup, !Task.isCancelled,
+           let result = await iTunesArtwork(trackId: trackId, artist: tagArtist,
                                             album: tagAlbum, title: tagTitle) {
             return result
         }

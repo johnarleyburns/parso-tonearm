@@ -171,7 +171,7 @@ struct LibraryView: View {
                                             spacing: 6
                                         ) {
                                             ForEach(section.entries) { entry in
-                                                entryRow(entry, playbackRows: renderedPlaybackRows)
+                                                entryRow(entry)
                                                     .padding(.vertical, 4)
                                                     .padding(.horizontal, 6)
                                                     .background(
@@ -182,7 +182,7 @@ struct LibraryView: View {
                                         .padding(.bottom, 4)
                                     } else {
                                         ForEach(section.entries) { entry in
-                                            entryRow(entry, playbackRows: renderedPlaybackRows)
+                                            entryRow(entry)
                                             Divider().overlay(Palette.hairline)
                                         }
                                     }
@@ -266,7 +266,7 @@ struct LibraryView: View {
     }
 
     @ViewBuilder
-    private func entryRow(_ entry: LibraryBrowse.Entry, playbackRows: [TrackRow]) -> some View {
+    private func entryRow(_ entry: LibraryBrowse.Entry) -> some View {
         if entry.kind == .song, let row = entry.rows.first {
             Button {
                 detail = TrackDetail(row: row)
@@ -332,7 +332,8 @@ private struct LibraryBrowseEntryRow: View {
             TrackRowThumbnail(trackRow: entry.rows.first,
                               seed: entry.title,
                               fallbackIcon: icon,
-                              size: Metrics.artworkSmall)
+                              size: Metrics.artworkSmall,
+                              presentation: .groupedListRow)
             MediaRowText(
                 title: entry.title,
                 subtitle: entry.subtitle,

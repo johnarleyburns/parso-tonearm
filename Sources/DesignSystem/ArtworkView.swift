@@ -29,17 +29,31 @@ private struct TrackAnalysisSummary: Sendable {
 /// write-once per track (BoundedIndexWorker commits them once, at indexing
 /// time), so a cached value never goes stale during the app's lifetime.
 private actor TrackAnalysisSummaryCache {
+    private enum Entry {
+        case found(TrackAnalysisSummary)
+        case missing
+    }
+
     static let shared = TrackAnalysisSummaryCache()
-    private var cache: [Int64: TrackAnalysisSummary] = [:]
+    private var cache: [Int64: Entry] = [:]
 
     func summary(forTrackId trackId: Int64) async -> TrackAnalysisSummary? {
-        if let cached = cache[trackId] { return cached }
+        if let cached = cache[trackId] {
+            if case .found(let summary) = cached { return summary }
+            return nil
+        }
         let analysis: DiscoveryTrackAnalysis? = (try? await LibraryStore.shared.dbQueue.read { db in
             try DiscoveryTrackAnalysis.fetchOne(db, key: trackId)
         }) ?? nil
-        guard let analysis else { return nil }
+        // Most local libraries are not fully analysed. Remember the miss, or
+        // every re-appearance of every unindexed row re-queries SQLite for the
+        // whole scroll — the exact cost this cache exists to avoid.
+        guard let analysis else {
+            cache[trackId] = .missing
+            return nil
+        }
         let summary = TrackAnalysisSummary(bpm: analysis.bpm, key: analysis.key, energy: analysis.energy)
-        cache[trackId] = summary
+        cache[trackId] = .found(summary)
         return summary
     }
 }
@@ -59,6 +73,14 @@ struct ArtworkView: View {
     /// (the default) keeps existing larger call sites — Now Playing,
     /// `RecentCard`'s 132pt tiles — on the original full-resolution path.
     var thumbnailMaxDimension: CGFloat? = nil
+    /// How much fallback work this surface allows. Nil derives from
+    /// `thumbnailMaxDimension`: list-sized art gets the cheap list policy,
+    /// full-size art keeps every fallback.
+    var presentation: ArtworkPresentation? = nil
+
+    private var resolvedPresentation: ArtworkPresentation {
+        presentation ?? (thumbnailMaxDimension == nil ? .full : .listRow)
+    }
 
     @ObservedObject private var invalidation = ArtworkInvalidation.shared
     @State private var fetchedImage: PlatformImage?
@@ -108,13 +130,24 @@ struct ArtworkView: View {
                     // today — leave on the full-resolution path.
                     fetchedImage = await ArtworkService.shared.artwork(forIdentifier: id)
                 } else if let row = trackRow {
+                    if ArtworkLoadPolicy.defersThumbnailWork(resolvedPresentation) {
+                        // A fast fling scrolls this row off screen before the
+                        // delay elapses; SwiftUI cancels the task, so the
+                        // expensive metadata/artwork chain never starts.
+                        try? await Task.sleep(for: .milliseconds(90))
+                        guard !Task.isCancelled else { return }
+                    }
                     if let maxDimension = thumbnailMaxDimension {
                         fetchedImage = await ArtworkService.shared.thumbnail(
-                            forTrackRow: row, maxDimension: maxDimension)
+                            forTrackRow: row, maxDimension: maxDimension,
+                            allowsNetworkLookup: ArtworkLoadPolicy.allowsSpeculativeNetworkLookup(
+                                resolvedPresentation),
+                            cacheVersion: invalidation.version)
                     } else {
                         fetchedImage = await ArtworkService.shared.artwork(forTrackRow: row)
                     }
                 }
+                guard !Task.isCancelled else { return }
                 // Sample the dominant color once per resolved image, and only
                 // when the image can show the gradient through transparency.
                 if let img = image ?? fetchedImage,
@@ -127,16 +160,22 @@ struct ArtworkView: View {
                 } else {
                     dominantColorGradient = nil
                 }
-                // Only worth fetching if we might actually need the fallback
-                // gradient (real art always wins, see resolvedGradient) —
-                // but the fetch above is what tells us that, so always ask;
-                // the cache makes a redundant lookup cheap.
-                if let trackId = trackRow?.track.id {
+                // Analysis only colors the fallback gradient, so it is never
+                // needed once real artwork resolved and never worth a
+                // per-row SQLite read in a scrolling list.
+                let hasResolvedArtwork = (image ?? fetchedImage) != nil
+                if ArtworkLoadPolicy.needsAnalysis(
+                    resolvedPresentation, hasResolvedArtwork: hasResolvedArtwork),
+                   let trackId = trackRow?.track.id {
                     analysis = await TrackAnalysisSummaryCache.shared.summary(forTrackId: trackId)
                 }
+                guard !Task.isCancelled else { return }
                 // Only worth matching/tinting if there's no real artwork to
                 // show instead (real art always wins, see resolvedGradient).
-                if image == nil, fetchedImage == nil,
+                // The duotone render is main-actor Core Image work, so list
+                // thumbnails use the plain gradient instead.
+                if ArtworkLoadPolicy.allowsKeywordArtwork(resolvedPresentation),
+                   image == nil, fetchedImage == nil,
                    let title = trackRow?.track.title,
                    let keyword = KeywordArtworkLibrary.match(title: title) {
                     let identity = colorIdentity
