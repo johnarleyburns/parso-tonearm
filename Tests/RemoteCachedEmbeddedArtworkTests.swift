@@ -38,7 +38,7 @@ import Testing
     /// for a remote asset anyway) and the weak iTunes network fallback.
     @Test func testOrderingRunsAfterProviderArtworkAndBeforeTheWeakITunesFallback() throws {
         let src = try artworkServiceSource()
-        let body = try functionBody(src, signature: "func trackArtwork(forTrackRow row: TrackRow) async -> (image: PlatformImage, persistable: Bool)? {")
+        let body = try functionBody(src, signature: "func trackArtwork(")
 
         let providerArtwork = try #require(body.range(of: "await remoteProviderArtwork(asset: asset)"))
         let iaIdentifier = try #require(body.range(of: "row.album?.artworkId"))
@@ -59,7 +59,7 @@ import Testing
     /// reach the same generic fallback with no per-provider branching.
     @Test func testFallbackIsRemoteGatedButNotProviderSpecific() throws {
         let src = try artworkServiceSource()
-        let body = try functionBody(src, signature: "func trackArtwork(forTrackRow row: TrackRow) async -> (image: PlatformImage, persistable: Bool)? {")
+        let body = try functionBody(src, signature: "func trackArtwork(")
         #expect(body.contains("if isRemote, let asset = row.asset,"),
             "the call site must gate on isRemote, not a specific provider")
         #expect(body.contains("remoteCachedEmbeddedArtwork(asset: asset, trackId: trackId)"))
