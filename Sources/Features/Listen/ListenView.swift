@@ -489,6 +489,9 @@ struct ListenView: View {
 /// the iPhone home screen feel laggy.
 private struct ContinueListeningSlot: View {
     @EnvironmentObject private var player: AudioPlayer
+    /// Elapsed time lives in its own object; observe it only here so a paused
+    /// seek refreshes the card without rebuilding Listen.
+    @ObservedObject private var clock = AudioPlayer.shared.playbackClock
 
     var body: some View {
         if let presentation = player.continueListeningPresentation {

@@ -114,7 +114,7 @@ import TonearmWatchProtocol
         #expect(assembly.contains("phonePushOnly: true"))
         #expect(home.contains(".disabled(state.isSyncing || !state.phoneReachable)"))
         let phone = try String(contentsOf: root.appendingPathComponent("Sources/App/AppState+Watch.swift"), encoding: .utf8)
-        #expect(phone.contains("if !wasReachable && watchSessionState == .reachable"))
+        #expect(phone.contains("if !wasReachable && session == .reachable"))
         #expect(phone.contains("Apple Watch connected"))
         #expect(phone.contains("watchSessionState == .reachable"))
         let runtime = try String(contentsOf: root.appendingPathComponent("Sources/App/Watch/PhoneWatchRuntime.swift"), encoding: .utf8)
