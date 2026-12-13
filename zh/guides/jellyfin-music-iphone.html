@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone 上的 Jellyfin 音乐：为你的服务器准备的免费播放器 — Platterhead</title>
+<meta name="description" content="在 iPhone 或 iPad 上将 Jellyfin 音乐连接到 Platterhead。使用服务器地址和账号，通过 CarPlay、Apple Watch 和离线缓存播放。免费，无账号，无订阅。">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="es" href="https://johnarleyburns.github.io/parso-tonearm/es/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://johnarleyburns.github.io/parso-tonearm/fr/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="ja" href="https://johnarleyburns.github.io/parso-tonearm/ja/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://johnarleyburns.github.io/parso-tonearm/pt/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/jellyfin-music-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iPhone 上的 Jellyfin 音乐：为你的服务器准备的免费播放器">
+<meta property="og:description" content="在 iPhone 或 iPad 上将 Jellyfin 音乐连接到 Platterhead。使用服务器地址和账号，通过 CarPlay、Apple Watch 和离线缓存播放。免费，无账号，无订阅。">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/zh/guides/jellyfin-music-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "iPhone 上的 Jellyfin 音乐：为你的服务器准备的免费播放器", "description": "在 iPhone 或 iPad 上将 Jellyfin 音乐连接到 Platterhead。使用服务器地址和账号，通过 CarPlay、Apple Watch 和离线缓存播放。免费，无账号，无订阅。", "inLanguage": "zh-Hans", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/zh/guides/jellyfin-music-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Platterhead 支持 Jellyfin 音乐吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持。Platterhead 使用服务器地址和普通用户名/密码连接 Jellyfin，然后浏览专辑艺术家、专辑和曲目。"}}, {"@type": "Question", "name": "Platterhead 能替代 Finamp 吗？", "acceptedAnswer": {"@type": "Answer", "text": "Finamp 是专注 Jellyfin 的客户端。Platterhead 适合想把 Jellyfin 与其他服务器、云盘和本地文件放在同一个音乐库中的用户，并支持 CarPlay、Watch 和 BPM/调性工具。"}}, {"@type": "Question", "name": "也支持 Emby 和 Plex 吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持。Platterhead 为 Emby、Plex、Subsonic/Navidrome 和 WebDAV 提供独立连接器。"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../../zh/" aria-label="Platterhead 首页">
+<img alt="" height="30" src="../../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="主导航">
+<a href="../../zh/#libraries">音乐库</a><a href="../../zh/#sound-index">Sound Index</a><a href="../../zh/#screens">屏幕截图</a><a href="../../zh/#privacy">隐私</a><a href="index.html" aria-current="page">指南</a><span class="lang-switch" aria-label="语言"><a href="../../guides/jellyfin-music-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/jellyfin-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/jellyfin-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/jellyfin-music-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/jellyfin-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/jellyfin-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a class="current" href="jellyfin-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<span class="pill">即将推出</span>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../../zh/">Platterhead</a><span>/</span><a href="index.html">指南</a><span>/</span><span aria-current="page">iPhone 上的 Jellyfin 音乐，无需另付订阅</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow"><img class="provider-logo" src="../../assets/providers/jellyfin.webp" alt="" width="30" height="30">远程音乐库</p>
+<h1>iPhone 上的 Jellyfin 音乐，无需另付订阅</h1>
+<p class="lede">将 Platterhead 指向你的 Jellyfin 服务器，让 Jellyfin 与本地文件、Plex、WebDAV 和云盘并存。无账号、无需重新上传、无功能付费墙。</p>
+<p class="meta">2026 年 12 月更新 · 约 6 分钟</p>
+</header>
+<section>
+<h2>为什么选择 Platterhead</h2>
+<p>Platterhead 使用你的 Jellyfin 账号认证，并直接浏览音乐库。曲目从你的服务器流式播放，不会复制到 Platterhead 的服务。</p><p>Jellyfin 只是一个来源，不是整个音乐库。添加 Navidrome、Plex、WebDAV、Dropbox、Google Drive、OneDrive、pCloud、Box 或本地文件夹，一起搜索。</p>
+<ul class="checklist"><li>一个音乐库，汇集本地文件、Plex、Navidrome、Jellyfin、WebDAV、Dropbox、Google Drive、OneDrive、pCloud 和 Box。</li><li>免费开源：无账号、无广告、无订阅、无功能付费墙。</li><li>CarPlay、Apple Watch、离线缓存，以及设备端的 BPM、调性和能量分析。</li></ul>
+</section>
+<section>
+<h2>你需要准备</h2>
+<ul><li>带有音乐库且至少完成一次扫描的 Jellyfin 服务器。</li><li>iPhone 能访问的服务器地址，最好使用 HTTPS。</li><li>你的 Jellyfin 用户名和密码。</li></ul>
+</section>
+<section>
+<h2>操作步骤</h2>
+<ol class="steps"><li><h3>在 Jellyfin 中创建音乐库。</h3><p>在 Jellyfin 仪表板中添加“音乐”库，指向你的音乐文件夹并运行扫描。确认专辑出现在网页界面中。</p></li><li><h3>在 Safari 中测试服务器。</h3><p>打开 Jellyfin 地址并登录。只使用基础地址，不要包含 <code>/web</code>。</p></li><li><h3>在 Platterhead 中添加 Jellyfin。</h3><p>打开“音乐库”，点按 +，选择“远程音乐库”，然后选择 Jellyfin。输入服务器地址、用户名和密码。</p></li><li><h3>播放或下载。</h3><p>按艺术家、专辑或曲目浏览，直接流式播放，或下载以供离线收听。Jellyfin 会与其他来源一起保留。</p></li></ol>
+</section>
+<aside class="note"><strong>提示</strong> 建议使用 Jellyfin 10.9 或更高版本。非常旧的服务器可能使用 Platterhead 不支持的 API 路径。</aside>
+<section>
+<h2>故障排除</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>问题</th><th>解决方法</th></tr></thead>
+<tbody><tr><td>地址中包含 `/web`。</td><td>去掉 <code>/web</code>，使用服务器根地址，例如 <code>https://jellyfin.example.com</code>。Platterhead 会自行添加 API 路径。</td></tr><tr><td>证书不受信任。</td><td>安装受信任的证书，或使用带有有效 TLS 证书的反向代理。浏览器出现警告通常意味着 iPhone 也会拒绝连接。</td></tr><tr><td>远程播放失败。</td><td>检查 Jellyfin 的远程访问设置、路由器或 VPN，以及用户是否有权访问音乐库。</td></tr><tr><td>部分曲目无法播放。</td><td>检查文件编解码器和 Jellyfin 的转码设置。直接播放效果最好；转码取决于服务器 CPU 和配置。</td></tr></tbody>
+</table></div>
+</section>
+<section>
+<h2>常见问题</h2>
+<details><summary>Platterhead 支持 Jellyfin 音乐吗？</summary><p>支持。Platterhead 使用服务器地址和普通用户名/密码连接 Jellyfin，然后浏览专辑艺术家、专辑和曲目。</p></details><details><summary>Platterhead 能替代 Finamp 吗？</summary><p>Finamp 是专注 Jellyfin 的客户端。Platterhead 适合想把 Jellyfin 与其他服务器、云盘和本地文件放在同一个音乐库中的用户，并支持 CarPlay、Watch 和 BPM/调性工具。</p></details><details><summary>也支持 Emby 和 Plex 吗？</summary><p>支持。Platterhead 为 Emby、Plex、Subsonic/Navidrome 和 WebDAV 提供独立连接器。</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead 免费，不是 Freemium。</h2>
+<p>无账号、无广告、无订阅、无功能付费墙。可选的一次性支持不会解锁任何功能。</p>
+<div class="cta-actions">
+<a class="button primary" href="../../zh/">查看 Platterhead</a>
+<a class="button secondary" href="mailto:contact@parso.guru?subject=Platterhead%20launch">发布时邮件通知我</a>
+</div>
+<p class="small">即将登陆 App Store · iPhone、iPad、Apple Watch 和 CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>让音乐，尽善尽美</span>
+</div>
+</div>
+<nav aria-label="页脚">
+<a href="../../zh/">首页</a>
+<a href="../../zh/#libraries">音乐库</a>
+<a href="../../zh/#sound-index">Sound Index</a>
+<a href="../../zh/#screens">屏幕截图</a>
+<a href="index.html">指南</a>
+<a href="../../zh/privacy.html">隐私</a>
+<a href="../../zh/terms.html">条款</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">支持</a>
+<a href="mailto:contact@parso.guru">联系</a>
+<span class="lang-switch" aria-label="语言"><a href="../../guides/jellyfin-music-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/jellyfin-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/jellyfin-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/jellyfin-music-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/jellyfin-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/jellyfin-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a class="current" href="jellyfin-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead 免费，并基于 GPLv3 开源。</span>
+<span>为 iPhone、iPad、Apple Watch 和 CarPlay 打造。</span>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 iPhone 上播放 Google Drive 音乐，无需另付订阅 — Platterhead</title>
+<meta name="description" content="使用 Platterhead 在 iPhone 上播放 Google Drive 音频。选择文件，保留 Google 范围很窄的 drive.file 权限，避免另一个云播放器订阅。">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="es" href="https://johnarleyburns.github.io/parso-tonearm/es/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://johnarleyburns.github.io/parso-tonearm/fr/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="ja" href="https://johnarleyburns.github.io/parso-tonearm/ja/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://johnarleyburns.github.io/parso-tonearm/pt/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/google-drive-music-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="在 iPhone 上播放 Google Drive 音乐，无需另付订阅">
+<meta property="og:description" content="使用 Platterhead 在 iPhone 上播放 Google Drive 音频。选择文件，保留 Google 范围很窄的 drive.file 权限，避免另一个云播放器订阅。">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/zh/guides/google-drive-music-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "在 iPhone 上播放 Google Drive 音乐，无需另付订阅", "description": "使用 Platterhead 在 iPhone 上播放 Google Drive 音频。选择文件，保留 Google 范围很窄的 drive.file 权限，避免另一个云播放器订阅。", "inLanguage": "zh-Hans", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/zh/guides/google-drive-music-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可以选择整个 Google Drive 文件夹吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。使用 `drive.file` 时，Platterhead 只能读取你在 Google Picker 中明确选择的文件。请选择曲目本身；添加更多时重复选择即可。"}}, {"@type": "Question", "name": "Platterhead 会上传或复制我的音乐吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。它从 Drive 流式播放原始文件，并可能在收听时缓存到设备上。不会向 Platterhead 服务器发送任何内容。"}}, {"@type": "Question", "name": "这比扫描所有内容的云播放器更私密吗？", "acceptedAnswer": {"@type": "Answer", "text": "权限范围更窄：Platterhead 只能看到你选择的文件。凭据和 OAuth 令牌保存在 Apple 钥匙串中。"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../../zh/" aria-label="Platterhead 首页">
+<img alt="" height="30" src="../../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="主导航">
+<a href="../../zh/#libraries">音乐库</a><a href="../../zh/#sound-index">Sound Index</a><a href="../../zh/#screens">屏幕截图</a><a href="../../zh/#privacy">隐私</a><a href="index.html" aria-current="page">指南</a><span class="lang-switch" aria-label="语言"><a href="../../guides/google-drive-music-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/google-drive-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/google-drive-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/google-drive-music-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/google-drive-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/google-drive-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a class="current" href="google-drive-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<span class="pill">即将推出</span>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../../zh/">Platterhead</a><span>/</span><a href="index.html">指南</a><span>/</span><span aria-current="page">你的 Google Drive 音乐，无需另付订阅</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow"><img class="provider-logo" src="../../assets/providers/google-drive.webp" alt="" width="30" height="30">远程音乐库</p>
+<h1>你的 Google Drive 音乐，无需另付订阅</h1>
+<p class="lede">你已经为存储付费。Platterhead 直接播放你在 Google Drive 中选择的音频文件，无需云播放器订阅，也无需重新上传。</p>
+<p class="meta">2026 年 12 月更新 · 约 6 分钟</p>
+</header>
+<section>
+<h2>为什么选择 Platterhead</h2>
+<p>Platterhead 使用 Google Picker 和范围很窄的 <code>drive.file</code> 权限。它只能读取你明确选择的文件，绝不会列出或扫描整个 Drive。</p><p>这些文件会与本地音乐、Plex、Navidrome、Jellyfin、WebDAV、Dropbox、OneDrive、pCloud 和 Box 进入同一个音乐库。一个队列、一个搜索、一个播放器。</p>
+<ul class="checklist"><li>一个音乐库，汇集本地文件、Plex、Navidrome、Jellyfin、WebDAV、Dropbox、Google Drive、OneDrive、pCloud 和 Box。</li><li>免费开源：无账号、无广告、无订阅、无功能付费墙。</li><li>CarPlay、Apple Watch、离线缓存，以及设备端的 BPM、调性和能量分析。</li></ul>
+</section>
+<section>
+<h2>你需要准备</h2>
+<ul><li>包含音频文件（FLAC、MP3、M4A、AAC、OGG、Opus、WAV 或 AIFF）的 Google Drive 账号。</li><li>该 Drive 对应的 Google 账号登录信息。</li><li>你能在 Drive 中打开的文件。Workspace 管理员可能会阻止第三方应用。</li></ul>
+</section>
+<section>
+<h2>操作步骤</h2>
+<ol class="steps"><li><h3>将音频放入 Drive。</h3><p>上传你想播放的曲目或专辑。Platterhead 会流式播放原始文件，不会转换或重新上传。</p></li><li><h3>在 Platterhead 中添加 Google Drive。</h3><p>打开“音乐库”，点按 +，选择“远程音乐库”，然后选择 Google Drive。</p></li><li><h3>登录并选择文件。</h3><p>使用 Google 登录，批准 <code>drive.file</code> 权限，然后使用 Google Picker 选择音频文件。可以一次选择多个文件。</p></li><li><h3>以后再添加。</h3><p>Google Picker 只授予你选择的文件，而不是整个文件夹的子文件。要添加更多音乐，请重新连接来源并选择新文件；Platterhead 会保留已有的选择。</p></li></ol>
+</section>
+<aside class="note"><strong>提示</strong> Google 仍将 iOS 版 Google Picker 标记为 beta。如果选择器失败，请更新 Google Drive 应用后重试；<code>drive.file</code> 权限本身是稳定的。</aside>
+<section>
+<h2>故障排除</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>问题</th><th>解决方法</th></tr></thead>
+<tbody><tr><td>我选择了文件夹，但什么也没出现。</td><td><code>drive.file</code> 权限不会授予所选文件夹的子文件。请选择音频文件本身，而不是文件夹。</td></tr><tr><td>我的 Workspace 管理员阻止了该应用。</td><td>Google Workspace 管理员可以禁用第三方应用访问。请尝试个人 Google 账号，或请管理员允许 Platterhead。</td></tr><tr><td>同意屏幕看起来权限很少。</td><td>这是正常的。Platterhead 只请求 <code>drive.file</code>，所以 Google 将其描述为“你与此应用一起使用的文件”，而不是整个 Drive。</td></tr><tr><td>某个文件无法播放。</td><td>确认它是受支持扩展名或 MIME 类型的音频文件。如果 Google 授权已过期，请重新连接来源。</td></tr></tbody>
+</table></div>
+</section>
+<section>
+<h2>常见问题</h2>
+<details><summary>可以选择整个 Google Drive 文件夹吗？</summary><p>不可以。使用 <code>drive.file</code> 时，Platterhead 只能读取你在 Google Picker 中明确选择的文件。请选择曲目本身；添加更多时重复选择即可。</p></details><details><summary>Platterhead 会上传或复制我的音乐吗？</summary><p>不会。它从 Drive 流式播放原始文件，并可能在收听时缓存到设备上。不会向 Platterhead 服务器发送任何内容。</p></details><details><summary>这比扫描所有内容的云播放器更私密吗？</summary><p>权限范围更窄：Platterhead 只能看到你选择的文件。凭据和 OAuth 令牌保存在 Apple 钥匙串中。</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead 免费，不是 Freemium。</h2>
+<p>无账号、无广告、无订阅、无功能付费墙。可选的一次性支持不会解锁任何功能。</p>
+<div class="cta-actions">
+<a class="button primary" href="../../zh/">查看 Platterhead</a>
+<a class="button secondary" href="mailto:contact@parso.guru?subject=Platterhead%20launch">发布时邮件通知我</a>
+</div>
+<p class="small">即将登陆 App Store · iPhone、iPad、Apple Watch 和 CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>让音乐，尽善尽美</span>
+</div>
+</div>
+<nav aria-label="页脚">
+<a href="../../zh/">首页</a>
+<a href="../../zh/#libraries">音乐库</a>
+<a href="../../zh/#sound-index">Sound Index</a>
+<a href="../../zh/#screens">屏幕截图</a>
+<a href="index.html">指南</a>
+<a href="../../zh/privacy.html">隐私</a>
+<a href="../../zh/terms.html">条款</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">支持</a>
+<a href="mailto:contact@parso.guru">联系</a>
+<span class="lang-switch" aria-label="语言"><a href="../../guides/google-drive-music-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/google-drive-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/google-drive-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/google-drive-music-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/google-drive-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/google-drive-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a class="current" href="google-drive-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead 免费，并基于 GPLv3 开源。</span>
+<span>为 iPhone、iPad、Apple Watch 和 CarPlay 打造。</span>
+</div>
+</footer>
+</body>
+</html>

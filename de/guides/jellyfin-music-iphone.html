@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jellyfin-Musik auf dem iPhone: ein kostenloser Player für deinen Server — Platterhead</title>
+<meta name="description" content="Verbinde Jellyfin-Musik mit Platterhead auf iPhone oder iPad. Nutze Server-URL und Konto und streame mit CarPlay, Apple Watch und Offline-Cache. Kostenlos, ohne Konto, ohne Abo.">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/de/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="es" href="https://johnarleyburns.github.io/parso-tonearm/es/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://johnarleyburns.github.io/parso-tonearm/fr/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="ja" href="https://johnarleyburns.github.io/parso-tonearm/ja/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://johnarleyburns.github.io/parso-tonearm/pt/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/jellyfin-music-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/jellyfin-music-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jellyfin-Musik auf dem iPhone: ein kostenloser Player für deinen Server">
+<meta property="og:description" content="Verbinde Jellyfin-Musik mit Platterhead auf iPhone oder iPad. Nutze Server-URL und Konto und streame mit CarPlay, Apple Watch und Offline-Cache. Kostenlos, ohne Konto, ohne Abo.">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/de/guides/jellyfin-music-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jellyfin-Musik auf dem iPhone: ein kostenloser Player für deinen Server", "description": "Verbinde Jellyfin-Musik mit Platterhead auf iPhone oder iPad. Nutze Server-URL und Konto und streame mit CarPlay, Apple Watch und Offline-Cache. Kostenlos, ohne Konto, ohne Abo.", "inLanguage": "de", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/de/guides/jellyfin-music-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Unterstützt Platterhead Jellyfin-Musik?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Platterhead verbindet sich mit Jellyfin über Server-URL und normalen Benutzernamen/Passwort und durchsucht dann Albumkünstler, Alben und Titel."}}, {"@type": "Question", "name": "Ist Platterhead ein Ersatz für Finamp?", "acceptedAnswer": {"@type": "Answer", "text": "Finamp ist ein fokussierter Jellyfin-Client. Platterhead ist für Hörer gedacht, die Jellyfin plus andere Server, Cloud-Laufwerke und lokale Dateien in einer Bibliothek wollen, mit CarPlay, Watch und BPM/Tonart-Werkzeugen."}}, {"@type": "Question", "name": "Funktioniert es auch mit Emby und Plex?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Platterhead hat separate Connectoren für Emby und Plex sowie für Subsonic/Navidrome und WebDAV."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../../de/" aria-label="Platterhead Startseite">
+<img alt="" height="30" src="../../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="Hauptnavigation">
+<a href="../../de/#libraries">Bibliotheken</a><a href="../../de/#sound-index">Sound Index</a><a href="../../de/#screens">Screenshots</a><a href="../../de/#privacy">Datenschutz</a><a href="index.html" aria-current="page">Anleitungen</a><span class="lang-switch" aria-label="Sprache"><a href="../../guides/jellyfin-music-iphone.html" hreflang="en" lang="en">English</a><a class="current" href="jellyfin-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/jellyfin-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/jellyfin-music-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/jellyfin-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/jellyfin-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../../zh/guides/jellyfin-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<span class="pill">Bald verfügbar</span>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../../de/">Platterhead</a><span>/</span><a href="index.html">Anleitungen</a><span>/</span><span aria-current="page">Jellyfin-Musik auf dem iPhone, ohne weiteres Abo</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow"><img class="provider-logo" src="../../assets/providers/jellyfin.webp" alt="" width="30" height="30">Remote-Bibliotheken</p>
+<h1>Jellyfin-Musik auf dem iPhone, ohne weiteres Abo</h1>
+<p class="lede">Richte Platterhead auf deinen Jellyfin-Server und behalte Jellyfin neben lokalen Dateien, Plex, WebDAV und Cloud-Laufwerken. Kein Konto, kein erneutes Hochladen, keine Funktionssperre.</p>
+<p class="meta">Aktualisiert im Dezember 2026 · 6 Min. Lesezeit</p>
+</header>
+<section>
+<h2>Warum Platterhead</h2>
+<p>Platterhead meldet sich mit deinem Jellyfin-Konto an und durchsucht deine Musikbibliothek direkt. Titel werden von deinem Server gestreamt; nichts wird auf einen Platterhead-Dienst kopiert.</p><p>Jellyfin ist ein Regal, nicht die ganze Bibliothek. Füge Navidrome, Plex, WebDAV, Dropbox, Google Drive, OneDrive, pCloud, Box oder lokale Ordner hinzu und durchsuche sie gemeinsam.</p>
+<ul class="checklist"><li>Eine Bibliothek für lokale Dateien, Plex, Navidrome, Jellyfin, WebDAV, Dropbox, Google Drive, OneDrive, pCloud und Box.</li><li>Kostenlos und Open Source: kein Konto, keine Werbung, kein Abo, keine Funktionssperre.</li><li>CarPlay, Apple Watch, Offline-Cache und Analyse von BPM, Tonart und Energie auf dem Gerät.</li></ul>
+</section>
+<section>
+<h2>Was du brauchst</h2>
+<ul><li>Ein Jellyfin-Server mit einer Musikbibliothek und mindestens einem abgeschlossenen Scan.</li><li>Eine Server-URL, die dein iPhone erreicht, idealerweise über HTTPS.</li><li>Dein Jellyfin-Benutzername und dein Passwort.</li></ul>
+</section>
+<section>
+<h2>Schritt für Schritt</h2>
+<ol class="steps"><li><h3>Lege die Musikbibliothek in Jellyfin an.</h3><p>Füge im Jellyfin-Dashboard eine Musikbibliothek hinzu, verweise sie auf deinen Musikordner und starte einen Scan. Prüfe, ob Alben in der Web-Oberfläche erscheinen.</p></li><li><h3>Teste den Server in Safari.</h3><p>Öffne deine Jellyfin-URL und melde dich an. Verwende nur die Basis-URL; füge kein <code>/web</code> hinzu.</p></li><li><h3>Füge Jellyfin in Platterhead hinzu.</h3><p>Öffne Bibliotheken, tippe auf +, wähle Remote Library und dann Jellyfin. Gib Server-URL, Benutzername und Passwort ein.</p></li><li><h3>Abspielen oder herunterladen.</h3><p>Durchsuche nach Künstler, Album oder Titel, streame direkt oder lade für offline herunter. Jellyfin bleibt neben deinen anderen Quellen verfügbar.</p></li></ol>
+</section>
+<aside class="note"><strong>Hinweis</strong> Jellyfin 10.9 oder neuer wird empfohlen. Sehr alte Server verwenden möglicherweise API-Pfade, die Platterhead nicht unterstützt.</aside>
+<section>
+<h2>Problembehandlung</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Problem</th><th>Lösung</th></tr></thead>
+<tbody><tr><td>Die URL enthält `/web`.</td><td>Entferne <code>/web</code> und verwende den Server-Root, zum Beispiel <code>https://jellyfin.example.com</code>. Platterhead ergänzt die API-Pfade selbst.</td></tr><tr><td>Das Zertifikat wird nicht vertraut.</td><td>Installiere ein vertrauenswürdiges Zertifikat oder verwende einen Reverse-Proxy mit gültigem TLS-Zertifikat. Eine Browser-Warnung bedeutet meist, dass auch das iPhone die Verbindung ablehnt.</td></tr><tr><td>Remote-Wiedergabe schlägt fehl.</td><td>Prüfe die Remote-Zugriffseinstellungen von Jellyfin, deinen Router oder VPN und ob der Benutzer Zugriff auf die Musikbibliothek hat.</td></tr><tr><td>Einige Titel werden nicht abgespielt.</td><td>Prüfe den Datei-Codec und die Transcoding-Einstellungen von Jellyfin. Direct Play ist am besten; Transcoding hängt von CPU und Konfiguration des Servers ab.</td></tr></tbody>
+</table></div>
+</section>
+<section>
+<h2>Häufige Fragen</h2>
+<details><summary>Unterstützt Platterhead Jellyfin-Musik?</summary><p>Ja. Platterhead verbindet sich mit Jellyfin über Server-URL und normalen Benutzernamen/Passwort und durchsucht dann Albumkünstler, Alben und Titel.</p></details><details><summary>Ist Platterhead ein Ersatz für Finamp?</summary><p>Finamp ist ein fokussierter Jellyfin-Client. Platterhead ist für Hörer gedacht, die Jellyfin plus andere Server, Cloud-Laufwerke und lokale Dateien in einer Bibliothek wollen, mit CarPlay, Watch und BPM/Tonart-Werkzeugen.</p></details><details><summary>Funktioniert es auch mit Emby und Plex?</summary><p>Ja. Platterhead hat separate Connectoren für Emby und Plex sowie für Subsonic/Navidrome und WebDAV.</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead ist kostenlos. Kein Freemium.</h2>
+<p>Kein Konto, keine Werbung, kein Abo und keine Funktionssperre. Eine optionale einmalige Unterstützung schaltet nichts frei.</p>
+<div class="cta-actions">
+<a class="button primary" href="../../de/">Platterhead ansehen</a>
+<a class="button secondary" href="mailto:contact@parso.guru?subject=Platterhead%20launch">Zum Start per E-Mail erinnern</a>
+</div>
+<p class="small">Bald im App Store · iPhone, iPad, Apple Watch und CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>Deine Musik, schön gespielt.</span>
+</div>
+</div>
+<nav aria-label="Fußzeile">
+<a href="../../de/">Start</a>
+<a href="../../de/#libraries">Bibliotheken</a>
+<a href="../../de/#sound-index">Sound Index</a>
+<a href="../../de/#screens">Screenshots</a>
+<a href="index.html">Anleitungen</a>
+<a href="../../de/privacy.html">Datenschutz</a>
+<a href="../../de/terms.html">Bedingungen</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
+<a href="mailto:contact@parso.guru">Kontakt</a>
+<span class="lang-switch" aria-label="Sprache"><a href="../../guides/jellyfin-music-iphone.html" hreflang="en" lang="en">English</a><a class="current" href="jellyfin-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/jellyfin-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/jellyfin-music-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/jellyfin-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/jellyfin-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../../zh/guides/jellyfin-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead ist kostenlos und Open Source unter GPLv3.</span>
+<span>Für iPhone, iPad, Apple Watch und CarPlay gemacht.</span>
+</div>
+</footer>
+</body>
+</html>

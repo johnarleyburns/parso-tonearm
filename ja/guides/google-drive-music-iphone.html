@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone で Google Drive の音楽を別のサブスクリプションなしで再生 — Platterhead</title>
+<meta name="description" content="iPhone で Google Drive の音声を Platterhead で再生。ファイルを選択し、Google の狭い drive.file 権限を保ち、別のクラウドプレーヤーのサブスクリプションを避けます。">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/ja/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="es" href="https://johnarleyburns.github.io/parso-tonearm/es/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://johnarleyburns.github.io/parso-tonearm/fr/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="ja" href="https://johnarleyburns.github.io/parso-tonearm/ja/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://johnarleyburns.github.io/parso-tonearm/pt/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/google-drive-music-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iPhone で Google Drive の音楽を別のサブスクリプションなしで再生">
+<meta property="og:description" content="iPhone で Google Drive の音声を Platterhead で再生。ファイルを選択し、Google の狭い drive.file 権限を保ち、別のクラウドプレーヤーのサブスクリプションを避けます。">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/ja/guides/google-drive-music-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "iPhone で Google Drive の音楽を別のサブスクリプションなしで再生", "description": "iPhone で Google Drive の音声を Platterhead で再生。ファイルを選択し、Google の狭い drive.file 権限を保ち、別のクラウドプレーヤーのサブスクリプションを避けます。", "inLanguage": "ja", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/ja/guides/google-drive-music-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Google Drive のフォルダ全体を選択できますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。`drive.file` では、Google Picker で明示的に選んだファイルだけを Platterhead が読み取れます。トラック自体を選択し、追加するたびに Picker を繰り返してください。"}}, {"@type": "Question", "name": "Platterhead は音楽をアップロードまたはコピーしますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。Drive の元ファイルをストリーミングし、再生中にデバイスへキャッシュする場合があります。Platterhead のサーバーには何も送信されません。"}}, {"@type": "Question", "name": "すべてをスキャンするクラウドプレーヤーよりプライベートですか？", "acceptedAnswer": {"@type": "Answer", "text": "権限はより狭くなります。Platterhead が見られるのは選択したファイルだけです。認証情報と OAuth トークンは Apple Keychain に保存されます。"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../../ja/" aria-label="Platterhead ホーム">
+<img alt="" height="30" src="../../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="メインナビゲーション">
+<a href="../../ja/#libraries">ライブラリ</a><a href="../../ja/#sound-index">Sound Index</a><a href="../../ja/#screens">スクリーンショット</a><a href="../../ja/#privacy">プライバシー</a><a href="index.html" aria-current="page">ガイド</a><span class="lang-switch" aria-label="言語"><a href="../../guides/google-drive-music-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/google-drive-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/google-drive-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/google-drive-music-iphone.html" hreflang="fr" lang="fr">Français</a><a class="current" href="google-drive-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/google-drive-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../../zh/guides/google-drive-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<span class="pill">近日公開</span>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../../ja/">Platterhead</a><span>/</span><a href="index.html">ガイド</a><span>/</span><span aria-current="page">Google Drive の音楽を、別のサブスクリプションなしで</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow"><img class="provider-logo" src="../../assets/providers/google-drive.webp" alt="" width="30" height="30">リモートライブラリ</p>
+<h1>Google Drive の音楽を、別のサブスクリプションなしで</h1>
+<p class="lede">ストレージにはすでに支払っています。Platterhead は Google Drive で選んだ音声ファイルを Drive から直接再生します。クラウドプレーヤーのサブスクリプションも再アップロードも不要です。</p>
+<p class="meta">2026年12月更新 · 約6分</p>
+</header>
+<section>
+<h2>Platterhead を選ぶ理由</h2>
+<p>Platterhead は Google Picker と狭い <code>drive.file</code> 権限を使います。明示的に選択したファイルだけを読み取れ、Drive 全体を一覧表示したりスキャンしたりすることはありません。</p><p>選んだファイルは、ローカル音楽、Plex、Navidrome、Jellyfin、WebDAV、Dropbox、OneDrive、pCloud、Box と同じライブラリに入ります。キューも検索もプレーヤーも1つです。</p>
+<ul class="checklist"><li>ローカルファイル、Plex、Navidrome、Jellyfin、WebDAV、Dropbox、Google Drive、OneDrive、pCloud、Box を1つのライブラリに。</li><li>無料のオープンソース。アカウント、広告、サブスクリプション、機能制限はありません。</li><li>CarPlay、Apple Watch、オフラインキャッシュ、デバイス上の BPM・キー・エネルギー解析。</li></ul>
+</section>
+<section>
+<h2>必要なもの</h2>
+<ul><li>音声ファイル（FLAC、MP3、M4A、AAC、OGG、Opus、WAV、AIFF）がある Google Drive アカウント。</li><li>その Drive の Google アカウントのログイン。</li><li>Drive で開けるファイル。Workspace 管理者はサードパーティアプリをブロックできます。</li></ul>
+</section>
+<section>
+<h2>手順</h2>
+<ol class="steps"><li><h3>音声を Drive に置きます。</h3><p>再生したいトラックやアルバムをアップロードします。Platterhead は元のファイルをストリーミングし、変換や再アップロードは行いません。</p></li><li><h3>Platterhead に Google Drive を追加します。</h3><p>「ライブラリ」を開き、+ をタップし、「リモートライブラリ」から「Google Drive」を選びます。</p></li><li><h3>ログインしてファイルを選びます。</h3><p>Google でログインし、<code>drive.file</code> 権限を承認して、Google Picker で音声ファイルを選択します。複数まとめて選べます。</p></li><li><h3>後から追加します。</h3><p>Google Picker が許可するのは選んだファイルだけで、フォルダ全体の子ファイルではありません。音楽を追加するには、ソースを再接続して新しいファイルを選びます。Platterhead は既存の選択を保持します。</p></li></ol>
+</section>
+<aside class="note"><strong>メモ</strong> Google Picker for iOS は Google によりまだベータ版と表示されています。Picker が失敗する場合は Google Drive アプリを更新して再試行してください。<code>drive.file</code> 権限自体は安定しています。</aside>
+<section>
+<h2>トラブルシューティング</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>問題</th><th>対処</th></tr></thead>
+<tbody><tr><td>フォルダを選んだのに何も表示されません。</td><td><code>drive.file</code> 権限では、選んだフォルダの子ファイルは許可されません。フォルダではなく音声ファイル自体を選択してください。</td></tr><tr><td>Workspace 管理者にアプリをブロックされました。</td><td>Google Workspace 管理者はサードパーティアプリのアクセスを無効にできます。個人の Google アカウントを試すか、管理者に Platterhead を許可してもらってください。</td></tr><tr><td>同意画面の権限が限定的に見えます。</td><td>想定どおりです。Platterhead は <code>drive.file</code> のみを要求するため、Google は Drive 全体ではなく、アプリで使用するファイルへのアクセスとして表示します。</td></tr><tr><td>ファイルが再生されません。</td><td>対応する拡張子または MIME タイプの音声ファイルか確認してください。Google の許可が期限切れの場合は、ソースを再接続してください。</td></tr></tbody>
+</table></div>
+</section>
+<section>
+<h2>よくある質問</h2>
+<details><summary>Google Drive のフォルダ全体を選択できますか？</summary><p>いいえ。<code>drive.file</code> では、Google Picker で明示的に選んだファイルだけを Platterhead が読み取れます。トラック自体を選択し、追加するたびに Picker を繰り返してください。</p></details><details><summary>Platterhead は音楽をアップロードまたはコピーしますか？</summary><p>いいえ。Drive の元ファイルをストリーミングし、再生中にデバイスへキャッシュする場合があります。Platterhead のサーバーには何も送信されません。</p></details><details><summary>すべてをスキャンするクラウドプレーヤーよりプライベートですか？</summary><p>権限はより狭くなります。Platterhead が見られるのは選択したファイルだけです。認証情報と OAuth トークンは Apple Keychain に保存されます。</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead は無料。フリーミアムではありません。</h2>
+<p>アカウント、広告、サブスクリプション、機能制限はありません。任意の一度きりの支援は何も解除しません。</p>
+<div class="cta-actions">
+<a class="button primary" href="../../ja/">Platterhead を見る</a>
+<a class="button secondary" href="mailto:contact@parso.guru?subject=Platterhead%20launch">リリース時にメールで知らせる</a>
+</div>
+<p class="small">App Store で近日公開 · iPhone、iPad、Apple Watch、CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>あなたの音楽を、美しく</span>
+</div>
+</div>
+<nav aria-label="フッター">
+<a href="../../ja/">ホーム</a>
+<a href="../../ja/#libraries">ライブラリ</a>
+<a href="../../ja/#sound-index">Sound Index</a>
+<a href="../../ja/#screens">スクリーンショット</a>
+<a href="index.html">ガイド</a>
+<a href="../../ja/privacy.html">プライバシー</a>
+<a href="../../ja/terms.html">利用規約</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">サポート</a>
+<a href="mailto:contact@parso.guru">お問い合わせ</a>
+<span class="lang-switch" aria-label="言語"><a href="../../guides/google-drive-music-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/google-drive-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/google-drive-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/google-drive-music-iphone.html" hreflang="fr" lang="fr">Français</a><a class="current" href="google-drive-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/google-drive-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../../zh/guides/google-drive-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead は無料で、GPLv3 のオープンソースです。</span>
+<span>iPhone、iPad、Apple Watch、CarPlay のために。</span>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toque música do Google Drive no iPhone sem outra assinatura — Platterhead</title>
+<meta name="description" content="Toque áudio do Google Drive no iPhone com o Platterhead. Escolha os arquivos, mantenha a permissão restrita drive.file do Google e evite outra assinatura de player na nuvem.">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/pt/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="es" href="https://johnarleyburns.github.io/parso-tonearm/es/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://johnarleyburns.github.io/parso-tonearm/fr/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="ja" href="https://johnarleyburns.github.io/parso-tonearm/ja/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://johnarleyburns.github.io/parso-tonearm/pt/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/google-drive-music-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/google-drive-music-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Toque música do Google Drive no iPhone sem outra assinatura">
+<meta property="og:description" content="Toque áudio do Google Drive no iPhone com o Platterhead. Escolha os arquivos, mantenha a permissão restrita drive.file do Google e evite outra assinatura de player na nuvem.">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/pt/guides/google-drive-music-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Toque música do Google Drive no iPhone sem outra assinatura", "description": "Toque áudio do Google Drive no iPhone com o Platterhead. Escolha os arquivos, mantenha a permissão restrita drive.file do Google e evite outra assinatura de player na nuvem.", "inLanguage": "pt-BR", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/pt/guides/google-drive-music-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Posso selecionar uma pasta inteira do Google Drive?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Com `drive.file`, o Platterhead só pode ler os arquivos que você escolhe explicitamente no Google Picker. Selecione as faixas; repita o seletor quando adicionar mais."}}, {"@type": "Question", "name": "O Platterhead envia ou copia minha música?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ele transmite o arquivo original do Drive e pode armazená-lo em cache no dispositivo enquanto você ouve. Nada é enviado a um servidor do Platterhead."}}, {"@type": "Question", "name": "Isso é mais privado que um player na nuvem que varre tudo?", "acceptedAnswer": {"@type": "Answer", "text": "A permissão é mais restrita: o Platterhead só vê os arquivos que você seleciona. Credenciais e tokens OAuth ficam no Keychain da Apple."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../../pt/" aria-label="Início do Platterhead">
+<img alt="" height="30" src="../../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="Navegação principal">
+<a href="../../pt/#libraries">Bibliotecas</a><a href="../../pt/#sound-index">Sound Index</a><a href="../../pt/#screens">Capturas de tela</a><a href="../../pt/#privacy">Privacidade</a><a href="index.html" aria-current="page">Guias</a><span class="lang-switch" aria-label="Idioma"><a href="../../guides/google-drive-music-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/google-drive-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/google-drive-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/google-drive-music-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/google-drive-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a class="current" href="google-drive-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../../zh/guides/google-drive-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<span class="pill">Em breve</span>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../../pt/">Platterhead</a><span>/</span><a href="index.html">Guias</a><span>/</span><span aria-current="page">Sua música do Google Drive, sem outra assinatura</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow"><img class="provider-logo" src="../../assets/providers/google-drive.webp" alt="" width="30" height="30">Bibliotecas remotas</p>
+<h1>Sua música do Google Drive, sem outra assinatura</h1>
+<p class="lede">Você já paga pelo armazenamento. O Platterhead toca os arquivos de áudio que você escolhe no Google Drive, direto do Drive, sem assinatura de player na nuvem e sem reenvio.</p>
+<p class="meta">Atualizado em dezembro de 2026 · 6 min de leitura</p>
+</header>
+<section>
+<h2>Por que Platterhead</h2>
+<p>O Platterhead usa o Google Picker e a permissão restrita <code>drive.file</code>. Ele só pode ler os arquivos que você seleciona explicitamente; nunca lista nem varre todo o seu Drive.</p><p>Esses arquivos entram na mesma biblioteca da música local, Plex, Navidrome, Jellyfin, WebDAV, Dropbox, OneDrive, pCloud e Box. Uma fila, uma busca, um player.</p>
+<ul class="checklist"><li>Uma biblioteca para arquivos locais, Plex, Navidrome, Jellyfin, WebDAV, Dropbox, Google Drive, OneDrive, pCloud e Box.</li><li>Grátis e de código aberto: sem conta, sem anúncios, sem assinatura e sem funções pagas.</li><li>CarPlay, Apple Watch, cache offline e análise de BPM, tom e energia no dispositivo.</li></ul>
+</section>
+<section>
+<h2>O que você precisa</h2>
+<ul><li>Uma conta do Google Drive com arquivos de áudio (FLAC, MP3, M4A, AAC, OGG, Opus, WAV ou AIFF).</li><li>O login do Google dessa conta do Drive.</li><li>Arquivos que você consiga abrir no Drive. Administradores do Workspace podem bloquear apps de terceiros.</li></ul>
+</section>
+<section>
+<h2>Passo a passo</h2>
+<ol class="steps"><li><h3>Coloque o áudio no Drive.</h3><p>Envie as faixas ou álbuns que deseja tocar. O Platterhead transmite o arquivo original; não converte nem reenvia.</p></li><li><h3>Adicione o Google Drive no Platterhead.</h3><p>Abra Bibliotecas, toque em +, escolha Biblioteca remota e depois Google Drive.</p></li><li><h3>Entre e escolha os arquivos.</h3><p>Entre com o Google, aprove a permissão <code>drive.file</code> e use o Google Picker para selecionar os arquivos de áudio. Você pode selecionar vários de uma vez.</p></li><li><h3>Adicione mais depois.</h3><p>O Google Picker concede apenas os arquivos escolhidos, não os filhos de uma pasta inteira. Para adicionar mais música, reconecte a fonte e selecione os novos arquivos; o Platterhead mantém a seleção existente.</p></li></ol>
+</section>
+<aside class="note"><strong>Observação</strong> O Google Picker para iOS ainda é rotulado como beta pelo Google. Se o seletor falhar, atualize o app do Google Drive e tente de novo; a permissão <code>drive.file</code> em si é estável.</aside>
+<section>
+<h2>Solução de problemas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Problema</th><th>Solução</th></tr></thead>
+<tbody><tr><td>Escolhi uma pasta e nada apareceu.</td><td>A permissão <code>drive.file</code> não concede os filhos de uma pasta escolhida. Selecione os arquivos de áudio, não a pasta.</td></tr><tr><td>Meu administrador do Workspace bloqueou o app.</td><td>Um administrador do Google Workspace pode desativar o acesso de apps de terceiros. Tente uma conta pessoal do Google ou peça ao administrador para permitir o Platterhead.</td></tr><tr><td>A tela de consentimento parece limitada.</td><td>Isso é esperado. O Platterhead solicita apenas <code>drive.file</code>, então o Google descreve o acesso como os arquivos que você usa com o app, não todo o seu Drive.</td></tr><tr><td>Um arquivo não toca.</td><td>Confirme que é um arquivo de áudio com extensão ou tipo MIME suportado. Reconecte a fonte se a permissão do Google expirou.</td></tr></tbody>
+</table></div>
+</section>
+<section>
+<h2>Perguntas frequentes</h2>
+<details><summary>Posso selecionar uma pasta inteira do Google Drive?</summary><p>Não. Com <code>drive.file</code>, o Platterhead só pode ler os arquivos que você escolhe explicitamente no Google Picker. Selecione as faixas; repita o seletor quando adicionar mais.</p></details><details><summary>O Platterhead envia ou copia minha música?</summary><p>Não. Ele transmite o arquivo original do Drive e pode armazená-lo em cache no dispositivo enquanto você ouve. Nada é enviado a um servidor do Platterhead.</p></details><details><summary>Isso é mais privado que um player na nuvem que varre tudo?</summary><p>A permissão é mais restrita: o Platterhead só vê os arquivos que você seleciona. Credenciais e tokens OAuth ficam no Keychain da Apple.</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead é grátis. Não é freemium.</h2>
+<p>Sem conta, sem anúncios, sem assinatura e sem funções pagas. Uma gorjeta única opcional não desbloqueia nada.</p>
+<div class="cta-actions">
+<a class="button primary" href="../../pt/">Ver Platterhead</a>
+<a class="button secondary" href="mailto:contact@parso.guru?subject=Platterhead%20launch">Avise-me no lançamento</a>
+</div>
+<p class="small">Em breve na App Store · iPhone, iPad, Apple Watch e CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>Sua música, bem tocada.</span>
+</div>
+</div>
+<nav aria-label="Rodapé">
+<a href="../../pt/">Início</a>
+<a href="../../pt/#libraries">Bibliotecas</a>
+<a href="../../pt/#sound-index">Sound Index</a>
+<a href="../../pt/#screens">Capturas de tela</a>
+<a href="index.html">Guias</a>
+<a href="../../pt/privacy.html">Privacidade</a>
+<a href="../../pt/terms.html">Termos</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">Suporte</a>
+<a href="mailto:contact@parso.guru">Contato</a>
+<span class="lang-switch" aria-label="Idioma"><a href="../../guides/google-drive-music-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/google-drive-music-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/google-drive-music-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/google-drive-music-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/google-drive-music-iphone.html" hreflang="ja" lang="ja">日本語</a><a class="current" href="google-drive-music-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../../zh/guides/google-drive-music-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead é grátis e de código aberto sob GPLv3.</span>
+<span>Feito para iPhone, iPad, Apple Watch e CarPlay.</span>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone 上的 Navidrome：将音乐库连接到 Platterhead — Platterhead</title>
+<meta name="description" content="在 iPhone 或 iPad 上将 Navidrome 连接到 Platterhead。输入服务器地址、用户名和密码，然后通过 CarPlay、Apple Watch 和离线缓存播放音乐库。免费，无账号。">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/navidrome-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/navidrome-iphone.html">
+<link rel="alternate" hreflang="de" href="https://johnarleyburns.github.io/parso-tonearm/de/guides/navidrome-iphone.html">
+<link rel="alternate" hreflang="es" href="https://johnarleyburns.github.io/parso-tonearm/es/guides/navidrome-iphone.html">
+<link rel="alternate" hreflang="fr" href="https://johnarleyburns.github.io/parso-tonearm/fr/guides/navidrome-iphone.html">
+<link rel="alternate" hreflang="ja" href="https://johnarleyburns.github.io/parso-tonearm/ja/guides/navidrome-iphone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://johnarleyburns.github.io/parso-tonearm/pt/guides/navidrome-iphone.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://johnarleyburns.github.io/parso-tonearm/zh/guides/navidrome-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/navidrome-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iPhone 上的 Navidrome：将音乐库连接到 Platterhead">
+<meta property="og:description" content="在 iPhone 或 iPad 上将 Navidrome 连接到 Platterhead。输入服务器地址、用户名和密码，然后通过 CarPlay、Apple Watch 和离线缓存播放音乐库。免费，无账号。">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/zh/guides/navidrome-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "iPhone 上的 Navidrome：将音乐库连接到 Platterhead", "description": "在 iPhone 或 iPad 上将 Navidrome 连接到 Platterhead。输入服务器地址、用户名和密码，然后通过 CarPlay、Apple Watch 和离线缓存播放音乐库。免费，无账号。", "inLanguage": "zh-Hans", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/zh/guides/navidrome-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "有免费的 iPhone Navidrome 应用吗？", "acceptedAnswer": {"@type": "Answer", "text": "有。Platterhead 免费且开源。Amperfy、substreamer 等其他 Subsonic 客户端也可用；Platterhead 适合想把 Navidrome 与本地文件、Plex、Jellyfin 和云盘放在同一个音乐库中的用户。"}}, {"@type": "Question", "name": "可以通过蜂窝网络使用吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，只要服务器可从互联网或通过 VPN 访问。流媒体质量和数据用量取决于服务器和网络。"}}, {"@type": "Question", "name": "支持 CarPlay 和 Apple Watch 吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持。Platterhead 支持 CarPlay、Apple Watch 下载和播放、小组件以及 Siri 快捷指令。"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../../zh/" aria-label="Platterhead 首页">
+<img alt="" height="30" src="../../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="主导航">
+<a href="../../zh/#libraries">音乐库</a><a href="../../zh/#sound-index">Sound Index</a><a href="../../zh/#screens">屏幕截图</a><a href="../../zh/#privacy">隐私</a><a href="index.html" aria-current="page">指南</a><span class="lang-switch" aria-label="语言"><a href="../../guides/navidrome-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/navidrome-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/navidrome-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/navidrome-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/navidrome-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/navidrome-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a class="current" href="navidrome-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<span class="pill">即将推出</span>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../../zh/">Platterhead</a><span>/</span><a href="index.html">指南</a><span>/</span><span aria-current="page">iPhone 上的 Navidrome，无需另付订阅</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow"><img class="provider-logo" src="../../assets/providers/subsonic.webp" alt="" width="30" height="30">远程音乐库</p>
+<h1>iPhone 上的 Navidrome，无需另付订阅</h1>
+<p class="lede">Platterhead 直接连接你的 Navidrome 服务器。音乐保留在服务器上，不会重新上传，也不需要 Platterhead 账号。</p>
+<p class="meta">2026 年 12 月更新 · 约 6 分钟</p>
+</header>
+<section>
+<h2>为什么选择 Platterhead</h2>
+<p>Platterhead 使用 Navidrome 的 Subsonic API，直接浏览你的艺术家、专辑和曲目，并从服务器流式播放文件。</p><p>Navidrome 可以与其他来源并存：本地文件夹、Plex、Jellyfin、WebDAV、Dropbox、Google Drive 等。一个队列、一个搜索、一个播放器。</p>
+<ul class="checklist"><li>一个音乐库，汇集本地文件、Plex、Navidrome、Jellyfin、WebDAV、Dropbox、Google Drive、OneDrive、pCloud 和 Box。</li><li>免费开源：无账号、无广告、无订阅、无功能付费墙。</li><li>CarPlay、Apple Watch、离线缓存，以及设备端的 BPM、调性和能量分析。</li></ul>
+</section>
+<section>
+<h2>你需要准备</h2>
+<ul><li>正在运行的 Navidrome 服务器，且至少有一个已扫描的音乐库。</li><li>iPhone 能访问的服务器地址，最好使用 HTTPS（例如 <code>https://music.example.com</code>）。</li><li>你的 Navidrome 用户名和密码。</li></ul>
+</section>
+<section>
+<h2>操作步骤</h2>
+<ol class="steps"><li><h3>先在 Safari 中打开 Navidrome。</h3><p>访问服务器地址并登录。如果页面无法加载，请先解决 DNS、反向代理或 TLS 证书问题，再添加到 Platterhead。</p></li><li><h3>添加远程音乐库。</h3><p>在 Platterhead 中打开“音乐库”，点按 +，选择“远程音乐库”，然后选择 Subsonic。连接器名称为“Navidrome、Ampache 或 Funkwhale”。</p></li><li><h3>输入服务器信息。</h3><p>只使用基础地址，不要加 <code>/rest</code> 或 <code>/web</code>。输入 Navidrome 用户名和密码，然后连接。</p></li><li><h3>浏览并播放。</h3><p>Navidrome 的艺术家、专辑和曲目会出现在音乐库中。可以直接流式播放、加入队列，或下载以供离线收听。</p></li></ol>
+</section>
+<aside class="note"><strong>提示</strong> Navidrome 的 Subsonic API 默认启用。如果你关闭了它，请在连接前到 Navidrome 设置中重新启用。</aside>
+<section>
+<h2>故障排除</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>问题</th><th>解决方法</th></tr></thead>
+<tbody><tr><td>服务器在电脑上可用，但 iPhone 上不行。</td><td><code>localhost</code> 和 <code>127.0.0.1</code> 指向 iPhone 本身。请使用局域网地址或 DNS 名称，并确保服务器可通过网络或 VPN 访问。</td></tr><tr><td>Platterhead 无法通过 HTTPS 连接。</td><td>使用 iPhone 信任的证书。自签名证书和不完整的反向代理证书链通常会失败。请先在 Safari 中打开该地址。</td></tr><tr><td>服务器位于子路径下。</td><td>输入完整的基础路径，例如 <code>https://example.com/music</code>，不要加 <code>/rest</code>。检查反向代理是否转发了 Subsonic 端点。</td></tr><tr><td>Navidrome 中没有音乐。</td><td>在 Navidrome 中完成首次扫描，并确认音乐库在网页界面中可见，然后再连接 Platterhead。</td></tr></tbody>
+</table></div>
+</section>
+<section>
+<h2>常见问题</h2>
+<details><summary>有免费的 iPhone Navidrome 应用吗？</summary><p>有。Platterhead 免费且开源。Amperfy、substreamer 等其他 Subsonic 客户端也可用；Platterhead 适合想把 Navidrome 与本地文件、Plex、Jellyfin 和云盘放在同一个音乐库中的用户。</p></details><details><summary>可以通过蜂窝网络使用吗？</summary><p>可以，只要服务器可从互联网或通过 VPN 访问。流媒体质量和数据用量取决于服务器和网络。</p></details><details><summary>支持 CarPlay 和 Apple Watch 吗？</summary><p>支持。Platterhead 支持 CarPlay、Apple Watch 下载和播放、小组件以及 Siri 快捷指令。</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead 免费，不是 Freemium。</h2>
+<p>无账号、无广告、无订阅、无功能付费墙。可选的一次性支持不会解锁任何功能。</p>
+<div class="cta-actions">
+<a class="button primary" href="../../zh/">查看 Platterhead</a>
+<a class="button secondary" href="mailto:contact@parso.guru?subject=Platterhead%20launch">发布时邮件通知我</a>
+</div>
+<p class="small">即将登陆 App Store · iPhone、iPad、Apple Watch 和 CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>让音乐，尽善尽美</span>
+</div>
+</div>
+<nav aria-label="页脚">
+<a href="../../zh/">首页</a>
+<a href="../../zh/#libraries">音乐库</a>
+<a href="../../zh/#sound-index">Sound Index</a>
+<a href="../../zh/#screens">屏幕截图</a>
+<a href="index.html">指南</a>
+<a href="../../zh/privacy.html">隐私</a>
+<a href="../../zh/terms.html">条款</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">支持</a>
+<a href="mailto:contact@parso.guru">联系</a>
+<span class="lang-switch" aria-label="语言"><a href="../../guides/navidrome-iphone.html" hreflang="en" lang="en">English</a><a href="../../de/guides/navidrome-iphone.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/guides/navidrome-iphone.html" hreflang="es" lang="es">Español</a><a href="../../fr/guides/navidrome-iphone.html" hreflang="fr" lang="fr">Français</a><a href="../../ja/guides/navidrome-iphone.html" hreflang="ja" lang="ja">日本語</a><a href="../../pt/guides/navidrome-iphone.html" hreflang="pt-BR" lang="pt-BR">Português</a><a class="current" href="navidrome-iphone.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead 免费，并基于 GPLv3 开源。</span>
+<span>为 iPhone、iPad、Apple Watch 和 CarPlay 打造。</span>
+</div>
+</footer>
+</body>
+</html>
