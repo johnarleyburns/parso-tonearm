@@ -334,6 +334,41 @@ Music authorization and playback; Apple's Speech framework for optional CarPlay 
 served by the publisher, not by Apple or Platterhead, and Apple Music playback stays inside
 MusicKit.
 
+## Launch and directory submissions
+
+Status at 1.1: build **1157** is attached to the App Store version, and the
+subtitle/keywords already use the multi-source positioning. The full checklist
+is in [`marketing/directory-submissions.md`](marketing/directory-submissions.md);
+the short version follows.
+
+### GitHub directories
+
+- [x] **awesome-jellyfin** — [PR #826](https://github.com/awesome-jellyfin/awesome-jellyfin/pull/826). Checks pass; waiting on maintainer review. Marked `beta` and linked to source until the App Store link is live.
+- [x] **open-source-ios-apps** — [PR #2619](https://github.com/dkhamsing/open-source-ios-apps/pull/2619). Open; add the App Store link after release.
+- [ ] **Navidrome apps directory** — blocked by its **15 GitHub stars** minimum (the repository currently has 1). Submit at <https://www.navidrome.org/docs/developers/adding-apps/> once it crosses 15.
+- [ ] **Jellyfin official clients** — needs **1 year of active development or significant traction** plus a public release. Revisit after launch; awesome-jellyfin is the right list for now.
+
+### After the App Store link is live
+
+1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/> (no account beyond the developer account).
+2. **AlternativeTo** — <https://alternativeto.net/manage/add-app/>. List as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic. Free account required.
+3. **selfh.st** — <https://selfh.st/submit/>. Self-hosted audience; may or may not accept a client.
+4. **Open Source Alternative** — <https://opensourcealternative.to/submit>. GitHub login.
+5. **148Apps** — <https://www.148apps.com/submit/>.
+6. **Editorial pitches** — MacStories, 9to5Mac (`tips@9to5mac.com`), iMore, Cult of Mac, AppleToolBox, MakeUseOf, How-To Geek. Use their contact pages.
+7. **Indie App Santa** — <https://www.indieappsanta.com/> (seasonal).
+8. **Product Hunt** — needs an account or a friend to hunt it; not available to the owner today.
+9. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply; not available to the owner today.
+10. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling. Email a 60-second demo.
+
+### Pitch rules
+
+- Lead with **one library for every shelf**: Plex, Navidrome, Jellyfin, WebDAV, cloud drives, local files and Apple Music in one player.
+- Say **free and open source**, not "free Plex". Plexamp is free; Plex's remote-streaming paywall is about video, and third-party remote playback is a policy risk. Never market Platterhead as a Plex Pass bypass.
+- Be precise about NAS support: **WebDAV-compatible NAS** today. Do not claim SMB, NFS, SFTP or S3.
+- Use **Data Not Collected**, no account, no ads, no telemetry, no Platterhead server, GPLv3 and Keychain credentials as proof.
+- Honest comparison: "Choose Plexamp if you only use Plex; choose Platterhead if your music lives in more than one place."
+
 ## Terms
 
 Tonearm is the historical codename used by the source project.
