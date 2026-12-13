@@ -9,6 +9,12 @@ import TonearmCore
 /// If no pair satisfies the strict rule, the nearest analysed tracks by BPM,
 /// key and energy are used instead (still a musical pick, not a shuffle), and
 /// the result says so so the UI can explain it honestly.
+///
+/// When the preceding track has no current analysis (a new import, a remote
+/// row, or Apple Music), there is no transition to verify. The provider still
+/// starts a strict/nearest analysed chain from a library seed rather than
+/// returning empty, because an empty result makes the player append a random
+/// shuffle — the wrong outcome for an analysed library.
 public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
     private let store: LibraryStore
     private var pool: [MixCandidate] = []
@@ -26,30 +32,81 @@ public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
     ) async -> KeepPlayingMixResult {
         guard limit > 0 else { return .empty }
         await refreshIfNeeded()
-        guard let anchor = pool.first(where: { $0.trackID == trackID }) else { return .empty }
-        let available = pool.filter { !excluding.contains($0.trackID) }
+        // The player's exclusion set contains every queued track — including
+        // the anchor this continuation must follow. Keep that one candidate
+        // in the pool so the planner's `lockedFirst` actually holds; dropping
+        // it made the chain start from an arbitrary analysed track.
+        let anchoredPool = pool.filter {
+            $0.trackID == trackID || !excluding.contains($0.trackID)
+        }
+        guard !anchoredPool.isEmpty else { return .empty }
         let seed = UInt64(Date().timeIntervalSince1970 * 1_000)
+
+        if let anchor = pool.first(where: { $0.trackID == trackID }) {
+            return plannedResult(
+                anchor: anchor, includeAnchor: false, candidates: anchoredPool,
+                limit: limit, seed: seed)
+        }
+
+        // The track that will play before this extension has no current
+        // BPM/key analysis (a new import, a remote row, Apple Music). There
+        // is no transition to verify, but a large analysed library can still
+        // supply a coherent analysed chain. Start it from an analysed seed
+        // instead of returning empty and letting the player append an
+        // arbitrary shuffle. The first pick is the seed; every pick after it
+        // follows the strict mixing rules.
+        let seedCandidate = anchoredPool[Int(seed % UInt64(anchoredPool.count))]
+        return plannedResult(
+            anchor: seedCandidate, includeAnchor: true, candidates: anchoredPool,
+            limit: limit, seed: seed)
+    }
+
+    /// Plans strict (then nearest-analysed) picks after `anchor`. When
+    /// `includeAnchor` is true the anchor seeds a new chain and is part of
+    /// the result, so the caller appends an analysed track even though the
+    /// preceding queue track had no analysis.
+    private func plannedResult(
+        anchor: MixCandidate, includeAnchor: Bool, candidates: [MixCandidate],
+        limit: Int, seed: UInt64
+    ) -> KeepPlayingMixResult {
         let averageLength = max(
             120,
-            available.reduce(0) { $0 + max(0, $1.duration) }
-                / Double(max(1, available.count)))
-        func chain(_ candidates: [MixCandidate]) -> [Int64] {
+            candidates.reduce(0) { $0 + max(0, $1.duration) }
+                / Double(max(1, candidates.count)))
+        func chain(_ pool: [MixCandidate]) -> [Int64] {
             let plan = MixPlanner.plan(
                 MixRequest(
-                    candidates: candidates, shape: .steady,
+                    candidates: pool, shape: .steady,
                     targetDuration: averageLength * Double(limit + 1),
-                    lockedFirst: trackID, seed: seed, compatibility: .standard))
-            return Array(plan.steps.dropFirst().map(\.trackID).prefix(limit))
+                    lockedFirst: anchor.trackID, seed: seed, compatibility: .standard))
+            let ids = plan.steps.map(\.trackID)
+            let continuation = Array(ids.dropFirst())
+            return Array(continuation.prefix(includeAnchor ? max(0, limit - 1) : limit))
         }
+        var strict: [Int64] = []
         if let genre = genreByID[anchor.trackID], !genre.isEmpty {
-            let sameGenre = available.filter { genreByID[$0.trackID] == genre }
-            let ids = chain(sameGenre)
-            if !ids.isEmpty { return KeepPlayingMixResult(trackIDs: ids, isRelaxed: false) }
+            let sameGenre = candidates.filter {
+                $0.trackID == anchor.trackID || genreByID[$0.trackID] == genre
+            }
+            strict = chain(sameGenre)
         }
-        let ids = chain(available)
-        if !ids.isEmpty { return KeepPlayingMixResult(trackIDs: ids, isRelaxed: false) }
-        return KeepPlayingMixResult(
-            trackIDs: relaxedPicks(available, anchor: anchor, limit: limit), isRelaxed: true)
+        if strict.isEmpty { strict = chain(candidates) }
+        if !strict.isEmpty {
+            let picks = includeAnchor ? [anchor.trackID] + strict : strict
+            return KeepPlayingMixResult(trackIDs: Array(picks.prefix(limit)), isRelaxed: false)
+        }
+        let relaxed = relaxedPicks(
+            candidates, anchor: anchor, limit: includeAnchor ? max(0, limit - 1) : limit)
+        if !relaxed.isEmpty {
+            let picks = includeAnchor ? [anchor.trackID] + relaxed : relaxed
+            return KeepPlayingMixResult(trackIDs: Array(picks.prefix(limit)), isRelaxed: true)
+        }
+        // A seed with no analysed partner is still one honest analysed pick;
+        // empty here would send the player back to the shuffle fallback.
+        if includeAnchor {
+            return KeepPlayingMixResult(trackIDs: [anchor.trackID], isRelaxed: true)
+        }
+        return .empty
     }
 
     /// No strict pair exists. Rank every analysed candidate by how close it is
