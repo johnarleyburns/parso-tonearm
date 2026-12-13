@@ -35,13 +35,13 @@ import Testing
 
     /// Real report: Settings lagged while scrolling, especially during
     /// playback. Root cause: SettingsView observed `AudioPlayer` even though
-    /// it never used it, so every `currentTime` tick re-evaluated the whole
+    /// it never used it, so every elapsed-time tick re-evaluated the whole
     /// scroll view. Child screens (EQ) still observe the player where
     /// they actually read it.
     @Test func testSettingsRootDoesNotObserveTheHighFrequencyAudioPlayer() throws {
         let source = try settingsViewSource()
         #expect(!source.contains("@EnvironmentObject var player: AudioPlayer"),
-            "SettingsView must not observe AudioPlayer; its tick-by-tick currentTime updates make scrolling stutter")
+            "SettingsView must not observe AudioPlayer; its tick-by-tick elapsed-time updates make scrolling stutter")
     }
 
     @Test func testPlaybackAndAboutLiveOnTheirOwnPushedScreens() throws {

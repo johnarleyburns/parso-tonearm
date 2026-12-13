@@ -510,7 +510,6 @@ struct MyMusicView: View {
 /// A mirror of watch-confirmed audio plus the phone's explicitly selected transfers.
 private struct OnMyWatchMusicView: View {
     @EnvironmentObject var appState: AppState
-    @EnvironmentObject var player: AudioPlayer
     @State private var removal: PhoneWatchManagementPresenter.WatchTrackRow?
     @State private var pendingRemovalIDs: Set<String> = []
     @State private var detail: TrackDetail?
@@ -670,7 +669,7 @@ private struct OnMyWatchMusicView: View {
 
     private func play(_ row: TrackRow) async {
         let fresh = await appState.freshenedQueueStart([row], startAt: 0)
-        player.play(tracks: fresh, startAt: 0, source: .library)
+        AudioPlayer.shared.play(tracks: fresh, startAt: 0, source: .library)
     }
 }
 #endif

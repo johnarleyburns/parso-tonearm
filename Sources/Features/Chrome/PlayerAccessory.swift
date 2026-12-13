@@ -5,6 +5,7 @@ import TonearmCore
 struct MiniPlayerAccessory: View {
     @EnvironmentObject var appState: AppState
     @EnvironmentObject var player: AudioPlayer
+    @ObservedObject private var cacheProgress = AudioPlayer.shared.cacheProgress
     let transitionNamespace: Namespace.ID
 
     var body: some View {
@@ -65,7 +66,7 @@ struct MiniPlayerAccessory: View {
         guard let row = player.currentTrack else { return "" }
         return PlaybackDisplayPolicy.miniPlayerSubtitle(
             row: row,
-            cacheState: player.cacheState,
+            cacheState: cacheProgress.cacheState,
             shuffle: player.shuffle,
             repeatMode: player.repeatMode
         )

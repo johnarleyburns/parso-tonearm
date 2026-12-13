@@ -62,7 +62,7 @@ import Testing
         #expect(ambientView.contains("LoopingVideoView(url: videoURL, isPlaying: true)"),
                 "ambient tiles animate their bundled loops")
         #expect(!ambientView.contains(".disabled(true)"))
-        #expect(ambientView.contains("player.playAmbient(channelId: ambient.channelId)"))
+        #expect(ambientView.contains("AudioPlayer.shared.playAmbient(channelId: ambient.channelId)"))
 
         let playlists = try String(
             contentsOf: root.appendingPathComponent("Sources/Features/Playlists/PlaylistsView.swift"),

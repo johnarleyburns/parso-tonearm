@@ -55,25 +55,44 @@ extension AppState {
         }
     }
 
-    /// The pre-cutover name, kept because `WatchSettingsView` calls it. Now a reconcile nudge plus a
-    /// pull of the runtime's derived state.
+    /// The pre-cutover name, kept because `WatchSettingsView` calls it. Now a reconcile nudge;
+    /// the runtime's `onChange` publishes the derived state, so calling `refreshWatchStateFromRuntime`
+    /// here as well would repeat the same projection.
     func refreshWatchState() async {
         await watchRuntime.tick()
-        refreshWatchStateFromRuntime()
     }
 
     func refreshWatchStateFromRuntime() {
         let wasReachable = watchSessionState == .reachable
-        watchInstalledTrackIDs = watchRuntime.installedTrackIDs
-        watchJobStates = watchRuntime.jobStateByTrackID
-        watchTransferActiveCount = watchRuntime.activeJobCount
-        watchFailedCount = watchRuntime.failedJobCount
-        watchInstalledBytes = watchRuntime.installedBytes
-        watchSessionState = watchRuntime.sessionDisplayState
-        if !wasReachable && watchSessionState == .reachable {
+        // `@Published` emits on every assignment, equal or not. Assigning all
+        // of these unconditionally made the 5 s watch tick republish AppState
+        // for the whole app even while the watch was idle, which re-evaluated
+        // every root/list/menu that observes it. Only publish real changes.
+        if watchInstalledTrackIDs != watchRuntime.installedTrackIDs {
+            watchInstalledTrackIDs = watchRuntime.installedTrackIDs
+        }
+        if watchJobStates != watchRuntime.jobStateByTrackID {
+            watchJobStates = watchRuntime.jobStateByTrackID
+        }
+        if watchTransferActiveCount != watchRuntime.activeJobCount {
+            watchTransferActiveCount = watchRuntime.activeJobCount
+        }
+        if watchFailedCount != watchRuntime.failedJobCount {
+            watchFailedCount = watchRuntime.failedJobCount
+        }
+        if watchInstalledBytes != watchRuntime.installedBytes {
+            watchInstalledBytes = watchRuntime.installedBytes
+        }
+        let session = watchRuntime.sessionDisplayState
+        if watchSessionState != session {
+            watchSessionState = session
+        }
+        if !wasReachable && session == .reachable {
             ToastCenter.shared.success(String(localized: "Apple Watch connected"), icon: "applewatch", tag: "watch.connection")
         }
-        watchManagement = watchRuntime.management
+        if watchManagement != watchRuntime.management {
+            watchManagement = watchRuntime.management
+        }
     }
 
     @discardableResult

@@ -20,13 +20,13 @@ extension AudioPlayer {
         guard fadeSeconds > 0,
               !sleepAtEndOfTrack,
               let nextIndex = upcomingQueueIndex(),
-              queue.indices.contains(nextIndex),
+              queueEntries.indices.contains(nextIndex),
               let current = currentTrack else {
             cancelCrossfade(resetVolume: true)
             return
         }
 
-        let next = queue[nextIndex]
+        let next = queueEntries[nextIndex].row
         guard !CrossfadeCurve.suppressesForGaplessAlbum(
             current: CrossfadeCurve.AlbumContinuity(row: current),
             next: CrossfadeCurve.AlbumContinuity(row: next)

@@ -52,34 +52,51 @@ final class IndexStatusModel: ObservableObject {
 
     /// Reads through the single-flight coordinator: concurrent callers join
     /// one read, and a blocked read is bounded rather than stacked.
-    func refresh() async {
-        isLoading = true
-        defer { isLoading = false }
+    func refresh(showLoading: Bool = false) async {
+        if showLoading { isLoading = true }
+        defer { if showLoading { isLoading = false } }
         let outcome = await coordinator.load()
         if outcome.state == .cancelled { return }
         if let snap = outcome.value {
-            snapshot = snap
-            lastUpdated = outcome.updatedAt
-            presentation = IndexStatusPresentation.make(from: snap)
+            // The 2 s poll reads the same DB state most of the time. Assigning
+            // these unconditionally published changes twice a second
+            // (isLoading true/false plus lastUpdated) and re-rendered My
+            // Music's root body while the status sheet was closed.
+            if snapshot != snap {
+                snapshot = snap
+                lastUpdated = outcome.updatedAt
+                let next = IndexStatusPresentation.make(from: snap)
+                if presentation != next { presentation = next }
+            }
         }
+        let nextLoadState: SnapshotLoadState?
+        let nextError: String?
         switch outcome.state {
         case .loaded:
-            loadState = nil
-            errorMessage = nil
+            nextLoadState = nil
+            nextError = nil
         case .failed(let message):
-            loadState = outcome.state
-            errorMessage = controller.lastStatusError ?? message
+            nextLoadState = outcome.state
+            nextError = controller.lastStatusError ?? message
         default:
-            loadState = outcome.state
-            errorMessage = nil
+            nextLoadState = outcome.state
+            nextError = nil
         }
+        if loadState != nextLoadState { loadState = nextLoadState }
+        if errorMessage != nextError { errorMessage = nextError }
+    }
+
+    /// A user-initiated refresh (retry, control change) may show the loading
+    /// state; the background poll must not, or it republishes every 2 s.
+    func refreshWithLoading() async {
+        await refresh(showLoading: true)
     }
 
     /// Discards in-flight/older data after a state change (control action,
     /// build completion) so a late old read cannot overwrite the newer one.
     func invalidateAndRefresh() async {
         await coordinator.invalidate()
-        await refresh()
+        await refreshWithLoading()
     }
 
     /// Begin a light poll while a status view is on screen (plan §10.5:

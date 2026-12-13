@@ -30,8 +30,19 @@ public final class AudioPlayer: ObservableObject {
     /// (Apple Music) must not interpret that transient as Tonearm taking the
     /// session back.
     @Published public internal(set) var playbackStartGeneration = 0
-    @Published public internal(set) var currentTime: Double = 0
-    @Published public internal(set) var duration: Double = 0
+    /// Elapsed time and duration live in a separate observable object so a
+    /// twice-a-second playback tick cannot invalidate every view that observes
+    /// the player. Progress UI observes `playbackClock` directly; everything
+    /// else still reads these values through the player.
+    public let playbackClock = PlaybackClock()
+    public internal(set) var currentTime: Double {
+        get { playbackClock.currentTime }
+        set { playbackClock.currentTime = newValue }
+    }
+    public internal(set) var duration: Double {
+        get { playbackClock.duration }
+        set { playbackClock.duration = newValue }
+    }
     @Published public var shuffle = false {
         didSet {
             guard shuffle != oldValue else { return }
@@ -162,9 +173,23 @@ public final class AudioPlayer: ObservableObject {
     /// AVFoundation has an item. Rows use it to show immediate startup
     /// feedback instead of looking like the tap did nothing.
     @Published public internal(set) var isLoadingCurrentTrack = false
-    @Published public internal(set) var cacheState: CacheGlyphState = .none
-    @Published public internal(set) var cachePercent: Int = 0
-    @Published public internal(set) var cachedFraction: Double = 0
+    /// Cache-glyph state is split out for the same reason as the playback
+    /// clock: the 0.5 s observer refreshes it, and views that only show the
+    /// quality chip / buffer fill should not invalidate the whole Now Playing
+    /// screen (or its menu host) when a remote download advances.
+    public let cacheProgress = PlaybackCacheProgress()
+    public internal(set) var cacheState: CacheGlyphState {
+        get { cacheProgress.cacheState }
+        set { cacheProgress.cacheState = newValue }
+    }
+    public internal(set) var cachePercent: Int {
+        get { cacheProgress.cachePercent }
+        set { cacheProgress.cachePercent = newValue }
+    }
+    public internal(set) var cachedFraction: Double {
+        get { cacheProgress.cachedFraction }
+        set { cacheProgress.cachedFraction = newValue }
+    }
     @Published public internal(set) var isAmbient = false
     @Published public internal(set) var ambientChannelId: String?
     @Published public internal(set) var pathIsExpensive = false
@@ -320,18 +345,22 @@ public final class AudioPlayer: ObservableObject {
     /// True when the unified queue's current item must be rendered by MusicKit
     /// rather than the local AVPlayer stack.
     public var currentIsAppleMusic: Bool {
-        guard !isAmbient, queue.indices.contains(index) else { return false }
-        return queue[index].isAppleMusic
+        guard !isAmbient, queueEntries.indices.contains(index) else { return false }
+        return queueEntries[index].row.isAppleMusic
     }
 
+    /// O(1). This used to go through the `queue` projection, which maps every
+    /// `PlaybackQueueEntry` to a `TrackRow`; the 0.5 s observer calls it
+    /// several times per tick, so a long queue meant thousands of row copies
+    /// per second even when no view was involved.
     public var currentTrack: TrackRow? {
         if isAmbient, let channelId = ambientChannelId {
             return BuiltInContentProvider.allTrackRows.first {
                 $0.asset?.relPath?.contains(channelId) == true
-            } ?? queue.first
+            } ?? queueEntries.first?.row
         }
-        guard queue.indices.contains(index) else { return nil }
-        return queue[index]
+        guard queueEntries.indices.contains(index) else { return nil }
+        return queueEntries[index].row
     }
 
     public var upNextTracks: [TrackRow] {

@@ -1,11 +1,11 @@
 import Foundation
 import Testing
 
-/// Real report: menus and context menus flashed while music was playing. `AudioPlayer.currentTime`
-/// publishes every 0.5 seconds, and `AppState`'s watch-transfer tick publishes every few seconds, so
-/// any menu hosted by a view that observes those objects was rebuilt while open. These source
-/// contracts pin the same non-observing shape already used by `TrackContextMenu`/`FindModeMenu`:
-/// extracted menus/modifiers read `AudioPlayer.shared`/`AppState.shared` and never subscribe.
+/// Real report: menus and context menus flashed while music was playing. Elapsed time publishes
+/// every 0.5 seconds, and `AppState`'s watch-transfer tick publishes every few seconds, so any menu
+/// hosted by a view that observes those objects was rebuilt while open. These source contracts pin
+/// the same non-observing shape already used by `TrackContextMenu`/`FindModeMenu`: extracted
+/// menus/modifiers read `AudioPlayer.shared`/`AppState.shared` and never subscribe.
 @Suite struct MenuStabilityTests {
     private func source(_ path: String) throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
