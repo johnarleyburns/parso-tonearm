@@ -194,6 +194,64 @@ import Testing
         #expect(snapshot.topArtists.map(\.name) == ["Artist A"])
     }
 
+    // MARK: - Listen's period top 10
+
+    @Test func testListeningPeriodStartsAtTheCalendarBoundary() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        calendar.firstWeekday = 2  // Monday
+        let now = date(calendar, year: 2026, month: 12, day: 9, hour: 12)
+
+        #expect(ListeningPeriod.week.start(calendar: calendar, now: now)
+                == date(calendar, year: 2026, month: 12, day: 7, hour: 0))
+        #expect(ListeningPeriod.month.start(calendar: calendar, now: now)
+                == date(calendar, year: 2026, month: 12, day: 1, hour: 0))
+        #expect(ListeningPeriod.year.start(calendar: calendar, now: now)
+                == date(calendar, year: 2026, month: 1, day: 1, hour: 0))
+        #expect(ListeningPeriod.allTime.start(calendar: calendar, now: now) == nil)
+    }
+
+    @Test func testTopTracksFiltersToTheSelectedPeriodAndRanksByListenCount() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        calendar.firstWeekday = 2
+        let now = date(calendar, year: 2026, month: 12, day: 9, hour: 12)
+        let rows = [
+            track(id: 1, title: "This Week", duration: 180),
+            track(id: 2, title: "This Month", duration: 180),
+            track(id: 3, title: "This Year", duration: 180),
+            track(id: 4, title: "Last Year", duration: 180),
+        ]
+        let events = [
+            event(trackId: 1, at: date(calendar, year: 2026, month: 12, day: 8, hour: 9)),
+            event(trackId: 1, at: date(calendar, year: 2026, month: 12, day: 8, hour: 10)),
+            event(trackId: 2, at: date(calendar, year: 2026, month: 12, day: 2, hour: 9),
+                  listenedSeconds: 180),
+            event(trackId: 3, at: date(calendar, year: 2026, month: 11, day: 10, hour: 9),
+                  listenedSeconds: 170),
+            event(trackId: 4, at: date(calendar, year: 2025, month: 12, day: 10, hour: 9),
+                  listenedSeconds: 160),
+        ]
+
+        func titles(_ period: ListeningPeriod) -> [String] {
+            ListeningStats.topTracks(
+                events: events, tracks: rows,
+                since: period.start(calendar: calendar, now: now),
+                limit: 10
+            ).map { $0.row.track.title }
+        }
+
+        #expect(titles(.week) == ["This Week"])
+        #expect(titles(.month) == ["This Week", "This Month"])
+        #expect(titles(.year) == ["This Week", "This Month", "This Year"])
+        #expect(titles(.allTime) == ["This Week", "This Month", "This Year", "Last Year"])
+        #expect(ListeningStats.topTracks(
+            events: events, tracks: rows,
+            since: ListeningPeriod.month.start(calendar: calendar, now: now),
+            limit: 1
+        ).map { $0.row.track.title } == ["This Week"])
+    }
+
     private func track(
         id: Int64,
         title: String = "Track",

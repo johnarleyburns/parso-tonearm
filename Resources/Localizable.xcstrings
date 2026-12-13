@@ -13,6 +13,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%1$lld / %2$lld 首曲目，开始于 %3$@" } }
       }
     },
+    "Add your own music with Libraries above, or explore Creative Commons picks below." : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add your own music with Libraries above, or explore Creative Commons picks below." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Füge oben über „Bibliotheken“ eigene Musik hinzu oder entdecke unten Creative-Commons-Empfehlungen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Añade tu propia música con Bibliotecas arriba o explora las recomendaciones de Creative Commons abajo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajoutez votre propre musique via Bibliothèques ci-dessus ou découvrez les recommandations Creative Commons ci-dessous." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "上の「ライブラリ」から自分の音楽を追加するか、下のクリエイティブ・コモンズのおすすめをご覧ください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adicione sua própria música em Bibliotecas acima ou explore as recomendações do Creative Commons abaixo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "通过上方的“资料库”添加你自己的音乐，或浏览下方的 Creative Commons 推荐。" } }
+      }
+    },
     "Adding Mood Starter tracks" : {
       "comment" : "UI text shown in: Settings View Library Sections (Sources/Features/Settings/SettingsView+LibrarySections.swift)",
       "localizations" : {
@@ -25,6 +37,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在添加 Mood Starter 曲目" } }
       }
     },
+    "All Time" : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "All Time" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Insgesamt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Todo el tiempo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Depuis toujours" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "全期間" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Todo o período" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "全部时间" } }
+      }
+    },
     "Analyzing “%@” (%lld of %lld)" : {
       "comment" : "UI text shown in: Mix Experience (Sources/Features/Mix/MixExperienceView.swift)",
       "localizations" : {
@@ -35,6 +59,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "「%@」を解析中（%lld/%lld）" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Analisando “%@” (%lld de %lld)" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在分析“%@”（%lld/%lld）" } }
+      }
+    },
+    "Based on the songs you listen to most." : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Based on the songs you listen to most." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Basierend auf den Titeln, die du am häufigsten hörst." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Basado en las canciones que más escuchas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "D’après les morceaux que vous écoutez le plus." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "よく聴く曲をもとにしています。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com base nas músicas que você mais ouve." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "根据你最常听的歌曲推荐。" } }
       }
     },
     "Build Mix" : {
@@ -59,6 +95,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "トラックを選んでいます…" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolhendo faixas…" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在挑选曲目…" } }
+      }
+    },
+    "Couldn't load recommendations." : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn't load recommendations." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Empfehlungen konnten nicht geladen werden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudieron cargar las recomendaciones." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de charger les recommandations." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "おすすめを読み込めませんでした。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar as recomendações." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法加载推荐。" } }
       }
     },
     "Couldn't prepare “%@”: %@" : {
@@ -120,6 +168,42 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在载入资料库中的流派…" } }
       }
     },
+    "Loading recommendations…" : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading recommendations…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Empfehlungen werden geladen…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando recomendaciones…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Chargement des recommandations…" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "おすすめを読み込み中…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carregando recomendações…" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在加载推荐…" } }
+      }
+    },
+    "No plays in this period yet." : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No plays in this period yet." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In diesem Zeitraum gibt es noch keine Wiedergaben." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no hay reproducciones en este período." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune écoute sur cette période pour l’instant." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この期間の再生はまだありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ainda não há reproduções neste período." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此时间段内还没有播放记录。" } }
+      }
+    },
+    "No recommendations right now." : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No recommendations right now." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zurzeit keine Empfehlungen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay recomendaciones en este momento." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune recommandation pour le moment." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "現在おすすめはありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma recomendação no momento." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目前没有推荐。" } }
+      }
+    },
     "Paused at %lld of %lld tracks" : {
       "comment" : "UI text shown in: Settings View Library Sections (Sources/Features/Settings/SettingsView+LibrarySections.swift)",
       "localizations" : {
@@ -130,6 +214,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%2$lld曲中%1$lld曲で一時停止中" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pausado em %1$lld de %2$lld faixas" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已暂停：%1$lld / %2$lld 首曲目" } }
+      }
+    },
+    "Period" : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Period" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zeitraum" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Período" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Période" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "期間" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Período" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "时间范围" } }
       }
     },
     "Planning the blend into “%@” (%lld of %lld)" : {
@@ -166,6 +262,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "トラック %lld/%lld を準備中" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Preparando a faixa %lld de %lld" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在准备第 %lld 首，共 %lld 首" } }
+      }
+    },
+    "Recommended for you" : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recommended for you" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Für dich empfohlen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Recomendado para ti" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recommandé pour vous" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "あなたへのおすすめ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Recomendado para você" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "为你推荐" } }
       }
     },
     "Reference tempo: fastest track · key preserved" : {
@@ -12531,6 +12639,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "支持未完成，未产生任何扣费——请重试。" } }
       }
     },
+    "The current Creative Commons top 10." : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The current Creative Commons top 10." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die aktuellen Creative-Commons-Top-10." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El top 10 actual de Creative Commons." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le top 10 Creative Commons actuel." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "現在のクリエイティブ・コモンズTOP10。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O top 10 atual do Creative Commons." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "当前的 Creative Commons 前十名。" } }
+      }
+    },
     "The first track starts at the lowest available BPM for this shape." : {
       "comment" : "UI text shown in: Mix Explanations (Sources/Features/Mix/MixExplanationViews.swift)",
       "localizations" : {
@@ -12896,6 +13016,42 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サードパーティの通知" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Avisos de terceiros" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "第三方声明" } }
+      }
+    },
+    "This Month" : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This Month" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dieser Monat" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Este mes" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ce mois-ci" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "今月" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Este mês" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本月" } }
+      }
+    },
+    "This Week" : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This Week" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Diese Woche" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esta semana" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cette semaine" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "今週" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Esta semana" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本周" } }
+      }
+    },
+    "This Year" : {
+      "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This Year" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dieses Jahr" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Este año" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cette année" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "今年" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Este ano" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "今年" } }
       }
     },
     "This build ships without a Jamendo key, so genre libraries are unavailable until you add one." : {

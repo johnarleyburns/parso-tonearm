@@ -43,6 +43,10 @@ final class AppState: ObservableObject {
     static weak var shared: AppState?
 
     let store: LibraryStore
+    /// One analysed pool shared by Keep Playing and Listen's recommendations.
+    /// Owned here so it always uses this AppState's store, including a custom
+    /// store injected by a preview or test.
+    let keepPlayingMixContinuation: KeepPlayingMixContinuation
     /// Injectable so `download(rows:)`/`makeOffline(source:)` can be exercised against a stubbed
     /// response in tests instead of making a real network call.
     var downloadSession: URLSession = .shared
@@ -107,6 +111,10 @@ final class AppState: ObservableObject {
     /// blurb. Kept alongside the all-time summary so the copy never mistakes
     /// lifetime totals for this week.
     @Published var weeklyListening = ListeningStats.WeeklySnapshot.empty
+    /// Listen's "Most Listened to Songs" rankings for each picker window.
+    /// Computed with the same play-history pass as the stats summary, so the
+    /// picker never re-reads the database when the user changes periods.
+    @Published private(set) var listenTopTracks: [ListeningPeriod: [ListeningStats.TrackRank]] = [:]
     @Published var searchText: String = ""
     /// True only while the Find query field has keyboard focus. The root shell combines it with
     /// the active tab (`FindSearchChromeState`) so a stale value can never hide other tabs' chrome.
@@ -234,6 +242,7 @@ final class AppState: ObservableObject {
 
     init(store: LibraryStore = .shared) {
         self.store = store
+        self.keepPlayingMixContinuation = KeepPlayingMixContinuation(store: store)
         Self.shared = self
         if let saved = UserDefaults.standard.object(forKey: Self.lastTabKey) as? Int,
             let restored = AppTab(rawValue: saved)
@@ -504,14 +513,41 @@ final class AppState: ObservableObject {
         musicalInfoRevision &+= 1
 
         let derived = await Task.detached(priority: .utility) {
-            (
+            let now = Date()
+            let calendar = Calendar.current
+            return (
                 ListeningStats.summarize(events: events, tracks: tracks, rankLimit: 20),
-                ListeningStats.lastSevenDays(events: events, tracks: tracks)
+                ListeningStats.lastSevenDays(events: events, tracks: tracks),
+                Self.computeListenTopTracks(events: events, tracks: tracks,
+                                     calendar: calendar, now: now)
             )
         }.value
         listeningStats = derived.0
         weeklyListening = derived.1
+        listenTopTracks = derived.2
         WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
+    }
+
+    /// Rankings for Listen's picker. Ambient loops and podcast episodes are
+    /// not "songs"; rank extra rows before filtering so a handful of ambient
+    /// plays cannot leave the top-10 list short.
+    nonisolated private static func computeListenTopTracks(
+        events: [PlayEvent], tracks: [TrackRow], calendar: Calendar, now: Date
+    ) -> [ListeningPeriod: [ListeningStats.TrackRank]] {
+        var result: [ListeningPeriod: [ListeningStats.TrackRank]] = [:]
+        for period in ListeningPeriod.allCases {
+            let ranked = ListeningStats.topTracks(
+                events: events, tracks: tracks,
+                since: period.start(calendar: calendar, now: now), limit: 40)
+            result[period] = Array(
+                ranked.lazy
+                    .filter {
+                        !AmbientLibraryPolicy.isAmbient($0.row)
+                            && !AmbientLibraryPolicy.isPodcast($0.row)
+                    }
+                    .prefix(10))
+        }
+        return result
     }
 
     nonisolated private static func loadDerivedSnapshot(
@@ -539,18 +575,51 @@ final class AppState: ObservableObject {
         guard !tracks.isEmpty else {
             listeningStats = .empty
             weeklyListening = .empty
+            listenTopTracks = [:]
             return
         }
         let events = (try? await store.allPlayEvents()) ?? []
         let derived = await Task.detached(priority: .utility) {
-            (
+            let now = Date()
+            let calendar = Calendar.current
+            return (
                 ListeningStats.summarize(events: events, tracks: tracks, rankLimit: 20),
-                ListeningStats.lastSevenDays(events: events, tracks: tracks)
+                ListeningStats.lastSevenDays(events: events, tracks: tracks),
+                Self.computeListenTopTracks(events: events, tracks: tracks,
+                                     calendar: calendar, now: now)
             )
         }.value
         listeningStats = derived.0
         weeklyListening = derived.1
+        listenTopTracks = derived.2
         WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
+    }
+
+    /// Listen's "Recommended for you" rows: one musical pick per analysed top
+    /// song, with every song currently visible in the top-10 list, the durable
+    /// never-recommend blocklist, ambient loops and podcasts excluded. Returns
+    /// empty when nothing analysed can be matched; the caller then shows the
+    /// current Creative Commons chart.
+    func listenRecommendations(
+        anchors: [Int64], excluding: Set<Int64>, limit: Int = 10
+    ) async -> [TrackRow] {
+        guard !anchors.isEmpty, limit > 0 else { return [] }
+        var excluded = excluding
+        if let blocked = try? await store.excludedTrackIDs() {
+            excluded.formUnion(blocked)
+        }
+        let result = await keepPlayingMixContinuation.recommendations(
+            anchors: anchors, excluding: excluded, limit: limit)
+        var rows: [TrackRow] = []
+        var seen: Set<Int64> = []
+        for id in result.trackIDs where rows.count < limit {
+            guard !seen.contains(id), let row = try? await store.trackRow(id: id) else { continue }
+            guard !AmbientLibraryPolicy.isAmbient(row),
+                  !AmbientLibraryPolicy.isPodcast(row) else { continue }
+            seen.insert(id)
+            rows.append(row)
+        }
+        return rows
     }
 
     /// Refresh only the derived BPM/key projection after the discovery worker

@@ -22,15 +22,28 @@ struct ListenView: View {
     /// the section does not collapse, while a minimum (rather than a fixed
     /// height) still lets larger Dynamic Type grow it without clipping.
     @ScaledMetric(relativeTo: .caption) private var yourListeningTextMinHeight: CGFloat = 64
-    @State private var topTracks: [RemoteNode] = []
-    @State private var topTracksState: TopTracksState = .idle
-    @State private var topTracksAreStale = false
+    /// Owner request: the Listen page's Most Listened list is period-scoped,
+    /// defaulting to this month, and the picker sits on the section header's
+    /// trailing edge.
+    @AppStorage("listen.topSongs.period.v1") private var listenPeriod: ListeningPeriod = .month
+    @State private var recommendationRows: [TrackRow] = []
+    @State private var recommendationChart: [RemoteNode] = []
+    @State private var recommendationState: RecommendationLoadState = .idle
+    @State private var recommendationSource: RecommendationSource = .library
+    @State private var recommendationChartIsStale = false
 
-    private enum TopTracksState: Equatable {
+    private enum RecommendationLoadState: Equatable {
         case idle
         case loading
         case loaded
         case failed(String)
+    }
+
+    private enum RecommendationSource: Equatable {
+        /// Musically matched to the visible top-10 songs.
+        case library
+        /// No history (or no analysed match): the current Creative Commons top 10.
+        case chart
     }
 
     var body: some View {
@@ -38,10 +51,10 @@ struct ListenView: View {
             VStack(alignment: .leading, spacing: 0) {
                 ContinueListeningSlot()
                 yourListening
-                shelves
+                mostListened
+                recommendedForYou
                 statsCard(appState.listeningStats)
                     .redacted(reason: appState.didLoadLibraryOnce ? [] : .placeholder)
-                creativeCommonsTop40
             }
             .frame(maxWidth: 860, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -69,7 +82,6 @@ struct ListenView: View {
             // "0m" until the next full library reload.
             await appState.refreshListeningStats()
             await refreshYourListening()
-            await loadTopTracks()
         }
         .onChange(of: appState.weeklyListening) { _, _ in
             Task { await refreshYourListening() }
@@ -223,45 +235,69 @@ struct ListenView: View {
     }
 
 
-    // MARK: - Most-played shelves
+    // MARK: - Most Listened to Songs
 
-    @ViewBuilder
-    private var shelves: some View {
-        let stats = appState.listeningStats
-        let songs = Array(stats.topTracks
-            .filter { !AmbientLibraryPolicy.isAmbient($0.row) }
-            .prefix(20))
-        let artists = Array(stats.topArtists
-            .filter { !appState.ambientArtistNames.contains($0.name) }
-            .prefix(20))
-        let albums = Array(stats.topAlbums
-            .filter { !appState.ambientAlbumTitles.contains($0.name) }
-            .prefix(20))
+    private var rankingsReady: Bool {
+        appState.didLoadLibraryOnce
+            && (!appState.listenTopTracks.isEmpty || appState.allTracks.isEmpty)
+    }
 
-        if !songs.isEmpty {
-            ListenShelfSection(
-                title: "Most Listened to Songs",
-                items: songs.map(songShelfItem),
-                identifier: "listen.shelf.songs",
-                moreLabel: "Show more songs…",
-                lessLabel: "Hide more songs")
+    private var topTracksForPeriod: [ListeningStats.TrackRank] {
+        appState.listenTopTracks[listenPeriod] ?? []
+    }
+
+    private func periodTitle(_ period: ListeningPeriod) -> LocalizedStringKey {
+        switch period {
+        case .week: return "This Week"
+        case .month: return "This Month"
+        case .year: return "This Year"
+        case .allTime: return "All Time"
         }
-        if !artists.isEmpty {
-            ListenShelfSection(
-                title: "Most Listened to Artists",
-                items: artists.compactMap(artistShelfItem),
-                identifier: "listen.shelf.artists",
-                moreLabel: "Show more artists…",
-                lessLabel: "Hide more artists")
+    }
+
+    /// Owner request: one period-scoped top-10 list instead of the three
+    /// artists/albums/songs shelves, with a compact period picker on the
+    /// right. The picker defaults to This Month.
+    private var mostListened: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .center, spacing: 10) {
+                SectionHeader(title: "Most Listened to Songs")
+                Picker("Period", selection: $listenPeriod) {
+                    ForEach(ListeningPeriod.allCases) { period in
+                        Text(periodTitle(period)).tag(period)
+                    }
+                }
+                .pickerStyle(.menu)
+                .font(Typography.caption)
+                .tint(Palette.accent)
+                .labelsHidden()
+                .accessibilityLabel(Text("Period"))
+                .accessibilityIdentifier("listen.topSongs.period")
+            }
+
+            if topTracksForPeriod.isEmpty {
+                Group {
+                    if rankingsReady {
+                        Text("No plays in this period yet.")
+                    } else {
+                        Text("Loading your music…")
+                    }
+                }
+                .font(Typography.callout)
+                .foregroundStyle(Palette.inkTertiary)
+                .padding(.vertical, 12)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(topTracksForPeriod) { rank in
+                        ListenShelfCell(item: songShelfItem(rank))
+                            .accessibilityIdentifier("listen.topSongs.item.\(rank.row.id)")
+                        Divider().overlay(Palette.hairline)
+                    }
+                }
+            }
         }
-        if !albums.isEmpty {
-            ListenShelfSection(
-                title: "Most Listened to Albums",
-                items: albums.compactMap(albumShelfItem),
-                identifier: "listen.shelf.albums",
-                moreLabel: "Show more albums…",
-                lessLabel: "Hide more albums")
-        }
+        .padding(.bottom, 22)
+        .accessibilityIdentifier("listen.topSongs")
     }
 
     private func songShelfItem(_ rank: ListeningStats.TrackRank) -> ListenShelfItem {
@@ -273,40 +309,187 @@ struct ListenView: View {
             action: { selectedTrackForDetail = rank.row })
     }
 
-    private func artistShelfItem(_ rank: ListeningStats.NameRank) -> ListenShelfItem? {
-        guard let row = rank.artworkRow else { return nil }
-        return ListenShelfItem(
-            id: "artist:\(rank.name)",
-            artworkRow: row,
-            title: rank.name,
-            subtitle: "\(String(localized: "Plays")) \(rank.playCount)",
-            action: {
-                appState.pendingArtistFilter = rank.name
-                appState.tab = .myMusic
-            })
-    }
-
-    private func albumShelfItem(_ rank: ListeningStats.NameRank) -> ListenShelfItem? {
-        guard let row = rank.artworkRow else { return nil }
-        return ListenShelfItem(
-            id: "album:\(rank.name)",
-            artworkRow: row,
-            title: rank.name,
-            subtitle: "\(artistName(for: row)) · \(String(localized: "Plays")) \(rank.playCount)",
-            action: {
-                appState.pendingMyMusicRoute = .albums
-                if let albumID = row.album?.id {
-                    appState.pendingAlbumFilter = albumID
-                }
-                appState.tab = .myMusic
-            })
-    }
-
     private func artistName(for row: TrackRow) -> String {
         if let artist = TrackArtistDisplayPolicy.artistName(for: row) { return artist }
         return row.asset?.kind == .remote
             ? PlaybackDisplayPolicy.providerName(for: row.source)
             : String(localized: "Unknown Artist")
+    }
+
+    // MARK: - Recommended for you
+
+    /// Reloads whenever the visible top-10 list, the period, or the library
+    /// changes. The top-10 ids are part of the key, so switching the picker
+    /// can never leave a former top song inside the recommendations.
+    private var recommendationToken: String {
+        let ids = topTracksForPeriod.map { String($0.row.id) }.joined(separator: ",")
+        return "\(listenPeriod.rawValue)|\(rankingsReady)|\(ids)|\(appState.libraryRevision)"
+    }
+
+    private var recommendationCaption: LocalizedStringKey {
+        switch recommendationState {
+        case .loaded:
+            return recommendationSource == .library
+                ? "Based on the songs you listen to most."
+                : "The current Creative Commons top 10."
+        default:
+            return topTracksForPeriod.isEmpty
+                ? "The current Creative Commons top 10."
+                : "Based on the songs you listen to most."
+        }
+    }
+
+    private var recommendedForYou: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            SectionHeader(title: "Recommended for you")
+            Text(recommendationCaption)
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkTertiary)
+                .padding(.horizontal, 2)
+                .padding(.bottom, 2)
+            if recommendationChartIsStale, recommendationSource == .chart {
+                Text("Showing the last saved chart.")
+                    .font(Typography.caption)
+                    .foregroundStyle(Palette.inkTertiary)
+                    .padding(.horizontal, 2)
+            }
+
+            switch recommendationState {
+            case .idle, .loading:
+                HStack(spacing: 10) {
+                    ProgressView().tint(Palette.accent)
+                    Text("Loading recommendations…")
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.inkTertiary)
+                }
+                .padding(.vertical, 12)
+            case .failed(let message):
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(message)
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.inkSecondary)
+                    Button("Retry") {
+                        Task { await retryRecommendations() }
+                    }
+                    .font(Typography.callout)
+                    .foregroundStyle(Palette.accent)
+                }
+                .padding(.vertical, 12)
+            case .loaded:
+                if recommendationSource == .library {
+                    if recommendationRows.isEmpty {
+                        emptyRecommendations
+                    } else {
+                        VStack(spacing: 0) {
+                            ForEach(recommendationRows) { row in
+                                ListenShelfCell(item: recommendationShelfItem(row))
+                                    .accessibilityIdentifier("listen.recommended.item.\(row.id)")
+                                Divider().overlay(Palette.hairline)
+                            }
+                        }
+                    }
+                } else if recommendationChart.isEmpty {
+                    emptyRecommendations
+                } else {
+                    VStack(spacing: 0) {
+                        ForEach(Array(recommendationChart.enumerated()), id: \.element.id) { index, node in
+                            TopTrackRow(node: node, index: index) {
+                                openRecommendationChartTrack(at: index)
+                            }
+                            Divider().overlay(Palette.hairline)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.bottom, 22)
+        .task(id: recommendationToken) {
+            await refreshRecommendations()
+        }
+        .accessibilityIdentifier("listen.recommended")
+    }
+
+    private var emptyRecommendations: some View {
+        Text("No recommendations right now.")
+            .font(Typography.callout)
+            .foregroundStyle(Palette.inkTertiary)
+            .padding(.vertical, 12)
+    }
+
+    private func recommendationShelfItem(_ row: TrackRow) -> ListenShelfItem {
+        ListenShelfItem(
+            id: "recommendation:\(row.id)",
+            artworkRow: row,
+            title: row.track.title,
+            subtitle: artistName(for: row),
+            action: { selectedTrackForDetail = row })
+    }
+
+    private func refreshRecommendations() async {
+        guard rankingsReady else { return }
+        let top = topTracksForPeriod
+        if top.isEmpty {
+            await loadRecommendationChart()
+            return
+        }
+
+        recommendationSource = .library
+        recommendationState = .loading
+        recommendationRows = []
+        recommendationChart = []
+        recommendationChartIsStale = false
+        let rows = await appState.listenRecommendations(
+            anchors: top.map(\.row.id),
+            excluding: Set(top.map(\.row.id)),
+            limit: 10)
+        guard !Task.isCancelled else { return }
+        if rows.isEmpty {
+            // No analysed match (or the matching rows were all filtered):
+            // fall back to the current Creative Commons chart rather than a
+            // silent empty section, excluding any chart track already visible
+            // in the top-10 list.
+            await loadRecommendationChart(
+                excludingRemoteNodeIDs: Set(top.compactMap { $0.row.asset?.remoteNodeID }))
+            return
+        }
+        recommendationRows = rows
+        recommendationState = .loaded
+    }
+
+    private func retryRecommendations() async {
+        if recommendationSource == .chart {
+            await loadRecommendationChart(
+                excludingRemoteNodeIDs: Set(
+                    topTracksForPeriod.compactMap { $0.row.asset?.remoteNodeID }),
+                forceRefresh: true)
+        } else {
+            await refreshRecommendations()
+        }
+    }
+
+    private func loadRecommendationChart(
+        excludingRemoteNodeIDs: Set<String> = [],
+        forceRefresh: Bool = false
+    ) async {
+        recommendationSource = .chart
+        recommendationState = .loading
+        recommendationRows = []
+        recommendationChart = []
+        do {
+            let snapshot = try await JamendoTopTracksStore.shared.snapshot(
+                forceRefresh: forceRefresh)
+            guard !Task.isCancelled else { return }
+            let nodes = JamendoGenreProvider.nodes(from: snapshot.tracks)
+                .filter { !excludingRemoteNodeIDs.contains($0.id) }
+            recommendationChart = Array(nodes.prefix(10))
+            recommendationChartIsStale = snapshot.isStale
+            recommendationState = .loaded
+        } catch {
+            guard !Task.isCancelled else { return }
+            recommendationState = .failed(
+                (error as? LocalizedError)?.errorDescription
+                    ?? String(localized: "Couldn't load recommendations."))
+        }
     }
 
     // MARK: - Listening Stats
@@ -393,94 +576,29 @@ struct ListenView: View {
         .glassSurface(cornerRadius: Metrics.cornerS)
     }
 
-    // MARK: - Creative Commons Top 40
+    // MARK: - Recommendation chart fallback
 
-    private static let topTracksSource = Source(
+    private static let recommendationChartSource = Source(
         id: nil,
         kind: .jamendoGenre,
-        iaIdentifier: "listen-top-40",
+        iaIdentifier: "listen-recommended",
         originalURL: nil,
-        title: "Creative Commons Top 40",
+        title: "Recommended for you",
         addedAt: Date(),
         lastResolvedAt: nil,
         followUpdates: false,
         licenseText: nil,
         memberCapHit: false)
 
-    @ViewBuilder
-    private var creativeCommonsTop40: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SectionHeader(title: "Creative Commons Top 40")
-            if topTracksAreStale {
-                Text("Showing the last saved chart.")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .padding(.horizontal, 2)
-            }
-            switch topTracksState {
-            case .idle, .loading:
-                HStack(spacing: 10) {
-                    ProgressView().tint(Palette.accent)
-                    Text("Loading Creative Commons charts…")
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.inkTertiary)
-                }
-                .padding(.vertical, 12)
-            case .failed(let message):
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(message)
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.inkSecondary)
-                    Button("Retry") {
-                        Task { await loadTopTracks(forceRefresh: true) }
-                    }
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.accent)
-                }
-                .padding(.vertical, 12)
-            case .loaded:
-                if topTracks.isEmpty {
-                    Text("No Creative Commons tracks are available right now.")
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .padding(.vertical, 12)
-                } else {
-                    let visible = Array(topTracks.prefix(40))
-                    ForEach(Array(visible.enumerated()), id: \.element.id) { index, node in
-                        TopTrackRow(node: node, index: index) {
-                            openTopTrack(at: index)
-                        }
-                        Divider().overlay(Palette.hairline)
-                    }
-                }
-            }
-        }
-        .padding(.bottom, 22)
-        .accessibilityIdentifier("listen.top40")
-    }
-
-    private func loadTopTracks(forceRefresh: Bool = false) async {
-        guard topTracksState != .loading else { return }
-        topTracksState = .loading
-        do {
-            let snapshot = try await JamendoTopTracksStore.shared.snapshot(forceRefresh: forceRefresh)
-            topTracks = JamendoGenreProvider.nodes(from: snapshot.tracks)
-            topTracksAreStale = snapshot.isStale
-            topTracksState = .loaded
-        } catch {
-            topTracksState = .failed(
-                (error as? LocalizedError)?.errorDescription
-                    ?? String(localized: "Couldn't load Creative Commons charts."))
-        }
-    }
-
-    private func openTopTrack(at index: Int) {
-        guard topTracks.indices.contains(index) else { return }
+    private func openRecommendationChartTrack(at index: Int) {
+        guard recommendationChart.indices.contains(index) else { return }
         selectedRemoteDetail = FindTrackDetails.remote(
-            RemoteFindItem(source: Self.topTracksSource, node: topTracks[index]),
+            RemoteFindItem(source: Self.recommendationChartSource,
+                           node: recommendationChart[index]),
             appState: appState,
-            location: String(localized: "Creative Commons Top 40"))
+            location: String(localized: "Recommended for you"))
     }
+
 }
 
 /// Isolates the per-tick player observation to a small subtree. When this was
@@ -560,7 +678,7 @@ private struct TopTrackRow: View {
         .accessibilityLabel(
             Text(verbatim: "\(index + 1). \(node.title), \(node.metadata?.artist ?? String(localized: "Unknown Artist"))"))
         .accessibilityHint(Text("Opens track details"))
-        .accessibilityIdentifier("listen.top40.track.\(node.id)")
+        .accessibilityIdentifier("listen.recommended.track.\(node.id)")
     }
 }
 

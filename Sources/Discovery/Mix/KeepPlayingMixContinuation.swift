@@ -16,6 +16,9 @@ import TonearmCore
 /// returning empty, because an empty result makes the player append a random
 /// shuffle — the wrong outcome for an analysed library.
 public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
+    /// One analysed pool for both Keep Playing and Listen's recommendations.
+    public static let shared = KeepPlayingMixContinuation(store: .shared)
+
     private let store: LibraryStore
     private var pool: [MixCandidate] = []
     private var genreByID: [Int64: String] = [:]
@@ -59,6 +62,43 @@ public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
         return plannedResult(
             anchor: seedCandidate, includeAnchor: true, candidates: anchoredPool,
             limit: limit, seed: seed)
+    }
+
+    /// Listen's "Recommended for you": one musical pick per analysed top
+    /// song, using the same strict/nearest BPM-key-energy planner as Keep
+    /// Playing. Unanalysed anchors are skipped rather than replaced by a
+    /// random analysed seed — a recommendation must be explainable by the
+    /// song the listener actually played. Every id in `excluding` (the
+    /// visible top-10 list, the durable never-recommend blocklist, and picks
+    /// already made) is filtered out.
+    public func recommendations(
+        anchors: [Int64], excluding: Set<Int64>, limit: Int
+    ) async -> KeepPlayingMixResult {
+        guard limit > 0 else { return .empty }
+        await refreshIfNeeded()
+        var excluded = excluding
+        var picks: [Int64] = []
+        var relaxed = false
+        let seedBase = UInt64(Date().timeIntervalSince1970 * 1_000)
+
+        for (index, anchorID) in anchors.enumerated() where picks.count < limit {
+            guard let anchor = pool.first(where: { $0.trackID == anchorID }) else { continue }
+            let candidates = pool.filter {
+                $0.trackID == anchorID || !excluded.contains($0.trackID)
+            }
+            guard candidates.count > 1 else { continue }
+            let result = plannedResult(
+                anchor: anchor, includeAnchor: false, candidates: candidates,
+                limit: 1, seed: seedBase &+ UInt64(index))
+            if let pick = result.trackIDs.first(where: {
+                $0 != anchorID && !excluded.contains($0)
+            }) {
+                picks.append(pick)
+                excluded.insert(pick)
+                relaxed = relaxed || result.isRelaxed
+            }
+        }
+        return KeepPlayingMixResult(trackIDs: picks, isRelaxed: relaxed)
     }
 
     /// Plans strict (then nearest-analysed) picks after `anchor`. When

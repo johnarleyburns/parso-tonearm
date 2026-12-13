@@ -29,43 +29,43 @@ import Testing
                 "the Continue queue title needs two lines so long song names stay readable")
     }
 
-    // MARK: - Listen shelves
+    // MARK: - Listen lists
 
-    @Test func testListenShelvesAreVerticalFourRowListsWithInlineExpansion() throws {
+    @Test func testListenHasOnePeriodTopTenAndOneRecommendationList() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
         #expect(listen.contains("title: \"Most Listened to Songs\""))
-        #expect(listen.contains("title: \"Most Listened to Artists\""))
-        #expect(listen.contains("title: \"Most Listened to Albums\""))
+        #expect(!listen.contains("title: \"Most Listened to Artists\""))
+        #expect(!listen.contains("title: \"Most Listened to Albums\""))
         #expect(!listen.contains("rowCount:"), "the shelves no longer page by row count")
-        #expect(!listen.contains("onMore:"), "the More jump is replaced by an inline expansion")
-        #expect(listen.contains("moreLabel: \"Show more songs…\""))
-        #expect(listen.contains("lessLabel: \"Hide more songs\""))
-        #expect(listen.contains("moreLabel: \"Show more artists…\""))
-        #expect(listen.contains("lessLabel: \"Hide more artists\""))
-        #expect(listen.contains("moreLabel: \"Show more albums…\""))
-        #expect(listen.contains("lessLabel: \"Hide more albums\""))
+        #expect(!listen.contains("onMore:"), "there is no More jump to another tab")
+        #expect(!listen.contains("moreLabel:"))
+        #expect(!listen.contains("lessLabel:"))
+        #expect(listen.contains("Picker(\"Period\", selection: $listenPeriod)"))
+        #expect(listen.contains("ForEach(ListeningPeriod.allCases)"))
+        #expect(listen.contains("listen.topSongs.period"))
+        #expect(listen.contains("ForEach(topTracksForPeriod)"))
 
         let shelf = try source("Sources/Features/Listen/ListenShelf.swift")
         #expect(!shelf.contains("ScrollView(.horizontal"))
         #expect(!shelf.contains("LazyHGrid("))
         #expect(!shelf.contains("containerRelativeFrame"))
         #expect(!shelf.contains("UIDevice.current.userInterfaceIdiom"))
-        #expect(shelf.contains("private let collapsedCount = 4"))
-        #expect(shelf.contains("@State private var isExpanded = false"))
-        #expect(shelf.contains("moreLabel"))
-        #expect(shelf.contains("lessLabel"))
+        #expect(!shelf.contains("ListenShelfSection"))
+        #expect(shelf.contains("struct ListenShelfCell"))
     }
 
-    @Test func testTop40ShowsAllFortyRowsAndHasNoMoreJump() throws {
+    @Test func testRecommendationsCarryTenRowsAndNoTopFortyJump() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
-        #expect(listen.contains("topTracks.prefix(40)"))
-        #expect(!listen.contains("topTracks.prefix(5)"))
+        #expect(!listen.contains("topTracks.prefix(40)"))
         #expect(!listen.contains("listen.top40.more"))
-        let top40 = try block(listen,
-                              from: "private var creativeCommonsTop40: some View",
-                              to: "private func loadTopTracks")
-        #expect(!top40.contains("Button(\"More"),
-                "Top 40 renders all forty tracks instead of a More jump")
+        #expect(listen.contains("recommendationChart = Array(nodes.prefix(10))"))
+        #expect(listen.contains("SectionHeader(title: \"Recommended for you\")"))
+        let recommended = try block(listen,
+                                    from: "private var recommendedForYou: some View",
+                                    to: "private func retryRecommendations")
+        #expect(recommended.contains("appState.listenRecommendations("))
+        #expect(recommended.contains("excluding: Set(top.map(\\.row.id))"))
+        #expect(recommended.contains("loadRecommendationChart("))
     }
 
     // MARK: - Pill consistency

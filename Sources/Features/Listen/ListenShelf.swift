@@ -1,63 +1,14 @@
 import SwiftUI
 import TonearmCore
 
-/// One shelf entry: small artwork plus exactly two lines of text.
+/// One Listen list entry: small artwork plus exactly two lines of text. Used by
+/// the period top-10 list and the musical recommendations list.
 struct ListenShelfItem: Identifiable {
     let id: String
     let artworkRow: TrackRow
     let title: String
     let subtitle: String
     let action: () -> Void
-}
-
-/// A vertical, four-row listen list with an inline "Show more" expansion.
-/// The top twenty items are already available from ListeningStats; expanding
-/// reveals them in place instead of paging horizontally or jumping tabs.
-struct ListenShelfSection: View {
-    let title: LocalizedStringKey
-    let items: [ListenShelfItem]
-    let identifier: String
-    let moreLabel: LocalizedStringKey
-    let lessLabel: LocalizedStringKey
-
-    @State private var isExpanded = false
-    private let collapsedCount = 4
-    private let expandedCount = 20
-
-    private var visibleItems: [ListenShelfItem] {
-        Array(items.prefix(isExpanded ? expandedCount : collapsedCount))
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            SectionHeader(title: title)
-
-            VStack(spacing: 0) {
-                ForEach(visibleItems) { item in
-                    ListenShelfCell(item: item)
-                        .accessibilityIdentifier("\(identifier).item.\(item.id)")
-                    Divider().overlay(Palette.hairline)
-                }
-            }
-
-            if items.count > collapsedCount {
-                Button {
-                    Motion.perform { isExpanded.toggle() }
-                } label: {
-                    Text(isExpanded ? lessLabel : moreLabel)
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.accent)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .frame(minHeight: Metrics.minimumHitTarget)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("\(identifier).\(isExpanded ? "less" : "more")")
-            }
-        }
-        .padding(.bottom, 20)
-        .accessibilityIdentifier(identifier)
-    }
 }
 
 struct ListenShelfCell: View {

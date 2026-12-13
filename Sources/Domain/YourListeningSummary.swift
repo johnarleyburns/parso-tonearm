@@ -153,7 +153,7 @@ public enum YourListeningSummaryComposer {
     public static func fallback(for context: YourListeningContext) -> String {
         guard context.hasHistory else {
             return String(
-                localized: "Add your own music with Libraries above, or explore Creative Commons Top 40 below.",
+                localized: "Add your own music with Libraries above, or explore Creative Commons picks below.",
                 bundle: .module)
         }
 
