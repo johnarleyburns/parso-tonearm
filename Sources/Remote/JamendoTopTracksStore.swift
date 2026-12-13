@@ -8,8 +8,9 @@ public struct JamendoTopTracksSnapshot: Equatable, Sendable {
     public var isStale: Bool
 }
 
-/// Daily cache for Listen's Creative Commons Top 40. Jamendo is fetched at most
-/// once per local calendar day; later calls in the same day are disk-only.
+/// Daily cache for Listen's Creative Commons recommendations fallback (the
+/// current chart's top 10). Jamendo is fetched at most once per local calendar
+/// day; later calls in the same day are disk-only.
 /// A failed refresh keeps the previous chart rather than blanking the section.
 public actor JamendoTopTracksStore {
     private struct Cache: Codable, Equatable {

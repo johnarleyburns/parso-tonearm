@@ -1,5 +1,31 @@
 import Foundation
 
+/// The window Listen's "Most Listened to Songs" picker selects. `week`,
+/// `month` and `year` are the local calendar windows ("this week", "this
+/// month", "this year"); `allTime` has no lower bound.
+public enum ListeningPeriod: String, CaseIterable, Identifiable, Codable, Hashable, Sendable {
+    case week
+    case month
+    case year
+    case allTime
+
+    public var id: String { rawValue }
+
+    /// First instant included in the window, or nil for all time.
+    public func start(calendar: Calendar = .current, now: Date = Date()) -> Date? {
+        switch self {
+        case .week:
+            return calendar.dateInterval(of: .weekOfYear, for: now)?.start
+        case .month:
+            return calendar.dateInterval(of: .month, for: now)?.start
+        case .year:
+            return calendar.dateInterval(of: .year, for: now)?.start
+        case .allTime:
+            return nil
+        }
+    }
+}
+
 public enum ListeningStats {
     public struct Summary: Equatable, Sendable {
         public var totalPlayCount: Int
@@ -174,6 +200,28 @@ public enum ListeningStats {
             activeDays: activeDays.count,
             topTracks: rankedTracks(Array(trackBuckets.values), limit: rankLimit),
             topArtists: rankedNames(Array(artistBuckets.values), limit: rankLimit))
+    }
+
+    /// Ranks tracks by credited play count inside one Listen window. This is
+    /// the same bucket/tie-break logic as the all-time summary, but with a
+    /// lower bound so the Listen picker can ask for "this month" without
+    /// re-deriving every other summary.
+    public static func topTracks(
+        events: [PlayEvent],
+        tracks: [TrackRow],
+        since: Date?,
+        limit: Int = 10
+    ) -> [TrackRank] {
+        let rowsByID = Dictionary(uniqueKeysWithValues: tracks.map { ($0.id, $0) })
+        var trackBuckets: [Int64: TrackBucket] = [:]
+        for event in events {
+            if let since, event.playedAt < since { continue }
+            guard let row = rowsByID[event.trackId] else { continue }
+            let listened = listenedSeconds(for: event, row: row)
+            trackBuckets[event.trackId, default: TrackBucket(row: row)]
+                .addPlay(listenedSeconds: listened)
+        }
+        return rankedTracks(Array(trackBuckets.values), limit: limit)
     }
 
     private enum Period {

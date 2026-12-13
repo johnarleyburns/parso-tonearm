@@ -177,4 +177,62 @@ import Testing
         #expect(result.trackIDs.isEmpty)
         #expect(!result.isRelaxed)
     }
+
+    // MARK: - Listen recommendations
+
+    /// Listen's "Recommended for you" uses the same analysed pool as Keep
+    /// Playing, one pick per top song, and must never recommend a song that is
+    /// currently visible in the top-10 list (the caller passes those ids in
+    /// `excluding`).
+    @Test func testRecommendationsExcludeEveryTopSongAndStayMusical() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let ids = try await seed(store, tracks: [
+            (120, "8A", "House", 5),   // top song 1
+            (122, "8A", "House", 5),   // already a top song: excluded
+            (124, "9A", "House", 5),   // recommendation candidate
+            (170, "3B", "Techno", 5),  // musically unrelated
+            (126, "8B", "House", 6),   // top song 2
+            (127, "8B", "House", 7),   // recommendation candidate
+        ])
+        let result = await KeepPlayingMixContinuation(store: store).recommendations(
+            anchors: [ids[0], ids[4]],
+            excluding: [ids[0], ids[1], ids[4]],
+            limit: 2)
+
+        #expect(result.trackIDs.count == 2)
+        #expect(Set(result.trackIDs).isDisjoint(with: [ids[0], ids[1], ids[4]]),
+                "a currently visible top song must never be recommended")
+        #expect(!result.trackIDs.contains(ids[3]),
+                "the recommendation must come from the analysed BPM/key/energy neighbourhood")
+        #expect(Set(result.trackIDs).isSubset(of: [ids[2], ids[5]]))
+    }
+
+    /// A top song with no BPM/key analysis cannot anchor a musical
+    /// recommendation. It must be skipped, not replaced by a random analysed
+    /// seed (that is correct for Keep Playing, wrong for "similar to this").
+    @Test func testRecommendationsSkipUnanalysedAnchors() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let ids = try await seed(store, tracks: [
+            (120, "8A", "House", 5),
+            (121, "8A", "House", 5),
+            (122, "8A", "House", 5),
+        ])
+        let unindexed = try await insertUnanalyzedTrack(store)
+        let result = await KeepPlayingMixContinuation(store: store).recommendations(
+            anchors: [unindexed, ids[0]],
+            excluding: [ids[0]],
+            limit: 2)
+
+        #expect(!result.trackIDs.isEmpty)
+        #expect(Set(result.trackIDs).isSubset(of: ids))
+        #expect(!result.trackIDs.contains(unindexed))
+    }
+
+    @Test func testRecommendationsWithoutAnyAnalysisReturnEmpty() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let unindexed = try await insertUnanalyzedTrack(store)
+        let result = await KeepPlayingMixContinuation(store: store).recommendations(
+            anchors: [unindexed], excluding: [], limit: 10)
+        #expect(result.trackIDs.isEmpty)
+    }
 }

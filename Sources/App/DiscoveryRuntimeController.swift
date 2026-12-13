@@ -133,7 +133,8 @@ final class DiscoveryRuntimeController {
         sampler.setAppState(Self.currentApplicationStateIsBackground() ? .background : .foreground)
         // Keep Playing is an endless mix under Build a Mix's BPM/key/energy
         // rules; no semantic model is involved.
-        AudioPlayer.shared.keepPlayingMixProvider = KeepPlayingMixContinuation(store: LibraryStore.shared)
+        AudioPlayer.shared.keepPlayingMixProvider =
+            AppState.shared?.keepPlayingMixContinuation ?? KeepPlayingMixContinuation.shared
 
         let assembly = await makeAssembly()
         do {

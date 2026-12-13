@@ -1,9 +1,10 @@
 import Foundation
 import Testing
 
-/// Source-level contracts for Listen's new generated weekly summary, grouped
-/// toolbar and daily Creative Commons chart.
-@Suite struct ListenYourListeningAndTop40ContractTests {
+/// Source-level contracts for Listen's generated weekly summary and grouped
+/// toolbar. The old Creative Commons Top 40 chart is gone; recommendations
+/// have their own contract suite.
+@Suite struct ListenYourListeningAndRecommendationsContractTests {
     private func source(_ path: String) throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
@@ -58,7 +59,7 @@ import Testing
 
         let composer = try source("Sources/Domain/YourListeningSummary.swift")
         #expect(composer.contains("Add your own music with Libraries above"))
-        #expect(composer.contains("Creative Commons Top 40 below"))
+        #expect(composer.contains("Creative Commons picks below"))
         #expect(composer.contains("at most 18 words"))
         #expect(composer.contains("at most 14 words"))
         #expect(composer.contains("Only the leading artist and track"))
@@ -72,41 +73,6 @@ import Testing
         #expect(listen.contains("languageName:"))
     }
 
-    @Test func testCreativeCommonsTop40IsBelowStatsAndDailyCached() throws {
-        let listen = try source("Sources/Features/Listen/ListenView.swift")
-        let stats = try #require(listen.range(of: "statsCard(appState.listeningStats)"))
-        let top40 = try #require(listen.range(of: "creativeCommonsTop40"))
-        #expect(stats.lowerBound < top40.lowerBound,
-                "Creative Commons Top 40 belongs below Listening Stats")
-        #expect(listen.contains("SectionHeader(title: \"Creative Commons Top 40\")"))
-        #expect(listen.contains("JamendoTopTracksStore.shared.snapshot"))
-        #expect(listen.contains("topTracks.prefix(40)"),
-                "Listen renders the full Creative Commons Top 40")
-        #expect(!listen.contains("listen.top40.more"))
-        #expect(!listen.contains("topTracks.prefix(5)"))
-        #expect(!listen.contains("Text(\"Top 40\")"),
-                "the trailer under the Top 40 list must be gone")
-        #expect(listen.contains("showListeningStats"))
-        #expect(listen.contains("listen.stats.more"))
-        #expect(listen.contains("ListeningStatsDetailView"))
-        let appState = try source("Sources/App/AppState.swift")
-        #expect(appState.contains("pendingFindCreativeCommons"))
-        #expect(appState.contains("func openFindCreativeCommons()"))
-        let find = try source("Sources/Features/Find/FindView.swift")
-        #expect(find.contains("appState.pendingFindCreativeCommons = false"))
-        #expect(find.contains("jamendoSession = UUID()"),
-                "More must reset the Jamendo browser to All genres")
-
-        let store = try source("Sources/Remote/JamendoTopTracksStore.swift")
-        #expect(store.contains("inSameDayAs"))
-        #expect(store.contains("lastAttemptAt"))
-        #expect(store.contains("jamendo-top-40.json"))
-
-        let api = try source("Sources/Remote/Providers/JamendoGenreProvider.swift")
-        #expect(api.contains("appendingPathComponent(\"charts/track\")"))
-        #expect(api.contains("order\", value: \"trending\""))
-        #expect(api.contains("limit\", value: String(pageLimit)"))
-    }
 
     @Test func testListenToolbarGroupsLibrariesAndSettings() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")

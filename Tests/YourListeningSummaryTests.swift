@@ -29,7 +29,8 @@ import Testing
             for: YourListeningContext(
                 playCount: 0, listeningTime: 0, activeDays: 0, hasLibrary: false))
         #expect(text.contains("Libraries"))
-        #expect(text.contains("Creative Commons Top 40"))
+        #expect(text.contains("Creative Commons picks"))
+        #expect(!text.contains("Top 40"), "Listen no longer shows a Top 40 section")
         #expect(text.count <= YourListeningSummaryComposer.maximumLength)
     }
 
