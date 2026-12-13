@@ -489,13 +489,12 @@ struct ListenView: View {
 /// the iPhone home screen feel laggy.
 private struct ContinueListeningSlot: View {
     @EnvironmentObject private var player: AudioPlayer
-    @EnvironmentObject private var appState: AppState
 
     var body: some View {
         if let presentation = player.continueListeningPresentation {
             ContinueListeningCard(presentation: presentation) {
                 player.resumePlayback()
-                appState.showNowPlaying = true
+                AppState.shared?.showNowPlaying = true
             }
             .padding(.bottom, 20)
         }

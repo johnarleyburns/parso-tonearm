@@ -103,6 +103,11 @@ import Testing
         let ambient = try source("Sources/Features/Playlists/AmbientPlaylistView.swift")
         #expect(!ambient.contains("@EnvironmentObject var player: AudioPlayer"))
         #expect(ambient.contains("AudioPlayer.shared.playAmbient("))
+
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
+        #expect(!listen.contains("@EnvironmentObject private var appState: AppState"),
+                "ContinueListeningSlot only needs AppState for its action")
+        #expect(listen.contains("AppState.shared?.showNowPlaying = true"))
     }
 
     @Test func testCurrentTrackAndCrossfadeDoNotMaterializeTheQueue() throws {

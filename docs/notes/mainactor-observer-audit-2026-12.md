@@ -102,7 +102,9 @@ read `currentTime`.
 5. **Action-only views stop observing the player.** `TrackDetailCard`, the On
    My Watch list and `AmbientPlaylistView` use `AudioPlayer.shared` for their
    actions, matching the existing non-observing menu pattern. `UpNextView` no
-   longer observes `AppState` for its Keep Playing toggle.
+   longer observes `AppState` for its Keep Playing toggle, and Listen's
+   `ContinueListeningSlot` no longer observes `AppState` just to set
+   `showNowPlaying`.
 6. **Watch refresh only publishes real changes.** `refreshWatchStateFromRuntime`
    compares each value before assigning. `connectedForSeconds` caps at 90 s,
    the point at which `WatchSettingsView` stops displaying it, so an idle
