@@ -74,9 +74,9 @@ import Testing
 
     @Test func testAccessibilityAndSourceContract() throws {
         let p = try #require(KeepPlayingProvenance(reason: .noMatchShuffle))
-        #expect(QueueAccessibility.rowLabel(position: 2, title: "T", artist: "A", provenance: p) ==
-                       "2, T, A, Recommended by Keep Playing: Shuffled · no BPM/key-compatible track was available")
-        #expect(QueueAccessibility.rowLabel(position: 2, title: "T", artist: "A") == "2, T, A")
+        #expect(QueueAccessibility.rowLabel(title: "T", artist: "A", provenance: p) ==
+                       "T, A, Recommended by Keep Playing: Shuffled · no BPM/key-compatible track was available")
+        #expect(QueueAccessibility.rowLabel(title: "T", artist: "A") == "T, A")
         #expect(KeepPlayingProvenance.whyActionName == "Why this track?")
         let src = try String(contentsOfFile: #filePath.replacingOccurrences(
             of: "Tests/KeepPlayingProvenanceTests.swift", with: "Sources/Features/NowPlaying/UpNextView.swift"),
