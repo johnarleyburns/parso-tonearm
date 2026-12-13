@@ -231,8 +231,12 @@ actor ArtworkService {
             thumbnailMemCache.setObject(Self.notFoundSentinel, forKey: cacheKey)
             return nil
         }
-        guard let full = await artwork(
-            forTrackRow: row, allowNetworkLookup: allowsNetworkLookup) else {
+        let resolved = await artwork(
+            forTrackRow: row, allowNetworkLookup: allowsNetworkLookup)
+        // A cancelled row is not an artless track. Only record a miss after
+        // the resolution actually finished.
+        guard !Task.isCancelled else { return nil }
+        guard let full = resolved else {
             // Only a no-network list row has a definitive miss. A grouped row
             // that tried iTunes may have failed transiently; let it retry next
             // session instead of hiding artwork for a month.
@@ -242,7 +246,6 @@ actor ArtworkService {
             thumbnailMemCache.setObject(Self.notFoundSentinel, forKey: cacheKey)
             return nil
         }
-        guard !Task.isCancelled else { return nil }
         let thumb = Self.downsampled(full, maxPixelDimension: pixelDimension)
         removeThumbnailMiss(key: cacheKeyString)
         thumbnailMemCache.setObject(thumb, forKey: cacheKey, cost: thumbnailCost(thumb))
