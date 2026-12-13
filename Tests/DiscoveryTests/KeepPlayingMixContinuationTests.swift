@@ -28,6 +28,24 @@ import Testing
         return ids
     }
 
+    /// A playable track with no BPM/key analysis yet — a just-imported track,
+    /// a remote item, or an Apple Music row. It is a real queue predecessor.
+    private func insertUnanalyzedTrack(_ store: LibraryStore) async throws -> Int64 {
+        let source = try await store.insertSource(Source(
+            id: nil, kind: .local, iaIdentifier: nil, originalURL: nil,
+            title: "Unindexed \(UUID().uuidString)", addedAt: Date(),
+            lastResolvedAt: nil, followUpdates: false, licenseText: nil, memberCapHit: false))
+        let track = try await store.insertTrack(Track(
+            id: nil, albumId: nil, sourceId: source.id!, title: "Unindexed", trackNo: nil,
+            discNo: nil, durationSec: 200, codec: "MP3", sampleRate: nil, bitDepthOrBitrate: nil,
+            sortKey: "unindexed", genre: "House", composer: nil, artistId: nil))
+        _ = try await store.insertAsset(Asset(
+            id: nil, trackId: track.id!, kind: .remote, bookmark: nil, relPath: nil,
+            remoteURL: "https://example.com/unindexed.mp3", altRemoteURL: nil, sizeBytes: nil,
+            unsupportedReason: nil, persistedArtworkURL: nil))
+        return track.id!
+    }
+
     @Test func testContinuationFollowsTheRulesAndStaysInGenre() async throws {
         let store = try LibraryStore(inMemory: true)
         var specs: [(bpm: Double, key: String, genre: String, energy: Double?)] = []
@@ -77,5 +95,86 @@ import Testing
             after: ids[0], excluding: [], limit: 5)
         #expect(result.isRelaxed)
         #expect(result.trackIDs.first == ids[2], "energy closeness breaks the BPM/key tie")
+    }
+
+    // MARK: - The player's exclusion set contains the anchor
+
+    /// `AudioPlayer.currentKeepPlayingExclusions()` excludes every queued
+    /// track, including the very track the mix must continue from. The anchor
+    /// must stay in the provider's candidate set so the strict planner locks
+    /// it first; otherwise the chain starts from an arbitrary analysed track
+    /// that may be 50 BPM away.
+    @Test func testAnchorStillLeadsTheMixWhenThePlayerExcludesEveryQueuedTrack() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let ids = try await seed(store, tracks: [
+            (120, "8A", "House", 5),   // anchor
+            (170, "3B", "Techno", 5),  // a strict cluster far from the anchor
+            (171, "4B", "Techno", 5),
+            (172, "3B", "Techno", 5),
+        ])
+        let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
+            after: ids[0], excluding: [ids[0]], limit: 2)
+        #expect(result.isRelaxed,
+                "no strict ±8% / compatible-key continuation exists from 120 BPM / 8A")
+        #expect(result.trackIDs.first == ids[1],
+                "the nearest analysed track to the actual anchor wins, not an arbitrary 170 BPM seed")
+        #expect(!result.trackIDs.contains(ids[0]))
+    }
+
+    // MARK: - An unanalysed predecessor must not force a shuffle
+
+    /// Automatic queue completion after a track with no BPM/key analysis (a
+    /// just-imported track, a remote row, or Apple Music) used to return
+    /// `.empty`, so the player appended a random shuffle marked
+    /// "Shuffled · no BPM/key-compatible track was available". With a large
+    /// analysed library the tail must still be a real mix: pick an analysed
+    /// seed and chain under the strict rules from it. The first pick cannot
+    /// be matched to an unanalysed predecessor; everything after it can.
+    @Test func testUnanalysedPredecessorStartsAnAnalysedChainInsteadOfEmpty() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let ids = try await seed(store, tracks: [
+            (120, "8A", "House", 5),
+            (120, "8A", "House", 5),
+            (120, "8A", "House", 5),
+            (120, "8A", "House", 5),
+        ])
+        let unindexed = try await insertUnanalyzedTrack(store)
+        let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
+            after: unindexed, excluding: [unindexed], limit: 4)
+        #expect(!result.trackIDs.isEmpty,
+                "a large analysed library must still continue instead of falling back to a shuffle")
+        #expect(!result.isRelaxed, "four 120 BPM / 8A tracks form a strict chain")
+        #expect(result.trackIDs.count == 4)
+        #expect(!result.trackIDs.contains(unindexed))
+        #expect(Set(result.trackIDs).isSubset(of: Set(ids)))
+    }
+
+    /// When the analysed library has no strict pair, the seed still starts the
+    /// nearest-analysed continuation rather than the shuffle fallback.
+    @Test func testUnanalysedPredecessorWithoutStrictPairsUsesNearestAnalysedTracks() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let ids = try await seed(store, tracks: [
+            (120, "8A", "House", 5),
+            (140, "10B", "House", 5),
+            (170, "3B", "Techno", 5),
+        ])
+        let unindexed = try await insertUnanalyzedTrack(store)
+        let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
+            after: unindexed, excluding: [unindexed], limit: 3)
+        #expect(result.isRelaxed)
+        #expect(!result.trackIDs.isEmpty)
+        #expect(!result.trackIDs.contains(unindexed))
+        #expect(Set(result.trackIDs).isSubset(of: Set(ids)))
+    }
+
+    /// Nothing analysed anywhere: the honest answer is still empty so the
+    /// player's visible shuffle fallback can run.
+    @Test func testNoAnalysedTracksStillReturnsEmpty() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let unindexed = try await insertUnanalyzedTrack(store)
+        let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
+            after: unindexed, excluding: [unindexed], limit: 3)
+        #expect(result.trackIDs.isEmpty)
+        #expect(!result.isRelaxed)
     }
 }
