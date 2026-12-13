@@ -21,7 +21,7 @@ extension AudioPlayer {
                 if let chosen = PlaybackDisplayPolicy.effectiveDuration(
                     libraryKnown: self.currentTrack?.track.durationSec,
                     itemEstimate: self.player.currentItem?.duration.seconds) {
-                    self.duration = chosen
+                    if self.duration != chosen { self.duration = chosen }
                 }
                 self.updateCrossfade(position: time.seconds)
                 if time.seconds > 0 && time.seconds != previous {
@@ -120,21 +120,15 @@ extension AudioPlayer {
 
     func refreshCacheState() {
         if currentTrack?.asset?.kind == .appleMusic {
-            cacheState = .none
-            cachePercent = 0
-            cachedFraction = 0
+            cacheProgress.update(cacheState: .none, percent: 0, fraction: 0)
             return
         }
         guard let asset = currentTrack?.asset, asset.kind == .remote,
               let urlString = remoteURLString(for: asset), let remote = URL(string: urlString) else {
             if currentTrack?.asset?.kind == .remote {
-                cacheState = .none
-                cachePercent = 0
-                cachedFraction = 0
+                cacheProgress.update(cacheState: .none, percent: 0, fraction: 0)
             } else {
-                cacheState = .cached
-                cachePercent = 100
-                cachedFraction = 1
+                cacheProgress.update(cacheState: .cached, percent: 100, fraction: 1)
             }
             return
         }
@@ -159,7 +153,6 @@ extension AudioPlayer {
             let total = await AudioCache.shared.totalBytes(for: key) ?? 0
             await MainActor.run {
                 guard self.currentTrack?.track.id == trackId else { return }
-                if self.cacheState != state { self.cacheState = state }
                 let fraction: Double
                 if state == .cached {
                     fraction = 1
@@ -169,8 +162,7 @@ extension AudioPlayer {
                     fraction = self.cachedFraction
                 }
                 let percent = Int((fraction * 100).rounded())
-                if self.cachedFraction != fraction { self.cachedFraction = fraction }
-                if self.cachePercent != percent { self.cachePercent = percent }
+                self.cacheProgress.update(cacheState: state, percent: percent, fraction: fraction)
             }
         }
     }

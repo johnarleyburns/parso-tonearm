@@ -3,7 +3,6 @@ import TonearmCore
 
 struct UpNextView: View {
     @EnvironmentObject var player: AudioPlayer
-    @EnvironmentObject var appState: AppState
     #if os(iOS)
     @State private var editMode: EditMode = .inactive
     #endif
@@ -266,6 +265,7 @@ struct UpNextView: View {
     /// (`AudioPlayer.keepPlayingEnabled`'s `didSet`).
     private var keepPlayingToggle: some View {
         Button {
+            guard let appState = AppState.shared else { return }
             appState.keepPlayingEnabled.toggle()
             appState.applySettingsToPlayer()
         } label: {

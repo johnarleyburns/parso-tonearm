@@ -84,18 +84,30 @@ read `currentTime`.
    `currentTime` and `duration`. `AudioPlayer.currentTime`/`.duration` remain
    as read-through computed properties, so playback code and tests are
    unchanged, but a clock tick no longer sends `AudioPlayer.objectWillChange`.
-2. **Progress-only observation.** `NowPlayingProgressBar` is the only Now
-   Playing view that observes the clock. The screenshot readiness marker also
-   observes only the clock. The rest of the screen observes transport/queue
-   state, which changes on real events.
-3. **Action-only views stop observing the player.** `TrackDetailCard`, the On
+2. **`PlaybackCacheProgress`** (`Sources/Audio/PlaybackCacheProgress.swift`)
+   owns `cacheState`/`cachePercent`/`cachedFraction` for the same reason. The
+   cache glyph updates while a remote download advances; it must not rebuild
+   the Now Playing screen or its menu host.
+3. **Progress-only observation.** `NowPlayingProgressBar` is the only Now
+   Playing view that observes the clock and cache progress, and it computes the
+   quality chip itself. The screenshot readiness marker observes only the
+   clock. The rest of the screen observes transport/queue state, which changes
+   on real events.
+4. **`currentTrack`, `currentIsAppleMusic` and the crossfade boundary check are
+   O(1).** They used to go through the `queue` projection, which maps every
+   `PlaybackQueueEntry` to a `TrackRow`; the 0.5 s observer called them several
+   times per tick, so a long queue meant thousands of row copies per second
+   even when no SwiftUI view was involved. `continueListeningPresentation`
+   also exits before materializing the queue while playing.
+5. **Action-only views stop observing the player.** `TrackDetailCard`, the On
    My Watch list and `AmbientPlaylistView` use `AudioPlayer.shared` for their
-   actions, matching the existing non-observing menu pattern.
-4. **Watch refresh only publishes real changes.** `refreshWatchStateFromRuntime`
+   actions, matching the existing non-observing menu pattern. `UpNextView` no
+   longer observes `AppState` for its Keep Playing toggle.
+6. **Watch refresh only publishes real changes.** `refreshWatchStateFromRuntime`
    compares each value before assigning. `connectedForSeconds` caps at 90 s,
    the point at which `WatchSettingsView` stops displaying it, so an idle
    connected watch no longer changes the snapshot every 5 s.
-5. **No per-tick Now Playing rewrite.** The 0.5 s observer and Apple Music
+7. **No per-tick Now Playing rewrite.** The 0.5 s observer and Apple Music
    progress loop no longer call `refreshNowPlayingTime`. The elapsed/rate pair
    is published on transport events and seeks, and the system extrapolates it.
 

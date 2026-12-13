@@ -747,9 +747,9 @@ extension AudioPlayer {
     }
 
     func upcomingQueueIndex() -> Int? {
-        guard !queue.isEmpty, !isAmbient, repeatMode != .one else { return nil }
-        if index < queue.count - 1 { return index + 1 }
-        if repeatMode == .all, queue.count > 1 { return 0 }
+        guard !queueEntries.isEmpty, !isAmbient, repeatMode != .one else { return nil }
+        if index < queueEntries.count - 1 { return index + 1 }
+        if repeatMode == .all, queueEntries.count > 1 { return 0 }
         return nil
     }
     /// Chooses the FLAC alternate when the user prefers lossless and one exists,

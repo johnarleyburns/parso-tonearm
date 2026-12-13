@@ -6,6 +6,7 @@ struct NowPlayingView: View {
     @EnvironmentObject var player: AudioPlayer
     @EnvironmentObject var appState: AppState
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dismiss) private var dismiss
     @ObservedObject private var invalidation = ArtworkInvalidation.shared
     @State private var npArtwork: PlatformImage?
     @State private var showPhotoPicker = false
@@ -49,6 +50,7 @@ struct NowPlayingView: View {
                 NowPlayingTopBar(
                     hasArtwork: npArtwork != nil,
                     version: nowPlayingMenuVersion,
+                    onBack: { dismiss() },
                     showAddToPlaylist: { showAddToPlaylist = true },
                     showAirPlayPicker: { showAirPlayPicker = true },
                     requestPhoneDownload: requestPhoneDownload,
@@ -208,10 +210,7 @@ struct NowPlayingView: View {
             ))
             meta.padding(.top, 22)
             if !player.isAmbient {
-                NowPlayingProgressBar(
-                    qualityChip: qualityChip,
-                    cachedFraction: player.cachedFraction
-                )
+                NowPlayingProgressBar(track: player.currentTrack)
                 .padding(.top, 20)
             }
             transport.padding(.top, 16)
@@ -254,10 +253,7 @@ struct NowPlayingView: View {
             VStack(alignment: .leading, spacing: 0) {
                 meta.padding(.top, 8)
                 if !player.isAmbient {
-                    NowPlayingProgressBar(
-                        qualityChip: qualityChip,
-                        cachedFraction: player.cachedFraction
-                    )
+                    NowPlayingProgressBar(track: player.currentTrack)
                     .padding(.top, 24)
                 }
                 transport.padding(.top, 20)
@@ -309,7 +305,7 @@ struct NowPlayingView: View {
             player.isAmbient ? "1" : "0",
             "\(player.sleepTimerEndsAt?.timeIntervalSince1970 ?? 0)",
             player.sleepAtEndOfTrack ? "1" : "0",
-            "\(appState.favoriteIds.hashValue)",
+            player.currentTrack.map { appState.isFavorite($0) } == true ? "1" : "0",
         ].joined(separator: "|")
     }
 
@@ -341,18 +337,6 @@ struct NowPlayingView: View {
         .disabled(player.currentTrack == nil)
         .accessibilityIdentifier("np.aboutTrack")
         .accessibilityHint(Text("Shows all known details about this track"))
-    }
-
-    private var qualityChip: String {
-        if player.currentTrack?.asset?.kind == .appleMusic {
-            return "Apple Music · MusicKit"
-        }
-        if player.isAmbient { return String(localized: "WAV · built-in") }
-        let codec = player.currentTrack?.track.codec ?? "AUDIO"
-        if player.currentTrack?.asset?.kind == .remote {
-            return "\(codec) · ● \(player.cachePercent)% CACHED"
-        }
-        return codec
     }
 
     private var repeatIcon: String {
@@ -536,12 +520,24 @@ struct NowPlayingView: View {
 /// overflow menu at that cadence.
 @MainActor
 private struct NowPlayingProgressBar: View {
-    let qualityChip: String
-    let cachedFraction: Double
+    let track: TrackRow?
 
     @ObservedObject private var clock = AudioPlayer.shared.playbackClock
+    @ObservedObject private var cacheProgress = AudioPlayer.shared.cacheProgress
     @State private var scrubValue: Double = 0
     @State private var isScrubbing = false
+
+    private var qualityChip: String {
+        if track?.asset?.kind == .appleMusic {
+            return "Apple Music · MusicKit"
+        }
+        if AudioPlayer.shared.isAmbient { return String(localized: "WAV · built-in") }
+        let codec = track?.track.codec ?? "AUDIO"
+        if track?.asset?.kind == .remote {
+            return "\(codec) · ● \(cacheProgress.cachePercent)% CACHED"
+        }
+        return codec
+    }
 
     var body: some View {
         VStack(spacing: 7) {
@@ -552,7 +548,7 @@ private struct NowPlayingProgressBar: View {
                 ZStack(alignment: .leading) {
                     Capsule().fill(Palette.ink.opacity(0.16))
                     Capsule().fill(Palette.ink.opacity(0.30))
-                        .frame(width: w * cachedFraction)
+                        .frame(width: w * cacheProgress.cachedFraction)
                     Capsule().fill(Palette.ink.opacity(0.9))
                         .frame(width: w * (isScrubbing ? scrubValue : playedFrac))
                 }
@@ -634,10 +630,9 @@ private struct NowPlayingScreenshotReadyMarker: View {
 /// never on a playback tick.
 @MainActor
 private struct NowPlayingTopBar: View {
-    @Environment(\.dismiss) private var dismiss
-
     let hasArtwork: Bool
     let version: String
+    let onBack: () -> Void
     let showAddToPlaylist: () -> Void
     let showAirPlayPicker: () -> Void
     let requestPhoneDownload: () -> Void
@@ -648,7 +643,7 @@ private struct NowPlayingTopBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            BackChevronButton(identifier: "np.back") { dismiss() }
+            BackChevronButton(identifier: "np.back") { onBack() }
             Spacer(minLength: 0)
             NowPlayingActionsMenu(
                 hasArtwork: hasArtwork,

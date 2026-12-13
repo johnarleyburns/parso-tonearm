@@ -44,11 +44,35 @@ import Testing
         let audioPlayer = try source("Sources/Audio/AudioPlayer.swift")
         #expect(!audioPlayer.contains("@Published public internal(set) var currentTime"))
         #expect(!audioPlayer.contains("@Published public internal(set) var duration"))
+        #expect(!audioPlayer.contains("@Published public internal(set) var cacheState"))
+        #expect(!audioPlayer.contains("@Published public internal(set) var cachePercent"))
+        #expect(!audioPlayer.contains("@Published public internal(set) var cachedFraction"))
         #expect(audioPlayer.contains("public let playbackClock = PlaybackClock()"))
+        #expect(audioPlayer.contains("public let cacheProgress = PlaybackCacheProgress()"))
 
         let clock = try source("Sources/Audio/PlaybackClock.swift")
         #expect(clock.contains("@Published public internal(set) var currentTime"))
         #expect(clock.contains("@Published public internal(set) var duration"))
+
+        let cache = try source("Sources/Audio/PlaybackCacheProgress.swift")
+        #expect(cache.contains("@Published public internal(set) var cacheState"))
+        #expect(cache.contains("func update(cacheState:"))
+    }
+
+    @Test func testCacheProgressDoesNotRepublishUnchangedValues() {
+        let player = AudioPlayer.makeForTesting()
+        var cacheEmissions = 0
+        let cacheCancellable = player.cacheProgress.objectWillChange.sink { _ in cacheEmissions += 1 }
+
+        player.refreshCacheState()
+        let afterFirst = cacheEmissions
+        player.refreshCacheState()
+
+        #expect(afterFirst > 0, "the first refresh publishes the local-file glyph state")
+        #expect(cacheEmissions == afterFirst,
+                "an unchanged cache refresh must not republish cache progress")
+
+        cacheCancellable.cancel()
     }
 
     @Test func testNowPlayingOnlyTheProgressBarObservesTheClock() throws {
@@ -56,9 +80,14 @@ import Testing
         #expect(!nowPlaying.contains("player.currentTime"),
                 "the Now Playing screen must not subscribe to elapsed-time ticks")
         #expect(!nowPlaying.contains("player.duration"))
+        #expect(!nowPlaying.contains("player.cachedFraction"),
+                "cache progress must not invalidate the Now Playing screen/menu host")
+        #expect(!nowPlaying.contains("player.cachePercent"))
         #expect(nowPlaying.contains("NowPlayingProgressBar("))
         #expect(nowPlaying.contains("@ObservedObject private var clock = AudioPlayer.shared.playbackClock"),
                 "only the small progress subview observes the clock")
+        #expect(nowPlaying.contains("@ObservedObject private var cacheProgress = AudioPlayer.shared.cacheProgress"),
+                "only the small progress subview observes cache progress")
         #expect(nowPlaying.contains("NowPlayingScreenshotReadyMarker"))
     }
 
@@ -74,6 +103,24 @@ import Testing
         let ambient = try source("Sources/Features/Playlists/AmbientPlaylistView.swift")
         #expect(!ambient.contains("@EnvironmentObject var player: AudioPlayer"))
         #expect(ambient.contains("AudioPlayer.shared.playAmbient("))
+    }
+
+    @Test func testCurrentTrackAndCrossfadeDoNotMaterializeTheQueue() throws {
+        let audioPlayer = try source("Sources/Audio/AudioPlayer.swift")
+        #expect(audioPlayer.contains("return queueEntries[index].row"),
+                "currentTrack must not map the whole queue on every tick")
+
+        let loading = try source("Sources/Audio/AudioPlayer+Loading.swift")
+        #expect(loading.contains("guard !queueEntries.isEmpty, !isAmbient, repeatMode != .one"),
+                "the per-tick crossfade boundary check must use queueEntries.count")
+
+        let crossfade = try source("Sources/Audio/AudioPlayer+Crossfade.swift")
+        #expect(crossfade.contains("queueEntries.indices.contains(nextIndex)"))
+        #expect(crossfade.contains("let next = queueEntries[nextIndex].row"))
+
+        let continueCard = try source("Sources/Audio/AudioPlayer+ContinueListening.swift")
+        #expect(continueCard.contains("guard !isAmbient, !isPlaying else { return nil }"),
+                "while playing, the continue card must not materialize the queue")
     }
 
     @Test func testWatchRefreshesOnlyPublishRealChanges() throws {
