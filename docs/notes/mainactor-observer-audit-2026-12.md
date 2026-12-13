@@ -189,6 +189,17 @@ by likely user impact.
    snapshot. `WidgetCenter.reloadAllTimelines()` and App Group writes are not
    free; coalesce to one publish per transport event.
 
+**Follow-up (December 2026).** The scroll-driven parts of items 4 and 5 are
+fixed for 1.1: `watchGlyphState` reads a cached transfer-fraction map refreshed
+once per watch tick instead of enumerating `WCSession` per row; `TrackRowView`
+resolves its phone-download glyph through `phoneDownloadStateAsync` instead of
+republishing `phoneDownloadResolvedTick` for every screenful during a scroll;
+and the row is split so only its text label and accessory strip observe
+`AppState`, leaving the artwork and layout untouched by unrelated publishes.
+The global tick still exists for the few non-list consumers (Now Playing,
+context menus) that use the synchronous API. Regression coverage is in
+`Tests/PlaybackObservationAuditTests.swift`.
+
 ## Verification
 
 - Source contracts in `Tests/PlaybackObservationAuditTests.swift` pin the

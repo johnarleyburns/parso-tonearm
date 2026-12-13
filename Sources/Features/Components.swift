@@ -441,7 +441,6 @@ struct TrackRowView: View {
     /// chevron says so, so a row can never look like it starts playback.
     /// Resume-only rows (Jump Back In) leave it off.
     var showsDetailChevron = false
-    @EnvironmentObject var appState: AppState
 
     var body: some View {
         HStack(spacing: Metrics.spacingS) {
@@ -449,27 +448,12 @@ struct TrackRowView: View {
                 TrackRowThumbnail(trackRow: row,
                                   seed: row.album?.title ?? row.track.title)
             }
-            MediaRowText(title: titleLine,
-                         subtitle: subtitle,
+            TrackRowText(row: row,
+                         titleLine: titleLine,
                          titleColor: row.asset?.unsupportedReason != nil
                              ? Palette.inkTertiary : Palette.ink)
             Spacer(minLength: Metrics.spacingS)
-            Button {
-                Task { await appState.toggleFavorite(row) }
-            } label: {
-                Image(systemName: appState.isFavorite(row) ? "heart.fill" : "heart")
-                    .font(Typography.caption)
-                    .foregroundStyle(appState.isFavorite(row) ? Color.red : Palette.inkTertiary)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(appState.isFavorite(row) ? "Remove from Favorites" : "Add to Favorites")
-            let watchState = appState.watchGlyphState(for: row)
-            if watchState != .notOnWatch {
-                watchGlyph
-            }
-            if showCacheGlyph {
-                phoneDownloadGlyph
-            }
+            TrackRowAccessories(row: row, showCacheGlyph: showCacheGlyph)
             if showsDetailChevron {
                 Image(systemName: "chevron.right")
                     .font(Typography.caption)
@@ -486,6 +470,23 @@ struct TrackRowView: View {
         if let n = row.track.trackNo { return "\(n) · \(row.track.title)" }
         return row.track.title
     }
+}
+
+/// The text half of a track row. Kept separate so an AppState publish (BPM/key analysis, watch
+/// state, a favorite toggle) re-evaluates a two-line label, never the row's artwork, buttons or
+/// layout. The owner report was a large My Music library whose scroll stuttered; the old row
+/// subscribed to all of AppState in its own body.
+private struct TrackRowText: View {
+    let row: TrackRow
+    let titleLine: String
+    let titleColor: Color
+    @EnvironmentObject var appState: AppState
+
+    var body: some View {
+        MediaRowText(title: titleLine,
+                     subtitle: subtitle,
+                     titleColor: titleColor)
+    }
 
     private var subtitle: String {
         var parts: [String] = []
@@ -497,17 +498,61 @@ struct TrackRowView: View {
         if let reason = row.asset?.unsupportedReason { parts.append(reason) }
         return parts.joined(separator: " · ")
     }
+}
 
-    @ViewBuilder private var watchGlyph: some View {
-        let state = appState.watchGlyphState(for: row)
-        WatchGlyphView(state: state)
+/// Favorite, watch-transfer and phone-download controls for one row. This is the only part of a
+/// track row that observes AppState (plus the text label above). The phone glyph resolves through
+/// its own async lookup; it must not republish `phoneDownloadResolvedTick` for every screenful
+/// during a scroll, because every visible row would then re-render.
+private struct TrackRowAccessories: View {
+    let row: TrackRow
+    var showCacheGlyph: Bool
+    @EnvironmentObject var appState: AppState
+    @State private var phoneDownloadState: PhoneDownloadState? = nil
+
+    var body: some View {
+        HStack(spacing: Metrics.spacingS) {
+            Button {
+                Task { await appState.toggleFavorite(row) }
+            } label: {
+                Image(systemName: appState.isFavorite(row) ? "heart.fill" : "heart")
+                    .font(Typography.caption)
+                    .foregroundStyle(appState.isFavorite(row) ? Color.red : Palette.inkTertiary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(appState.isFavorite(row) ? "Remove from Favorites" : "Add to Favorites")
+
+            let watchState = appState.watchGlyphState(for: row)
+            if watchState != .notOnWatch {
+                WatchGlyphView(state: watchState)
+            }
+            if showCacheGlyph {
+                phoneDownloadGlyph
+            }
+        }
+        .task(id: "\(row.id)-\(appState.downloadRevision)") {
+            guard showCacheGlyph else { return }
+            let resolved = await appState.phoneDownloadStateAsync(for: row)
+            guard !Task.isCancelled else { return }
+            phoneDownloadState = resolved
+        }
     }
 
     @ViewBuilder private var phoneDownloadGlyph: some View {
-        let state = appState.phoneDownloadState(for: row)
+        let state = phoneDownloadState ?? Self.initialPhoneDownloadState(for: row)
         if state == .downloaded {
             CacheGlyph(state: .cached)
         }
+    }
+
+    /// Local rows are already on the phone, so their glyph can paint on the first frame without
+    /// waiting for the async lookup. Remote rows start hidden and resolve through `phoneDownloadState`.
+    private static func initialPhoneDownloadState(for row: TrackRow) -> PhoneDownloadState {
+        guard let asset = row.asset else { return .notDownloaded }
+        if asset.kind == .localRef || asset.kind == .managedCopy || asset.kind == .builtIn {
+            return .downloaded
+        }
+        return .notDownloaded
     }
 }
 

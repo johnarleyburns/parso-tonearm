@@ -110,23 +110,33 @@ extension AppState {
         await AudioCache.shared.adoptCompleteFile(byteCount: Int64(data.count), for: cacheKey, durable: true)
     }
 
+    /// Stable remote URL for a phone-download lookup, or nil for local/non-remote rows.
+    private func phoneDownloadRemoteURL(for row: TrackRow) -> URL? {
+        guard let asset = row.asset, asset.kind == .remote,
+              let remoteStr = asset.remoteURL else { return nil }
+        return URL(string: remoteStr)
+    }
+
+    /// Clears the per-track lookup cache when the catalog's download generation changes.
+    private func preparePhoneDownloadCacheForCurrentRevision() {
+        guard phoneDownloadCacheRevision != downloadRevision else { return }
+        phoneDownloadCache.removeAll()
+        phoneDownloadInFlight.removeAll()
+        phoneDownloadAsyncTasks.removeAll()
+        phoneDownloadCacheRevision = downloadRevision
+    }
+
     func phoneDownloadState(for row: TrackRow) -> PhoneDownloadState {
         if activePhoneDownloads.contains(row.id) { return .downloading(nil) }
         guard let asset = row.asset else { return .notDownloaded }
         if asset.kind == .localRef || asset.kind == .managedCopy || asset.kind == .builtIn {
             return .downloaded
         }
-        guard asset.kind == .remote,
-              let remoteStr = asset.remoteURL,
-              let remoteURL = URL(string: remoteStr) else { return .notDownloaded }
+        guard let remoteURL = phoneDownloadRemoteURL(for: row) else { return .notDownloaded }
         // Never touch disk on the main actor (this runs per row during scrolling).
         // Serve the per-track cache, keyed to `downloadRevision`; a miss kicks off a
         // single off-actor read and reports `.notDownloaded` until it lands.
-        if phoneDownloadCacheRevision != downloadRevision {
-            phoneDownloadCache.removeAll()
-            phoneDownloadInFlight.removeAll()
-            phoneDownloadCacheRevision = downloadRevision
-        }
+        preparePhoneDownloadCacheForCurrentRevision()
         if let cached = phoneDownloadCache[row.id] { return cached }
         if !phoneDownloadInFlight.contains(row.id) {
             phoneDownloadInFlight.insert(row.id)
@@ -140,6 +150,36 @@ extension AppState {
             }
         }
         return .notDownloaded
+    }
+
+    /// Row-local async variant used by `TrackRowView`'s download glyph. It awaits the same
+    /// off-actor disk read but returns the result directly to that row instead of republishing
+    /// `phoneDownloadResolvedTick`; a screenful of rows resolving during a scroll therefore no
+    /// longer invalidates every visible row through `AppState`.
+    func phoneDownloadStateAsync(for row: TrackRow) async -> PhoneDownloadState {
+        if activePhoneDownloads.contains(row.id) { return .downloading(nil) }
+        guard let asset = row.asset else { return .notDownloaded }
+        if asset.kind == .localRef || asset.kind == .managedCopy || asset.kind == .builtIn {
+            return .downloaded
+        }
+        guard let remoteURL = phoneDownloadRemoteURL(for: row) else { return .notDownloaded }
+        preparePhoneDownloadCacheForCurrentRevision()
+        if let cached = phoneDownloadCache[row.id] { return cached }
+        if let task = phoneDownloadAsyncTasks[row.id] { return await task.value }
+
+        let rowID = row.id
+        let revision = downloadRevision
+        let task = Task.detached(priority: .utility) {
+            Self.readPhoneDownloadState(remoteURL: remoteURL)
+        }
+        phoneDownloadAsyncTasks[rowID] = task
+        let state = await task.value
+        phoneDownloadAsyncTasks[rowID] = nil
+        guard revision == downloadRevision, phoneDownloadCacheRevision == revision else {
+            return state
+        }
+        phoneDownloadCache[rowID] = state
+        return state
     }
 
     private func storePhoneDownloadState(_ state: PhoneDownloadState, rowID: Int64, revision: Int) {

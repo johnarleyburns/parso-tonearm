@@ -156,4 +156,36 @@ import Testing
         #expect(!progressBody.contains("updateNowPlayingTime()"),
                 "MusicKit progress must not rewrite the Now Playing payload twice a second")
     }
+
+    @Test func testTrackRowsResolveDownloadGlyphsLocally() throws {
+        let components = try source("Sources/Features/Components.swift")
+        let rowStart = try #require(components.range(of: "struct TrackRowView: View {"))
+        let rowEnd = try #require(components.range(
+            of: "enum TimeFmt",
+            range: rowStart.upperBound..<components.endIndex))
+        let rowBody = components[rowStart.lowerBound..<rowEnd.lowerBound]
+
+        #expect(!rowBody.contains("appState.phoneDownloadState(for:"),
+                "a row must not resolve phone-download state synchronously in body")
+        #expect(rowBody.contains("@State private var phoneDownloadState"))
+        #expect(rowBody.contains("phoneDownloadStateAsync(for: row)"),
+                "the row owns a local async lookup instead of a global tick")
+    }
+
+    @Test func testWatchGlyphsReadCachedTransferFractions() throws {
+        let watch = try source("Sources/App/AppState+Watch.swift")
+        let glyphStart = try #require(watch.range(of: "func watchGlyphState(forTrackID"))
+        let glyphEnd = try #require(watch.range(
+            of: "func liveWatchTransferFraction",
+            range: glyphStart.upperBound..<watch.endIndex))
+        let glyphBody = watch[glyphStart.lowerBound..<glyphEnd.lowerBound]
+
+        #expect(!glyphBody.contains("activeAudioTransferFractions()"),
+                "watch glyph state must not enumerate WCSession transfers per row")
+        #expect(watch.contains("cachedWatchTransferFractions"))
+        #expect(watch.contains("refreshWatchTransferFractionsCache()"))
+        #expect(watch.contains("startWatchTransferTick") &&
+                watch.contains("self.refreshWatchTransferFractionsCache()"),
+                "the watch tick refreshes the fraction map once, not per row")
+    }
 }
