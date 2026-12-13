@@ -122,7 +122,7 @@ enum ScreenRenderer {
             let t = FixtureCatalog.track(id)
             let isCurrent = i == state.currentIndex
             let value = QueueAccessibility.rowValue(isCurrent: isCurrent, isUpNext: i == state.currentIndex + 1, duration: t.duration)
-            lines.append("row \(i + 1): label=\"\(QueueAccessibility.rowLabel(position: i + 1, title: t.title, artist: t.artist))\" value=\"\(value)\" hint=\"\(QueueAccessibility.rowHint(isCurrent: isCurrent))\"")
+            lines.append("row \(i + 1): label=\"\(QueueAccessibility.rowLabel(title: t.title, artist: t.artist))\" value=\"\(value)\" hint=\"\(QueueAccessibility.rowHint(isCurrent: isCurrent))\"")
         }
         return lines.joined(separator: "\n") + "\n"
     }
