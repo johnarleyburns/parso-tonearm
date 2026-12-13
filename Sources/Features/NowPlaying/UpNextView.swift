@@ -11,77 +11,13 @@ struct UpNextView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text("Queue")
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.ink)
-
-                Spacer()
-
-                if player.queueSource != .none {
-                    Image(systemName: player.queueSource.icon)
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkSecondary)
-                        .accessibilityLabel(player.queueSource.label)
-                        .accessibilityIdentifier("np.queue.source")
-                }
-
-                keepPlayingToggle
-
-                if projection.hasManual {
-                    Button {
-                        player.removeUnplayedListenerTracks()
-                    } label: {
-                        Image(systemName: "text.badge.xmark")
-                            .font(Typography.caption)
-                            .foregroundStyle(Palette.inkSecondary)
-                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Clear added tracks")
-                    .accessibilityIdentifier("np.queue.clearManual")
-                }
-
-                if projection.hasKeepPlaying {
-                    Button {
-                        player.removeUnplayedKeepPlayingTracks()
-                    } label: {
-                        Image(systemName: "xmark.circle")
-                            .font(Typography.caption)
-                            .foregroundStyle(Palette.inkSecondary)
-                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Clear auto-added tracks")
-                    .accessibilityIdentifier("np.keepPlaying.clearAutoAdded")
-                }
-
-                // A Mac list reorders by drag and removes with the Delete key
-                // at any time, so only iPhone needs an explicit reorder mode.
-                #if os(iOS)
-                if !player.isAmbient, player.queue.count > 1 {
-                    Button {
-                        editMode = editMode == .active ? .inactive : .active
-                    } label: {
-                        Image(systemName: editMode == .active ? "checkmark" : "line.3.horizontal")
-                            .font(Typography.caption)
-                            .foregroundStyle(Palette.inkSecondary)
-                            .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(QueueAccessibility.reorderLabel(isReordering: editMode == .active))
-                }
-                #endif
-            }
-            .padding(.bottom, 8)
+            queueHeader
 
             if player.queue.isEmpty || player.isAmbient {
                 Text(player.isAmbient ? "Continuous ambient loop" : "Nothing up next")
                     .font(Typography.caption)
                     .foregroundStyle(Palette.inkTertiary)
+                    .padding(.horizontal, 2)
                     .padding(.vertical, 8)
             } else {
                 #if os(iOS)
@@ -91,12 +27,14 @@ struct UpNextView: View {
                     if let current = projection.currentOffset {
                         iosQueueRow(offset: current, row: player.queue[current])
                             .id(queueRowID(current))
+                        queueDivider
                     }
                     ForEach(projection.sections, id: \.kind) { section in
                         sectionHeader(section.kind)
                         ForEach(section.offsets, id: \.self) { offset in
                             iosQueueRow(offset: offset, row: player.queue[offset])
                                 .id(queueRowID(offset))
+                            queueDivider
                         }
                     }
                 }
@@ -135,10 +73,83 @@ struct UpNextView: View {
                 #endif
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .background(Palette.surfaceRaised, in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
-        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium).strokeBorder(Palette.hairline))
+    }
+
+    /// The queue is a plain list like Listen's Most Played rows: no raised card
+    /// and no outline, so artwork and text sit on the page margin with the same
+    /// left/right inset. The hairline separator is the only row chrome.
+    private var queueDivider: some View {
+        Divider().overlay(Palette.hairline)
+    }
+
+    private var queueHeader: some View {
+        HStack(spacing: 4) {
+            Text("Queue")
+                .font(Typography.headline)
+                .foregroundStyle(Palette.ink)
+
+            Spacer(minLength: 4)
+
+            if player.queueSource != .none {
+                Image(systemName: player.queueSource.icon)
+                    .font(Typography.caption)
+                    .foregroundStyle(Palette.inkSecondary)
+                    .accessibilityLabel(player.queueSource.label)
+                    .accessibilityIdentifier("np.queue.source")
+            }
+
+            keepPlayingToggle
+
+            if projection.hasManual {
+                Button {
+                    player.removeUnplayedListenerTracks()
+                } label: {
+                    Image(systemName: "text.badge.xmark")
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear added tracks")
+                .accessibilityIdentifier("np.queue.clearManual")
+            }
+
+            if projection.hasKeepPlaying {
+                Button {
+                    player.removeUnplayedKeepPlayingTracks()
+                } label: {
+                    Image(systemName: "xmark.circle")
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear auto-added tracks")
+                .accessibilityIdentifier("np.keepPlaying.clearAutoAdded")
+            }
+
+            // A Mac list reorders by drag and removes with the Delete key
+            // at any time, so only iPhone needs an explicit reorder mode.
+            #if os(iOS)
+            if !player.isAmbient, player.queue.count > 1 {
+                Button {
+                    editMode = editMode == .active ? .inactive : .active
+                } label: {
+                    Image(systemName: editMode == .active ? "checkmark" : "line.3.horizontal")
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .frame(width: Metrics.minimumHitTarget, height: Metrics.minimumHitTarget)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(QueueAccessibility.reorderLabel(isReordering: editMode == .active))
+            }
+            #endif
+        }
+        .padding(.horizontal, 2)
+        .padding(.bottom, 10)
     }
 
     /// Stable occurrence identity so duplicates stay distinct across advance/insert/remove/reorder.
@@ -243,7 +254,6 @@ struct UpNextView: View {
             // anymore, so it always rendered one of the "nothing is happening" fallback states.
             // See also NowPlayingView.swift's TransitionCard removal.
         }
-        .padding(.vertical, 4)
         .modifier(QueueRowContextMenu(queueIndex: offset))
         .accessibilityAction(named: QueueAccessibility.removeActionName) {
             player.removeFromQueue(at: offset)
@@ -318,19 +328,9 @@ private struct QueueRow: View {
 
     var body: some View {
         HStack(spacing: Metrics.spacingS) {
-            // A fixed leading gutter keeps the current-track speaker icon from
-            // shifting every title; rows no longer show a queue number, which
-            // used to leak the physical offset ("28") instead of the visible
-            // position.
-            ZStack {
-                if isCurrent {
-                    Image(systemName: "speaker.wave.2.fill")
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.accent)
-                }
-            }
-            .frame(width: 20, alignment: .leading)
-
+            // Artwork is the first element so every row starts at the page
+            // margin. The current track is marked by its accent title instead
+            // of a leading speaker glyph that pushed the text to the right.
             TrackRowThumbnail(trackRow: row,
                               seed: row.album?.title ?? row.track.title,
                               size: Metrics.artworkSmall)
@@ -338,9 +338,10 @@ private struct QueueRow: View {
             MediaRowText(title: row.track.title,
                          subtitle: TrackArtistDisplayPolicy.artistName(for: row) ?? "",
                          detail: provenance?.subtitle,
-                         detailLineLimit: 2,
+                         titleColor: isCurrent ? Palette.accent : Palette.ink,
+                         detailLineLimit: 1,
                          detailAccessibilityIdentifier: "np.queue.provenance")
-            Spacer()
+            Spacer(minLength: Metrics.spacingS)
             if let dur = row.track.durationSec, dur > 0 {
                 Text(TimeFmt.mmss(dur))
                     .font(Typography.mono)
@@ -348,12 +349,7 @@ private struct QueueRow: View {
             }
         }
         .padding(.vertical, Metrics.rowVerticalPadding)
-        .padding(.horizontal, Metrics.spacingM)
         .frame(minHeight: Metrics.minimumHitTarget)
-        .background(isCurrent ? Palette.accent.opacity(0.12) : Palette.ink.opacity(0.04),
-                    in: RoundedRectangle(cornerRadius: Metrics.cornerMedium))
-        .overlay(RoundedRectangle(cornerRadius: Metrics.cornerMedium)
-            .strokeBorder(isCurrent ? Palette.accent : Palette.hairline, lineWidth: isCurrent ? 2 : 1))
         .contentShape(Rectangle())
         .onTapGesture {
             AudioPlayer.shared.skipToIndex(queueIndex)

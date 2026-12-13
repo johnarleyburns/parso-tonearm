@@ -126,7 +126,7 @@ import Testing
     /// Automatic queue completion after a track with no BPM/key analysis (a
     /// just-imported track, a remote row, or Apple Music) used to return
     /// `.empty`, so the player appended a random shuffle marked
-    /// "Shuffled · no BPM/key-compatible track was available". With a large
+    /// "Shuffled · no match". With a large
     /// analysed library the tail must still be a real mix: pick an analysed
     /// seed and chain under the strict rules from it. The first pick cannot
     /// be matched to an unanalysed predecessor; everything after it can.

@@ -6,7 +6,6 @@ import TonearmCore
 /// deeper read with the top song, album and artist.
 struct ListeningStatsDetailView: View {
     let stats: ListeningStats.Summary
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -38,9 +37,9 @@ struct ListeningStatsDetailView: View {
             .navigationTitle("Listening Stats")
             .compactNavigationTitle()
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
-                }
+                // Dismissal belongs to the shared upper-left "<" installed by
+                // `.sheetDismissChrome()` at the presentation site. A second
+                // "Done" control beside it duplicated the same action.
                 if stats.totalPlayCount > 0 {
                     ToolbarItem(placement: .primaryAction) {
                         ShareLink(item: stats.yearInReview.shareText) {

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The window Listen's "Most Listened to Songs" picker selects. `week`,
+/// The window Listen's "Most Played" picker selects. `week`,
 /// `month` and `year` are the local calendar windows ("this week", "this
 /// month", "this year"); `allTime` has no lower bound.
 public enum ListeningPeriod: String, CaseIterable, Identifiable, Codable, Hashable, Sendable {

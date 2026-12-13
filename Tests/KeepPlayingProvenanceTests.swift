@@ -28,9 +28,9 @@ import Testing
 
     @Test func testOtherReasonSubtitles() {
         #expect(entry(1, .relaxedMixMatched, bpm: 121, key: "8A").provenance?.subtitle ==
-                       "Nearest match · 121 BPM · 8A")
+                       "Match · 121 BPM · 8A")
         #expect(entry(1, .noMatchShuffle).provenance?.subtitle ==
-                       "Shuffled · no BPM/key-compatible track was available")
+                       "Shuffled · no match")
     }
 
     @Test func testMixedTailHasDistinctSubtitles() {
@@ -75,7 +75,7 @@ import Testing
     @Test func testAccessibilityAndSourceContract() throws {
         let p = try #require(KeepPlayingProvenance(reason: .noMatchShuffle))
         #expect(QueueAccessibility.rowLabel(title: "T", artist: "A", provenance: p) ==
-                       "T, A, Recommended by Keep Playing: Shuffled · no BPM/key-compatible track was available")
+                       "T, A, Recommended by Keep Playing: Shuffled · no match")
         #expect(QueueAccessibility.rowLabel(title: "T", artist: "A") == "T, A")
         #expect(KeepPlayingProvenance.whyActionName == "Why this track?")
         let src = try String(contentsOfFile: #filePath.replacingOccurrences(

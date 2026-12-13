@@ -111,7 +111,7 @@ final class AppState: ObservableObject {
     /// blurb. Kept alongside the all-time summary so the copy never mistakes
     /// lifetime totals for this week.
     @Published var weeklyListening = ListeningStats.WeeklySnapshot.empty
-    /// Listen's "Most Listened to Songs" rankings for each picker window.
+    /// Listen's "Most Played" rankings for each picker window.
     /// Computed with the same play-history pass as the stats summary, so the
     /// picker never re-reads the database when the user changes periods.
     @Published private(set) var listenTopTracks: [ListeningPeriod: [ListeningStats.TrackRank]] = [:]

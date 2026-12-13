@@ -48,9 +48,9 @@ public struct KeepPlayingProvenance: Codable, Equatable, Sendable {
         case .mixMatched:
             return String(localized: "Mix match · \(Self.formatBPM(bpm ?? 0)) BPM · \(camelotKey ?? "")")
         case .relaxedMixMatched:
-            return String(localized: "Nearest match · \(Self.formatBPM(bpm ?? 0)) BPM · \(camelotKey ?? "")")
+            return String(localized: "Match · \(Self.formatBPM(bpm ?? 0)) BPM · \(camelotKey ?? "")")
         case .noMatchShuffle:
-            return String(localized: "Shuffled · no BPM/key-compatible track was available")
+            return String(localized: "Shuffled · no match")
         }
     }
 
