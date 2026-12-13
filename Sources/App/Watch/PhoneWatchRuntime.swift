@@ -172,8 +172,9 @@ final class PhoneWatchRuntime {
     }
 
     func tick() async {
+        // `tickDownloads` already refreshes the runtime; the extra refresh
+        // here doubled the DB/snapshot work on every 5 s tick.
         await tickDownloads(forceStatus: false)
-        await refresh()
         await publishDownloadStatusIfActive()
     }
 

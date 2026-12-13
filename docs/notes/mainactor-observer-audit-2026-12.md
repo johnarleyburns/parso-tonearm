@@ -106,14 +106,21 @@ read `currentTime`.
 6. **Watch refresh only publishes real changes.** `refreshWatchStateFromRuntime`
    compares each value before assigning. `connectedForSeconds` caps at 90 s,
    the point at which `WatchSettingsView` stops displaying it, so an idle
-   connected watch no longer changes the snapshot every 5 s.
-7. **No per-tick Now Playing rewrite.** The 0.5 s observer and Apple Music
+   connected watch no longer changes the snapshot every 5 s. `PhoneWatchRuntime.tick`
+   no longer runs a second full `refresh()`, and `AppState.refreshWatchState`
+   no longer repeats the projection after the runtime's own `onChange`.
+7. **The Sound Index poll no longer republishes unchanged state.** `IndexStatusModel.refresh`
+   compares the snapshot, presentation, load state and error before assigning,
+   and background polls do not toggle `isLoading`. My Music's root body therefore
+   stopped re-evaluating every 2 s while the status sheet was closed.
+8. **No per-tick Now Playing rewrite.** The 0.5 s observer and Apple Music
    progress loop no longer call `refreshNowPlayingTime`. The elapsed/rate pair
    is published on transport events and seeks, and the system extrapolates it.
 
 Regression coverage: `Tests/PlaybackObservationAuditTests.swift` asserts the
-clock is separate, the player never publishes on a clock write, only the
-progress bar observes the clock, action-only views are non-observing, and the
+clock and cache progress are separate, the player never publishes on a clock or
+cache write, only the progress bar observes them, action-only views are
+non-observing, `currentTrack`/crossfade reads use `queueEntries`, and the
 watch/Now Playing paths keep their guards.
 
 ## Remaining risks (not changed here)
@@ -148,15 +155,12 @@ by likely user impact.
    at 50 ms), which republishes AppState and re-renders every visible row
    during scrolling. A small per-row projection (or passing the resolved glyph
    state down) would remove that churn.
-6. **`IndexStatusModel` 2 s poll** assigns `snapshot`/`presentation` even when
-   the read is unchanged. Compare before assigning, or only poll while the
-   status screen is visible (it already stops on disappear).
-7. **`@MainActor` on the whole player.** Queue construction, item building,
+6. **`@MainActor` on the whole player.** Queue construction, item building,
    file-existence checks and persistence all run on the main actor. This is
    correct for AVPlayer/UI ordering but means track changes can hitch on large
    remote queues; moving pure file/URL preparation to a nonisolated helper
    would help.
-8. **Typewriter reveal at 14 ms** updates a local `@State` per character. It is
+7. **Typewriter reveal at 14 ms** updates a local `@State` per character. It is
    isolated to the summary text, but it still runs layout while the user may be
    scrolling; a shorter reveal or `TimelineView`-style cadence would be
    cheaper.

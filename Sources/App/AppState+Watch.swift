@@ -55,11 +55,11 @@ extension AppState {
         }
     }
 
-    /// The pre-cutover name, kept because `WatchSettingsView` calls it. Now a reconcile nudge plus a
-    /// pull of the runtime's derived state.
+    /// The pre-cutover name, kept because `WatchSettingsView` calls it. Now a reconcile nudge;
+    /// the runtime's `onChange` publishes the derived state, so calling `refreshWatchStateFromRuntime`
+    /// here as well would repeat the same projection.
     func refreshWatchState() async {
         await watchRuntime.tick()
-        refreshWatchStateFromRuntime()
     }
 
     func refreshWatchStateFromRuntime() {
