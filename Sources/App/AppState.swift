@@ -518,7 +518,7 @@ final class AppState: ObservableObject {
             return (
                 ListeningStats.summarize(events: events, tracks: tracks, rankLimit: 20),
                 ListeningStats.lastSevenDays(events: events, tracks: tracks),
-                Self.listenTopTracks(events: events, tracks: tracks,
+                Self.computeListenTopTracks(events: events, tracks: tracks,
                                      calendar: calendar, now: now)
             )
         }.value
@@ -531,7 +531,7 @@ final class AppState: ObservableObject {
     /// Rankings for Listen's picker. Ambient loops and podcast episodes are
     /// not "songs"; rank extra rows before filtering so a handful of ambient
     /// plays cannot leave the top-10 list short.
-    nonisolated private static func listenTopTracks(
+    nonisolated private static func computeListenTopTracks(
         events: [PlayEvent], tracks: [TrackRow], calendar: Calendar, now: Date
     ) -> [ListeningPeriod: [ListeningStats.TrackRank]] {
         var result: [ListeningPeriod: [ListeningStats.TrackRank]] = [:]
@@ -585,7 +585,7 @@ final class AppState: ObservableObject {
             return (
                 ListeningStats.summarize(events: events, tracks: tracks, rankLimit: 20),
                 ListeningStats.lastSevenDays(events: events, tracks: tracks),
-                Self.listenTopTracks(events: events, tracks: tracks,
+                Self.computeListenTopTracks(events: events, tracks: tracks,
                                      calendar: calendar, now: now)
             )
         }.value

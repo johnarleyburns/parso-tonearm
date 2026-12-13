@@ -492,13 +492,6 @@ struct ListenView: View {
         }
     }
 
-    private func artistName(for row: TrackRow) -> String {
-        if let artist = TrackArtistDisplayPolicy.artistName(for: row) { return artist }
-        return row.asset?.kind == .remote
-            ? PlaybackDisplayPolicy.providerName(for: row.source)
-            : String(localized: "Unknown Artist")
-    }
-
     // MARK: - Listening Stats
 
     private func statsCard(_ stats: ListeningStats.Summary) -> some View {
