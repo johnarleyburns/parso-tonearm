@@ -17,7 +17,7 @@ extension AudioPlayer {
                 // engine callback; a stale AVPlayer item must never overwrite it.
                 guard !self.currentIsAppleMusic else { return }
                 let previous = self.currentTime
-                self.currentTime = time.seconds
+                if self.currentTime != time.seconds { self.currentTime = time.seconds }
                 if let chosen = PlaybackDisplayPolicy.effectiveDuration(
                     libraryKnown: self.currentTrack?.track.durationSec,
                     itemEstimate: self.player.currentItem?.duration.seconds) {
