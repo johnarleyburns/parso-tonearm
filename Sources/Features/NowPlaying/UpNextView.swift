@@ -174,7 +174,6 @@ struct UpNextView: View {
     private func macRow(offset: Int) -> some View {
         QueueRow(row: player.queue[offset],
                  provenance: player.queueEntries[safe: offset]?.provenance,
-                 position: offset + 1,
                  isCurrent: offset == player.index,
                  isUpNext: offset == player.index + 1,
                  queueIndex: offset)
@@ -213,7 +212,6 @@ struct UpNextView: View {
                 }
                 QueueRow(row: row,
                          provenance: player.queueEntries[safe: offset]?.provenance,
-                         position: offset + 1,
                          isCurrent: offset == player.index,
                          isUpNext: offset == player.index + 1,
                          queueIndex: offset)
@@ -314,23 +312,23 @@ private struct QueueRow: View {
     /// Non-nil only for Keep Playing entries; other rows gain no subtitle or action.
     var provenance: KeepPlayingProvenance?
     @State private var showWhy = false
-    let position: Int
     let isCurrent: Bool
     var isUpNext = false
     let queueIndex: Int
 
     var body: some View {
         HStack(spacing: Metrics.spacingS) {
-            Group {
+            // A fixed leading gutter keeps the current-track speaker icon from
+            // shifting every title; rows no longer show a queue number, which
+            // used to leak the physical offset ("28") instead of the visible
+            // position.
+            ZStack {
                 if isCurrent {
                     Image(systemName: "speaker.wave.2.fill")
                         .font(Typography.caption)
-                } else {
-                    Text("\(position)")
-                        .font(Typography.monoStrong)
+                        .foregroundStyle(Palette.accent)
                 }
             }
-            .foregroundStyle(isCurrent ? Palette.accent : Palette.inkTertiary)
             .frame(width: 20, alignment: .leading)
 
             TrackRowThumbnail(trackRow: row,
@@ -362,7 +360,7 @@ private struct QueueRow: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(QueueAccessibility.rowLabel(
-            position: position, title: row.track.title,
+            title: row.track.title,
             artist: TrackArtistDisplayPolicy.artistName(for: row) ?? "",
             provenance: provenance))
         .accessibilityValue(QueueAccessibility.rowValue(isCurrent: isCurrent, isUpNext: isUpNext,
