@@ -94,6 +94,8 @@ import Testing
     @Test func testActionOnlyViewsNoLongerObserveThePlayer() throws {
         let detail = try source("Sources/Features/Listen/TrackDetailCard.swift")
         #expect(!detail.contains("@EnvironmentObject var player: AudioPlayer"))
+        #expect(!detail.contains("@EnvironmentObject var appState: AppState"))
+        #expect(detail.contains("AppState.shared"))
         #expect(detail.contains("AudioPlayer.shared.playSingle("))
 
         let myMusic = try source("Sources/Features/MyMusic/MyMusicView.swift")

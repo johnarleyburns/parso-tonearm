@@ -95,7 +95,6 @@ struct TrackDetail: Identifiable {
 /// logic of its own.
 struct TrackDetailCard: View {
     let detail: TrackDetail
-    @EnvironmentObject var appState: AppState
     @Environment(\.dismiss) private var dismiss
 
     init(row: TrackRow) {
@@ -190,6 +189,7 @@ struct TrackDetailCard: View {
         switch detail.source {
         case .library(let row):
             Task { @MainActor in
+                guard let appState = AppState.shared else { return }
                 let fresh = await appState.freshenedForPlayback(row)
                 switch action {
                 case .playNow:

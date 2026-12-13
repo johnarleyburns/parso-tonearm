@@ -166,6 +166,28 @@ by likely user impact.
    isolated to the summary text, but it still runs layout while the user may be
    scrolling; a shorter reveal or `TimelineView`-style cadence would be
    cheaper.
+8. **Play-history refreshes do full work per boundary.** Every first credit,
+   pause and forced track-change flush posts `.tonearmPlayHistoryDidChange`;
+   `AppState` responds by reading all play events, recomputing all-time and
+   seven-day summaries, and publishing the widget snapshot twice. A normal
+   transition can post twice (outgoing flush + incoming credit). Coalescing the
+   notification and sharing one widget publish would remove a per-track hitch.
+9. **Listen owns too much state.** `ListenView` keeps the generated summary,
+   typewriter text, Top-40 load state and stale flag, so generated-copy and
+   chart transitions invalidate the entire home body. `shelves` also rebuilds
+   item arrays/closures, and `weeklyChart` walks all-time `dailyRollups` on
+   each body. Extracting those sections (and using a lazy stack for Top-40)
+   would make them independently diffable.
+10. **The watch app repeats the same pattern.** `WatchRootView` and the watch
+   `TabView` observe the 2 Hz watch player even when their bodies no longer
+   read elapsed time; the always-on Now Playing view observes it while showing
+   minute-granularity text. Splitting elapsed time into a progress observable
+   (as on the phone) would remove that wakeup.
+11. **Widget and Now Playing publishing is duplicated.** A track start can
+   publish the widget from `updateNowPlaying` and again after artwork, while
+   `refreshRecentlyPlayed` and `refreshListeningStats` each publish their own
+   snapshot. `WidgetCenter.reloadAllTimelines()` and App Group writes are not
+   free; coalesce to one publish per transport event.
 
 ## Verification
 
