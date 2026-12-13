@@ -33,7 +33,7 @@ import Testing
 
     @Test func testListenHasOnePeriodTopTenAndOneRecommendationList() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
-        #expect(listen.contains("title: \"Most Listened to Songs\""))
+        #expect(listen.contains("title: \"Most Played\""))
         #expect(!listen.contains("title: \"Most Listened to Artists\""))
         #expect(!listen.contains("title: \"Most Listened to Albums\""))
         #expect(!listen.contains("rowCount:"), "the shelves no longer page by row count")

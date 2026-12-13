@@ -62,7 +62,6 @@ struct NowPlayingView: View {
                 .equatable()
             }
         }
-        .presentationDragIndicator(.hidden)
         .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
         .onAppear { LocalPlaybackDiagnostics.shared.record(.nowPlayingAppear, loadID: 0) }
@@ -176,12 +175,11 @@ struct NowPlayingView: View {
         }
     }
 
-    /// iPhone keeps the familiar single-column, swipe-down Now Playing sheet.
+    /// iPhone keeps the familiar single-column player. It is pushed inside the
+    /// tab's navigation stack, so the top-left "<" — not a fake sheet grabber —
+    /// is the one way back.
     private var compactWidthLayout: some View {
         VStack(spacing: 0) {
-            // The grabber belongs to the iPhone's swipe-down screen.
-            SheetGrabber()
-                .padding(.top, 8)
             ArtworkView(
                 image: npArtwork,
                 trackRow: player.currentTrack,

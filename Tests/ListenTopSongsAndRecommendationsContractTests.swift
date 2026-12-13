@@ -1,9 +1,9 @@
 import Foundation
 import Testing
 
-/// Listen's December 2026 redesign: one period-scoped Most Listened to Songs
-/// list, one Recommended for you list, and no artist/album shelves or Creative
-/// Commons Top 40 block.
+/// Listen's December 2026 redesign: one period-scoped Most Played list, one
+/// Recommended for you list, and no artist/album shelves or Creative Commons
+/// Top 40 block.
 @Suite struct ListenTopSongsAndRecommendationsContractTests {
     private func source(_ path: String) throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()

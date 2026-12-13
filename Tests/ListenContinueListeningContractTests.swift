@@ -15,7 +15,7 @@ import Testing
         #expect(listen.contains("ContinueListeningCard("))
         #expect(listen.contains("player.continueListeningPresentation"))
         let card = try #require(listen.range(of: "ContinueListeningSlot("))
-        let songs = try #require(listen.range(of: "title: \"Most Listened to Songs\""))
+        let songs = try #require(listen.range(of: "title: \"Most Played\""))
         #expect(card.lowerBound < songs.lowerBound, "the continue card is the first item")
     }
 

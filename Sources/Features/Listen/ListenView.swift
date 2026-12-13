@@ -22,7 +22,7 @@ struct ListenView: View {
     /// the section does not collapse, while a minimum (rather than a fixed
     /// height) still lets larger Dynamic Type grow it without clipping.
     @ScaledMetric(relativeTo: .caption) private var yourListeningTextMinHeight: CGFloat = 64
-    /// Owner request: the Listen page's Most Listened list is period-scoped,
+    /// Owner request: the Listen page's Most Played list is period-scoped,
     /// defaulting to this month, and the picker sits on the section header's
     /// trailing edge.
     @AppStorage("listen.topSongs.period.v1") private var listenPeriod: ListeningPeriod = .month
@@ -235,7 +235,7 @@ struct ListenView: View {
     }
 
 
-    // MARK: - Most Listened to Songs
+    // MARK: - Most Played
 
     private var rankingsReady: Bool {
         appState.didLoadLibraryOnce
@@ -261,7 +261,7 @@ struct ListenView: View {
     private var mostListened: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .center, spacing: 10) {
-                SectionHeader(title: "Most Listened to Songs")
+                SectionHeader(title: "Most Played")
                 Picker("Period", selection: $listenPeriod) {
                     ForEach(ListeningPeriod.allCases) { period in
                         Text(periodTitle(period)).tag(period)
