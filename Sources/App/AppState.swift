@@ -163,11 +163,21 @@ final class AppState: ObservableObject {
     @Published var pendingFindPodcasts = false
     @Published var downloadRevision = 0
     /// Bumped (coalesced) when off-actor phone-download lookups land, so rows re-read the cache.
+    /// Kept for the few non-list consumers (Now Playing, context menus) that use the synchronous
+    /// `phoneDownloadState(for:)` API. List rows resolve their own glyph asynchronously and never
+    /// subscribe to this tick; see `phoneDownloadStateAsync(for:)`.
     @Published var phoneDownloadResolvedTick = 0
     var phoneDownloadCache: [Int64: PhoneDownloadState] = [:]
     var phoneDownloadInFlight: Set<Int64> = []
+    /// In-flight off-actor lookups started by `phoneDownloadStateAsync(for:)`, so list rows do
+    /// not each start their own duplicate disk read for the same track.
+    var phoneDownloadAsyncTasks: [Int64: Task<PhoneDownloadState, Never>] = [:]
     var phoneDownloadCacheRevision = 0
     var phoneDownloadFlushScheduled = false
+    /// Last snapshot of WatchConnectivity's active transfer fractions. `WCSession` enumeration is
+    /// too expensive to repeat for every row during body evaluation, so the watch tick refreshes
+    /// this once and every row's glyph reads it.
+    var cachedWatchTransferFractions: [String: Double] = [:]
     @Published var activePhoneDownloads: Set<Int64> = []
     /// The row (not just id) whose "Change Artwork" picker is open — a remote
     /// row's id can still be transient/negative here, so the picker's

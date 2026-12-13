@@ -27,7 +27,16 @@ extension AppState {
     /// Sender-side byte progress for a track WatchConnectivity is transferring to the watch right
     /// now, read straight off the session so the Now Playing ring closes as it goes.
     func liveWatchTransferFraction(forID id: String) -> Double? {
-        PhoneWatchProtocolAdapter.activeAudioTransferFractions()[id]
+        cachedWatchTransferFractions[id]
+    }
+
+    /// Refreshes the `WCSession` transfer fraction map once per watch tick.
+    /// `watchGlyphState` used to enumerate `WCSession.default.outstandingFileTransfers` for every
+    /// row during body evaluation; on a large My Music list that is thousands of synchronous
+    /// session walks per frame. The map is non-published, so this refresh does not invalidate
+    /// rows by itself — the existing watch-state change comparison still decides when to publish.
+    func refreshWatchTransferFractionsCache() {
+        cachedWatchTransferFractions = PhoneWatchProtocolAdapter.activeAudioTransferFractions()
     }
 
     func watchAggregateState(for rows: [TrackRow]) -> (WatchGlyphState, Double) {
@@ -50,6 +59,7 @@ extension AppState {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(5))
                 guard let self else { return }
+                self.refreshWatchTransferFractionsCache()
                 await self.watchRuntime.tick()
             }
         }
@@ -63,6 +73,7 @@ extension AppState {
     }
 
     func refreshWatchStateFromRuntime() {
+        refreshWatchTransferFractionsCache()
         let wasReachable = watchSessionState == .reachable
         // `@Published` emits on every assignment, equal or not. Assigning all
         // of these unconditionally made the 5 s watch tick republish AppState
