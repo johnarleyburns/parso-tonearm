@@ -97,6 +97,7 @@ import Testing
 
     @Test func testRecommendationCellsUseTheSharedFullWidthRow() throws {
         let shelf = try source("Sources/Features/Listen/ListenShelf.swift")
+        let listen = try source("Sources/Features/Listen/ListenView.swift")
         #expect(shelf.contains("struct ListenShelfCell"))
         #expect(shelf.contains("ArtworkView("))
         #expect(shelf.contains("trackRow: item.artworkRow"))
@@ -108,7 +109,8 @@ import Testing
         #expect(shelf.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
         #expect(shelf.contains(".padding(.vertical, Metrics.rowVerticalPadding)"))
         #expect(shelf.contains(".frame(minHeight: Metrics.minimumHitTarget, alignment: .leading)"))
-        #expect(shelf.contains("Divider().overlay(Palette.hairline)"))
+        #expect(listen.contains("Divider().overlay(Palette.hairline)"),
+                "the list separator lives between rows in ListenView")
     }
 
     /// Owner report: the iPhone home screen felt laggy. Listen observed the

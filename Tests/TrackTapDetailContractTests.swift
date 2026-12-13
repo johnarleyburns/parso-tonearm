@@ -77,7 +77,7 @@ import Testing
 
     @Test func testListenRowsOpenDetailsAndContinueListeningStillResumes() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
-        #expect(listen.contains("openTopTrack(at:"))
+        #expect(listen.contains("openRecommendationChartTrack(at:"))
         #expect(listen.contains("FindTrackDetails.remote("))
         #expect(listen.contains("accessibilityHint(Text(\"Opens track details\"))"))
         #expect(!listen.contains("Plays this track"),

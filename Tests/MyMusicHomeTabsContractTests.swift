@@ -1,8 +1,8 @@
 import Foundation
 import Testing
 
-/// Jump Back In and Favorites become first-class My Music scopes, and Listen's
-/// shelves can jump straight to Songs/Artists/Albums there.
+/// Jump Back In and Favorites become first-class My Music scopes. Listen's
+/// old artist/album shelves (and their cross-tab jumps) are gone.
 @Suite struct MyMusicHomeTabsContractTests {
     private func source(_ path: String) throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -32,10 +32,12 @@ import Testing
         #expect(myMusic.contains("appState.pendingMyMusicRoute"))
     }
 
-    @Test func testArtistAndAlbumTilesRouteIntoMyMusic() throws {
+    @Test func testListenNoLongerRoutesToArtistOrAlbumShelves() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
-        #expect(listen.contains("appState.pendingArtistFilter = rank.name"))
-        #expect(listen.contains("appState.pendingAlbumFilter ="))
+        #expect(!listen.contains("pendingArtistFilter"))
+        #expect(!listen.contains("pendingAlbumFilter"))
+        #expect(!listen.contains("Most Listened to Artists"))
+        #expect(!listen.contains("Most Listened to Albums"))
     }
 
     @Test func testJumpBackInKeepsItsClearActionInMyMusic() throws {
