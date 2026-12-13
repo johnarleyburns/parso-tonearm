@@ -3,7 +3,6 @@ import TonearmCore
 
 struct AmbientPlaylistView: View {
     var showsBackButton = true
-    @EnvironmentObject var player: AudioPlayer
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -42,7 +41,7 @@ struct AmbientPlaylistView: View {
 
     private func ambientTile(_ ambient: AmbientTrack) -> some View {
         Button {
-            player.playAmbient(channelId: ambient.channelId)
+            AudioPlayer.shared.playAmbient(channelId: ambient.channelId)
         } label: {
             HStack(spacing: 12) {
                 ZStack {

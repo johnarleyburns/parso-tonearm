@@ -96,7 +96,6 @@ struct TrackDetail: Identifiable {
 struct TrackDetailCard: View {
     let detail: TrackDetail
     @EnvironmentObject var appState: AppState
-    @EnvironmentObject var player: AudioPlayer
     @Environment(\.dismiss) private var dismiss
 
     init(row: TrackRow) {
@@ -194,11 +193,11 @@ struct TrackDetailCard: View {
                 let fresh = await appState.freshenedForPlayback(row)
                 switch action {
                 case .playNow:
-                    player.playSingle(fresh)
+                    AudioPlayer.shared.playSingle(fresh)
                 case .playNext:
-                    player.insertNext(fresh)
+                    AudioPlayer.shared.insertNext(fresh)
                 case .addToQueue:
-                    player.appendToQueue(fresh)
+                    AudioPlayer.shared.appendToQueue(fresh)
                 }
             }
         case .actions(let actions):

@@ -393,10 +393,10 @@ struct SourceDetailView: View {
 }
 
 /// The detail screen's overflow menu used to live inline in `SourceDetailView.body` while that
-/// view observed `AudioPlayer` and `AppState`. `AudioPlayer.currentTime` publishes twice a second
-/// during playback, so the open Liquid Glass menu flashed/redrew at that same cadence. This
-/// standalone view subscribes to neither object; its actions read the stable shared singletons
-/// (the same pattern as `TrackContextMenu` / `FindModeMenu`).
+/// view observed `AudioPlayer` and `AppState`. Elapsed time publishes twice a second during
+/// playback, so the open Liquid Glass menu flashed/redrew at that same cadence. This standalone
+/// view subscribes to neither object; its actions read the stable shared singletons (the same
+/// pattern as `TrackContextMenu` / `FindModeMenu`).
 private struct SourceOverflowMenu: View {
     let isRemoteLibrary: Bool
     let canReconnect: Bool

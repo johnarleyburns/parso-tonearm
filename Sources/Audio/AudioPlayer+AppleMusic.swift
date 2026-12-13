@@ -229,7 +229,10 @@ extension AudioPlayer {
         if duration.isFinite, duration > 0 {
             self.duration = duration
         }
-        updateNowPlayingTime()
+        // Transport events (play/pause/seek) publish the elapsed/rate pair;
+        // the system extrapolates from there. Updating the Now Playing payload
+        // every 500 ms reset its progress animation and added needless
+        // MediaPlayer IPC on each tick.
         persistTick()
     }
 

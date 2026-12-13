@@ -7,8 +7,6 @@ struct NowPlayingView: View {
     @EnvironmentObject var appState: AppState
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @ObservedObject private var invalidation = ArtworkInvalidation.shared
-    @State private var scrubValue: Double = 0
-    @State private var isScrubbing = false
     @State private var npArtwork: PlatformImage?
     @State private var showPhotoPicker = false
     @State private var showEQ = false
@@ -68,15 +66,9 @@ struct NowPlayingView: View {
         .onAppear { LocalPlaybackDiagnostics.shared.record(.nowPlayingAppear, loadID: 0) }
         .onDisappear { LocalPlaybackDiagnostics.shared.record(.nowPlayingDisappear, loadID: 0) }
         #if DEBUG
-        .onChange(of: player.currentTime) { _, time in
-            guard ScreenshotAutomation.nowPlayingRequested,
-                  let track = player.currentTrack,
-                  track.asset?.kind != .builtIn,
-                  !player.isAmbient,
-                  time > 0.5 else { return }
-            try? Data("ready".utf8).write(
-                to: ScreenshotAutomation.nowPlayingReadyMarkerURL, options: .atomic)
-        }
+        // The screenshot readiness marker observes only the playback clock, so
+        // it cannot make this screen re-evaluate on every elapsed-time tick.
+        .background { NowPlayingScreenshotReadyMarker() }
         #endif
         .task(id: player.currentTrack?.id) {
             guard let row = player.currentTrack else { return }
@@ -216,7 +208,11 @@ struct NowPlayingView: View {
             ))
             meta.padding(.top, 22)
             if !player.isAmbient {
-                scrubber.padding(.top, 20)
+                NowPlayingProgressBar(
+                    qualityChip: qualityChip,
+                    cachedFraction: player.cachedFraction
+                )
+                .padding(.top, 20)
             }
             transport.padding(.top, 16)
             UpNextView()
@@ -258,7 +254,11 @@ struct NowPlayingView: View {
             VStack(alignment: .leading, spacing: 0) {
                 meta.padding(.top, 8)
                 if !player.isAmbient {
-                    scrubber.padding(.top, 24)
+                    NowPlayingProgressBar(
+                        qualityChip: qualityChip,
+                        cachedFraction: player.cachedFraction
+                    )
+                    .padding(.top, 24)
                 }
                 transport.padding(.top, 20)
                 UpNextView()
@@ -341,67 +341,6 @@ struct NowPlayingView: View {
         .disabled(player.currentTrack == nil)
         .accessibilityIdentifier("np.aboutTrack")
         .accessibilityHint(Text("Shows all known details about this track"))
-    }
-
-    private var scrubber: some View {
-        VStack(spacing: 7) {
-            GeometryReader { geo in
-                let w = geo.size.width
-                let playedFrac = player.duration > 0 ? min(1, player.currentTime / player.duration) : 0
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Palette.ink.opacity(0.16))
-                    Capsule().fill(Palette.ink.opacity(0.30))
-                        .frame(width: w * player.cachedFraction)
-                    Capsule().fill(Palette.ink.opacity(0.9))
-                        .frame(width: w * (isScrubbing ? scrubValue : playedFrac))
-                }
-                .frame(height: 7)
-                .contentShape(Rectangle())
-                .gesture(
-                    DragGesture(minimumDistance: 0)
-                        .onChanged { v in
-                            isScrubbing = true
-                            scrubValue = max(0, min(1, v.location.x / w))
-                        }
-                        .onEnded { _ in
-                            player.seek(to: scrubValue * player.duration)
-                            isScrubbing = false
-                        }
-                )
-            }
-            .frame(height: 7)
-
-            HStack {
-                Text(TimeFmt.mmss(player.currentTime))
-                    .accessibilityIdentifier("np.elapsed")
-                Spacer()
-                Text(qualityChip)
-                    .font(Typography.caption).kerning(0.8)
-                    .padding(.horizontal, 7).padding(.vertical, 3)
-                    .overlay(RoundedRectangle(cornerRadius: Metrics.cornerTiny).strokeBorder(Palette.hairline))
-                Spacer()
-                Text("-" + TimeFmt.mmss(max(0, player.duration - player.currentTime)))
-            }
-            .font(Typography.caption)
-            .foregroundStyle(Palette.inkSecondary)
-            .monospacedDigit()
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Playback position")
-        .accessibilityValue("\(TimeFmt.mmss(player.currentTime)) of \(TimeFmt.mmss(player.duration))")
-        .accessibilityAdjustableAction { direction in
-            let step: TimeInterval = 15
-            let next: TimeInterval
-            switch direction {
-            case .increment:
-                next = min(player.duration, player.currentTime + step)
-            case .decrement:
-                next = max(0, player.currentTime - step)
-            @unknown default:
-                return
-            }
-            player.seek(to: next)
-        }
     }
 
     private var qualityChip: String {
@@ -590,11 +529,109 @@ struct NowPlayingView: View {
     }
 }
 
+/// The elapsed/duration strip and scrubber. This is the only part of Now
+/// Playing that observes the twice-a-second clock; the surrounding screen
+/// observes `AudioPlayer` for transport/queue state only. Keeping the clock
+/// here is what stopped UIKit re-hosting the top bar and resetting the open
+/// overflow menu at that cadence.
+@MainActor
+private struct NowPlayingProgressBar: View {
+    let qualityChip: String
+    let cachedFraction: Double
+
+    @ObservedObject private var clock = AudioPlayer.shared.playbackClock
+    @State private var scrubValue: Double = 0
+    @State private var isScrubbing = false
+
+    var body: some View {
+        VStack(spacing: 7) {
+            GeometryReader { geo in
+                let w = geo.size.width
+                let playedFrac = clock.duration > 0
+                    ? min(1, clock.currentTime / clock.duration) : 0
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Palette.ink.opacity(0.16))
+                    Capsule().fill(Palette.ink.opacity(0.30))
+                        .frame(width: w * cachedFraction)
+                    Capsule().fill(Palette.ink.opacity(0.9))
+                        .frame(width: w * (isScrubbing ? scrubValue : playedFrac))
+                }
+                .frame(height: 7)
+                .contentShape(Rectangle())
+                .gesture(
+                    DragGesture(minimumDistance: 0)
+                        .onChanged { v in
+                            isScrubbing = true
+                            scrubValue = max(0, min(1, v.location.x / w))
+                        }
+                        .onEnded { _ in
+                            AudioPlayer.shared.seek(to: scrubValue * clock.duration)
+                            isScrubbing = false
+                        }
+                )
+            }
+            .frame(height: 7)
+
+            HStack {
+                Text(TimeFmt.mmss(clock.currentTime))
+                    .accessibilityIdentifier("np.elapsed")
+                Spacer()
+                Text(qualityChip)
+                    .font(Typography.caption).kerning(0.8)
+                    .padding(.horizontal, 7).padding(.vertical, 3)
+                    .overlay(RoundedRectangle(cornerRadius: Metrics.cornerTiny).strokeBorder(Palette.hairline))
+                Spacer()
+                Text("-" + TimeFmt.mmss(max(0, clock.duration - clock.currentTime)))
+            }
+            .font(Typography.caption)
+            .foregroundStyle(Palette.inkSecondary)
+            .monospacedDigit()
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Playback position")
+        .accessibilityValue("\(TimeFmt.mmss(clock.currentTime)) of \(TimeFmt.mmss(clock.duration))")
+        .accessibilityAdjustableAction { direction in
+            let step: TimeInterval = 15
+            let next: TimeInterval
+            switch direction {
+            case .increment:
+                next = min(clock.duration, clock.currentTime + step)
+            case .decrement:
+                next = max(0, clock.currentTime - step)
+            @unknown default:
+                return
+            }
+            AudioPlayer.shared.seek(to: next)
+        }
+    }
+}
+
+#if DEBUG
+/// Writes the screenshot readiness marker from the clock, without making the
+/// whole Now Playing screen subscribe to elapsed-time ticks.
+@MainActor
+private struct NowPlayingScreenshotReadyMarker: View {
+    @ObservedObject private var clock = AudioPlayer.shared.playbackClock
+
+    var body: some View {
+        Color.clear
+            .onChange(of: clock.currentTime) { _, time in
+                guard ScreenshotAutomation.nowPlayingRequested,
+                      let track = AudioPlayer.shared.currentTrack,
+                      track.asset?.kind != .builtIn,
+                      !AudioPlayer.shared.isAmbient,
+                      time > 0.5 else { return }
+                try? Data("ready".utf8).write(
+                    to: ScreenshotAutomation.nowPlayingReadyMarkerURL, options: .atomic)
+            }
+    }
+}
+#endif
+
 /// Owns the Now Playing top chrome. Kept as a separate equatable view rather
-/// than toolbar content: the playback-observing screen publishes currentTime
-/// twice a second, and UIKit re-collected toolbar items on every publish,
-/// visibly resetting an open menu. `version` changes only on track/favorite/
-/// repeat/sleep state.
+/// than toolbar content: an open UIKit menu is reset when its host is
+/// re-collected. `version` changes only on track/favorite/repeat/sleep state,
+/// never on a playback tick.
 @MainActor
 private struct NowPlayingTopBar: View {
     @Environment(\.dismiss) private var dismiss

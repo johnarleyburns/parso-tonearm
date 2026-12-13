@@ -4,11 +4,11 @@ import Testing
 /// Real report: long-pressing a track in My Music made the popup flash and
 /// redisplay. Root cause is the same one already fixed for the Find toolbar
 /// menu (§ #445): `TrackContextMenu` observed `AudioPlayer` and `AppState`
-/// with `@EnvironmentObject`. `AudioPlayer.currentTime` publishes several
-/// times a second while music plays, and `AppState`'s watch-transfer tick
-/// publishes every few seconds for the app's whole lifetime, so the hosting
-/// row rebuilt its context menu while it was open. The menu now reads the
-/// stable singletons directly and no longer subscribes to that churn.
+/// with `@EnvironmentObject`. Elapsed time publishes several times a second
+/// while music plays, and `AppState`'s watch-transfer tick publishes every few
+/// seconds for the app's whole lifetime, so the hosting row rebuilt its context
+/// menu while it was open. The menu now reads the stable singletons directly and
+/// no longer subscribes to that churn.
 @Suite struct TrackContextMenuStabilityTests {
     private func source(_ path: String) throws -> String {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()

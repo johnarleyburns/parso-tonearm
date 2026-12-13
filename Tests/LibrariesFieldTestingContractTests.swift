@@ -28,7 +28,7 @@ import Testing
         let detail = try source("Sources/Features/Sources/SourceDetailView.swift")
 
         #expect(!detail.contains("@EnvironmentObject var player: AudioPlayer"),
-                "AudioPlayer.currentTime publishes twice a second while music plays; observing it rebuilt the library menu")
+                "elapsed time publishes twice a second while music plays; observing the player rebuilt the library menu")
         #expect(detail.contains("AudioPlayer.shared.play("),
                 "actions must read the stable shared player without subscribing to playback ticks")
     }

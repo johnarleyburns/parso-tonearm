@@ -30,8 +30,19 @@ public final class AudioPlayer: ObservableObject {
     /// (Apple Music) must not interpret that transient as Tonearm taking the
     /// session back.
     @Published public internal(set) var playbackStartGeneration = 0
-    @Published public internal(set) var currentTime: Double = 0
-    @Published public internal(set) var duration: Double = 0
+    /// Elapsed time and duration live in a separate observable object so a
+    /// twice-a-second playback tick cannot invalidate every view that observes
+    /// the player. Progress UI observes `playbackClock` directly; everything
+    /// else still reads these values through the player.
+    public let playbackClock = PlaybackClock()
+    public internal(set) var currentTime: Double {
+        get { playbackClock.currentTime }
+        set { playbackClock.currentTime = newValue }
+    }
+    public internal(set) var duration: Double {
+        get { playbackClock.duration }
+        set { playbackClock.duration = newValue }
+    }
     @Published public var shuffle = false {
         didSet {
             guard shuffle != oldValue else { return }

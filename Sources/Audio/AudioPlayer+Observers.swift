@@ -28,7 +28,10 @@ extension AudioPlayer {
                     self.stallModel.confirmPlayback(generation: self.stallModel.loadGeneration)
                 }
                 self.refreshCacheState()
-                self.updateNowPlayingTime()
+                // The system extrapolates elapsed time from the rate/elapsed
+                // pair already published on transport events; rewriting the
+                // Now Playing payload twice a second reset its progress
+                // animation and did MediaPlayer IPC on every tick.
 
                 // F3: persist on tick (throttled to ≥1 write/s inside persistTick)
                 // F5: seek confirmation for restore — only while the pending target still

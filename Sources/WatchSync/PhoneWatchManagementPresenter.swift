@@ -492,12 +492,20 @@ public enum PhoneWatchManagementPresenter {
         return k + "\u{1}" + root.title.lowercased() + "\u{1}" + root.rootID
     }
 
+    private static let connectedDisplayWindow: TimeInterval = 90
+
     private static func connectedForSeconds(pairing: Pairing,
                                             watchManifest: WatchManifestPayload?,
                                             now: Date) -> TimeInterval? {
         guard case .connected(let since) = pairing else { return nil }
-        if let since { return max(0, now.timeIntervalSince(since)) }
-        if let generated = watchManifest?.generatedAt { return max(0, now.timeIntervalSince(generated)) }
+        // Only values below 90 s are displayed ("Connected just now.");
+        // WatchSettingsView shows the generic detail at or above that. Capping
+        // keeps the snapshot equal across idle 5 s refreshes instead of
+        // republishing the whole AppState on every watch tick.
+        if let since { return min(connectedDisplayWindow, max(0, now.timeIntervalSince(since))) }
+        if let generated = watchManifest?.generatedAt {
+            return min(connectedDisplayWindow, max(0, now.timeIntervalSince(generated)))
+        }
         return nil
     }
 }
