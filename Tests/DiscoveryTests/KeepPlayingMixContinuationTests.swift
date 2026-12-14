@@ -183,11 +183,12 @@ import Testing
     /// every later row matches the one before it.
     @Test func testUnindexedAnchorPicksAChainableSeedAndTheNextRowMatchesIt() async throws {
         let store = try LibraryStore(inMemory: true)
-        // 40 isolated analysed tracks: adjacent BPMs are >8% apart, so none
-        // can match each other or the chain below.
+        // 40 isolated analysed tracks: each BPM is 20% above the previous one,
+        // so no pair is within ±8% of any other (a fixed +20 BPM step shrinks
+        // below 8% as the base BPM grows).
         var specs: [(bpm: Double, key: String, genre: String, energy: Double?)] = []
         for index in 0..<40 {
-            specs.append((200 + Double(index) * 20, "1A", "Isolated", 5))
+            specs.append((60 * pow(1.2, Double(index)), "1A", "Isolated", 5))
         }
         // Three tracks that form one strict chain.
         specs.append((120, "8A", "House", 5))
@@ -214,7 +215,6 @@ import Testing
                 #expect(MixCompatibility.keysCompatible(previous.key, spec.key))
                 previous = spec
             }
-            try? await Task.sleep(nanoseconds: 2_000_000)
         }
     }
 
