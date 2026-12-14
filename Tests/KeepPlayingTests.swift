@@ -510,6 +510,63 @@ extension SharedProductionSingletonTests {
             try? await store.deletePlaylist(id: try #require(playlist.id))
             try? await store.deleteSource(id: sourceID)
         }
+
+        /// The provider returns a strict one-by-one chain; its adjacency is the
+        /// contract. The fallback artist/album diversity reordering must never
+        /// be applied to an analysed chain (it used to move the second pick
+        /// behind an incompatible third pick when the second shared an album
+        /// with the lookback window).
+        @Test func testMixChainAppendPreservesProviderOrder() async throws {
+            func row(_ id: Int64, albumID: Int64, albumTitle: String, artist: String) -> TrackRow {
+                let album = Album(id: albumID, sourceId: 1, title: albumTitle, artist: artist)
+                let track = Track(
+                    id: id, albumId: albumID, sourceId: 1, title: "Track \(id)",
+                    trackNo: Int(id), discNo: nil, durationSec: 120, codec: "MP3",
+                    sampleRate: nil, bitDepthOrBitrate: nil, sortKey: "\(id)")
+                let asset = Asset(
+                    id: id, trackId: id, kind: .remote, bookmark: nil, relPath: nil,
+                    remoteURL: "https://archive.org/track\(id).mp3", altRemoteURL: nil,
+                    sizeBytes: nil, unsupportedReason: nil)
+                return TrackRow(track: track, album: album, source: src, asset: asset)
+            }
+
+            // Lookback current track has album "AlbumX"; pick B (102) shares
+            // that album title, so diversity would skip it behind C (103).
+            let lookback = row(1, albumID: 1001, albumTitle: "AlbumX", artist: "ArtistX")
+            let pickA = row(101, albumID: 1101, albumTitle: "AlbumA", artist: "ArtistA")
+            let pickB = row(102, albumID: 1102, albumTitle: "AlbumX", artist: "ArtistB")
+            let pickC = row(103, albumID: 1103, albumTitle: "AlbumC", artist: "ArtistC")
+
+            // Strict chain: A (120/8A) → B (122/9A) → C (131/10A).
+            // A → C is incompatible in both BPM (+9.2%) and key (8A → 10A).
+            let byID: [Int64: TrackRow] = [
+                1: lookback, 101: pickA, 102: pickB, 103: pickC,
+            ]
+            let metadata: [Int64: DJLoadTrackInfo] = [
+                101: DJLoadTrackInfo(bpm: 120, camelotKey: "8A"),
+                102: DJLoadTrackInfo(bpm: 122, camelotKey: "9A"),
+                103: DJLoadTrackInfo(bpm: 131, camelotKey: "10A"),
+            ]
+            player.keepPlayingLibrary = KeepPlayingLibrary(
+                allTrackRows: { [pickA, pickB, pickC] },
+                tracksForSource: { _ in [pickA, pickB, pickC] },
+                trackRow: { byID[$0] },
+                excludedTrackIDs: { [] },
+                djLoadTrackInfo: { ids in
+                    var result: [Int64: DJLoadTrackInfo] = [:]
+                    for id in ids { result[id] = metadata[id] }
+                    return result
+                })
+
+            playWithoutAutoExtending(player, tracks: [lookback], startAt: 0)
+            player.keepPlayingMixProvider = FixedProvider(
+                .init(trackIDs: [101, 102, 103]))
+            await player.extendKeepPlayingQueueForTesting()
+
+            #expect(player.queue.map(\.id) == [1, 101, 102, 103],
+                    "the player must preserve the provider's strict chain order")
+            #expect(!player.keepPlayingLastExtensionWasFallback)
+        }
     }
 }
 
