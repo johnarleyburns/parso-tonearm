@@ -213,9 +213,11 @@ The read-only `scripts/app_store_listing.rb` audit and final verification report
   **$19.99**, one localization, 279-character review note, App Review screenshot
   `61ed9763-ba78-4afe-b017-920e2213188a` `COMPLETE`, and is
   `WAITING_FOR_REVIEW` with the version.
-- Accessibility declarations for iPhone, iPad and Apple Watch exist but still
-  read `DRAFT` in the API as of 2026-12-14; the owner confirmed the owner checks
-  complete before submission.
+- Accessibility declarations for iPhone, iPad and Apple Watch exist and carry
+  all five supported flags, but still read `DRAFT` in the API as of
+  2026-12-14T18:46Z. Apple rejects publishing with HTTP 409 until the app has
+  an iOS version available on the App Store, so they can only be published after
+  1.1 is released.
 - Every public listing URL returns HTTP 200: the seven marketing, privacy and
   terms pages, the GitHub support page, and <https://parso.guru/>.
 
@@ -243,7 +245,8 @@ owner confirmed all four manual checks before authorizing submission:
 6. The Platterhead physical-device review recording is attached and `COMPLETE`.
 7. VoiceOver, large Dynamic Type, Reduce Motion and CarPlay device QA were
    confirmed by the owner. Accessibility nutrition declarations still read
-   `DRAFT` in the API; publish them if App Store Connect shows them as drafts.
+   `DRAFT` in the API; publishing is blocked by Apple until 1.1 is available on
+   the App Store, then publish all three via the web UI or the API.
 8. OAuth: Google Drive, Dropbox, OneDrive, pCloud and Box are configured and
    working. No provider production approval is pending.
 9. Support and Privacy Policy URLs are live and saved on the version.

@@ -55,9 +55,13 @@ completed for this submission. Repeat them only for a rejected or new version.
   Information and reports `COMPLETE`.
 - Accessibility nutrition-label declarations exist for iPhone, iPad and Apple
   Watch. They cover VoiceOver, Larger Text, Reduce Motion, Dark Interface and
-  Sufficient Contrast. At the last API read (2026-12-14) all three still
-  reported `DRAFT`; the owner confirmed the owner checks complete before
-  submission. Publish them if App Store Connect still shows them as drafts.
+  Sufficient Contrast (all five `true` on all three). At the 2026-12-14T18:46Z
+  API read they still report `DRAFT`, and Apple rejects publishing with
+  HTTP 409 — “An app with the 'iOS' platform must be available on the App Store
+  to publish an 'accessibilityDeclarations' with an 'IPHONE' device family”
+  (same for `IPAD` and `APPLE_WATCH`). Platterhead has no released iOS version
+  yet (1.1 is `WAITING_FOR_REVIEW`), so the labels can only be published after
+  1.1 is approved and available on the App Store.
 - The stale macOS 1.0 version could not be deleted because a Mac build exists.
   It is not part of the iOS submission. Leave it unsubmitted.
 
@@ -133,13 +137,15 @@ Use the newest code-bearing `VALID` build (the submitted 1.1 build is
 
 ## 6. Publish accessibility declarations
 
-After step 5 passes:
+Blocked until version 1.1 is available on the App Store. Apple returns
+HTTP 409 on publish while the app has no released iOS version (`WAITING_FOR_REVIEW`
+does not count). Once 1.1 is live:
 
 1. Open **App Store Connect → Apps → Platterhead → Accessibility**.
 2. Review the three drafts (iPhone, iPad, Apple Watch).
 3. Publish them. If you prefer the API, the declarations are
    `accessibilityDeclarations` resources and are published with
-   `attributes.publish = true`.
+   `attributes.publish = true` (verified working for Voxglass on 2026-12-14).
 
 ## 7. OAuth providers
 
