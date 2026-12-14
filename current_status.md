@@ -8,6 +8,10 @@
 - The physical-device review recording is attached and `COMPLETE`; the live
   review notes match `docs/app-store-review-notes.txt`.
 - GitHub release `v1.1` was published at commit `819bf16` (build 1166).
+- Accessibility declarations are filled in (VoiceOver, Larger Text, Reduce
+  Motion, Dark Interface, Sufficient Contrast) and still `DRAFT`; Apple blocks
+  publishing with HTTP 409 until version 1.1 is available on the App Store.
+  Voxglass's three declarations were published 2026-12-14.
 
 ## Release readiness — 2026-12-06
 
