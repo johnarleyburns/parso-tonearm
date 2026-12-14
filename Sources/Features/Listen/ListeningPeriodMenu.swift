@@ -6,8 +6,8 @@ import TonearmCore
 /// section heading instead of competing with it.
 ///
 /// Uses a `Menu` with an explicit caption-styled label instead of a
-/// `.pickerStyle(.menu)` `Picker`: on iOS the menu-style picker renders its
-/// selected value at the default body size and ignores the caption `.font`.
+/// menu-style `Picker`: on iOS the picker renders its selected value at the
+/// default body size and ignores the caption `.font`.
 struct ListeningPeriodMenu: View {
     @Binding var selection: ListeningPeriod
     var identifier: String = "listen.topSongs.period"
