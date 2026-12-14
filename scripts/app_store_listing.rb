@@ -26,7 +26,8 @@ require "openssl"
 require "optparse"
 require "uri"
 
-API = "https://api.appstoreconnect.apple.com/v1"
+API_ROOT = "https://api.appstoreconnect.apple.com"
+API = "#{API_ROOT}/v1"
 BUNDLE_ID = ENV.fetch("APP_BUNDLE_ID", "guru.parso.tonearm")
 
 SCREENSHOT_FILES = {
@@ -78,7 +79,7 @@ class Api
   end
 
   def get(path, params = {})
-    uri = URI("#{API}#{path}")
+    uri = URI(endpoint_url(path))
     uri.query = URI.encode_www_form(params) unless params.empty?
     request(Net::HTTP::Get.new(uri))
   end
@@ -92,7 +93,7 @@ class Api
   end
 
   def safe_get_with_status(path, params = {})
-    uri = URI("#{API}#{path}")
+    uri = URI(endpoint_url(path))
     uri.query = URI.encode_www_form(params) unless params.empty?
     req = Net::HTTP::Get.new(uri)
     req["Authorization"] = "Bearer #{@token}"
@@ -107,25 +108,29 @@ class Api
   end
 
   def post(path, body)
-    uri = URI("#{API}#{path}")
+    uri = URI(endpoint_url(path))
     req = Net::HTTP::Post.new(uri)
     req.body = JSON.generate(body)
     request(req)
   end
 
   def patch(path, body)
-    uri = URI("#{API}#{path}")
+    uri = URI(endpoint_url(path))
     req = Net::HTTP::Patch.new(uri)
     req.body = JSON.generate(body)
     request(req)
   end
 
   def delete(path)
-    uri = URI("#{API}#{path}")
+    uri = URI(endpoint_url(path))
     request(Net::HTTP::Delete.new(uri))
   end
 
   private
+
+  def endpoint_url(path)
+    path.start_with?("/v2/") ? "#{API_ROOT}#{path}" : "#{API}#{path}"
+  end
 
   def encode(value)
     Base64.urlsafe_encode64(value.is_a?(String) ? value : JSON.generate(value), padding: false)
