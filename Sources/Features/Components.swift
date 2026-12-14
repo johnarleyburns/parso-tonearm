@@ -132,8 +132,8 @@ struct SearchField: View {
     @FocusState private var fieldFocused: Bool
 
     private func requestFocus() {
-        if let focus {
-            focus.wrappedValue = true
+        if focus != nil {
+            focus?.wrappedValue = true
         } else {
             fieldFocused = true
         }
