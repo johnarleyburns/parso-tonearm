@@ -345,10 +345,13 @@ MusicKit.
 
 ## Launch and directory submissions
 
-Status at 1.1: build **1157** is attached to the App Store version, and the
-subtitle/keywords already use the multi-source positioning. The full checklist
-is in [`marketing/directory-submissions.md`](marketing/directory-submissions.md);
-the short version follows.
+Status at 1.1: build **1166** (`819bf16`, GitHub release
+[`v1.1`](https://github.com/johnarleyburns/parso-tonearm/releases/tag/v1.1)) was
+submitted to the App Store on 2026-12-14 together with the optional one-time
+contribution IAP; both are `WAITING_FOR_REVIEW`. The subtitle/keywords already
+use the multi-source positioning. The full checklist is in
+[`marketing/directory-submissions.md`](marketing/directory-submissions.md); the
+short version follows.
 
 ### GitHub directories
 

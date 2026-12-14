@@ -1,39 +1,63 @@
 # App Store submission — manual steps
 
-Status date: **2026-12-12**; docs/metadata sync **2026-12-12**. This is the owner
+Status date: **2026-12-14**; docs/metadata sync **2026-12-14**. This is the owner
 checklist for the items that cannot be completed through the App Store Connect
 API. It complements [`app-store-review.md`](app-store-review.md).
 
+## Submitted 2026-12-14
+
+iOS version **1.1** (build **`1.1.1166`**) and the consumable IAP
+`guru.parso.tonearm.support.dev` were submitted together on
+**2026-12-14T18:01:57Z** in review submission
+`a6ff92e6-cd3b-46d4-8757-04f905494849`. Both items are attached and
+`READY_FOR_REVIEW`; the submission, the version and the IAP all report
+`WAITING_FOR_REVIEW`. The owner confirmed the four manual checks (App Privacy,
+Paid Apps Agreement/tax/banking, IAP, physical-device QA) before authorizing
+submission.
+
+The manual steps below are kept as the checklist record; items 1–9 were
+completed for this submission. Repeat them only for a rejected or new version.
+
 ## Already completed through the API
 
-- Build **`1.1.1148`** is attached to the **iOS 1.1** version and reports
-  `VALID`, not expired. Build **`1.1.1153`** is the latest code-bearing `VALID` TestFlight
-  build and includes the Find/Listen fixes; attach it if it is the intended
-  submission candidate. Re-confirm the attached build immediately before
-  submitting; App Store Connect requires the build's marketing version to match
-  the App Store version.
+- Build **`1.1.1166`** (`main` at `819bf16`, ASC build id
+  `d2dde2ab-f248-4006-b8b9-d19bd39b2da1`) is attached to the **iOS 1.1** version
+  and reports `VALID`, not expired. Re-confirm the attached build immediately
+  before any future submission; App Store Connect requires the build's marketing
+  version to match the App Store version.
 - The 2026-12-12 captures refreshed Listen and the Find screens for all seven
   languages from build 1153 and every set is uploaded: 5 light + 5 dark per
   device — Listen, Now Playing, My Music, Find and Find-Apple-Music (10 iPhone
   6.9", 10 iPad 13" and 4 Apple Watch 46mm) for `en-US`, `de-DE`, `es-ES`,
-  `fr-FR`, `ja`, `pt-BR` and `zh-Hans`. Settings remains a local/website capture
-  and is no longer in the App Store set. CarPlay screenshots remain local
-  because App Store Connect has no CarPlay screenshot display type.
+  `fr-FR`, `ja`, `pt-BR` and `zh-Hans`. All 21 sets (7 locales × 3 devices) are
+  `COMPLETE` and were reordered dark-first on 2026-12-14: 5 dark then 5 light on
+  iPhone and iPad, 2 dark then 2 light on Apple Watch, preserving existing order
+  within the dark and light groups and leaving screenshot IDs unchanged.
+  Settings remains a local/website capture and is no longer in the App Store
+  set. CarPlay screenshots remain local because App Store Connect has no CarPlay
+  screenshot display type.
 - The app record has age rating **FOUR_PLUS**, categories **MUSIC** and
   **ENTERTAINMENT**, and content rights `USES_THIRD_PARTY_CONTENT`.
-- `guru.parso.tonearm.support.dev` is a **$19.99 Consumable**, is
-  `READY_TO_SUBMIT`, and has a 279-character review note. Confirm its App Review
-  screenshot in the web UI; the public API does not return it.
+- `guru.parso.tonearm.support.dev` is a **$19.99 Consumable** with a
+  279-character review note, and its App Review screenshot is `COMPLETE`
+  (`61ed9763-ba78-4afe-b017-920e2213188a`). It is attached to the version's
+  review submission and is `WAITING_FOR_REVIEW` alongside version 1.1.
 - App Review notes are 3969 bytes (`wc -c`, under the 4000-character limit) and
   contain the purpose/audience, setup instructions, exactly the 12 shipped
   remote libraries, external services, regional consistency, content rights,
   the OAuth provider details, and the optional Podcasts and Apple Music modes
   with the shared detail sheet and a reviewer test path. They do not mention
-  Yandex.Disk or SMB. The live App Store Connect text still needs the current
-  file pushed with the notes command before submission.
-- Accessibility nutrition-label drafts exist for iPhone, iPad and Apple Watch.
-  They cover VoiceOver, Larger Text, Reduce Motion, Dark Interface and
-  Sufficient Contrast. Do not publish them until the device QA below passes.
+  Yandex.Disk or SMB. The live App Store Connect text matches
+  `docs/app-store-review-notes.txt` (3968 bytes live; App Store Connect trims
+  the trailing newline).
+- The physical-device review recording (`ScreenRecording_12-12-2026 20-50-24_1.MP4`,
+  attachment `816ed5a5-2724-4109-ab3b-767b99e1d1ed`) is attached to App Review
+  Information and reports `COMPLETE`.
+- Accessibility nutrition-label declarations exist for iPhone, iPad and Apple
+  Watch. They cover VoiceOver, Larger Text, Reduce Motion, Dark Interface and
+  Sufficient Contrast. At the last API read (2026-12-14) all three still
+  reported `DRAFT`; the owner confirmed the owner checks complete before
+  submission. Publish them if App Store Connect still shows them as drafts.
 - The stale macOS 1.0 version could not be deleted because a Mac build exists.
   It is not part of the iOS submission. Leave it unsubmitted.
 
@@ -78,6 +102,9 @@ recording (its frames show “My Books”), not Platterhead. Record a new one.
 
 ## 4. Attach the IAP to the version submission
 
+Completed 2026-12-14: `guru.parso.tonearm.support.dev` is attached and
+`WAITING_FOR_REVIEW` with version 1.1.
+
 The first In-App Purchase must be linked in the web UI; the public API has no
 `reviewSubmissionItems` relationship for IAPs.
 
@@ -92,8 +119,8 @@ The first In-App Purchase must be linked in the web UI; the public API has no
 
 ## 5. Device QA on the exact submitted build
 
-Use the newest code-bearing `VALID` build (the latest 1.1 build is `1.1.1153`;
-use an even newer build if one exists).
+Use the newest code-bearing `VALID` build (the submitted 1.1 build is
+`1.1.1166`; use an even newer build if one exists).
 
 1. Install it on a physical iPhone and iPad.
 2. Run through launch, local import, playback, queue, Find, My Music, Settings,
@@ -142,6 +169,14 @@ localized site assets were refreshed the same day. The 1.1 target set adds
 still generated for the website and local use. The workflow supports
 `--language` / `language:` for each locale if a set ever needs replacing.
 
+On 2026-12-14 all 21 sets were reordered dark-first through
+`PATCH /v1/appScreenshotSets/{id}/relationships/appScreenshots` with an ordered
+`data` array (existing order within the dark/light groups preserved; screenshot
+IDs and counts unchanged). Reordering requires temporarily removing and
+restoring the app-version item on the review submission when the version is
+`READY_FOR_REVIEW`; see `.tmp/final-audit/reorder_with_unstage.rb` if it ever
+needs repeating.
+
 1. Open the iOS 1.1 version → a localization → App Store screenshots.
 2. Replace the iPhone 6.9" set with `iphone-light-` and `iphone-dark-`
    `listen`, `now-playing`, `my-music`, `find` and `find-apple-music`
@@ -161,12 +196,14 @@ still generated for the website and local use. The workflow supports
 
 ## 9. Final submission order
 
+Completed 2026-12-14 for version 1.1 (build `1.1.1166`) and
+`guru.parso.tonearm.support.dev`.
+
 1. Finish steps 1–8.
 2. In the iOS 1.1 version, confirm:
-   - build 1.1.1153 (or newer) is `VALID`; build 1.1.1148 is currently
-     attached, so attach 1153 first if it is the candidate
+   - build 1.1.1166 is attached and `VALID`
    - screenshots are present for iPhone, iPad and Apple Watch in all seven
-     localizations
+     localizations, ordered dark first
    - each listing uses the matching `marketing/<locale>.json` metadata and its
      localized captures
    - IAP is attached
