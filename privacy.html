@@ -179,7 +179,7 @@
 </header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="subtitle">Platterhead (bundle id <code>guru.parso.tonearm</code>) · Last updated December 5, 2026</p>
+<p class="subtitle">Platterhead (bundle id <code>guru.parso.tonearm</code>) · Last updated December 14, 2026</p>
 <p class="lede">Platterhead collects nothing. There is no Platterhead server, no account, no analytics, and no advertising of any kind.</p>
 <p>Platterhead is a free, open-source music player. This page explains, plainly, what the
   app stores and who it talks to — and it talks to no one unless you explicitly ask it to.</p>
@@ -208,7 +208,17 @@
 <li><strong>archive.org</strong> — for any public item, list, or collection URL you paste in.
     Private lists require your archive.org username and password, stored only in Keychain as above.</li>
 <li><strong>Apple's iTunes Search API</strong> — to look up missing cover art for tracks
-    that don't already have embedded artwork.</li>
+    that don't already have embedded artwork, and to search Apple's public podcast catalog
+    when you use Find → Podcasts. Podcast episode audio is downloaded directly from the
+    publisher's public RSS feed; Platterhead does not access your Apple Podcasts account,
+    library, follows or history.</li>
+<li><strong>Apple Music / MusicKit</strong> — only when you open Find → Apple Music and
+    choose to browse or play. Playback uses your Apple Music subscription and Apple's
+    MusicKit; Platterhead does not receive or store your Apple Music library or Apple
+    Account credentials.</li>
+<li><strong>Apple StoreKit</strong> — only when you choose the optional “Contribute to
+    Development” tip. Apple processes the purchase; Platterhead receives no payment or card
+    details and unlocks nothing.</li>
 <li><strong>Apple's Speech framework</strong> — only when you start CarPlay voice search,
     and only with an on-device recognition model. The microphone audio and transcript stay on
     your iPhone; Platterhead never stores them and never sends them to Apple.</li>
