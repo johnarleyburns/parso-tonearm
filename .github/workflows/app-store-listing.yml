@@ -12,6 +12,7 @@ on:
           - inspect
           - apply
           - notes
+          - attach
       locale:
         description: App Store locale
         required: true
@@ -84,6 +85,18 @@ jobs:
       - name: Inspect App Store listing
         if: inputs.command == 'inspect'
         run: ruby scripts/app_store_listing.rb inspect
+
+      - name: Attach build to version
+        if: inputs.command == 'attach'
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -Eeuo pipefail
+          test "$CONFIRM" = "UPDATE" || { echo 'Type UPDATE in confirm to attach the build' >&2; exit 2; }
+          test -n "$BUILD" || { echo '::error::build input is required' >&2; exit 2; }
+          ruby scripts/app_store_listing.rb attach --version "$VERSION" --build "$BUILD" --confirm UPDATE
 
       - name: Update App Review notes
         if: inputs.command == 'notes'

@@ -331,20 +331,21 @@ def audit_listing(api, app)
     puts "  #{attributes['locale']}: description=#{description.length}/4000 keywords=#{keywords.length}/100 promo=#{promotional.length}/170 whatsNew=#{whats_new.length} support=#{attributes['supportUrl'].inspect} marketing=#{attributes['marketingUrl'].inspect} missing=#{missing.join(',')}"
   end
 
-  if (price = api.safe_get("/apps/#{app.fetch('id')}/appPriceSchedule", {
-                            "limit" => 50,
-                            "include" => "baseTerritory,manualPrices"
-                          }))
+  price, price_status = api.safe_get_with_status("/apps/#{app.fetch('id')}/appPriceSchedule", {
+    "limit" => 50,
+    "include" => "baseTerritory,manualPrices"
+  })
+  if price && price.dig("data")
     base = included_by_id(price)[price.dig("data", "relationships", "baseTerritory", "data", "id")]
     prices = price.dig("data", "relationships", "manualPrices", "data") || []
-    puts "Price schedule: baseTerritory=#{base&.dig('attributes', 'countryCode') || 'unknown'} manualPrices=#{prices.length}"
+    puts "Price schedule: HTTP #{price_status} baseTerritory=#{base&.dig('attributes', 'countryCode') || 'unknown'} manualPrices=#{prices.length}"
   else
     details = api.safe_get("/apps/#{app.fetch('id')}", { "include" => "appPriceSchedule" })
     schedule = included_by_id(details)[details&.dig("data", "relationships", "appPriceSchedule", "data", "id")]
     if schedule
       puts "Price schedule: baseTerritory=#{schedule.dig('attributes', 'baseTerritory').inspect} included=present"
     else
-      puts "Price schedule: unavailable through API (verify the free price in App Store Connect)"
+      puts "Price schedule: unavailable through API (HTTP #{price_status}; verify the free price in App Store Connect)"
     end
   end
 
@@ -728,7 +729,8 @@ def attach_build(api, app, version, build_version)
   response = api.get("/builds", {
     "filter[app]" => app.fetch("id"),
     "filter[version]" => build_version.to_s,
-    "limit" => 10
+    "limit" => 10,
+    "include" => "preReleaseVersion"
   })
   build = response.fetch("data", []).find { |item| item.dig("attributes", "version") == build_version.to_s }
   abort "No App Store Connect build #{build_version} found for #{BUNDLE_ID}" unless build
@@ -736,6 +738,55 @@ def attach_build(api, app, version, build_version)
     data: { type: "builds", id: build.fetch("id") }
   })
   puts "Attached build #{build_version} (#{build.fetch('id')})"
+end
+
+def attach_build_for_submission(api, requested_version, build_number, confirmation)
+  abort "Type UPDATE in confirm to attach the build" unless confirmation == "UPDATE"
+  abort "--build is required for attach" if build_number.to_s.empty?
+  app = app_record(api)
+  version = editable_version(api, app, requested_version)
+  abort "No editable App Store version found for #{BUNDLE_ID}" unless version
+  state = version.dig("attributes", "appStoreState")
+  unless state == "PREPARE_FOR_SUBMISSION"
+    abort "Version #{requested_version} is #{state}; expected PREPARE_FOR_SUBMISSION before attaching a build"
+  end
+
+  response = api.get("/builds", {
+    "filter[app]" => app.fetch("id"),
+    "filter[version]" => build_number.to_s,
+    "limit" => 10,
+    "include" => "preReleaseVersion"
+  })
+  builds = response.fetch("data", [])
+  build = builds.find { |item| item.dig("attributes", "version") == build_number.to_s }
+  abort "No App Store Connect build #{build_number} found for #{BUNDLE_ID}" unless build
+  attrs = build.fetch("attributes")
+  pre_release = included_by_id(response)[build.dig("relationships", "preReleaseVersion", "data", "id")]
+  marketing_version = pre_release&.dig("attributes", "version").to_s
+  abort "Build #{build_number} is #{attrs['processingState'].inspect}, not VALID" unless attrs["processingState"] == "VALID"
+  abort "Build #{build_number} is expired" if attrs["expired"]
+  unless marketing_version == version.dig("attributes", "versionString").to_s
+    abort "Build #{build_number} marketing version #{marketing_version.inspect} does not match #{requested_version}"
+  end
+
+  api.patch("/appStoreVersions/#{version.fetch('id')}/relationships/build", {
+    data: { type: "builds", id: build.fetch("id") }
+  })
+  attached = api.get("/appStoreVersions/#{version.fetch('id')}/build").dig("data", "attributes") || {}
+  unless attached["version"] == build_number.to_s && attached["processingState"] == "VALID"
+    abort "Build attach verification failed: #{attached.inspect}"
+  end
+  puts "Attached and verified build #{marketing_version} (#{build_number}) on version #{requested_version}"
+
+  iaps = api.get("/apps/#{app.fetch('id')}/inAppPurchasesV2", { "limit" => 50 })
+  iap = iaps.fetch("data", []).find { |item| item.dig("attributes", "productId") == "guru.parso.tonearm.support.dev" }
+  abort "IAP guru.parso.tonearm.support.dev not found" unless iap
+  iap_attrs = iap.fetch("attributes")
+  unless iap_attrs["state"] == "READY_TO_SUBMIT" && iap_attrs["inAppPurchaseType"] == "CONSUMABLE"
+    abort "IAP is #{iap_attrs['inAppPurchaseType']} state=#{iap_attrs['state']}; expected CONSUMABLE READY_TO_SUBMIT"
+  end
+  puts "IAP ready: #{iap_attrs['productId']} type=#{iap_attrs['inAppPurchaseType']} state=#{iap_attrs['state']}"
+  puts "Next manual step: attach the first IAP to version #{requested_version} in App Store Connect, then submit."
 end
 
 def screenshot_prefix(locale)
@@ -933,8 +984,10 @@ when "apply"
 when "notes"
   abort "--notes is required for notes" unless options[:notes]
   update_review_notes(api, options[:notes], options[:version], options[:confirm])
+when "attach"
+  attach_build_for_submission(api, options[:version] || "1.1", options[:build], options[:confirm])
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|notes|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|notes|attach|remove ..."
 end
