@@ -24,22 +24,26 @@ struct PodcastsFindView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text("Catalog from Apple Podcasts")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkTertiary)
-                Spacer()
-                if state == .loading {
-                    ProgressView().tint(Palette.accent)
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 8) {
+                PageHeaderSlot(horizontalPadding: 16)
+                HStack {
+                    Text("Catalog from Apple Podcasts")
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.inkTertiary)
+                    Spacer()
+                    if state == .loading {
+                        ProgressView().tint(Palette.accent)
+                    }
                 }
-            }
-            .padding(.horizontal, 16)
-            .padding(.top, 4)
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
 
-            content
+                content
+            }
+            .frame(maxWidth: .infinity, alignment: .top)
+            .padding(.bottom, 160)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: "\(trimmedQuery)|\(retryTick)") { await search() }
     }
 
@@ -74,22 +78,19 @@ struct PodcastsFindView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(24)
             case .loaded:
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(shows) { show in
-                            NavigationLink {
-                                PodcastShowView(show: show)
-                            } label: {
-                                showRow(show)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("find.podcast.show.\(show.id)")
-                            Divider().overlay(Palette.hairline)
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(shows) { show in
+                        NavigationLink {
+                            PodcastShowView(show: show)
+                        } label: {
+                            showRow(show)
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("find.podcast.show.\(show.id)")
+                        Divider().overlay(Palette.hairline)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 160)
                 }
+                .padding(.horizontal, 16)
                 .accessibilityIdentifier("find.podcasts.results")
             }
         }
@@ -519,6 +520,7 @@ struct PodcastsLibraryView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
+                PageHeaderSlot()
                 if sources.isEmpty {
                     emptyState
                 } else {

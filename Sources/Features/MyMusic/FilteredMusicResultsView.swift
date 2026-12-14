@@ -44,6 +44,7 @@ struct FilteredMusicResultsView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
+                PageHeaderSlot()
                 if isFiltering {
                     ProgressView()
                         .tint(Palette.accent)

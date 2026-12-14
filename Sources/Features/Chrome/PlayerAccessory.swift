@@ -10,28 +10,38 @@ struct MiniPlayerAccessory: View {
 
     var body: some View {
         HStack(spacing: 10) {
+            // One button for the entire artwork/title/empty-space area. It
+            // used to be two buttons split around the artwork and label, so a
+            // tap on the padding or the gap between them did nothing — which
+            // read as "I have to tap the mini player several times". The
+            // trailing play/pause control stays separate.
             Button { appState.showNowPlaying = true } label: {
-                ArtworkView(trackRow: player.currentTrack,
-                            seed: player.currentTrack?.album?.title ?? "now-playing",
-                            cornerRadius: Metrics.cornerSmall)
-                    .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
+                HStack(spacing: 10) {
+                    ArtworkView(trackRow: player.currentTrack,
+                                seed: player.currentTrack?.album?.title ?? "now-playing",
+                                cornerRadius: Metrics.cornerSmall)
+                        .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(player.currentTrack?.track.title ?? "")
+                            .font(Typography.headline)
+                            .lineLimit(1)
+                            .accessibilityIdentifier("mini.title")
+                        Text(subtitle)
+                            .font(Typography.caption)
+                            .foregroundStyle(Palette.inkSecondary)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 6)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .buttonStyle(.plain)
             .matchedTransitionSource(id: "now-playing", in: transitionNamespace)
-            Button { appState.showNowPlaying = true } label: {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(player.currentTrack?.track.title ?? "")
-                        .font(Typography.headline)
-                        .lineLimit(1)
-                        .accessibilityIdentifier("mini.title")
-                    Text(subtitle)
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkSecondary)
-                        .lineLimit(1)
-                }
-            }
-            .buttonStyle(.plain)
-            Spacer(minLength: 6)
+            .accessibilityLabel("Now Playing")
+            .accessibilityValue(subtitle)
+            .accessibilityIdentifier("mini.open")
             Button { player.togglePlayPause() } label: {
                 // A tap while buffering is deliberately ignored (AudioPlayer.togglePlayPause) so
                 // it can't cancel a still-pending play request — show a spinner here instead of

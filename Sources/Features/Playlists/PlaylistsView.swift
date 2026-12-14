@@ -45,6 +45,10 @@ struct PlaylistsView: View {
     private var content: some View {
             VStack(alignment: .leading, spacing: 0) {
                 List {
+                    PageHeaderSlot()
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                     // NavigationRow already draws its own trailing chevron
                     // for this app's custom row styling — wrapping it
                     // directly in `NavigationLink(value:) { ... }` also gets

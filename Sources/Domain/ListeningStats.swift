@@ -224,6 +224,49 @@ public enum ListeningStats {
         return rankedTracks(Array(trackBuckets.values), limit: limit)
     }
 
+    /// Period-scoped artist ranking, using the same credited-listening and
+    /// tie-break rules as the all-time summary.
+    public static func topArtists(
+        events: [PlayEvent],
+        tracks: [TrackRow],
+        since: Date?,
+        limit: Int = 10
+    ) -> [NameRank] {
+        topNames(events: events, tracks: tracks, since: since, limit: limit,
+                 name: artistName(for:))
+    }
+
+    /// Period-scoped album ranking.
+    public static func topAlbums(
+        events: [PlayEvent],
+        tracks: [TrackRow],
+        since: Date?,
+        limit: Int = 10
+    ) -> [NameRank] {
+        topNames(events: events, tracks: tracks, since: since, limit: limit,
+                 name: albumName(for:))
+    }
+
+    private static func topNames(
+        events: [PlayEvent],
+        tracks: [TrackRow],
+        since: Date?,
+        limit: Int,
+        name: (TrackRow) -> String
+    ) -> [NameRank] {
+        let rowsByID = Dictionary(uniqueKeysWithValues: tracks.map { ($0.id, $0) })
+        var buckets: [String: NameBucket] = [:]
+        for event in events {
+            if let since, event.playedAt < since { continue }
+            guard let row = rowsByID[event.trackId] else { continue }
+            let value = name(row)
+            let listened = listenedSeconds(for: event, row: row)
+            buckets[value, default: NameBucket(name: value, artworkRow: row)]
+                .addPlay(listenedSeconds: listened)
+        }
+        return rankedNames(Array(buckets.values), limit: limit)
+    }
+
     private enum Period {
         case day
         case month

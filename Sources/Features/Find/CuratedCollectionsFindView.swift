@@ -81,11 +81,15 @@ struct CuratedCollectionsFindView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            header
-            content
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 10) {
+                PageHeaderSlot(horizontalPadding: 16)
+                header
+                content
+            }
+            .frame(maxWidth: .infinity, alignment: .top)
+            .padding(.bottom, 160)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: collection.id) { await reload() }
         .trackDetailSheet(for: $detail)
     }
@@ -154,40 +158,37 @@ struct CuratedCollectionsFindView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(24)
             } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(Array(visibleNodes.enumerated()), id: \.element.id) { _, node in
-                            Button {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(visibleNodes.enumerated()), id: \.element.id) { _, node in
+                        Button {
+                            guard let source else { return }
+                            detail = FindTrackDetails.remote(
+                                RemoteFindItem(source: source, node: node),
+                                appState: appState,
+                                playlistName: collection.collectionTitle)
+                        } label: {
+                            CuratedCollectionTrackRow(
+                                node: node,
+                                artworkAsset: collection.artworkAsset,
+                                isInLibrary: existingNodeIDs.contains(node.id))
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            Button("Not interested", role: .destructive) {
                                 guard let source else { return }
-                                detail = FindTrackDetails.remote(
-                                    RemoteFindItem(source: source, node: node),
-                                    appState: appState,
-                                    playlistName: collection.collectionTitle)
-                            } label: {
-                                CuratedCollectionTrackRow(
-                                    node: node,
-                                    artworkAsset: collection.artworkAsset,
-                                    isInLibrary: existingNodeIDs.contains(node.id))
-                            }
-                            .buttonStyle(.plain)
-                            .contextMenu {
-                                Button("Not interested", role: .destructive) {
-                                    guard let source else { return }
-                                    let item = RemoteFindItem(source: source, node: node)
-                                    Task {
-                                        await RemoteFindActions.markNotInterested(item, appState: appState)
-                                        nodes.removeAll { $0.id == node.id }
-                                        if nodes.isEmpty { state = .empty }
-                                    }
+                                let item = RemoteFindItem(source: source, node: node)
+                                Task {
+                                    await RemoteFindActions.markNotInterested(item, appState: appState)
+                                    nodes.removeAll { $0.id == node.id }
+                                    if nodes.isEmpty { state = .empty }
                                 }
                             }
-                            .accessibilityIdentifier("find.collection.\(collection.id).track.\(node.id)")
-                            Divider().overlay(Palette.hairline)
                         }
+                        .accessibilityIdentifier("find.collection.\(collection.id).track.\(node.id)")
+                        Divider().overlay(Palette.hairline)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 160)
                 }
+                .padding(.horizontal, 16)
                 .accessibilityIdentifier("find.collection.\(collection.id).results")
             }
         }

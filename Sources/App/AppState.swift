@@ -115,6 +115,10 @@ final class AppState: ObservableObject {
     /// Computed with the same play-history pass as the stats summary, so the
     /// picker never re-reads the database when the user changes periods.
     @Published private(set) var listenTopTracks: [ListeningPeriod: [ListeningStats.TrackRank]] = [:]
+    /// The same period-scoped ranking for artists and albums, used by the
+    /// Listening Stats detail pickers.
+    @Published private(set) var listenTopArtists: [ListeningPeriod: [ListeningStats.NameRank]] = [:]
+    @Published private(set) var listenTopAlbums: [ListeningPeriod: [ListeningStats.NameRank]] = [:]
     @Published var searchText: String = ""
     /// True only while the Find query field has keyboard focus. The root shell combines it with
     /// the active tab (`FindSearchChromeState`) so a stale value can never hide other tabs' chrome.
@@ -157,6 +161,8 @@ final class AppState: ObservableObject {
     @Published var pendingArtistFilter: String?
     /// Album id to land on after a Listen shelf tap; consumed by MyMusicView.
     @Published var pendingAlbumFilter: Int64?
+    /// Track id to push inside My Music after a Listening Stats top-song tap.
+    @Published var pendingSongFilter: Int64?
     /// Scope to land on after a Listen shelf's "More…"; consumed by MyMusicView.
     @Published var pendingMyMusicRoute: MyMusicRoute?
     /// One-shot source to push after a global Add Remote Library flow. The
@@ -244,6 +250,11 @@ final class AppState: ObservableObject {
         self.store = store
         self.keepPlayingMixContinuation = KeepPlayingMixContinuation(store: store)
         Self.shared = self
+        // Wire Keep Playing's musical continuation as soon as the app state
+        // exists, not only after Discovery's launch sequence finishes. A
+        // toggle flip in the first seconds of a launch must still get a real
+        // BPM/key mix instead of falling through to shuffle.
+        AudioPlayer.shared.keepPlayingMixProvider = keepPlayingMixContinuation
         if let saved = UserDefaults.standard.object(forKey: Self.lastTabKey) as? Int,
             let restored = AppTab(rawValue: saved)
         {
@@ -428,6 +439,7 @@ final class AppState: ObservableObject {
         AudioPlayer.shared.streamOnCellular = streamOnCellular
         AudioPlayer.shared.prefetchDepth = PrefetchDepthPolicy.clamp(prefetchDepth)
         AudioPlayer.shared.preferFLAC = preferFLAC
+        AudioPlayer.shared.keepPlayingMixProvider = keepPlayingMixContinuation
         AudioPlayer.shared.keepPlayingEnabled = keepPlayingEnabled
         let lookup = artworkLookup
         Task { await ArtworkService.shared.setArtworkLookupEnabled(lookup) }
@@ -519,12 +531,18 @@ final class AppState: ObservableObject {
                 ListeningStats.summarize(events: events, tracks: tracks, rankLimit: 20),
                 ListeningStats.lastSevenDays(events: events, tracks: tracks),
                 Self.computeListenTopTracks(events: events, tracks: tracks,
+                                     calendar: calendar, now: now),
+                Self.computeListenTopArtists(events: events, tracks: tracks,
+                                      calendar: calendar, now: now),
+                Self.computeListenTopAlbums(events: events, tracks: tracks,
                                      calendar: calendar, now: now)
             )
         }.value
         listeningStats = derived.0
         weeklyListening = derived.1
         listenTopTracks = derived.2
+        listenTopArtists = derived.3
+        listenTopAlbums = derived.4
         WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
     }
 
@@ -546,6 +564,42 @@ final class AppState: ObservableObject {
                             && !AmbientLibraryPolicy.isPodcast($0.row)
                     }
                     .prefix(10))
+        }
+        return result
+    }
+
+    /// Period-scoped artist ranking for Listening Stats' period picker.
+    /// Ambient loops and podcast episodes are removed before ranking so they
+    /// can never surface as a "Top Artist" through a representative row.
+    nonisolated private static func computeListenTopArtists(
+        events: [PlayEvent], tracks: [TrackRow], calendar: Calendar, now: Date
+    ) -> [ListeningPeriod: [ListeningStats.NameRank]] {
+        let eligible = tracks.filter {
+            !AmbientLibraryPolicy.isAmbient($0) && !AmbientLibraryPolicy.isPodcast($0)
+        }
+        var result: [ListeningPeriod: [ListeningStats.NameRank]] = [:]
+        for period in ListeningPeriod.allCases {
+            let ranked = ListeningStats.topArtists(
+                events: events, tracks: eligible,
+                since: period.start(calendar: calendar, now: now), limit: 10)
+            result[period] = ranked
+        }
+        return result
+    }
+
+    /// Period-scoped album ranking for Listening Stats' period picker.
+    nonisolated private static func computeListenTopAlbums(
+        events: [PlayEvent], tracks: [TrackRow], calendar: Calendar, now: Date
+    ) -> [ListeningPeriod: [ListeningStats.NameRank]] {
+        let eligible = tracks.filter {
+            !AmbientLibraryPolicy.isAmbient($0) && !AmbientLibraryPolicy.isPodcast($0)
+        }
+        var result: [ListeningPeriod: [ListeningStats.NameRank]] = [:]
+        for period in ListeningPeriod.allCases {
+            let ranked = ListeningStats.topAlbums(
+                events: events, tracks: eligible,
+                since: period.start(calendar: calendar, now: now), limit: 10)
+            result[period] = ranked
         }
         return result
     }
@@ -576,6 +630,8 @@ final class AppState: ObservableObject {
             listeningStats = .empty
             weeklyListening = .empty
             listenTopTracks = [:]
+            listenTopArtists = [:]
+            listenTopAlbums = [:]
             return
         }
         let events = (try? await store.allPlayEvents()) ?? []
@@ -586,12 +642,18 @@ final class AppState: ObservableObject {
                 ListeningStats.summarize(events: events, tracks: tracks, rankLimit: 20),
                 ListeningStats.lastSevenDays(events: events, tracks: tracks),
                 Self.computeListenTopTracks(events: events, tracks: tracks,
+                                     calendar: calendar, now: now),
+                Self.computeListenTopArtists(events: events, tracks: tracks,
+                                      calendar: calendar, now: now),
+                Self.computeListenTopAlbums(events: events, tracks: tracks,
                                      calendar: calendar, now: now)
             )
         }.value
         listeningStats = derived.0
         weeklyListening = derived.1
         listenTopTracks = derived.2
+        listenTopArtists = derived.3
+        listenTopAlbums = derived.4
         WidgetSnapshotPublisher.publish(appState: self, player: AudioPlayer.shared)
     }
 

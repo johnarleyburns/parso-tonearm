@@ -211,6 +211,32 @@ import Testing
         #expect(ListeningPeriod.allTime.start(calendar: calendar, now: now) == nil)
     }
 
+    @Test func testTopArtistsAndAlbumsFilterToTheSelectedPeriod() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        calendar.firstWeekday = 2
+        let now = date(calendar, year: 2026, month: 12, day: 9, hour: 12)
+        let rows = [
+            track(id: 1, title: "This Week", artist: "Artist A", album: "Album A", duration: 180),
+            track(id: 2, title: "Older", artist: "Artist B", album: "Album B", duration: 180),
+        ]
+        let events = [
+            event(trackId: 1, at: date(calendar, year: 2026, month: 12, day: 8, hour: 9)),
+            event(trackId: 1, at: date(calendar, year: 2026, month: 12, day: 8, hour: 10)),
+            event(trackId: 2, at: date(calendar, year: 2026, month: 11, day: 10, hour: 9)),
+        ]
+
+        let week = ListeningPeriod.week.start(calendar: calendar, now: now)
+        #expect(ListeningStats.topArtists(events: events, tracks: rows, since: week, limit: 10)
+            .map(\.name) == ["Artist A"])
+        #expect(ListeningStats.topAlbums(events: events, tracks: rows, since: week, limit: 10)
+            .map(\.name) == ["Album A"])
+        #expect(ListeningStats.topArtists(events: events, tracks: rows, since: nil, limit: 10)
+            .map(\.name) == ["Artist A", "Artist B"])
+        #expect(ListeningStats.topAlbums(events: events, tracks: rows, since: nil, limit: 10)
+            .map(\.name) == ["Album A", "Album B"])
+    }
+
     @Test func testTopTracksFiltersToTheSelectedPeriodAndRanksByListenCount() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!

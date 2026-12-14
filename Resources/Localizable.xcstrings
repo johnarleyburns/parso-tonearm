@@ -23342,6 +23342,54 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Capa e EQ" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "插图与均衡器" } }
       }
+    },
+    "Last 7 Days" : {
+      "comment" : "UI text shown in: Listening Stats Detail (Sources/Features/Listen/ListeningStatsDetailView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Letzte 7 Tage" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last 7 Days" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Últimos 7 días" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "7 derniers jours" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "過去7日" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Últimos 7 dias" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最近 7 天" } }
+      }
+    },
+    "Last 7 Weeks" : {
+      "comment" : "UI text shown in: Listening Stats Detail (Sources/Features/Listen/ListeningStatsDetailView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Letzte 7 Wochen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last 7 Weeks" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Últimas 7 semanas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "7 dernières semaines" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "過去7週間" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Últimas 7 semanas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最近 7 周" } }
+      }
+    },
+    "Last 7 Months" : {
+      "comment" : "UI text shown in: Listening Stats Detail (Sources/Features/Listen/ListeningStatsDetailView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Letzte 7 Monate" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last 7 Months" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Últimos 7 meses" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "7 derniers mois" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "過去7か月" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Últimos 7 meses" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "最近 7 个月" } }
+      }
+    },
+    "Chart range" : {
+      "comment" : "UI text shown in: Listening Stats Detail (Sources/Features/Listen/ListeningStatsDetailView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Diagrammbereich" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chart range" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Rango del gráfico" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Plage du graphique" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "グラフ範囲" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Intervalo do gráfico" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "图表范围" } }
+      }
     }
   },
   "version" : "1.0"

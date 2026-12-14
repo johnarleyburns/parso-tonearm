@@ -42,11 +42,15 @@ struct ClassicalFindView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            header
-            content
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 10) {
+                PageHeaderSlot(horizontalPadding: 16)
+                header
+                content
+            }
+            .frame(maxWidth: .infinity, alignment: .top)
+            .padding(.bottom, 160)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task { await reload() }
         .trackDetailSheet(for: $detail)
     }
@@ -112,32 +116,29 @@ struct ClassicalFindView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(24)
             } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(visibleGroups) { visible in
-                            groupHeader(visible.group)
-                            ForEach(visible.nodes, id: \.id) { node in
-                                Button {
-                                    detail = FindTrackDetails.remote(
-                                        RemoteFindItem(source: visible.group.source, node: node),
-                                        appState: appState,
-                                        playlistName: visible.group.collection.collectionTitle)
-                                } label: {
-                                    CuratedCollectionTrackRow(
-                                        node: node,
-                                        artworkAsset: visible.group.collection.artworkAsset,
-                                        isInLibrary: false)
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier(
-                                    "find.classical.\(visible.group.collection.id).track.\(node.id)")
-                                Divider().overlay(Palette.hairline)
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(visibleGroups) { visible in
+                        groupHeader(visible.group)
+                        ForEach(visible.nodes, id: \.id) { node in
+                            Button {
+                                detail = FindTrackDetails.remote(
+                                    RemoteFindItem(source: visible.group.source, node: node),
+                                    appState: appState,
+                                    playlistName: visible.group.collection.collectionTitle)
+                            } label: {
+                                CuratedCollectionTrackRow(
+                                    node: node,
+                                    artworkAsset: visible.group.collection.artworkAsset,
+                                    isInLibrary: false)
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier(
+                                "find.classical.\(visible.group.collection.id).track.\(node.id)")
+                            Divider().overlay(Palette.hairline)
                         }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 160)
                 }
+                .padding(.horizontal, 16)
                 .accessibilityIdentifier("find.classical.results")
             }
         }

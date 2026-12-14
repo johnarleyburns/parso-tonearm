@@ -6,15 +6,17 @@ import TonearmCore
 /// a soft cost), chosen by the same planner — from the anchor's own genre when
 /// that genre can continue, otherwise from the whole analysed library.
 ///
-/// If no pair satisfies the strict rule, the nearest analysed tracks by BPM,
-/// key and energy are used instead (still a musical pick, not a shuffle), and
-/// the result says so so the UI can explain it honestly.
+/// The harmonic and tempo gates are hard. A 2A track may only continue to 1A,
+/// 3A, 2B or 2A; an exact-BPM track with an incompatible key is never a valid
+/// pick, and a "nearest" analysed track outside ±8% is not substituted for a
+/// real match. When no strict continuation exists the result is empty and the
+/// player's visible shuffle fallback runs (label: "Shuffled · no match").
 ///
 /// When the preceding track has no current analysis (a new import, a remote
-/// row, or Apple Music), there is no transition to verify. The provider still
-/// starts a strict/nearest analysed chain from a library seed rather than
-/// returning empty, because an empty result makes the player append a random
-/// shuffle — the wrong outcome for an analysed library.
+/// row, or Apple Music), there is no transition to verify. The provider starts
+/// a strict chain from a library seed rather than returning empty, because an
+/// analysed library can still supply a coherent mix; if even that chain has no
+/// strict pair, the fallback is used.
 public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
     /// One analysed pool for both Keep Playing and Listen's recommendations.
     public static let shared = KeepPlayingMixContinuation(store: .shared)
@@ -65,12 +67,12 @@ public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
     }
 
     /// Listen's "Recommended for you": one musical pick per analysed top
-    /// song, using the same strict/nearest BPM-key-energy planner as Keep
-    /// Playing. Unanalysed anchors are skipped rather than replaced by a
-    /// random analysed seed — a recommendation must be explainable by the
-    /// song the listener actually played. Every id in `excluding` (the
-    /// visible top-10 list, the durable never-recommend blocklist, and picks
-    /// already made) is filtered out.
+    /// song, using the same strict BPM-key-energy planner as Keep Playing.
+    /// Unanalysed anchors are skipped rather than replaced by a random
+    /// analysed seed — a recommendation must be explainable by the song the
+    /// listener actually played. Every id in `excluding` (the visible top-10
+    /// list, the durable never-recommend blocklist, and picks already made) is
+    /// filtered out.
     public func recommendations(
         anchors: [Int64], excluding: Set<Int64>, limit: Int
     ) async -> KeepPlayingMixResult {
@@ -101,10 +103,12 @@ public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
         return KeepPlayingMixResult(trackIDs: picks, isRelaxed: relaxed)
     }
 
-    /// Plans strict (then nearest-analysed) picks after `anchor`. When
-    /// `includeAnchor` is true the anchor seeds a new chain and is part of
-    /// the result, so the caller appends an analysed track even though the
-    /// preceding queue track had no analysis.
+    /// Plans strict picks after `anchor`. When `includeAnchor` is true the
+    /// anchor seeds a new chain and is part of the result, so the caller
+    /// appends an analysed track even though the preceding queue track had no
+    /// analysis. An empty result means no strict pair exists; the caller then
+    /// uses its visible shuffle fallback rather than mislabelling a single
+    /// incompatible track as a mix match.
     private func plannedResult(
         anchor: MixCandidate, includeAnchor: Bool, candidates: [MixCandidate],
         limit: Int, seed: UInt64
@@ -131,67 +135,9 @@ public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
             strict = chain(sameGenre)
         }
         if strict.isEmpty { strict = chain(candidates) }
-        if !strict.isEmpty {
-            let picks = includeAnchor ? [anchor.trackID] + strict : strict
-            return KeepPlayingMixResult(trackIDs: Array(picks.prefix(limit)), isRelaxed: false)
-        }
-        let relaxed = relaxedPicks(
-            candidates, anchor: anchor, limit: includeAnchor ? max(0, limit - 1) : limit)
-        if !relaxed.isEmpty {
-            let picks = includeAnchor ? [anchor.trackID] + relaxed : relaxed
-            return KeepPlayingMixResult(trackIDs: Array(picks.prefix(limit)), isRelaxed: true)
-        }
-        // A seed with no analysed partner is still one honest analysed pick;
-        // empty here would send the player back to the shuffle fallback.
-        if includeAnchor {
-            return KeepPlayingMixResult(trackIDs: [anchor.trackID], isRelaxed: true)
-        }
-        return .empty
-    }
-
-    /// No strict pair exists. Rank every analysed candidate by how close it is
-    /// to the anchor musically: BPM difference first, then Camelot relation,
-    /// then energy. Missing BPM/key is still excluded (it cannot be mixed or
-    /// explained), but nothing analysed is thrown away for being slightly
-    /// outside ±8%.
-    private func relaxedPicks(
-        _ candidates: [MixCandidate], anchor: MixCandidate, limit: Int
-    ) -> [Int64] {
-        guard let anchorBPM = anchor.bpm, anchorBPM > 0, anchorBPM.isFinite,
-            let anchorKey = anchor.camelot, !anchorKey.isEmpty
-        else { return [] }
-        return
-            candidates
-            .filter { $0.trackID != anchor.trackID }
-            .compactMap { candidate -> (score: Double, id: Int64)? in
-                guard let bpm = candidate.bpm, bpm > 0, bpm.isFinite,
-                    let key = candidate.camelot, !key.isEmpty
-                else { return nil }
-                let bpmCost = abs(bpm / anchorBPM - 1) * 100
-                let keyCost: Double
-                if key == anchorKey {
-                    keyCost = 0
-                } else if MixCompatibility.keysCompatible(anchorKey, key) {
-                    keyCost = 1
-                } else {
-                    keyCost = 6
-                }
-                let energyCost: Double
-                if let energy = candidate.energy, let anchorEnergy = anchor.energy,
-                    energy.isFinite, anchorEnergy.isFinite
-                {
-                    energyCost = abs(energy - anchorEnergy) / 2
-                } else {
-                    energyCost = 0
-                }
-                return (bpmCost + keyCost + energyCost, candidate.trackID)
-            }
-            .sorted {
-                if $0.score != $1.score { return $0.score < $1.score }
-                return $0.id < $1.id
-            }
-            .prefix(limit)
-            .map(\.id)
+        guard !strict.isEmpty else { return .empty }
+        let picks = includeAnchor ? [anchor.trackID] + strict : strict
+        return KeepPlayingMixResult(trackIDs: Array(picks.prefix(limit)), isRelaxed: false)
     }
 
     private func refreshIfNeeded() async {

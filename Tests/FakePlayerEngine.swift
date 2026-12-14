@@ -146,6 +146,11 @@ extension AudioPlayer {
                 return engine
             })
         player.persistor = PlaybackPositionPersistor(stateStore: InMemoryPlaybackStatePersistence())
+        // Tests stage a queue and a provider, then drive the extension by
+        // hand (`extendKeepPlayingQueueForTesting()`). Letting the
+        // keepPlayingEnabled didSet fire its own async extension would race
+        // that setup. Production keeps the immediate-fill behavior.
+        player.keepPlayingAutoExtendsOnEnable = false
         // Keep the real item/prefetch path by default: tests that cover cached
         // playback, preload and prefetch need it. A test that must avoid the
         // network can set `ordinaryBuildItemHook`, `prefetchDepth = 0`, or

@@ -246,33 +246,14 @@ struct ListenView: View {
         appState.listenTopTracks[listenPeriod] ?? []
     }
 
-    private func periodTitle(_ period: ListeningPeriod) -> LocalizedStringKey {
-        switch period {
-        case .week: return "This Week"
-        case .month: return "This Month"
-        case .year: return "This Year"
-        case .allTime: return "All Time"
-        }
-    }
-
     /// Owner request: one period-scoped top-10 list instead of the three
     /// artists/albums/songs shelves, with a compact period picker on the
     /// right. The picker defaults to This Month.
     private var mostListened: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .center, spacing: 10) {
-                SectionHeader(title: "Most Played")
-                Picker("Period", selection: $listenPeriod) {
-                    ForEach(ListeningPeriod.allCases) { period in
-                        Text(periodTitle(period)).tag(period)
-                    }
-                }
-                .pickerStyle(.menu)
-                .font(Typography.caption)
-                .tint(Palette.accent)
-                .labelsHidden()
-                .accessibilityLabel(Text("Period"))
-                .accessibilityIdentifier("listen.topSongs.period")
+            SectionHeaderWithAccessory(title: "Most Played") {
+                ListeningPeriodMenu(selection: $listenPeriod,
+                                    identifier: "listen.topSongs.period")
             }
 
             if topTracksForPeriod.isEmpty {
@@ -496,15 +477,14 @@ struct ListenView: View {
 
     private func statsCard(_ stats: ListeningStats.Summary) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader(title: "Listening Stats")
-                .overlay(alignment: .trailing) {
-                    if stats.totalPlayCount > 0 {
-                        Button("Show more…") { showListeningStats = true }
-                            .font(Typography.callout)
-                            .foregroundStyle(Palette.accent)
-                            .accessibilityIdentifier("listen.stats.more")
-                    }
+            SectionHeaderWithAccessory(title: "Listening Stats") {
+                if stats.totalPlayCount > 0 {
+                    Button("Show more…") { showListeningStats = true }
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.accent)
+                        .accessibilityIdentifier("listen.stats.more")
                 }
+            }
 
             HStack(spacing: 10) {
                 statTile(title: "Plays", value: "\(stats.totalPlayCount)")

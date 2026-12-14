@@ -71,9 +71,25 @@ public final class AudioPlayer: ObservableObject {
                 keepPlayingExtensionTask = nil
                 keepPlayingExtensionInFlight = false
                 removeUnplayedKeepPlayingTracks()
+            } else if keepPlayingAutoExtendsOnEnable {
+                // Turning Keep Playing on is an explicit request to fill the
+                // queue now. Previously only the off branch did anything, so
+                // toggling it on near the end of a queue waited for a track
+                // change (or an app restart) before the tail appeared. Clear
+                // the per-position attempt guard as well: a previous failed
+                // attempt at this same index must not suppress this one.
+                resetKeepPlayingBoundary()
+                keepPlayingLastExtensionAttemptIndex = nil
+                maybeExtendKeepPlayingQueue()
             }
         }
     }
+
+    /// Production behavior: enabling Keep Playing fills the current queue
+    /// immediately. Tests that set up a queue first and then explicitly call
+    /// `extendKeepPlayingQueueForTesting()` disable this seam so the didSet
+    /// cannot race their hand-driven extension.
+    var keepPlayingAutoExtendsOnEnable = true
     /// Fallback shuffle order; injectable so tests are deterministic.
     var keepPlayingFallbackOrder: ([TrackRow]) -> [TrackRow] = { $0.shuffled() }
     /// Internal diagnostics only: the last extension had to relax album/artist diversity.

@@ -87,8 +87,9 @@ struct MyMusicSearchControls: View {
     @Binding var bpmPreset: MixBPMPreset?
     @Binding var mixKey: String?
     @Binding var energyPreset: MixEnergyPreset?
-    /// Mirrors keyboard focus of the query field (Name only).
-    var isQueryFocused: Binding<Bool> = .constant(false)
+    /// Parent-owned keyboard focus for the query field (Name only). A
+    /// `FocusState` binding survives the header moving between scroll hosts.
+    var focus: FocusState<Bool>.Binding? = nil
     /// My Music places its own search field above these controls; Find uses
     /// the field embedded here. Both share the same mode/filter behavior.
     var showsSearchField: Bool = true
@@ -104,7 +105,6 @@ struct MyMusicSearchControls: View {
                 mixControls
             }
         }
-        .padding(.horizontal, 18)
         .padding(.vertical, 8)
         .foregroundStyle(Palette.ink)
         .onChange(of: mode) { _, newMode in
@@ -113,7 +113,7 @@ struct MyMusicSearchControls: View {
             // nothing to clear it.
             if newMode == .mix {
                 appState.searchText = ""
-                isQueryFocused.wrappedValue = false
+                focus?.wrappedValue = false
                 return
             }
             bpmPreset = nil
@@ -129,7 +129,7 @@ struct MyMusicSearchControls: View {
         // On Mac the same search lives in the window toolbar (⌘F).
         #if os(iOS)
         SearchField(text: $appState.searchText, placeholder: "Search all your music…",
-                    isFocused: isQueryFocused)
+                    focus: focus)
             .accessibilityIdentifier("mymusic.search.text")
         #else
         EmptyView()
