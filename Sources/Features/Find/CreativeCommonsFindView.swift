@@ -65,11 +65,7 @@ struct CreativeCommonsFindView: View {
                     Text(genre?.name ?? String(localized: "All genres"))
                     Image(systemName: "chevron.down").font(Typography.caption)
                 }
-                .font(Typography.callout)
-                .foregroundStyle(Palette.accent)
-                .padding(.horizontal, 14)
-                .frame(minHeight: Metrics.minimumHitTarget)
-                .glassSurface(cornerRadius: Metrics.glassCornerRadius)
+                .modifier(FilterPillLabel(selected: false))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Jamendo genre")

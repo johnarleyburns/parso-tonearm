@@ -4,21 +4,34 @@ import TonearmCore
 /// Compact period menu shared by Most Played and Listening Stats' top lists.
 /// It is deliberately caption-sized: it sits on the same baseline as the
 /// section heading instead of competing with it.
+///
+/// Uses a `Menu` with an explicit caption-styled label instead of a
+/// `.pickerStyle(.menu)` `Picker`: on iOS the menu-style picker renders its
+/// selected value at the default body size and ignores the caption `.font`.
 struct ListeningPeriodMenu: View {
     @Binding var selection: ListeningPeriod
     var identifier: String = "listen.topSongs.period"
 
     var body: some View {
-        Picker("Period", selection: $selection) {
+        Menu {
             ForEach(ListeningPeriod.allCases) { period in
-                Text(title(for: period)).tag(period)
+                Button {
+                    selection = period
+                } label: {
+                    if period == selection {
+                        Label(title(for: period), systemImage: "checkmark")
+                    } else {
+                        Text(title(for: period))
+                    }
+                }
             }
+        } label: {
+            Text(title(for: selection))
+                .font(Typography.caption)
+                .foregroundStyle(Palette.accent)
         }
-        .pickerStyle(.menu)
-        .font(Typography.caption)
-        .tint(Palette.accent)
-        .labelsHidden()
         .accessibilityLabel(Text("Period"))
+        .accessibilityValue(Text(title(for: selection)))
         .accessibilityIdentifier(identifier)
     }
 

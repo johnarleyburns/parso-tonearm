@@ -1,22 +1,24 @@
 import Foundation
 import TonearmCore
 
-/// Keep Playing as an endless mix: from the last queued track, the next tracks
-/// that Build a Mix's rules allow (±8% BPM, compatible Camelot key, energy as
-/// a soft cost), chosen by the same planner — from the anchor's own genre when
-/// that genre can continue, otherwise from the whole analysed library.
+/// Keep Playing as an endless one-by-one Sound Index chain.
 ///
-/// The harmonic and tempo gates are hard. A 2A track may only continue to 1A,
-/// 3A, 2B or 2A; an exact-BPM track with an incompatible key is never a valid
-/// pick, and a "nearest" analysed track outside ±8% is not substituted for a
-/// real match. When no strict continuation exists the result is empty and the
-/// player's visible shuffle fallback runs (label: "Shuffled · no match").
+/// For the last queued item N, if N is in the Sound Index, the match set S is
+/// every unused analysed track within ±8% BPM with a compatible Camelot key
+/// (same key, same letter ±1 on the wheel with 12 wrapping to 1, or same
+/// number with the other letter). One track from S is chosen uniformly at
+/// random and appended as N + 1; that chosen track is then the anchor for
+/// N + 2, continuing one by one until the requested queue length is reached or
+/// S is empty. A 2A track may only continue to 1A, 3A, 2B or 2A; exact BPM
+/// never overrides an incompatible key and no "nearest" analysed track is
+/// substituted when no strict match exists.
 ///
 /// When the preceding track has no current analysis (a new import, a remote
-/// row, or Apple Music), there is no transition to verify. The provider starts
-/// a strict chain from a library seed rather than returning empty, because an
-/// analysed library can still supply a coherent mix; if even that chain has no
-/// strict pair, the fallback is used.
+/// row, or Apple Music), there is no transition to verify for it: a random
+/// indexed seed that can start a strict chain is appended first and the next
+/// item strictly matches that seed. If no strict continuation exists the
+/// result is empty and the player's visible shuffle fallback runs (label:
+/// "Shuffled · no match").
 public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
     /// One analysed pool for both Keep Playing and Listen's recommendations.
     public static let shared = KeepPlayingMixContinuation(store: .shared)
@@ -25,11 +27,20 @@ public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
     private var pool: [MixCandidate] = []
     private var genreByID: [Int64: String] = [:]
     private var loadedAt: Date?
+    private var rng: KeepPlayingMixChain.SplitMix64
     /// The library and its analysis change slowly; reload the pool at most this often.
     static let refreshInterval: TimeInterval = 600
 
     public init(store: LibraryStore) {
         self.store = store
+        self.rng = KeepPlayingMixChain.SplitMix64(
+            seed: UInt64.random(in: UInt64.min...UInt64.max))
+    }
+
+    /// Deterministic RNG seam for tests that pin a chain sequence.
+    init(store: LibraryStore, seed: UInt64) {
+        self.store = store
+        self.rng = KeepPlayingMixChain.SplitMix64(seed: seed)
     }
 
     public func mixContinuation(
@@ -37,33 +48,19 @@ public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
     ) async -> KeepPlayingMixResult {
         guard limit > 0 else { return .empty }
         await refreshIfNeeded()
-        // The player's exclusion set contains every queued track — including
-        // the anchor this continuation must follow. Keep that one candidate
-        // in the pool so the planner's `lockedFirst` actually holds; dropping
-        // it made the chain start from an arbitrary analysed track.
-        let anchoredPool = pool.filter {
-            $0.trackID == trackID || !excluding.contains($0.trackID)
+        let chainTracks = pool.compactMap { candidate -> KeepPlayingMixChain.Track? in
+            guard let bpm = candidate.bpm, bpm.isFinite, bpm > 0,
+                  let camelot = candidate.camelot
+            else { return nil }
+            return KeepPlayingMixChain.Track(
+                id: candidate.trackID, bpm: bpm, camelot: camelot,
+                genre: genreByID[candidate.trackID])
         }
-        guard !anchoredPool.isEmpty else { return .empty }
-        let seed = UInt64(Date().timeIntervalSince1970 * 1_000)
-
-        if let anchor = pool.first(where: { $0.trackID == trackID }) {
-            return plannedResult(
-                anchor: anchor, includeAnchor: false, candidates: anchoredPool,
-                limit: limit, seed: seed)
-        }
-
-        // The track that will play before this extension has no current
-        // BPM/key analysis (a new import, a remote row, Apple Music). There
-        // is no transition to verify, but a large analysed library can still
-        // supply a coherent analysed chain. Start it from an analysed seed
-        // instead of returning empty and letting the player append an
-        // arbitrary shuffle. The first pick is the seed; every pick after it
-        // follows the strict mixing rules.
-        let seedCandidate = anchoredPool[Int(seed % UInt64(anchoredPool.count))]
-        return plannedResult(
-            anchor: seedCandidate, includeAnchor: true, candidates: anchoredPool,
-            limit: limit, seed: seed)
+        let ids = KeepPlayingMixChain.continuation(
+            after: trackID, tracks: chainTracks, excluding: excluding,
+            limit: limit, rng: &rng)
+        guard !ids.isEmpty else { return .empty }
+        return KeepPlayingMixResult(trackIDs: ids, isRelaxed: false)
     }
 
     /// Listen's "Recommended for you": one musical pick per analysed top
@@ -149,12 +146,14 @@ public actor KeepPlayingMixContinuation: KeepPlayingMixProviding {
         var candidates: [MixCandidate] = []
         var genres: [Int64: String] = [:]
         for track in tracks {
-            guard let id = track.id, let bpm = info[id]?.bpm, let key = info[id]?.camelotKey,
-                MixCompatibility.isCamelot(key)
+            guard let id = track.id, let bpm = info[id]?.bpm, bpm.isFinite, bpm > 0,
+                  let key = info[id]?.camelotKey
             else { continue }
+            let normalizedKey = key.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+            guard MixCompatibility.isCamelot(normalizedKey) else { continue }
             candidates.append(
                 MixCandidate(
-                    trackID: id, bpm: bpm, camelot: key, energy: energies[id],
+                    trackID: id, bpm: bpm, camelot: normalizedKey, energy: energies[id],
                     artist: track.artistId.map { "artist:\($0)" },
                     albumID: track.albumId, duration: track.durationSec ?? 0))
             if let genre = track.genre?.trimmingCharacters(in: .whitespaces) { genres[id] = genre }
