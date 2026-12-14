@@ -91,6 +91,7 @@ struct LibraryView: View {
                 ZStack(alignment: .trailing) {
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 0) {
+                            PageHeaderSlot()
                             if showsHeader {
                                 ScreenHeader(title: "Music")
                             }
@@ -581,6 +582,32 @@ struct LibraryGroupDetailView: View {
         .frame(maxWidth: .infinity)
         .frame(minHeight: Metrics.secondaryButtonHeight)
         .glassSurface(cornerRadius: Metrics.cornerPill)
+    }
+}
+
+/// Section title with a compact trailing control (period menu, "Show more…").
+/// The control shares the title's first text baseline and uses the page's
+/// caption size, so it reads as part of the heading rather than a floating
+/// button of its own.
+struct SectionHeaderWithAccessory<Accessory: View>: View {
+    let title: LocalizedStringKey
+    let accessory: Accessory
+
+    init(title: LocalizedStringKey, @ViewBuilder accessory: () -> Accessory) {
+        self.title = title
+        self.accessory = accessory()
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(title)
+                .font(Typography.headline)
+            Spacer(minLength: 8)
+            accessory
+                .font(Typography.caption)
+        }
+        .padding(.horizontal, 2)
+        .padding(.bottom, 10)
     }
 }
 

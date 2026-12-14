@@ -26,15 +26,9 @@ extension LibraryStore {
             let rows = try Row.fetchAll(db, sql: """
                 SELECT genre, COUNT(*) AS n FROM (
                     SELECT TRIM(t.genre) AS genre,
-                           COALESCE(prep.bpmOverride,
-                                    CASE WHEN analysis.assetId = firstAsset.id THEN analysis.bpm END,
-                                    prep.bpm) AS bpm,
-                           UPPER(TRIM(COALESCE(
-                                    CASE WHEN analysis.assetId = firstAsset.id THEN analysis.key END,
-                                    prep.camelotKey))) AS camelot
+                           COALESCE(prep.bpmOverride, analysis.bpm, prep.bpm) AS bpm,
+                           UPPER(TRIM(COALESCE(analysis.key, prep.camelotKey))) AS camelot
                     FROM track t
-                    LEFT JOIN (SELECT trackId, MIN(id) AS id FROM asset GROUP BY trackId) firstAsset
-                      ON firstAsset.trackId = t.id
                     LEFT JOIN discovery_track_analysis analysis ON analysis.trackId = t.id
                     LEFT JOIN dj_track_prep prep ON prep.trackId = t.id
                     WHERE t.genre IS NOT NULL AND TRIM(t.genre) <> ''
@@ -52,6 +46,14 @@ extension LibraryStore {
     /// library result; DJ prep supplies a user BPM override and remains a
     /// fallback for tracks prepared by the DJ surface before discovery has
     /// completed.
+    ///
+    /// `discovery_track_analysis` holds one current row per track, attached to
+    /// whichever asset Discovery actually analysed. That is not always the
+    /// track's lowest/first asset row (Sound Index may have selected a later
+    /// one), so requiring `analysis.assetId == MIN(asset.id)` made an analysed
+    /// track look unanalysed to Keep Playing and emptied its mix pool. Trust
+    /// the current analysis row itself; the table's own primary key keeps it
+    /// scoped to this track.
     public func djLoadTrackInfo(trackIds: [Int64]) throws -> [Int64: DJLoadTrackInfo] {
         let ids = Array(Set(trackIds.filter { $0 >= 0 }))
         guard !ids.isEmpty else { return [:] }
@@ -59,8 +61,6 @@ extension LibraryStore {
             let placeholders = ids.map { _ in "?" }.joined(separator: ",")
             let rows = try Row.fetchAll(db, sql: """
                 SELECT t.id AS trackID,
-                       a.id AS assetID,
-                       analysis.assetId AS analysisAssetID,
                        analysis.bpm AS analysisBPM,
                        analysis.key AS analysisKey,
                        analysis.energy AS analysisEnergy,
@@ -68,10 +68,6 @@ extension LibraryStore {
                        prep.bpm AS prepBPM,
                        prep.camelotKey AS prepKey
                 FROM track t
-                LEFT JOIN asset a
-                  ON a.id = (
-                      SELECT MIN(a2.id) FROM asset a2 WHERE a2.trackId = t.id
-                  )
                 LEFT JOIN discovery_track_analysis analysis
                   ON analysis.trackId = t.id
                 LEFT JOIN dj_track_prep prep
@@ -83,9 +79,6 @@ extension LibraryStore {
             result.reserveCapacity(rows.count)
             for row in rows {
                 let id: Int64 = row["trackID"]
-                let assetID: Int64? = row["assetID"]
-                let analysisAssetID: Int64? = row["analysisAssetID"]
-                let analysisIsCurrent = assetID != nil && assetID == analysisAssetID
                 let analysisBPM: Double? = row["analysisBPM"]
                 let analysisKey: String? = row["analysisKey"]
                 let analysisEnergy: Double? = row["analysisEnergy"]
@@ -93,9 +86,9 @@ extension LibraryStore {
                 let prepBPM: Double? = row["prepBPM"]
                 let prepKey: String? = row["prepKey"]
                 result[id] = DJLoadTrackInfo(
-                    bpm: bpmOverride ?? (analysisIsCurrent ? analysisBPM : nil) ?? prepBPM,
-                    camelotKey: (analysisIsCurrent ? analysisKey : nil) ?? prepKey,
-                    energy: analysisIsCurrent ? analysisEnergy : nil)
+                    bpm: bpmOverride ?? analysisBPM ?? prepBPM,
+                    camelotKey: analysisKey ?? prepKey,
+                    energy: analysisEnergy)
             }
             return result
         }

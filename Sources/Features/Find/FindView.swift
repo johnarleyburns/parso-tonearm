@@ -13,7 +13,7 @@ struct FindView: View {
     @State private var bpmPreset: MixBPMPreset?
     @State private var mixKey: String?
     @State private var energyPreset: MixEnergyPreset?
-    @State private var queryFocused = false
+    @FocusState private var queryFocused: Bool
     @State private var jamendoActive = false
     @State private var podcastActive = false
     @State private var appleMusicActive = false
@@ -52,19 +52,7 @@ struct FindView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                MyMusicSearchControls(
-                    mode: $mode,
-                    bpmPreset: $bpmPreset,
-                    mixKey: $mixKey,
-                    energyPreset: $energyPreset,
-                    isQueryFocused: $queryFocused)
-
-                if mode == .all {
-                    discoveryPillRail
-                }
-
-                Group {
+            Group {
                     if podcastActive {
                         PodcastsFindView(query: appState.searchText)
                             .accessibilityIdentifier("find.podcasts")
@@ -109,19 +97,29 @@ struct FindView: View {
                                 identifier: "find.results")
                         }
                     } else {
-                        Text(mode == .all
-                             ? "Search your music to see results."
-                             : "Choose a BPM, key, or energy level to filter your music.")
-                            .font(Typography.callout)
-                            .foregroundStyle(Palette.inkSecondary)
-                            .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .padding(24)
-                            .accessibilityIdentifier("find.awaitingQuery")
+                        ScrollView {
+                            LazyVStack(alignment: .leading, spacing: 0) {
+                                PageHeaderSlot()
+                                Text(mode == .all
+                                     ? "Search your music to see results."
+                                     : "Choose a BPM, key, or energy level to filter your music.")
+                                    .font(Typography.callout)
+                                    .foregroundStyle(Palette.inkSecondary)
+                                    .multilineTextAlignment(.center)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(24)
+                                    .accessibilityIdentifier("find.awaitingQuery")
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 160)
+                        }
                     }
                 }
                 .frame(minHeight: Self.contentMinHeight, alignment: .top)
-            }
+                // The visible surface contributes this header to its own lazy
+                // scroll content, so Find's search field and discovery rail
+                // scroll away with the results instead of staying pinned.
+                .environment(\.pageHeader, PageHeaderContent(view: AnyView(pageHeader)))
             .background(Palette.libraryBackground.ignoresSafeArea())
             .navigationTitle("Find")
             .largeNavigationTitle()
@@ -226,6 +224,26 @@ struct FindView: View {
         #else
         AppleMusicFindView()
         #endif
+    }
+
+    /// Find's search/mode chrome and discovery pills, handed to whichever
+    /// result list is visible so they live inside its scroll content.
+    @ViewBuilder
+    private var pageHeader: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            MyMusicSearchControls(
+                mode: $mode,
+                bpmPreset: $bpmPreset,
+                mixKey: $mixKey,
+                energyPreset: $energyPreset,
+                focus: $queryFocused)
+                .padding(.top, 8)
+
+            if mode == .all {
+                discoveryPillRail
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func modeButton(
@@ -350,7 +368,6 @@ struct FindView: View {
                         appleMusicActive = !wasActive
                     }
                 }
-                .padding(.horizontal, 16)
             }
             .onChange(of: jamendoActive) { _, active in
                 guard active else { return }

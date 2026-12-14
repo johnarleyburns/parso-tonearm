@@ -63,11 +63,15 @@ struct ArchiveCollectionFindView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            header
-            content
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 10) {
+                PageHeaderSlot(horizontalPadding: 16)
+                header
+                content
+            }
+            .frame(maxWidth: .infinity, alignment: .top)
+            .padding(.bottom, 160)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: collection.id) { await reload() }
     }
 
@@ -137,25 +141,22 @@ struct ArchiveCollectionFindView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(24)
             } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(visibleMembers, id: \.identifier) { member in
-                            NavigationLink {
-                                ArchiveItemFindView(identifier: member.identifier,
-                                                    itemTitle: member.title,
-                                                    query: query,
-                                                    playlistName: collection.title)
-                            } label: {
-                                row(member)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("find.collection.\(collection.id).item.\(member.identifier)")
-                            Divider().overlay(Palette.hairline)
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(visibleMembers, id: \.identifier) { member in
+                        NavigationLink {
+                            ArchiveItemFindView(identifier: member.identifier,
+                                                itemTitle: member.title,
+                                                query: query,
+                                                playlistName: collection.title)
+                        } label: {
+                            row(member)
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("find.collection.\(collection.id).item.\(member.identifier)")
+                        Divider().overlay(Palette.hairline)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 160)
                 }
+                .padding(.horizontal, 16)
                 .accessibilityIdentifier("find.collection.\(collection.id).results")
             }
         }

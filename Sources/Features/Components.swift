@@ -125,9 +125,19 @@ struct ScreenHeader: View {
 struct SearchField: View {
     @Binding var text: String
     var placeholder: LocalizedStringKey
-    /// Optional focus mirror; callers that pass nothing keep their existing behavior.
-    var isFocused: Binding<Bool>?
+    /// Optional parent-owned focus. Callers whose header moves between scroll
+    /// hosts (My Music, Find) pass their own `@FocusState` so the first
+    /// keystroke can hand the keyboard to the results list without a drop.
+    var focus: FocusState<Bool>.Binding? = nil
     @FocusState private var fieldFocused: Bool
+
+    private func requestFocus() {
+        if focus != nil {
+            focus?.wrappedValue = true
+        } else {
+            fieldFocused = true
+        }
+    }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -137,7 +147,7 @@ struct SearchField: View {
                 .foregroundStyle(Palette.ink)
                 .autocorrectionDisabled()
                 .platformAutocapitalization(.never)
-                .focused($fieldFocused)
+                .modifier(SearchFieldFocus(binding: focus ?? $fieldFocused))
             if !text.isEmpty {
                 Button {
                     text = ""
@@ -149,20 +159,21 @@ struct SearchField: View {
                 .accessibilityLabel("Clear search")
             }
         }
-        .onChange(of: fieldFocused) { _, focused in
-            if isFocused?.wrappedValue != focused { isFocused?.wrappedValue = focused }
-        }
-        .onChange(of: isFocused?.wrappedValue ?? false) { _, wanted in
-            if fieldFocused != wanted { fieldFocused = wanted }
-        }
-        .onDisappear { isFocused?.wrappedValue = false }
         .font(Typography.body)
         .padding(.horizontal, Metrics.cornerMedium)
         .frame(minHeight: Metrics.fieldHeight)
         .glassSurface(cornerRadius: Metrics.cornerPill)
         // The whole pill is tappable and focuses the field, even when the text is empty.
         .contentShape(Rectangle())
-        .onTapGesture { fieldFocused = true }
+        .onTapGesture { requestFocus() }
+    }
+}
+
+private struct SearchFieldFocus: ViewModifier {
+    let binding: FocusState<Bool>.Binding
+
+    func body(content: Content) -> some View {
+        content.focused(binding)
     }
 }
 

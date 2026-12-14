@@ -72,29 +72,55 @@ import Testing
         }
     }
 
-    @Test func testNothingStrictReturnsNearestAnalysedTracksInsteadOfEmpty() async throws {
+    /// Owner report: exact-BPM tracks with incompatible Camelot keys were
+    /// being chosen as "nearest" matches and queued as if they were mix
+    /// matches. A 2A track may only continue to 1A, 3A, or 2B; BPM proximity
+    /// never overrides that hard harmonic gate.
+    @Test func testNoStrictContinuationReturnsEmptyInsteadOfIncompatibleNearest() async throws {
         let store = try LibraryStore(inMemory: true)
         let ids = try await seed(store, tracks: [
             (120, "8A", "House", 5), (110, "3B", "House", 5), (180, "11B", "Jazz", 5),
         ])
         let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
             after: ids[0], excluding: [], limit: 5)
-        #expect(result.isRelaxed)
-        #expect(result.trackIDs.first == ids[1], "the nearest BPM/key track wins over a random shuffle")
-        #expect(!result.trackIDs.contains(ids[0]))
+        #expect(result.trackIDs.isEmpty,
+                "no analysed track is within ±8% and Camelot-compatible; never invent one")
+        #expect(!result.isRelaxed)
     }
 
-    @Test func testRelaxedFallbackOrdersByEnergyWhenBPMAndKeyAreEqual() async throws {
+    /// The owner's exact rule, stated as 2A → 1A/3A/2B. A same-number other
+    /// letter or a one-number neighbour is allowed; every other key is not.
+    @Test func testTwoAOnlyContinuesToItsHarmonicNeighbours() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let ids = try await seed(store, tracks: [
+            (120, "2A", "House", 5),   // anchor
+            (121, "1A", "House", 5),   // compatible
+            (122, "3A", "House", 5),   // compatible
+            (119, "2B", "House", 5),   // compatible
+            (120, "7B", "House", 5),   // exact BPM, incompatible
+            (120, "2A", "House", 5),   // same key, compatible
+        ])
+        let compatible = Set([ids[1], ids[2], ids[3], ids[5]])
+        let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
+            after: ids[0], excluding: [], limit: 5)
+        #expect(!result.trackIDs.isEmpty)
+        #expect(Set(result.trackIDs).isSubset(of: compatible),
+                "2A may only continue to 1A, 3A, 2B, or 2A")
+        #expect(!result.trackIDs.contains(ids[4]),
+                "exact BPM does not make an incompatible Camelot key mixable")
+    }
+
+    @Test func testExactBpmDoesNotOverrideAnIncompatibleCamelotKey() async throws {
         let store = try LibraryStore(inMemory: true)
         let ids = try await seed(store, tracks: [
             (120, "8A", "House", 5),   // anchor
-            (120, "1A", "House", 9),   // same tempo, incompatible key, far energy
-            (120, "2A", "House", 5),   // same tempo, incompatible key, matching energy
+            (120, "1A", "House", 5),   // exact BPM, incompatible key
+            (121, "9A", "House", 5),   // within ±8%, compatible key
         ])
         let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
             after: ids[0], excluding: [], limit: 5)
-        #expect(result.isRelaxed)
-        #expect(result.trackIDs.first == ids[2], "energy closeness breaks the BPM/key tie")
+        #expect(result.trackIDs == [ids[2]],
+                "the compatible-key track wins even though its BPM is not exact")
     }
 
     // MARK: - The player's exclusion set contains the anchor
@@ -114,10 +140,8 @@ import Testing
         ])
         let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
             after: ids[0], excluding: [ids[0]], limit: 2)
-        #expect(result.isRelaxed,
+        #expect(result.trackIDs.isEmpty,
                 "no strict ±8% / compatible-key continuation exists from 120 BPM / 8A")
-        #expect(result.trackIDs.first == ids[1],
-                "the nearest analysed track to the actual anchor wins, not an arbitrary 170 BPM seed")
         #expect(!result.trackIDs.contains(ids[0]))
     }
 
@@ -149,9 +173,9 @@ import Testing
         #expect(Set(result.trackIDs).isSubset(of: Set(ids)))
     }
 
-    /// When the analysed library has no strict pair, the seed still starts the
-    /// nearest-analysed continuation rather than the shuffle fallback.
-    @Test func testUnanalysedPredecessorWithoutStrictPairsUsesNearestAnalysedTracks() async throws {
+    /// When the analysed library has no strict pair, there is no honest
+    /// musical continuation to invent.
+    @Test func testUnanalysedPredecessorWithoutStrictPairsReturnsEmpty() async throws {
         let store = try LibraryStore(inMemory: true)
         let ids = try await seed(store, tracks: [
             (120, "8A", "House", 5),
@@ -161,8 +185,9 @@ import Testing
         let unindexed = try await insertUnanalyzedTrack(store)
         let result = await KeepPlayingMixContinuation(store: store).mixContinuation(
             after: unindexed, excluding: [unindexed], limit: 3)
-        #expect(result.isRelaxed)
-        #expect(!result.trackIDs.isEmpty)
+        #expect(result.trackIDs.isEmpty,
+                "without a strict pair the honest answer is empty, not an incompatible nearest pick")
+        #expect(!result.isRelaxed)
         #expect(!result.trackIDs.contains(unindexed))
         #expect(Set(result.trackIDs).isSubset(of: Set(ids)))
     }

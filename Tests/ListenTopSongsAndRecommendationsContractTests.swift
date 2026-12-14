@@ -39,15 +39,17 @@ import Testing
         #expect(listen.contains("@AppStorage(\"listen.topSongs.period.v1\")"))
         #expect(listen.contains("private var listenPeriod: ListeningPeriod = .month"),
                 "the list defaults to this month")
-        #expect(listen.contains("Picker(\"Period\", selection: $listenPeriod)"))
-        #expect(listen.contains("ForEach(ListeningPeriod.allCases)"))
-        for title in ["This Week", "This Month", "This Year", "All Time"] {
-            #expect(listen.contains(title), "missing picker label \(title)")
-        }
+        #expect(listen.contains("ListeningPeriodMenu(selection: $listenPeriod"))
         #expect(listen.contains("appState.listenTopTracks[listenPeriod]"))
         #expect(listen.contains("ForEach(topTracksForPeriod)"))
         #expect(listen.contains("String(localized: \"Plays\")"))
         #expect(listen.contains("listen.topSongs.period"))
+        let menu = try source("Sources/Features/Listen/ListeningPeriodMenu.swift")
+        #expect(menu.contains("Picker(\"Period\", selection: $selection)"))
+        #expect(menu.contains("ForEach(ListeningPeriod.allCases)"))
+        for title in ["This Week", "This Month", "This Year", "All Time"] {
+            #expect(menu.contains(title), "missing picker label \(title)")
+        }
 
         let appState = try source("Sources/App/AppState.swift")
         #expect(appState.contains("@Published private(set) var listenTopTracks"))

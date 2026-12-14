@@ -7,7 +7,8 @@ struct AmbientPlaylistView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 0) {
+            LazyVStack(spacing: 0) {
+                PageHeaderSlot()
                 if showsBackButton { navRow }
                 Text("Ambient")
                     .font(Typography.title)

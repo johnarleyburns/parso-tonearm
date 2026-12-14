@@ -38,7 +38,7 @@ struct MyMusicView: View {
     @State private var bpmPreset: MixBPMPreset?
     @State private var mixKey: String?
     @State private var energyPreset: MixEnergyPreset?
-    @State private var isSearchFocused = false
+    @FocusState private var isSearchFocused: Bool
     #if os(iOS)
     @State private var showWatchMusicPicker = false
     #endif
@@ -139,99 +139,13 @@ struct MyMusicView: View {
 
     var body: some View {
         NavigationStack(path: $navigationPath) {
-            VStack(spacing: 0) {
-                if searchMode == .all {
-                    SearchField(text: $appState.searchText,
-                                placeholder: "Search all your music…",
-                                isFocused: $isSearchFocused)
-                        .padding(.horizontal, 16)
-                        .padding(.top, 8)
-                        .padding(.bottom, 4)
-                        .accessibilityIdentifier("mymusic.search.text")
-                }
-
-                if searchMode == .mix {
-                    MyMusicSearchControls(
-                        mode: $searchMode,
-                        bpmPreset: $bpmPreset,
-                        mixKey: $mixKey,
-                        energyPreset: $energyPreset,
-                        isQueryFocused: $isSearchFocused,
-                        showsSearchField: false)
-                }
-
-                if searchActive {
-                    if searchMode == .mix {
-                        FilteredMusicResultsView(
-                            filter: filter,
-                            query: appState.searchText,
-                            identifier: "mymusic.search.results")
-                    } else {
-                        UnifiedSearchResultsView(
-                            query: appState.searchText,
-                            results: appState.unifiedSearchResults,
-                            isSearching: appState.isUnifiedSearching,
-                            remoteFailures: appState.remoteSearchFailures,
-                            remoteTap: .details,
-                            identifier: "mymusic.search.results")
-                    }
-                } else {
-                    scopePicker
-
-                    switch scope {
-                    #if os(iOS)
-                    case .onMyWatch:
-                        OnMyWatchMusicView()
-                            .accessibilityIdentifier("mymusic.content.watch")
-                    #endif
-                    case .playlists:
-                        PlaylistsView(ownsNavigationStack: false)
-                            .accessibilityIdentifier("mymusic.content.playlists")
-                    case .jumpBackIn:
-                        MyMusicTrackCollection(
-                            rows: AmbientLibraryPolicy.visibleRows(appState.recentlyPlayed),
-                            emptyMessage: "Your recently played music will appear here.",
-                            identifier: "mymusic.content.jumpBackIn",
-                            clearAction: { showClearRecentConfirm = true },
-                            showRemoveFromJumpBackIn: true,
-                            tapsResumePlayback: true)
-                    case .favorites:
-                        MyMusicTrackCollection(
-                            rows: AmbientLibraryPolicy.visibleRows(appState.favoriteRows),
-                            emptyMessage: "Your favorite music will appear here.",
-                            identifier: "mymusic.content.favorites",
-                            showNeverRecommend: true)
-                    case .podcasts:
-                        PodcastsLibraryView()
-                            .accessibilityIdentifier("mymusic.content.podcasts")
-                    case .appleMusic:
-                        // Find's browser, limited to the user's own Apple
-                        // Music library: this scope never swaps in catalog
-                        // search results.
-                        AppleMusicFindView(libraryOnly: true,
-                                           accessibilityIdentifier: "mymusic.content.appleMusic")
-                    case .ambient:
-                        AmbientPlaylistView(showsBackButton: false)
-                            .accessibilityIdentifier("mymusic.content.ambient")
-                    case .unlabeled:
-                        MyMusicTrackCollection(
-                            rows: AmbientLibraryPolicy.visibleRows(
-                                UnlabeledTrackPolicy.rows(from: appState.allTracks)),
-                            emptyMessage: "Tracks missing an artist or album will appear here. Long-press one to edit it.",
-                            identifier: "mymusic.content.unlabeled")
-                    case .artists, .albums, .songs, .genres:
-                        // LibraryView owns its own core-loading state; the old
-                        // whole-screen gate here made every My Music scope wait
-                        // for the entire launch pipeline (queue restore, stats,
-                        // widgets) before drawing anything.
-                        LibraryView(ownsNavigationStack: false, externalMode: libraryModeBinding,
-                                    filter: .init(), searchRows: nil, searchRowsRevision: 0,
-                                    showsSearchField: false, showsHeader: false)
-                            .accessibilityIdentifier("mymusic.content.music")
-                    }
-                }
-            }
-            .background(Palette.libraryBackground.ignoresSafeArea())
+            content
+                // The visible result list contributes the header to its own
+                // lazy scroll content, so search, scope rail and rows move as
+                // one page instead of pinning the chrome above a second
+                // scroll view.
+                .environment(\.pageHeader, PageHeaderContent(view: AnyView(pageHeader)))
+                .background(Palette.libraryBackground.ignoresSafeArea())
             .navigationTitle("My Music")
             .largeNavigationTitle()
             .rootTabChrome(.myMusic)
@@ -329,6 +243,9 @@ struct MyMusicView: View {
         .onChange(of: appState.pendingAlbumFilter) { _, _ in
             consumePendingNavigation()
         }
+        .onChange(of: appState.pendingSongFilter) { _, _ in
+            consumePendingNavigation()
+        }
         .onChange(of: appState.pendingSourceToOpen) { _, _ in
             consumePendingNavigation()
         }
@@ -375,6 +292,110 @@ struct MyMusicView: View {
             Text("This also resets Listening Stats — play counts, streaks, Top 10s, and Year in Review. This cannot be undone.")
         }
         .sensoryFeedback(.warning, trigger: showClearRecentConfirm)
+    }
+
+    /// Chrome that scrolls with whichever result list is visible. Each host
+    /// inserts `PageHeaderSlot()` as the first row of its own lazy container,
+    /// so a 2,000-track scope never becomes one eager VStack.
+    @ViewBuilder
+    private var pageHeader: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if searchMode == .all {
+                SearchField(text: $appState.searchText,
+                            placeholder: "Search all your music…",
+                            focus: $isSearchFocused)
+                    .padding(.top, 16)
+                    .padding(.bottom, 4)
+                    .accessibilityIdentifier("mymusic.search.text")
+            }
+
+            if searchMode == .mix {
+                MyMusicSearchControls(
+                    mode: $searchMode,
+                    bpmPreset: $bpmPreset,
+                    mixKey: $mixKey,
+                    energyPreset: $energyPreset,
+                    focus: $isSearchFocused,
+                    showsSearchField: false)
+            }
+
+            if !searchActive {
+                scopePicker
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if searchActive {
+            if searchMode == .mix {
+                FilteredMusicResultsView(
+                    filter: filter,
+                    query: appState.searchText,
+                    identifier: "mymusic.search.results")
+            } else {
+                UnifiedSearchResultsView(
+                    query: appState.searchText,
+                    results: appState.unifiedSearchResults,
+                    isSearching: appState.isUnifiedSearching,
+                    remoteFailures: appState.remoteSearchFailures,
+                    remoteTap: .details,
+                    identifier: "mymusic.search.results")
+            }
+        } else {
+            switch scope {
+            #if os(iOS)
+            case .onMyWatch:
+                OnMyWatchMusicView()
+                    .accessibilityIdentifier("mymusic.content.watch")
+            #endif
+            case .playlists:
+                PlaylistsView(ownsNavigationStack: false)
+                    .accessibilityIdentifier("mymusic.content.playlists")
+            case .jumpBackIn:
+                MyMusicTrackCollection(
+                    rows: AmbientLibraryPolicy.visibleRows(appState.recentlyPlayed),
+                    emptyMessage: "Your recently played music will appear here.",
+                    identifier: "mymusic.content.jumpBackIn",
+                    clearAction: { showClearRecentConfirm = true },
+                    showRemoveFromJumpBackIn: true,
+                    tapsResumePlayback: true)
+            case .favorites:
+                MyMusicTrackCollection(
+                    rows: AmbientLibraryPolicy.visibleRows(appState.favoriteRows),
+                    emptyMessage: "Your favorite music will appear here.",
+                    identifier: "mymusic.content.favorites",
+                    showNeverRecommend: true)
+            case .podcasts:
+                PodcastsLibraryView()
+                    .accessibilityIdentifier("mymusic.content.podcasts")
+            case .appleMusic:
+                // Find's browser, limited to the user's own Apple
+                // Music library: this scope never swaps in catalog
+                // search results.
+                AppleMusicFindView(libraryOnly: true,
+                                   accessibilityIdentifier: "mymusic.content.appleMusic")
+            case .ambient:
+                AmbientPlaylistView(showsBackButton: false)
+                    .accessibilityIdentifier("mymusic.content.ambient")
+            case .unlabeled:
+                MyMusicTrackCollection(
+                    rows: AmbientLibraryPolicy.visibleRows(
+                        UnlabeledTrackPolicy.rows(from: appState.allTracks)),
+                    emptyMessage: "Tracks missing an artist or album will appear here. Long-press one to edit it.",
+                    identifier: "mymusic.content.unlabeled")
+            case .artists, .albums, .songs, .genres:
+                // LibraryView owns its own core-loading state; the old
+                // whole-screen gate here made every My Music scope wait
+                // for the entire launch pipeline (queue restore, stats,
+                // widgets) before drawing anything.
+                LibraryView(ownsNavigationStack: false, externalMode: libraryModeBinding,
+                            filter: .init(), searchRows: nil, searchRowsRevision: 0,
+                            showsSearchField: false, showsHeader: false)
+                    .accessibilityIdentifier("mymusic.content.music")
+            }
+        }
     }
 
     private func clearRecentHistory() async {
@@ -467,6 +488,21 @@ struct MyMusicView: View {
                 }
             }
         }
+
+        if let songID = appState.pendingSongFilter {
+            appState.pendingSongFilter = nil
+            scope = .songs
+            let rows = appState.allTracks
+            Task {
+                let entries = await Task.detached(priority: .userInitiated) {
+                    LibraryBrowse.sections(for: .songs, rows: rows).flatMap(\.entries)
+                }.value
+                guard !Task.isCancelled else { return }
+                if let match = entries.first(where: { $0.rows.first?.id == songID }) {
+                    navigationPath.append(match)
+                }
+            }
+        }
     }
 
     /// A scrollable chip row rather than a native `.segmented` picker — the
@@ -488,7 +524,6 @@ struct MyMusicView: View {
                         .accessibilityIdentifier("mymusic.scope.\(candidate.rawValue.lowercased().replacingOccurrences(of: " ", with: ""))")
                     }
                 }
-                .padding(.horizontal, 16)
             }
             // A programmatic route (deep link, screenshot, or reopening My
             // Music on a saved scope) must bring its chip into view; the
@@ -519,6 +554,10 @@ private struct OnMyWatchMusicView: View {
 
     var body: some View {
         List {
+            PageHeaderSlot()
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
             Text("You can download any track to your watch and listen offline, it is recommended you turn OFF bluetooth and connect both watch and phone to the same wifi for best syncing of tracks from the phone to the watch")
                 .font(Typography.caption)
                 .foregroundStyle(Palette.inkSecondary)

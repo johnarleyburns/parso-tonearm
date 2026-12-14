@@ -23,6 +23,7 @@ struct MyMusicTrackCollection: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
+                PageHeaderSlot()
                 if let clearAction {
                     HStack {
                         Spacer()

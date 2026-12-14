@@ -84,11 +84,15 @@ struct RadioTalkFindView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            header
-            content
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 10) {
+                PageHeaderSlot(horizontalPadding: 16)
+                header
+                content
+            }
+            .frame(maxWidth: .infinity, alignment: .top)
+            .padding(.bottom, 160)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task { await reload() }
         .trackDetailSheet(for: $detail)
     }
@@ -152,26 +156,23 @@ struct RadioTalkFindView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(24)
             } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(visibleShows) { visible in
-                            showHeader(visible.loaded.show)
-                            ForEach(visible.members, id: \.identifier) { member in
-                                Button {
-                                    showDetail(member, show: visible.loaded.show)
-                                } label: {
-                                    row(member)
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier(
-                                    "find.radio.\(visible.loaded.show.id).item.\(member.identifier)")
-                                Divider().overlay(Palette.hairline)
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(visibleShows) { visible in
+                        showHeader(visible.loaded.show)
+                        ForEach(visible.members, id: \.identifier) { member in
+                            Button {
+                                showDetail(member, show: visible.loaded.show)
+                            } label: {
+                                row(member)
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier(
+                                "find.radio.\(visible.loaded.show.id).item.\(member.identifier)")
+                            Divider().overlay(Palette.hairline)
                         }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 160)
                 }
+                .padding(.horizontal, 16)
                 .accessibilityIdentifier("find.radio.results")
             }
         }

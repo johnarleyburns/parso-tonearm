@@ -36,6 +36,7 @@ struct UnifiedSearchResultsView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
+                PageHeaderSlot()
                 if isSearching {
                     HStack(spacing: 8) {
                         ProgressView().controlSize(.small).tint(Palette.accent)

@@ -90,7 +90,7 @@ import Testing
 
     @Test func testListenTopSongsIsCalledMostPlayed() throws {
         let listen = try source("Sources/Features/Listen/ListenView.swift")
-        #expect(listen.contains("SectionHeader(title: \"Most Played\")"))
+        #expect(listen.contains("SectionHeaderWithAccessory(title: \"Most Played\")"))
         #expect(!listen.contains("Most Listened to Songs"))
     }
 

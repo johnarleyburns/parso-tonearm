@@ -206,6 +206,34 @@ extension SharedProductionSingletonTests {
             #expect(provider.lastAnchor == 3, "the mix continues from the last queued track")
         }
 
+        /// Real report: selecting Keep Playing on Now Playing did not fill the
+        /// queue until the app was force-restarted. Turning it on is an explicit
+        /// request to extend now; it must not wait for the next track change or
+        /// keep the previous position's attempt guard.
+        @Test func testEnablingKeepPlayingExtendsTheQueueImmediately() async {
+            let tracks = (1...3).map { makeTrack($0) }
+            let pick = makeTrack(100)
+            player.keepPlayingLibrary = KeepPlayingLibrary(
+                allTrackRows: { [pick] },
+                tracksForSource: { _ in [pick] },
+                trackRow: { id in id == 100 ? pick : nil },
+                excludedTrackIDs: { [] },
+                djLoadTrackInfo: { _ in [:] })
+
+            player.keepPlayingEnabled = false
+            player.play(tracks: tracks, startAt: 2)
+            player.keepPlayingMixProvider = FixedProvider(.init(trackIDs: [100]))
+            player.keepPlayingAutoExtendsOnEnable = true
+            player.keepPlayingEnabled = true
+
+            await player.keepPlayingExtensionTask?.value
+
+            #expect(player.queue.count == 4,
+                    "the auto tail must arrive without a track change or restart")
+            #expect(player.queue.last?.track.id == 100)
+            #expect(player.keepPlayingAutoAddedTrackIDs.contains(100))
+        }
+
         // MARK: - Fallback when no BPM/key/energy candidate is available
 
         /// A model that's available but genuinely has no candidates is a

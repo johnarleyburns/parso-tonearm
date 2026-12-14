@@ -38,6 +38,37 @@ import GRDB
         #expect(info?.camelotKey == "8A")
     }
 
+    /// Real report: a track shown as analysed in Sound Index still made Keep
+    /// Playing fall back to shuffle. Discovery stores the analysis against the
+    /// *selected* asset, which is not always the track's first/lowest asset
+    /// row; the reader must trust the analysis row instead of demanding that
+    /// its asset id equal `MIN(asset.id)`.
+    @Test func testLoadBrowserMetadataUsesAnalysisOnANonFirstAsset() async throws {
+        let (store, trackID) = try await makeStoreWithTrack()
+        _ = try await store.insertAsset(Asset(
+            id: nil, trackId: trackID, kind: .localRef, bookmark: nil,
+            relPath: "first.wav", remoteURL: nil, altRemoteURL: nil,
+            sizeBytes: 1, unsupportedReason: nil))
+        let selectedAsset = try await store.insertAsset(Asset(
+            id: nil, trackId: trackID, kind: .localRef, bookmark: nil,
+            relPath: "selected.wav", remoteURL: nil, altRemoteURL: nil,
+            sizeBytes: 1, unsupportedReason: nil))
+        let selectedAssetID = try #require(selectedAsset.id)
+        try await store.dbQueue.write { db in
+            var analysis = DiscoveryTrackAnalysis(
+                trackId: trackID, assetId: selectedAssetID, assetRevision: 1,
+                // 2 == `DiscoveryPipelineVersion.musicalAnalysis`; the Core
+                // test target cannot import StarterGeneratorSupport.
+                analysisVersion: 2, bpm: 127, key: "2A")
+            try analysis.insert(db)
+        }
+
+        let info = try await store.djLoadTrackInfo(trackIds: [trackID])[trackID]
+        #expect(info?.bpm == 127,
+                "Sound Index analysis must be visible to Keep Playing on any selected asset")
+        #expect(info?.camelotKey == "2A")
+    }
+
     @Test func testLoadBrowserMetadataPrefersCurrentDiscoveryAnalysisAndOverride() async throws {
         let (store, trackID) = try await makeStoreWithTrack()
         let asset = try await store.insertAsset(Asset(

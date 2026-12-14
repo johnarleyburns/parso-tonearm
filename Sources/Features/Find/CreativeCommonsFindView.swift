@@ -31,18 +31,22 @@ struct CreativeCommonsFindView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            genreSelector
-            if usedChartFallback {
-                Text("Jamendo text search is unavailable; showing matches from current charts and new releases.")
-                    .font(Typography.caption)
-                    .foregroundStyle(Palette.inkTertiary)
-                    .padding(.horizontal, 16)
-                    .accessibilityIdentifier("find.jamendo.fallback")
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 10) {
+                PageHeaderSlot(horizontalPadding: 16)
+                genreSelector
+                if usedChartFallback {
+                    Text("Jamendo text search is unavailable; showing matches from current charts and new releases.")
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.inkTertiary)
+                        .padding(.horizontal, 16)
+                        .accessibilityIdentifier("find.jamendo.fallback")
+                }
+                content
             }
-            content
+            .frame(maxWidth: .infinity, alignment: .top)
+            .padding(.bottom, 160)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: reloadKey) { await reload() }
         .sheet(isPresented: $showGenrePicker) {
             CreativeCommonsGenrePicker(selected: genre) { picked in
@@ -106,29 +110,26 @@ struct CreativeCommonsFindView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(24)
         case .loaded:
-            ScrollView {
-                if usesTwoColumns {
-                    LazyVGrid(
-                        columns: [
-                            GridItem(.flexible(), spacing: 12),
-                            GridItem(.flexible(), spacing: 12),
-                        ],
-                        alignment: .leading,
-                        spacing: 6
-                    ) {
-                        resultButtons
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 160)
-                } else {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        resultButtons
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 160)
+            if usesTwoColumns {
+                LazyVGrid(
+                    columns: [
+                        GridItem(.flexible(), spacing: 12),
+                        GridItem(.flexible(), spacing: 12),
+                    ],
+                    alignment: .leading,
+                    spacing: 6
+                ) {
+                    resultButtons
                 }
+                .padding(.horizontal, 16)
+                .accessibilityIdentifier("find.jamendo.results")
+            } else {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    resultButtons
+                }
+                .padding(.horizontal, 16)
+                .accessibilityIdentifier("find.jamendo.results")
             }
-            .accessibilityIdentifier("find.jamendo.results")
         }
     }
 
