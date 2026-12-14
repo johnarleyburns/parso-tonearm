@@ -276,6 +276,23 @@ def audit_listing(api, app)
     puts "Build attached: NONE or unavailable"
   end
 
+  recent_builds = api.safe_get("/builds", {
+    "filter[app]" => app.fetch("id"),
+    "sort" => "-uploadedDate",
+    "limit" => 10,
+    "include" => "preReleaseVersion"
+  })
+  if recent_builds
+    build_included = included_by_id(recent_builds)
+    recent_builds.fetch("data", []).first(6).each do |build_item|
+      ba = build_item.fetch("attributes", {})
+      pre = build_included[build_item.dig("relationships", "preReleaseVersion", "data", "id")]
+      puts "Recent build: #{pre&.dig('attributes', 'version')} (#{ba['version']}) processing=#{ba['processingState'].inspect} expired=#{ba['expired'].inspect} encryption=#{ba['usesNonExemptEncryption'].inspect} uploaded=#{ba['uploadedDate']}"
+    end
+  else
+    puts "Recent builds: unavailable through API"
+  end
+
   review = api.safe_get("/appStoreVersions/#{version.fetch('id')}/appStoreReviewDetail")
   if review && (attributes = review.dig("data", "attributes"))
     attachment = attributes["attachment"]
@@ -326,21 +343,15 @@ def audit_listing(api, app)
     end
   end
 
-  if (availability = api.safe_get("/apps/#{app.fetch('id')}/appAvailability", {
-                                   "limit" => 50,
-                                   "include" => "territoryAvailabilities"
-                                 }))
+  availability = api.safe_get("/apps/#{app.fetch('id')}/appAvailabilityV2", {
+    "include" => "territoryAvailabilities"
+  })
+  if availability && availability.dig("data")
     attrs = availability.dig("data", "attributes") || {}
     territories = availability.dig("data", "relationships", "territoryAvailabilities", "data") || []
     puts "Availability: newTerritories=#{attrs['availableInNewTerritories'].inspect} territoryAvailabilities=#{territories.length}"
   else
-    details = api.safe_get("/apps/#{app.fetch('id')}", { "include" => "appAvailability" })
-    availability = included_by_id(details)[details&.dig("data", "relationships", "appAvailability", "data", "id")]
-    if availability
-      puts "Availability: newTerritories=#{availability.dig('attributes', 'availableInNewTerritories').inspect} included=present"
-    else
-      puts "Availability: unavailable through API (verify in App Store Connect)"
-    end
+    puts "Availability: unavailable through API (verify in App Store Connect)"
   end
 
   iaps = api.safe_get("/apps/#{app.fetch('id')}/inAppPurchasesV2", {
@@ -366,6 +377,69 @@ def audit_listing(api, app)
         screenshot = direct&.dig("data")
       end
       puts "  IAP review screenshot: #{screenshot ? "present (#{screenshot.dig('attributes', 'fileName') || 'uploaded'})" : 'not returned by API (verify in App Store Connect)'}"
+      iap_v2, iap_v2_status = api.safe_get_with_status("/v2/inAppPurchases/#{iap.fetch('id')}", {
+        "include" => "versions,appStoreReviewScreenshot,inAppPurchaseLocalizations,iapPriceSchedule"
+      })
+      if iap_v2 && iap_v2.dig("data")
+        v2_attrs = iap_v2.dig("data", "attributes") || {}
+        puts "  IAP v2: HTTP #{iap_v2_status} state=#{v2_attrs['state'].inspect} type=#{v2_attrs['inAppPurchaseType'].inspect} note=#{v2_attrs['reviewNote'].to_s.length} chars"
+        v2_included = included_by_id(iap_v2)
+        (iap_v2.dig("data", "relationships", "inAppPurchaseLocalizations", "data") || []).each do |ref|
+          loc = v2_included[ref["id"]]
+          next unless loc
+          la = loc.fetch("attributes", {})
+          puts "  IAP v2 loc #{la['locale']}: name=#{la['name'].inspect} description=#{la['description'].to_s.length} chars"
+        end
+        shot_ref = iap_v2.dig("data", "relationships", "appStoreReviewScreenshot", "data")
+        shot = shot_ref && v2_included[shot_ref["id"]]
+        if shot
+          sa = shot.fetch("attributes", {})
+          puts "  IAP v2 review screenshot: #{sa['fileName'].inspect} state=#{sa.dig('assetDeliveryState', 'state').inspect} size=#{sa['fileSize'].inspect}"
+        else
+          puts "  IAP v2 review screenshot: none in relationships"
+        end
+        versions_resp = api.safe_get("/v2/inAppPurchases/#{iap.fetch('id')}/versions", {
+          "limit" => 50,
+          "include" => "localizations,image,images"
+        })
+        if versions_resp
+          v_inc = included_by_id(versions_resp)
+          data = versions_resp.fetch("data", [])
+          puts "  IAP versions: #{data.length}"
+          data.each do |ver|
+            va = ver.fetch("attributes", {})
+            localizations_count = (ver.dig("relationships", "localizations", "data") || []).length
+            image_ref = ver.dig("relationships", "image", "data")
+            image = image_ref && v_inc[image_ref["id"]]
+            puts "    version id=#{ver['id']} state=#{va['state'].inspect} version=#{va['version'].inspect} localizations=#{localizations_count} image=#{image ? (image.dig('attributes', 'fileName') || 'present') : 'none'}"
+          end
+        else
+          puts "  IAP versions: endpoint unavailable"
+        end
+        price_schedule_ref = iap_v2.dig("data", "relationships", "iapPriceSchedule", "data")
+        price_schedule = price_schedule_ref && v2_included[price_schedule_ref["id"]]
+        if price_schedule
+          manual = price_schedule.dig("relationships", "manualPrices", "data") || []
+          base = price_schedule.dig("relationships", "baseTerritory", "data", "id")
+          puts "  IAP v2 price schedule: id=#{price_schedule['id']} baseTerritory=#{base || 'unknown'} manualPrices=#{manual.length}"
+          manual_prices = api.safe_get("/inAppPurchasePriceSchedules/#{price_schedule['id']}/manualPrices", {
+            "include" => "inAppPurchasePricePoint,territory",
+            "limit" => 50
+          })
+          if manual_prices
+            pincluded = included_by_id(manual_prices)
+            manual_prices.fetch("data", []).each do |price|
+              territory = price.dig("relationships", "territory", "data", "id")
+              point = pincluded[price.dig("relationships", "inAppPurchasePricePoint", "data", "id")]
+              puts "    manual price: territory=#{territory} customerPrice=#{point&.dig('attributes', 'customerPrice').inspect}"
+            end
+          end
+        else
+          puts "  IAP v2 price schedule: relationship absent"
+        end
+      else
+        puts "  IAP v2: unavailable (HTTP #{iap_v2_status})"
+      end
       price_schedule_id = iap.dig("relationships", "inAppPurchasePriceSchedule", "data", "id")
       iap_price = iap_included[price_schedule_id]
       unless iap_price
@@ -393,13 +467,43 @@ def audit_listing(api, app)
     puts "IAP: none found or unavailable through API"
   end
 
-  version_iaps = api.safe_get("/appStoreVersions/#{version.fetch('id')}/inAppPurchases", { "limit" => 50 }) ||
-                 api.safe_get("/appStoreVersions/#{version.fetch('id')}/relationships/inAppPurchases", { "limit" => 50 })
+  version_iaps, version_iaps_status = api.safe_get_with_status("/appStoreVersions/#{version.fetch('id')}/inAppPurchases", { "limit" => 50 })
   if version_iaps
     count = version_iaps.fetch("data", []).length
     puts "IAP attached to version: #{count.positive? ? count : 'none returned (attach the first IAP in the web UI)'}"
   else
-    puts "IAP attached to version: unavailable through API (verify in the version's In-App Purchases section)"
+    puts "IAP attached to version: unavailable through API (HTTP #{version_iaps_status}; verify in the version's In-App Purchases section)"
+  end
+
+  submissions = api.safe_get("/reviewSubmissions", {
+    "filter[app]" => app.fetch("id"),
+    "filter[platform]" => "IOS",
+    "limit" => 20,
+    "include" => "items"
+  })
+  if submissions
+    submission_included = included_by_id(submissions)
+    data = submissions.fetch("data", [])
+    puts "Review submissions: #{data.length}"
+    data.each do |submission|
+      sa = submission.fetch("attributes", {})
+      puts "  #{submission['id']} state=#{sa['state'].inspect} platform=#{sa['platform'].inspect} submitted=#{sa['submittedDate'].inspect}"
+      (submission.dig("relationships", "items", "data") || []).each do |ref|
+        item = submission_included[ref["id"]]
+        if item
+          ia = item.fetch("attributes", {})
+          relationships = item.fetch("relationships", {}).map do |name, rel|
+            id = rel.dig("data", "id")
+            id ? "#{name}=#{id}" : nil
+          end.compact.join(",")
+          puts "    item #{item['id']} type=#{item['type'].inspect} state=#{ia['state'].inspect} #{relationships}"
+        else
+          puts "    item #{ref['id']} (not included)"
+        end
+      end
+    end
+  else
+    puts "Review submissions: unavailable through API"
   end
 
   privacy = api.safe_get("/apps/#{app.fetch('id')}/appDataUsages", { "limit" => 50 }) ||
