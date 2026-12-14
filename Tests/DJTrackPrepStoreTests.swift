@@ -57,7 +57,9 @@ import GRDB
         try await store.dbQueue.write { db in
             var analysis = DiscoveryTrackAnalysis(
                 trackId: trackID, assetId: selectedAssetID, assetRevision: 1,
-                analysisVersion: DiscoveryPipelineVersion.musicalAnalysis, bpm: 127, key: "2A")
+                // 2 == `DiscoveryPipelineVersion.musicalAnalysis`; the Core
+                // test target cannot import StarterGeneratorSupport.
+                analysisVersion: 2, bpm: 127, key: "2A")
             try analysis.insert(db)
         }
 
