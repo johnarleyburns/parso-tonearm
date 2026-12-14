@@ -765,7 +765,8 @@ def attach_build_for_submission(api, requested_version, build_number, confirmati
   marketing_version = pre_release&.dig("attributes", "version").to_s
   abort "Build #{build_number} is #{attrs['processingState'].inspect}, not VALID" unless attrs["processingState"] == "VALID"
   abort "Build #{build_number} is expired" if attrs["expired"]
-  unless marketing_version == version.dig("attributes", "versionString").to_s
+  version_string = version.dig("attributes", "versionString").to_s
+  unless marketing_version == version_string || marketing_version.start_with?("#{version_string}.")
     abort "Build #{build_number} marketing version #{marketing_version.inspect} does not match #{requested_version}"
   end
 
