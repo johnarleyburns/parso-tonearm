@@ -90,4 +90,52 @@ import GRDB
         #expect(info?.camelotKey == "8B")
     }
 
+    /// A real Sound Index can hold thousands of tracks. `djLoadTrackInfo`
+    /// must not pass every id in one SQL `IN (...)` clause: older SQLite builds
+    /// cap host parameters at 999, which made the whole lookup throw, empty
+    /// Keep Playing's candidate pool, and label the entire tail
+    /// "Shuffled · no match".
+    @Test func testLoadBrowserMetadataHandlesA1200TrackSoundIndex() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let source = try await store.insertSource(Source(
+            id: nil, kind: .local, iaIdentifier: nil, originalURL: nil, title: "DJ",
+            addedAt: Date(), lastResolvedAt: nil, followUpdates: false,
+            licenseText: nil, memberCapHit: false))
+        let sourceID = try #require(source.id)
+
+        let trackIDs = try await store.dbQueue.write { db -> [Int64] in
+            var ids: [Int64] = []
+            for index in 0..<1_200 {
+                var track = Track(
+                    id: nil, albumId: nil, sourceId: sourceID, title: "T\(index)",
+                    trackNo: index, discNo: nil, durationSec: 180, codec: "wav",
+                    sampleRate: 48_000, bitDepthOrBitrate: nil, sortKey: "t\(index)")
+                try track.insert(db)
+                let trackID = try #require(track.id)
+
+                var asset = Asset(
+                    id: nil, trackId: trackID, kind: .localRef, bookmark: nil,
+                    relPath: "t\(index).wav", remoteURL: nil, altRemoteURL: nil,
+                    sizeBytes: 1, unsupportedReason: nil)
+                try asset.insert(db)
+                let assetID = try #require(asset.id)
+
+                var analysis = DiscoveryTrackAnalysis(
+                    trackId: trackID, assetId: assetID, assetRevision: 1,
+                    analysisVersion: 2, bpm: 120 + Double(index % 10), key: "8A")
+                try analysis.insert(db)
+                ids.append(trackID)
+            }
+            return ids
+        }
+        #expect(trackIDs.count == 1_200)
+
+        let info = try await store.djLoadTrackInfo(trackIds: trackIDs)
+        #expect(info.count == 1_200)
+        #expect(info[trackIDs[0]]?.bpm == 120)
+        #expect(info[trackIDs[0]]?.camelotKey == "8A")
+        #expect(info[trackIDs[1_199]]?.bpm == 129)
+        #expect(info[trackIDs[1_199]]?.camelotKey == "8A")
+    }
+
 }

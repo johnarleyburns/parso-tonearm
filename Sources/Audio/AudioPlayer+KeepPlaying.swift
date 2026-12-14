@@ -243,9 +243,19 @@ extension AudioPlayer {
         recommendation: KeepPlayingRecommendationReason = .mixMatched,
         mix: [Int64: DJLoadTrackInfo] = [:]
     ) {
-        // Re-apply the horizon budget and diversity rules at append time, so a stale or
-        // overlapping task can never overfill the horizon. Provider order is preserved.
-        let rows = diverseKeepPlayingRows(rows)
+        // Re-apply the horizon budget at append time, so a stale or overlapping
+        // task can never overfill the horizon. A musical mix chain is appended
+        // in exactly the provider's order: N+1 is only a valid match for N when
+        // adjacency is preserved, so the fallback diversity reordering must
+        // never permute it. Shuffle fallback rows are the only ones diversified.
+        let finalRows: [TrackRow]
+        if isFallback {
+            finalRows = diverseKeepPlayingRows(rows)
+        } else {
+            keepPlayingLastPlanRelaxedAlbum = false
+            keepPlayingLastPlanRelaxedArtist = false
+            finalRows = Array(rows.prefix(keepPlayingHorizonBudget))
+        }
         keepPlayingLastExtensionWasFallback = isFallback
         keepPlayingFallbackReason = isFallback ? reason : nil
         // `next()` set this when it hit the end of the queue while this
@@ -264,7 +274,7 @@ extension AudioPlayer {
                 keepPlayingBoundaryState = .idle
             }
         }
-        guard !rows.isEmpty else {
+        guard !finalRows.isEmpty else {
             if let terminal = resumeIndex, let generation = exhaustedGeneration {
                 keepPlayingBoundaryState = .exhausted(queueGeneration: generation, terminalIndex: terminal)
             }
@@ -276,10 +286,10 @@ extension AudioPlayer {
         }
 
         queueEntries = QueueEditor.State<PlaybackQueueEntry>.appendingKeepPlaying(
-            rows, reason: recommendation, mix: mix,
+            finalRows, reason: recommendation, mix: mix,
             in: QueueEditor.State(queue: queueEntries, currentIndex: index)).queue
         if shuffle { unshuffledQueue = queueEntries }
-        for row in rows {
+        for row in finalRows {
             if let id = row.track.id { keepPlayingAutoAddedTrackIDs.insert(id) }
         }
         prefetchNext()

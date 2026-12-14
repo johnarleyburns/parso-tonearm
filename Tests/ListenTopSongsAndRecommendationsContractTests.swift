@@ -45,7 +45,9 @@ import Testing
         #expect(listen.contains("String(localized: \"Plays\")"))
         #expect(listen.contains("listen.topSongs.period"))
         let menu = try source("Sources/Features/Listen/ListeningPeriodMenu.swift")
-        #expect(menu.contains("Picker(\"Period\", selection: $selection)"))
+        #expect(menu.contains("Menu {"))
+        #expect(menu.contains("Text(title(for: selection))"))
+        #expect(menu.contains(".font(Typography.caption)"))
         #expect(menu.contains("ForEach(ListeningPeriod.allCases)"))
         for title in ["This Week", "This Month", "This Year", "All Time"] {
             #expect(menu.contains(title), "missing picker label \(title)")

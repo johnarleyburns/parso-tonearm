@@ -44,7 +44,8 @@ import Testing
         #expect(listen.contains("listen.topSongs.period"))
         #expect(listen.contains("ForEach(topTracksForPeriod)"))
         let menu = try source("Sources/Features/Listen/ListeningPeriodMenu.swift")
-        #expect(menu.contains("Picker(\"Period\", selection: $selection)"))
+        #expect(menu.contains("Menu {"))
+        #expect(menu.contains("Text(title(for: selection))"))
         #expect(menu.contains("ForEach(ListeningPeriod.allCases)"))
 
         let shelf = try source("Sources/Features/Listen/ListenShelf.swift")

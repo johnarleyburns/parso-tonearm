@@ -44,7 +44,16 @@ playback and every other Platterhead feature work without it.
 
 ## Keep Playing
 
-Keep Playing extends the queue when it is about to run out. It looks up to 10 tracks ahead and refills as the queue drains, preferring tracks within ±8% BPM with a compatible Camelot key, then the nearest analysed track, and finally an honest shuffle when no BPM/key data exists. Every auto-added row has a “Why this track?” explanation; the regular crossfade is the only track-to-track transition.
+Keep Playing extends the queue when it is about to run out. It looks up to 10 tracks ahead and refills as the queue drains by building a strict Sound Index chain, one item at a time:
+
+1. An item is in the **Sound Index** when its current musical analysis has a usable positive BPM and a Camelot key. Matching normalizes stored keys (trimmed and uppercased).
+2. For the last queued item **N**, if N is in the Sound Index, compute the set **S** of every unused Sound Index track whose BPM is within **±8%** of N's BPM and whose Camelot key is compatible with N's key. Compatible keys are the same key, the same letter with the wheel number ±1 modulo 12 (12 wraps to 1), or the same number with the other letter — for `2A`, only `1A`, `3A`, `2B`, or `2A`. Exact BPM never overrides an incompatible key.
+3. When S contains multiple valid candidates, choose one **uniformly at random**. That chosen track becomes **N + 1** in the queue and is the anchor for choosing N + 2. Continue this one-by-one chain (N + 1 → N + 2 → …) until the desired queue length is reached or S is empty.
+4. If N is not in the Sound Index (for example an unindexed import, a remote row, or Apple Music), there is no transition to verify for N. The first appended row is a random unused Sound Index track that can start a strict chain (it has at least one valid successor); the next row is a random strict match of that seed, and every later row matches the one before it. So even when the now-playing track has no Sound Index row, the first indexed generated item still anchors the second as a real match.
+5. Tracks already in the live queue, this session's play history, durable “never recommend” exclusions, and rows already chosen for this extension are never candidates.
+6. If no strict candidate exists, Keep Playing never substitutes an incompatible “nearest” or exact-BPM track. The chain stops; when no analysed continuation can be produced at all, the visible shuffle fallback runs and stays labelled `Shuffled · no match`. The player appends a mix chain in provider order and never lets fallback artist/album diversification reorder it.
+
+Every auto-added row has a “Why this track?” explanation; the regular crossfade is the only track-to-track transition.
 
 ## Find
 

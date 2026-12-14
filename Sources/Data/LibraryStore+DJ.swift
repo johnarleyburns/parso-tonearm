@@ -58,37 +58,43 @@ extension LibraryStore {
         let ids = Array(Set(trackIds.filter { $0 >= 0 }))
         guard !ids.isEmpty else { return [:] }
         return try dbQueue.read { db in
-            let placeholders = ids.map { _ in "?" }.joined(separator: ",")
-            let rows = try Row.fetchAll(db, sql: """
-                SELECT t.id AS trackID,
-                       analysis.bpm AS analysisBPM,
-                       analysis.key AS analysisKey,
-                       analysis.energy AS analysisEnergy,
-                       prep.bpmOverride AS bpmOverride,
-                       prep.bpm AS prepBPM,
-                       prep.camelotKey AS prepKey
-                FROM track t
-                LEFT JOIN discovery_track_analysis analysis
-                  ON analysis.trackId = t.id
-                LEFT JOIN dj_track_prep prep
-                  ON prep.trackId = t.id
-                WHERE t.id IN (\(placeholders))
-                """, arguments: StatementArguments(ids))
-
             var result: [Int64: DJLoadTrackInfo] = [:]
-            result.reserveCapacity(rows.count)
-            for row in rows {
-                let id: Int64 = row["trackID"]
-                let analysisBPM: Double? = row["analysisBPM"]
-                let analysisKey: String? = row["analysisKey"]
-                let analysisEnergy: Double? = row["analysisEnergy"]
-                let bpmOverride: Double? = row["bpmOverride"]
-                let prepBPM: Double? = row["prepBPM"]
-                let prepKey: String? = row["prepKey"]
-                result[id] = DJLoadTrackInfo(
-                    bpm: bpmOverride ?? analysisBPM ?? prepBPM,
-                    camelotKey: analysisKey ?? prepKey,
-                    energy: analysisEnergy)
+            result.reserveCapacity(ids.count)
+            // Chunk the IN clause like `discoveryEnergies`: older SQLite builds
+            // cap host parameters at 999, and Keep Playing asks for the whole
+            // Sound Index at once. One failed giant lookup emptied the entire
+            // candidate pool and sent every tail to the Shuffled fallback.
+            for chunk in stride(from: 0, to: ids.count, by: 500) {
+                let batch = Array(ids[chunk..<min(chunk + 500, ids.count)])
+                let placeholders = batch.map { _ in "?" }.joined(separator: ",")
+                let rows = try Row.fetchAll(db, sql: """
+                    SELECT t.id AS trackID,
+                           analysis.bpm AS analysisBPM,
+                           analysis.key AS analysisKey,
+                           analysis.energy AS analysisEnergy,
+                           prep.bpmOverride AS bpmOverride,
+                           prep.bpm AS prepBPM,
+                           prep.camelotKey AS prepKey
+                    FROM track t
+                    LEFT JOIN discovery_track_analysis analysis
+                      ON analysis.trackId = t.id
+                    LEFT JOIN dj_track_prep prep
+                      ON prep.trackId = t.id
+                    WHERE t.id IN (\(placeholders))
+                    """, arguments: StatementArguments(batch))
+                for row in rows {
+                    let id: Int64 = row["trackID"]
+                    let analysisBPM: Double? = row["analysisBPM"]
+                    let analysisKey: String? = row["analysisKey"]
+                    let analysisEnergy: Double? = row["analysisEnergy"]
+                    let bpmOverride: Double? = row["bpmOverride"]
+                    let prepBPM: Double? = row["prepBPM"]
+                    let prepKey: String? = row["prepKey"]
+                    result[id] = DJLoadTrackInfo(
+                        bpm: bpmOverride ?? analysisBPM ?? prepBPM,
+                        camelotKey: analysisKey ?? prepKey,
+                        energy: analysisEnergy)
+                }
             }
             return result
         }
