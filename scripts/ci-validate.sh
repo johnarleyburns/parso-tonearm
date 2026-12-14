@@ -83,7 +83,7 @@ if [ "$TEST_STATUS" -ne 0 ]; then
     sed -n '1,220p' "/tmp/tonearm-sample-$pid.txt" 2>/dev/null || true
   done
   echo "=== last 4000 log lines ==="
-  tail -4000 "$TEST_LOG"
+  tail -14000 "$TEST_LOG"
   pkill -TERM -P "$TEST_PID" 2>/dev/null || true
   pkill -f "TonearmCoreTests.xctest" 2>/dev/null || true
   pkill -f "TonearmDiscoveryTests.xctest" 2>/dev/null || true
