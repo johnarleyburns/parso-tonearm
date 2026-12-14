@@ -103,8 +103,8 @@ import GRDB
             licenseText: nil, memberCapHit: false))
         let sourceID = try #require(source.id)
 
-        var trackIDs: [Int64] = []
-        try await store.dbQueue.write { db in
+        let trackIDs = try await store.dbQueue.write { db -> [Int64] in
+            var ids: [Int64] = []
             for index in 0..<1_200 {
                 var track = Track(
                     id: nil, albumId: nil, sourceId: sourceID, title: "T\(index)",
@@ -124,8 +124,9 @@ import GRDB
                     trackId: trackID, assetId: assetID, assetRevision: 1,
                     analysisVersion: 2, bpm: 120 + Double(index % 10), key: "8A")
                 try analysis.insert(db)
-                trackIDs.append(trackID)
+                ids.append(trackID)
             }
+            return ids
         }
         #expect(trackIDs.count == 1_200)
 
