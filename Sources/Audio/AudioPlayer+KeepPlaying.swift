@@ -248,13 +248,13 @@ extension AudioPlayer {
         // in exactly the provider's order: N+1 is only a valid match for N when
         // adjacency is preserved, so the fallback diversity reordering must
         // never permute it. Shuffle fallback rows are the only ones diversified.
-        let rows: [TrackRow]
+        let finalRows: [TrackRow]
         if isFallback {
-            rows = diverseKeepPlayingRows(rows)
+            finalRows = diverseKeepPlayingRows(rows)
         } else {
             keepPlayingLastPlanRelaxedAlbum = false
             keepPlayingLastPlanRelaxedArtist = false
-            rows = Array(rows.prefix(keepPlayingHorizonBudget))
+            finalRows = Array(rows.prefix(keepPlayingHorizonBudget))
         }
         keepPlayingLastExtensionWasFallback = isFallback
         keepPlayingFallbackReason = isFallback ? reason : nil
@@ -274,7 +274,7 @@ extension AudioPlayer {
                 keepPlayingBoundaryState = .idle
             }
         }
-        guard !rows.isEmpty else {
+        guard !finalRows.isEmpty else {
             if let terminal = resumeIndex, let generation = exhaustedGeneration {
                 keepPlayingBoundaryState = .exhausted(queueGeneration: generation, terminalIndex: terminal)
             }
@@ -286,10 +286,10 @@ extension AudioPlayer {
         }
 
         queueEntries = QueueEditor.State<PlaybackQueueEntry>.appendingKeepPlaying(
-            rows, reason: recommendation, mix: mix,
+            finalRows, reason: recommendation, mix: mix,
             in: QueueEditor.State(queue: queueEntries, currentIndex: index)).queue
         if shuffle { unshuffledQueue = queueEntries }
-        for row in rows {
+        for row in finalRows {
             if let id = row.track.id { keepPlayingAutoAddedTrackIDs.insert(id) }
         }
         prefetchNext()
