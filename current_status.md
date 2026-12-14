@@ -1,3 +1,14 @@
+## Release readiness — 2026-12-14
+
+- App Store version **1.1** (build **1.1.1166**, commit `819bf16`) and the
+  consumable IAP `guru.parso.tonearm.support.dev` were submitted together for
+  review; the review submission, version and IAP are `WAITING_FOR_REVIEW`.
+- All 21 screenshot sets (7 locales × iPhone 6.9", iPad 13", Apple Watch 46mm)
+  were reordered dark-first and every set reports `COMPLETE`.
+- The physical-device review recording is attached and `COMPLETE`; the live
+  review notes match `docs/app-store-review-notes.txt`.
+- GitHub release `v1.1` was published at commit `819bf16` (build 1166).
+
 ## Release readiness — 2026-12-06
 
 - App Store version **1.1** now has build **1.1.1114** attached and English +

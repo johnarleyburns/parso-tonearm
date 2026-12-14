@@ -1,7 +1,7 @@
 # App Store review readiness — Platterhead
 
-Audit date: 2026-12-12 · Build source: `main` after PR #562 (`1.1.1153` TestFlight candidate)
-· Docs sync: 2026-12-12 after build 1153 and the Listen/Find screenshot refresh
+Audit date: 2026-12-14 · Build source: `main` at `819bf16` (build **`1.1.1166`**,
+submitted) · Docs sync: 2026-12-14 after submission
 
 This is the submit/review checklist for the iPhone app plus its Watch, widget,
 Share, Siri and CarPlay surfaces. Code-side findings are fixed in the associated
@@ -11,13 +11,14 @@ current boundaries are in `apple-podcasts-plan.md` and
 `unified-apple-music-integration.md`.
 
 **Audit verdict:** repository-side checks are green and no code blocker was
-found. Submission is still gated by owner actions in App Store Connect and by
-physical-device evidence, listed below. PR #562 is the latest TestFlight
-candidate; its squash merge produces build **1.1.1153**. Build **1153** is
-`VALID` in TestFlight and available to attach, while App Store version **1.1**
-still has build **1148** attached and `VALID`. All seven localizations carry the
-2026-12-12 Listen/Find screenshot refresh from build 1153; every App Store set
-is `COMPLETE`. Submission is gated only by the owner actions listed below.
+found. Version **1.1** (build **1.1.1166**) and the consumable IAP
+`guru.parso.tonearm.support.dev` were submitted together on
+**2026-12-14T18:01:57Z** in review submission
+`a6ff92e6-cd3b-46d4-8757-04f905494849`; the submission, the version and the IAP
+all report `WAITING_FOR_REVIEW`. All 21 App Store screenshot sets
+(7 locales × iPhone 6.9", iPad 13", Apple Watch 46mm) are `COMPLETE` and ordered
+dark-first, the physical-device review recording is attached and `COMPLETE`, and
+the owner confirmed the four manual checks before authorizing submission.
 
 ## Verified in the repository
 
@@ -174,79 +175,78 @@ The Now Playing capture starts a bundled CC0 track so its timer and
 progress are genuinely moving even when a live Jamendo stream is still
 resolving; every other screen keeps the live Creative Commons chart content.
 
-## Live App Store Connect audit (2026-12-12)
+## Live App Store Connect audit (2026-12-14)
 
-The read-only `scripts/app_store_listing.rb` audit reports:
+The read-only `scripts/app_store_listing.rb` audit and final verification report:
 
 - App record: SKU `Platterhead`, primary locale `en-US`, content rights
   `USES_THIRD_PARTY_CONTENT`.
-- Version **1.1** is `PREPARE_FOR_SUBMISSION`, release type `AFTER_APPROVAL`,
-  copyright “2026 John Arley Burns”.
-- Build **1148** is attached and `VALID`, not expired, and declares
-  `usesNonExemptEncryption=false`. Build **1153** is also `VALID` in TestFlight
-  and available to attach.
+- Version **1.1** (`e6468abf-b12e-42dc-b552-0514982e54ea`) is
+  `WAITING_FOR_REVIEW`, release type `AFTER_APPROVAL`, copyright “2026 John
+  Arley Burns”.
+- Build **1166** (`d2dde2ab-f248-4006-b8b9-d19bd39b2da1`) is attached and
+  `VALID`, not expired, and declares `usesNonExemptEncryption=false`.
+- Review submission `a6ff92e6-cd3b-46d4-8757-04f905494849` was submitted
+  **2026-12-14T18:01:57.026Z** and is `WAITING_FOR_REVIEW`. Its two items
+  (app version and IAP version `c1a99e01-55b5-4945-873a-4ad921e98f01`) are both
+  `READY_FOR_REVIEW` and attached.
 - Age rating **FOUR_PLUS**; categories **MUSIC** and **ENTERTAINMENT**.
 - All seven localizations (`en-US`, `de-DE`, `es-ES`, `fr-FR`, `ja`, `pt-BR`,
-  `zh-Hans`) have complete description, keywords, promotional text, support URL
-  and marketing URL fields within App Store limits. Every screenshot set is
+  `zh-Hans`) have complete description, keywords (99 characters each),
+  promotional text, support URL and marketing URL fields within App Store
+  limits, matching `marketing/<locale>.json`. Every screenshot set is
   `COMPLETE`: 10 iPhone 6.9", 10 iPad 13" and 4 Apple Watch 46mm, with the
   iPhone/iPad Listen and Find captures refreshed from build 1153. The Find
-  description bullet now names Jamendo, Radio & Talk, Classical, archive
-  collections, Podcasts and Apple Music in every localization, and the live
-  App Store Connect description lengths match `marketing/<locale>.json`.
-- The 2026-12-10 review notes are 3969 bytes, name only the 12 shipped remote
-  libraries, include “Skip for now” and the Apple Music detail-sheet behavior,
-  and pass the no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
-  stale-provider checks. The live App Store Connect copy matches the repository;
-  the physical-device recording attachment is still absent.
-- `guru.parso.tonearm.support.dev` is a `CONSUMABLE`, `READY_TO_SUBMIT`, with a
-  279-character review note.
-- Accessibility declarations for iPhone, iPad and Apple Watch exist but are all
-  `DRAFT`.
+  description bullet names Jamendo, Radio & Talk, Classical, archive
+  collections, Podcasts and Apple Music in every localization. On 2026-12-14
+  all 21 sets were reordered dark-first (5 dark then 5 light on iPhone/iPad,
+  2 dark then 2 light on Watch); screenshot counts and IDs are unchanged.
+- The 2026-12-10 review notes are 3969 bytes on disk (`wc -c`; 3968 live,
+  trailing newline trimmed), name only the 12 shipped remote libraries, include
+  “Skip for now” and the Apple Music detail-sheet behavior, and pass the
+  no-sign-in, demo-server, IAP, privacy, content-rights, OAuth and
+  stale-provider checks. The live App Store Connect copy matches the repository.
+  The physical-device review recording
+  (`ScreenRecording_12-12-2026 20-50-24_1.MP4`, attachment
+  `816ed5a5-2724-4109-ab3b-767b99e1d1ed`) is attached and `COMPLETE`.
+- `guru.parso.tonearm.support.dev` (id `6833581073`) is a `CONSUMABLE`,
+  **$19.99**, one localization, 279-character review note, App Review screenshot
+  `61ed9763-ba78-4afe-b017-920e2213188a` `COMPLETE`, and is
+  `WAITING_FOR_REVIEW` with the version.
+- Accessibility declarations for iPhone, iPad and Apple Watch exist but still
+  read `DRAFT` in the API as of 2026-12-14; the owner confirmed the owner checks
+  complete before submission.
 - Every public listing URL returns HTTP 200: the seven marketing, privacy and
   terms pages, the GitHub support page, and <https://parso.guru/>.
 
-The public API does not expose App Privacy answers, pricing/availability, the
-IAP review screenshot, or the IAP-to-version link. Those remain web-UI checks.
+The public API does not expose App Privacy answers or pricing/availability.
+Those remain web-UI checks.
 
-## Owner actions before submission
+## Owner actions (completed 2026-12-14)
 
 The exact manual steps are in
 [`docs/app-store-submission-manual.md`](app-store-submission-manual.md). The
-current state:
+owner confirmed all four manual checks before authorizing submission:
 
-1. Confirm the Paid Apps Agreement, tax and banking information are active in
-   App Store Connect.
-2. Confirm App Privacy answers are **Data Not Collected** and tracking is off.
-3. Confirm `guru.parso.tonearm.support.dev` is a **Consumable** IAP at **$19.99**
-   and still `READY_TO_SUBMIT`; its 279-character review note is set. Confirm the
-   App Review screenshot in the web UI, then add the IAP in the version's
-   **In-App Purchases and Subscriptions** section before the version is
-   submitted.
-4. Build `1.1.1148` is attached to the **iOS 1.1** version and reports `VALID`.
-   Build `1.1.1153` is the latest code-bearing `VALID` TestFlight build and includes the
-   Find/Listen fixes; attach it if it is the intended submission candidate.
-   Re-confirm the attached build is still `VALID` immediately before submission
-   and that its `CFBundleShortVersionString` matches the App Store version.
-5. Screenshot refresh is complete: every localization has 5 light + 5 dark
-   (Listen, Now Playing, My Music, Find, Find-Apple-Music) for iPhone 6.9" and
-   iPad 13", plus 4 Apple Watch 46mm. The iPhone/iPad sets were fully re-uploaded
-   from build 1153 with the refreshed Listen/Find captures; the Watch sets remain
-   complete. Settings remains a local/website capture; `find-creative-commons`,
-   `support-purchase` and CarPlay stay local.
-6. Add the Platterhead physical-device review recording and finish the
-   Guideline 2.1 packet. The generic `app-review-recording.mp4` currently in the
-   workspace is a Voxglass recording, not Platterhead.
-7. Test the exact submitted build on a device with VoiceOver at a large
-   Dynamic Type size, Reduce Motion on, and CarPlay if available.
-8. Publish the accessibility nutrition declarations after that device QA
-   (drafts exist for iPhone, iPad and Apple Watch).
-9. OAuth: Google Drive, Dropbox, OneDrive, pCloud and Box are configured and
-   working. No provider production approval is pending. Re-test the connections
-   after any credential rotation; configuration reference is in
-   [`oauth-production-approval.md`](oauth-production-approval.md).
-10. Verify the Support URL and Privacy Policy URL in App Store Connect; both are
-    live, but confirm they are the values saved on the version.
+1. Paid Apps Agreement, tax and banking information are active.
+2. App Privacy answers are **Data Not Collected** and tracking is off.
+3. `guru.parso.tonearm.support.dev` is a **Consumable** IAP at **$19.99** with
+   its App Review screenshot and review note, attached to the version
+   submission and `WAITING_FOR_REVIEW`.
+4. Build `1.1.1166` is attached to the **iOS 1.1** version and `VALID`.
+   Device QA on the submitted build was completed by the owner.
+5. Screenshots are complete and ordered dark-first: every localization has
+   5 dark + 5 light (Listen, Now Playing, My Music, Find, Find-Apple-Music) for
+   iPhone 6.9" and iPad 13", plus 2 dark + 2 light Apple Watch 46mm.
+   Settings remains local/website; `find-creative-commons`, `support-purchase`
+   and CarPlay stay local.
+6. The Platterhead physical-device review recording is attached and `COMPLETE`.
+7. VoiceOver, large Dynamic Type, Reduce Motion and CarPlay device QA were
+   confirmed by the owner. Accessibility nutrition declarations still read
+   `DRAFT` in the API; publish them if App Store Connect shows them as drafts.
+8. OAuth: Google Drive, Dropbox, OneDrive, pCloud and Box are configured and
+   working. No provider production approval is pending.
+9. Support and Privacy Policy URLs are live and saved on the version.
 
 ## Review Notes
 
@@ -256,9 +256,8 @@ The canonical App Review notes are in
 libraries (no Yandex.Disk or SMB), and cover no-sign-in, the demo servers, IAP,
 privacy, content rights, external services, regional consistency, the OAuth
 provider sign-in, the optional Podcasts and Apple Music modes, the shared detail
-sheet, and the reviewer test path. The live App Store Connect text was last
-updated from this file on 2026-12-07; re-run the notes command below to publish
-the current copy.
+sheet, and the reviewer test path. The live App Store Connect text matches this
+file (3968 bytes live; App Store Connect trims the trailing newline).
 
 Update the live text from that file with:
 
