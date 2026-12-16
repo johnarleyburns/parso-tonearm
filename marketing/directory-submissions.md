@@ -24,6 +24,8 @@ bottom.
   is live with tags `other-third-party` and `music`.
 - **Emby Community:** [Third Party Apps topic 151338](https://emby.media/community/topic/151338-platterhead-%E2%80%94-freeopen-source-ios-apple-watch-and-carplay-music-player-with-emby-and-more/)
   is live with tag `music`, posted by `johnarleyburns`.
+- **LibHunt:** [Platterhead listing](https://www.libhunt.com/r/parso-tonearm) was
+  submitted and approved automatically on 2026-12-16.
 
 **Submitted or sent; awaiting review or reply**
 
@@ -37,11 +39,12 @@ bottom.
 
 **Next up, in priority order**
 
-1. **Additional unpaid channels** — no-account tasks first: LibHunt repo
-   submission, `Open-Source-Music-Streaming-Apps` GitHub list PR, and the free
-   Indie Dev Monday "Look at Me" email. Owner-account tasks: MyFairShelf
+1. **Additional unpaid channels** — LibHunt is live. Send the Indie Dev Monday
+   "Look at Me" email after owner review. Owner-account tasks: MyFairShelf
    (Sign in with Apple), MacRumors Forums and Hacking With Swift Forums app
-   announcement threads. See the table below.
+   announcement threads. The `Open-Source-Music-Streaming-Apps` list is blocked
+   until the repository reaches 50 GitHub stars. IndieAppCircle is the next
+   testing-exchange collaboration. See the table below.
 2. **AlternativeTo follow-through** — if the listing is approved, use the
    account to suggest Plexamp and the other alternatives.
 3. **YouTube and podcast pitches** — send the drafted pitch from the owner's
@@ -152,13 +155,13 @@ Further free, unpaid routes worth using beyond the skipped paid/dead sites:
 
 | Channel | Route | Cost / account | Status / notes |
 | --- | --- | --- | --- |
-| [MyFairShelf](https://myfairshelf.com/en/submit) | Free indie app directory; sign in with Apple, paste App Store link and pitch | Free; owner Apple sign-in | Active directory for iPhone, iPad and Mac indie apps; no subscriptions, paid search positions or payment details. Owner action. |
-| [LibHunt](https://www.libhunt.com/repo/submit) | Paste the GitHub repo URL into "Add a project" | Free; no account needed for the form | Indexes open-source projects and alternatives; links to site/repo have no nofollow. Can submit now. |
-| [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) | GitHub PR adding Platterhead under **iOS Applications → Offline Music Players** | Free GitHub PR | 1.3k-star curated FOSS music-app list with an iOS section. Check `contributing.md` before opening the PR. Can submit now. |
-| [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email `lookatme@indiedevmonday.com` with app name, one-sentence description, what's new, links and who you are | Free; no account | Newsletter feature for new/updated indie apps; screenshots welcome. Send from the owner's email after approval. |
-| [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | [Guidelines](https://macrumors.zendesk.com/hc/en-us/articles/201294426-Guidelines-for-Software-Developers) explicitly allow unpaid developer promotion in the Software Discussion Forums: one thread per app/platform, disclose that you are the developer, fill in About/Website fields, and follow the posted rules. Large Apple audience. |
-| [Hacking With Swift Forums — App Announcements](https://www.hackingwithswift.com/forums/app-announcements) | New "App Announcements" topic with the App Store link | Free; HWS Forums account | Active Swift/iOS developer community; the forum explicitly invites new apps and updates. |
-| [IndieAppCircle](https://www.indieappcircle.com/) | Submit the app to the credit-based testing exchange | Free with credits: test 2 apps (~30 min) to publish; optional €19 fast track | Not a pure directory — pairs listing visibility with real tester feedback. Worth it if the owner is willing to test two other apps; skip the paid fast track. |
+| [MyFairShelf](https://myfairshelf.com/en/submit) | Free indie app directory; sign in with Apple, paste App Store link and pitch | Free; owner Apple sign-in | Ready for owner submission. Active directory for iPhone, iPad and Mac indie apps; no subscriptions, paid search positions or payment details. |
+| [LibHunt](https://www.libhunt.com/r/parso-tonearm) | Paste the GitHub repo URL into "Add a project" | Free; no account needed for the form | **Submitted 2026-12-16 and approved automatically**: <https://www.libhunt.com/r/parso-tonearm>. Indexes open-source projects and alternatives. |
+| [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) | GitHub PR adding Platterhead under **iOS Applications → Offline Music Players** | Free GitHub PR | **Blocked by list rules:** `contributing.md` requires at least **50 GitHub stars**; the repo has 2 as of 2026-12-16. Revisit once it reaches 50 stars. |
+| [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email `lookatme@indiedevmonday.com` with app name, one-sentence description, what's new, links and who you are | Free; no account | Draft ready for review in `outreach-kit.md` section 13; will send from `johnarleyburns@gmail.com` after approval. |
+| [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | Ready; owner account needed. [Guidelines](https://macrumors.zendesk.com/hc/en-us/articles/201294426-Guidelines-for-Software-Developers) explicitly allow unpaid developer promotion in the Software Discussion Forums: one thread per app/platform, disclose that you are the developer, fill in About/Website fields, and follow the posted rules. Large Apple audience. |
+| [Hacking With Swift Forums — App Announcements](https://www.hackingwithswift.com/forums/app-announcements) | New "App Announcements" topic with the App Store link | Free; HWS Forums account | Ready; owner account needed. Active Swift/iOS developer community; the forum explicitly invites new apps and updates. |
+| [IndieAppCircle](https://www.indieappcircle.com/) | Submit the app to the credit-based testing exchange | Free with credits: test 2 apps (~30 min) to publish; optional €19 fast track | Next collaboration: owner signs up and completes two app tests; draft the Platterhead listing and test-task prompts, then review feedback. Skip the paid fast track. |
 | [OpenAlternative](https://openalternative.co/submit) | Submit repo/site to the free queue | Free queue (paid priority exists); sign-in required | Distinct from OpenSourceAlternative.to (already submitted). May have a minimum GitHub stars gate; revisit after the repo grows past 2 stars. |
 
 Checked and not a fit for Platterhead:

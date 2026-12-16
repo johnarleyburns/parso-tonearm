@@ -359,12 +359,14 @@ ready-to-submit pitch copy are in
 follows.
 
 **Launch snapshot (2026-12-16):** live on the App Store and product site;
-`open-source-ios-apps` merged; Plex Forum and Emby Community topics live; five
-web listings awaiting review; six outreach emails awaiting reply. Next: free
-unpaid channels that need no new account — LibHunt repo submission,
-Open-Source-Music-Streaming-Apps list PR and the Indie Dev Monday "Look at Me"
-email — plus MyFairShelf and the MacRumors / Hacking With Swift forums with the
-owner's accounts. Apple featuring is deferred until Platterhead has reviews.
+`open-source-ios-apps` merged; Plex Forum, Emby Community and [LibHunt](https://www.libhunt.com/r/parso-tonearm)
+listings live; five web listings awaiting review; six outreach emails awaiting
+reply. Next: send the Indie Dev Monday "Look at Me" email after owner review,
+and submit MyFairShelf plus MacRumors / Hacking With Swift forum threads with the
+owner's accounts. The `Open-Source-Music-Streaming-Apps` list requires 50 GitHub
+stars (repository has 2), so revisit later. IndieAppCircle is the next
+testing-exchange collaboration. Apple featuring is deferred until Platterhead
+has reviews.
 
 ### GitHub directories
 
@@ -410,7 +412,7 @@ app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>; deferred by the owner on 2026-12-16 until the app has reviews.
-2. **More unpaid channels** — LibHunt repo form (<https://www.libhunt.com/repo/submit>), GitHub list [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) PR, free [Indie Dev Monday "Look at Me"](https://indiedevmonday.com/look-at-me) email, [MyFairShelf](https://myfairshelf.com/en/submit) (Sign in with Apple), [MacRumors Forums](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) and [Hacking With Swift App Announcements](https://www.hackingwithswift.com/forums/app-announcements) threads, and optional [IndieAppCircle](https://www.indieappcircle.com/) testing exchange. [OpenAlternative](https://openalternative.co/submit) has a free queue but may have a star gate; revisit later.
+2. **More unpaid channels** — [LibHunt](https://www.libhunt.com/r/parso-tonearm) is live. Send the [Indie Dev Monday "Look at Me"](https://indiedevmonday.com/look-at-me) email after review. Owner accounts: [MyFairShelf](https://myfairshelf.com/en/submit) (Sign in with Apple), [MacRumors Forums](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) and [Hacking With Swift App Announcements](https://www.hackingwithswift.com/forums/app-announcements). [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) is blocked until 50 GitHub stars. Optional/next: [IndieAppCircle](https://www.indieappcircle.com/) testing exchange and [OpenAlternative](https://openalternative.co/submit) after the repo grows.
 3. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
 4. **Product Hunt** — needs an account or a friend to hunt it.
 5. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
