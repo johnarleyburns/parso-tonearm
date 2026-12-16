@@ -64,7 +64,12 @@ account and nominate Platterhead 1.1.
 
 ## 2. AlternativeTo
 
-Open <https://alternativeto.net/manage/add-app/> and add Platterhead as a free,
+**Status:** Submitted 2026-12-16 from the owner's `johnarleyburns` account;
+waiting for review. The paid queue-jump option was skipped. Once approved, use
+the same account to suggest alternatives such as Plexamp, Evermusic, Flacbox,
+CloudBeats, Amperfy, Primuse and Yuzic.
+
+Open <https://alternativeto.net/manage-item/> and add Platterhead as a free,
 open-source alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy,
 Primuse and Yuzic.
 
