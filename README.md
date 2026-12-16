@@ -360,27 +360,35 @@ follows.
 
 ### GitHub directories
 
-- [x] **awesome-jellyfin** — [PR #826](https://github.com/awesome-jellyfin/awesome-jellyfin/pull/826). Updated with the live App Store download link and removed the `beta` flag; waiting on maintainer review.
-- [x] **open-source-ios-apps** — [PR #2619](https://github.com/dkhamsing/open-source-ios-apps/pull/2619) merged. Follow-up [PR #2633](https://github.com/dkhamsing/open-source-ios-apps/pull/2633) adds the App Store link.
-- [ ] **Navidrome apps directory** — blocked by its **15 GitHub stars** minimum until the repository crosses 15. Submit at <https://www.navidrome.org/docs/developers/adding-apps/>.
+- [x] **awesome-jellyfin** — [PR #826](https://github.com/awesome-jellyfin/awesome-jellyfin/pull/826). Updated with the live App Store download link and removed the `beta` flag; checks pass, waiting on maintainer review.
+- [x] **open-source-ios-apps** — [PR #2619](https://github.com/dkhamsing/open-source-ios-apps/pull/2619) merged. Follow-up [PR #2633](https://github.com/dkhamsing/open-source-ios-apps/pull/2633) adds the App Store link; checks pass, waiting on maintainer review.
+- [x] **Airsonic docs** — [PR #110](https://github.com/airsonic/airsonic-docs/pull/110) adds Platterhead to the Subsonic-compatible phone apps table of the low-activity docs repo.
+- [x] **OpenSubsonic docs** — [PR #319](https://github.com/opensubsonic/opensubsonic.github.io/pull/319) adds Platterhead to the Clients table.
+- [ ] **Navidrome apps directory** — blocked by its **15 GitHub stars** minimum until the repository crosses 15 (currently 2). Submit at <https://www.navidrome.org/docs/developers/adding-apps/>.
 - [ ] **Jellyfin official clients** — needs **1 year of active development or significant traction** plus a public release. Revisit after launch; awesome-jellyfin is the right list for now.
 
 ### Launch outreach
 
 Ready-to-send copy for every channel is in
-[`marketing/outreach-kit.md`](marketing/outreach-kit.md). The remaining items
+[`marketing/outreach-kit.md`](marketing/outreach-kit.md). Plex, Emby, Subsonic
+and Jamendo have community galleries/forums rather than official third-party
+app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>.
 2. **AlternativeTo** — <https://alternativeto.net/manage/add-app/>. List as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic.
 3. **selfh.st** — <https://selfh.st/submit/>. Self-hosted audience; may or may not accept a client.
 4. **Open Source Alternative** — <https://opensourcealternative.to/submit>.
-5. **148Apps** — <https://www.148apps.com/submit/>.
-6. **Editorial pitches** — MacStories, 9to5Mac (`tips@9to5mac.com`), iMore, Cult of Mac, AppleToolBox, MakeUseOf, How-To Geek.
-7. **Indie App Santa** — <https://www.indieappsanta.com/> (seasonal).
-8. **Product Hunt** — needs an account or a friend to hunt it.
-9. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
-10. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
+5. **Indie App Catalog** — <https://indieappcatalog.com/app/submit>. Free catalog; submit the App Store URL.
+6. **9to5Mac Indie App Spotlight** — email `michaelb@9to5mac.com` (confirmed on the series page) with the drafted pitch.
+7. **Editorial pitches (secondary)** — Macworld (`reviews@macworld.com`), Cult of Mac (`info@cultofmac.com`), iMore, AppleToolBox, MakeUseOf, How-To Geek. Skip MacStories (site corrections only).
+8. **Provider communities** — Plex Forum Apps & Creations, Emby Community Third Party Apps, Subsonic App Gallery (`mail@subsonic.org`), Jamendo-dev Google Group.
+9. **Indie App Santa** — <https://www.indieappsanta.com/> (seasonal).
+10. **AppRater and appPicker** — optional free listing at <https://apprater.net/> (skip paid promotion) and optional email to `apppicker@gmail.com`.
+11. **Product Hunt** — needs an account or a friend to hunt it.
+12. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
+13. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
+14. **Skip** — 148Apps (dormant), AppAdvice (shut down January 2026), paid review networks (Apps 400/AppMarketingPlus and affiliated sites), TouchArcade (games), and Mac-only directories (no macOS app).
 
 ### Pitch rules
 
@@ -388,6 +396,8 @@ need the owner's account or email identity:
 - Say **free and open source**, not "free Plex". Plexamp is free; Plex's remote-streaming paywall is about video, and third-party remote playback is a policy risk. Never market Platterhead as a Plex Pass bypass.
 - Be precise about NAS support: **WebDAV-compatible NAS** today. Do not claim SMB, NFS, SFTP or S3.
 - Use **Data Not Collected**, no account, no ads, no telemetry, no Platterhead server, GPLv3 and Keychain credentials as proof.
+- Platforms are **iPhone, iPad, Apple Watch and CarPlay**; there is no macOS app.
+- Follow provider trademark rules: say "works with Plex" or "connects to Emby", never use provider logos, and never imply endorsement.
 - Honest comparison: "Choose Plexamp if you only use Plex; choose Platterhead if your music lives in more than one place."
 
 ## Terms

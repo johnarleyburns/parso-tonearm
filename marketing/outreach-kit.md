@@ -18,7 +18,8 @@ Status date: **2026-12-16**. Platterhead 1.1 is live on the App Store on
 - One library for every shelf: Plex, Navidrome/Subsonic, Jellyfin, Emby,
   WebDAV, Dropbox, Google Drive, OneDrive, pCloud, Box, archive.org, Jamendo,
   local files and optional Apple Music in one player.
-- iPhone, iPad, Apple Watch and CarPlay.
+- iPhone, iPad, Apple Watch and CarPlay. There is **no macOS app**; do not pitch
+  Mac-only sites or subreddits, and do not claim Mac support.
 - FLAC, Opus, ALAC, MP3, AAC, WAV and AIFF; gapless playback, 10-band and
   parametric EQ, ReplayGain, crossfeed, convolution, crossfade and bit-perfect
   output.
@@ -37,6 +38,8 @@ Status date: **2026-12-16**. Platterhead 1.1 is live on the App Store on
   playlists, and stays out of Platterhead's library, history and
   recommendations. No BPM/key/energy analysis, EQ, crossfade, ReplayGain,
   offline cache, downloads or Watch transfer for Apple Music tracks.
+- Follow provider trademark rules: say "works with Plex" or "connects to
+  Emby", never use provider logos, and never imply partnership or endorsement.
 
 ## 1. Apple featuring nomination
 
@@ -100,24 +103,82 @@ Open <https://opensourcealternative.to/submit> with GitHub login and submit:
 - Website: https://johnarleyburns.github.io/parso-tonearm/
 - Description: the AlternativeTo description above.
 
-## 5. 148Apps
+## 5. 9to5Mac Indie App Spotlight
 
-Open <https://www.148apps.com/submit/> and submit Platterhead for review with
-the App Store link and website above.
+Email `michaelb@9to5mac.com` (confirmed on
+<https://9to5mac.com/guides/indie-app-spotlight/>). This is the active weekly
+indie-app series and the best-fit free app review route found. Do not send this
+to the general news tip address.
 
-**Short description:**
+**Subject:** Indie App Spotlight: Platterhead — one private player for Plex, Jellyfin, Navidrome and local music
 
-> A privacy-first music player for the music you own. Platterhead keeps local
-> files in place and connects Plex, Navidrome/Subsonic, Jellyfin, Emby, WebDAV,
-> Dropbox, Google Drive, OneDrive, pCloud, Box, archive.org and Jamendo in one
-> iPhone, iPad, Apple Watch and CarPlay app. Free, open source, no account, no
-> ads and no telemetry.
+**Body:**
 
-## 6. Editorial pitch
+> Hi Michael,
+>
+> I'd like to suggest Platterhead for Indie App Spotlight. It is a free and
+> open-source iPhone, iPad, Apple Watch and CarPlay music player, live on the
+> App Store in seven languages:
+> https://apps.apple.com/us/app/platterhead/id6787837058
+>
+> The hook: most players assume one source. Platterhead keeps local files in
+> place and connects 12 remote libraries — Plex, Navidrome/Subsonic, Jellyfin,
+> Emby, WebDAV-compatible NAS, Dropbox, Google Drive, OneDrive, pCloud, Box,
+> archive.org and Jamendo — in one library, with cross-source queues and
+> playlists. It plays FLAC, Opus and ALAC with gapless transitions, a 10-band
+> and parametric EQ, ReplayGain and bit-perfect output, and builds an on-device
+> Sound Index for BPM, key and energy that powers explainable mixes and Keep
+> Playing.
+>
+> Privacy is concrete: App Store label Data Not Collected, no account, no ads,
+> no telemetry and no Platterhead server; provider tokens stay in Apple
+> Keychain. It is GPLv3 and free, with an optional one-time tip that unlocks
+> nothing. Optional Find modes add curated archive.org collections, Radio &
+> Talk, Classical, Apple Podcasts catalog discovery and an in-app Apple Music
+> browser (Apple Music is optional and separate, needs its own subscription,
+> and stays out of the library and history).
+>
+> Website: https://johnarleyburns.github.io/parso-tonearm/
+> Source: https://github.com/johnarleyburns/parso-tonearm
+>
+> Happy to send screenshots, a demo or answer any questions.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
 
-Send from the owner's email address using each outlet's contact page or address
-(MacStories, 9to5Mac `tips@9to5mac.com`, iMore, Cult of Mac, AppleToolBox,
-MakeUseOf, How-To Geek).
+## 6. Indie App Catalog
+
+Open <https://indieappcatalog.com/app/submit> and submit the live App Store URL:
+<https://apps.apple.com/us/app/platterhead/id6787837058>. The catalog is free,
+requires the app to be available on the US App Store (Platterhead is), and pulls
+its metadata from the App Store listing. No pitch email is needed; sign in only
+if it asks you to manage the listing.
+
+## 7. AppRater and appPicker (optional)
+
+- **AppRater** — open <https://apprater.net/> and use **Submit app**. It has a
+  free archive listing; skip the paid promotion packages. An account is needed
+  to submit and manage the listing, and its single reviewer works through a
+  queue, so expect a wait. Use the AlternativeTo description if a description
+  field is requested.
+- **appPicker** — optional short email to `apppicker@gmail.com` (from
+  <https://www.apppicker.com/about>). No submission form or price was found.
+  Use the 9to5Mac pitch above, trimmed, with the App Store link.
+
+## 8. Editorial pitch (secondary)
+
+Send from the owner's email address to the verified contacts only:
+
+- **Macworld** — `reviews@macworld.com` (product reviews) or
+  `letters@macworld.com` (editorial) — <https://www.macworld.com/about/contact>
+- **Cult of Mac** — `info@cultofmac.com` —
+  <https://www.cultofmac.com/contact/>
+- **iMore** — <https://www.imore.com/contact>
+- Secondary contact pages: AppleToolBox <https://appletoolbox.com/contact/>,
+  MakeUseOf <https://www.makeuseof.com/contact/>, How-To Geek
+  <https://www.howtogeek.com/contact/>
+- **Skip MacStories** for cold pitches — its contact page is for site
+  corrections, not app submissions.
 
 **Subject:** Platterhead — one private player for Plex, Jellyfin, Navidrome and local music
 
@@ -155,18 +216,19 @@ MakeUseOf, How-To Geek).
 > John Arley Burns
 > Parso · contact@parso.guru
 
-## 7. Indie App Santa and Product Hunt
+## 9. Indie App Santa and Product Hunt
 
 - **Indie App Santa:** check <https://www.indieappsanta.com/> for the current
   calendar before submitting.
 - **Product Hunt:** use the editorial intro without the "Hi" greeting, add the
   App Store link as the first comment, and note the free/GPLv3/no-account story.
 
-## 8. Reddit and Hacker News
+## 10. Reddit and Hacker News
 
 Read each community's self-promotion rules first. Post one tailored post per
 community; do not paste the same text everywhere. Lead with the useful story,
-not a download request.
+not a download request. Skip Mac-only subreddits because Platterhead has no
+macOS app.
 
 **Show HN title:** Show HN: Platterhead – a private, open-source player for Plex, Jellyfin, Navidrome and local music
 
@@ -203,7 +265,7 @@ Community variants worth tailoring:
   Camelot-compatible Sound Index chains, keep-playing mixes and gapless
   playback. Do not claim DJ controller support.
 
-## 9. YouTube and podcast pitch
+## 11. YouTube and podcast pitch
 
 Send from the owner's email to Techno Tim, Wolfgang's Channel, DB Tech,
 Christian Lempa, Self-Hosted, 2.5 Admins and Jeff Geerling.
@@ -233,3 +295,176 @@ Christian Lempa, Self-Hosted, 2.5 Admins and Jeff Geerling.
 >
 > John Arley Burns
 > Parso · contact@parso.guru
+
+## 12. Provider community posts and emails
+
+These are the real routes for Plex, Emby, Subsonic and Jamendo; none of these
+providers has an open third-party app submission form. All require the owner's
+forum/email account. The Airsonic docs PR and OpenSubsonic clients PR are
+already open and need no copy from the owner.
+
+### Plex Forum — Dev Community → Apps & Creations
+
+Post a new topic in <https://forums.plex.tv/c/dev-community/apps-creations/53>
+with tags `other-third-party` and `music`. No official third-party app
+directory exists; this is where community music clients announce. Follow the
+Plex trademark guidelines: the app is named Platterhead, say it "works with
+Plex", do not use Plex logos or imply endorsement.
+
+**Title:** Platterhead — one library for Plex, Jellyfin, Navidrome, WebDAV and local files (free, open source, iOS/Watch/CarPlay)
+
+**Body:**
+
+> Hi all,
+>
+> I'm the developer of Platterhead, a free and open-source music player for
+> iPhone, iPad, Apple Watch and CarPlay. It works with Plex alongside the other
+> places music tends to live: Jellyfin, Emby, Navidrome/Subsonic,
+> WebDAV-compatible NAS, Dropbox, Google Drive, OneDrive, pCloud, Box,
+> archive.org, Jamendo and local files.
+>
+> The idea is one library for every shelf: connect each server by URL, keep
+> local files in place, and browse, search and queue across all of them
+> together. It plays FLAC, Opus and ALAC with gapless transitions, a 10-band
+> and parametric EQ, ReplayGain and bit-perfect output, and builds an on-device
+> Sound Index for BPM, key and energy.
+>
+> It is GPLv3 and free, with an optional one-time tip that unlocks nothing. No
+> account, no ads, no telemetry, no Platterhead server; App Store privacy label
+> Data Not Collected; Plex tokens and other credentials stay in Apple Keychain.
+> The app talks directly to your Plex server. Optional Find modes add curated
+> archive.org collections, Radio & Talk, Classical, Apple Podcasts catalog
+> discovery and an optional in-app Apple Music browser (Apple Music needs a
+> separate Apple Music subscription and stays out of the library and history).
+>
+> App Store: https://apps.apple.com/us/app/platterhead/id6787837058
+> Source: https://github.com/johnarleyburns/parso-tonearm
+> Site: https://johnarleyburns.github.io/parso-tonearm/
+>
+> Plexamp is still the right choice if you only use Plex; I built Platterhead
+> for libraries that live in more than one place. Feedback on the Plex
+> connection is welcome.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
+
+### Emby Community — Third Party Apps
+
+Post a new topic in <https://emby.media/community/forum/96-third-party-apps/>
+(tag `music` if offered). This forum is active and already has third-party
+music-client announcements. Say "connects to Emby"; do not imply Emby
+endorsement.
+
+**Title:** Platterhead — free/open-source iOS, Apple Watch and CarPlay music player with Emby and more
+
+**Body:**
+
+> Hi everyone,
+>
+> I'm the developer of Platterhead, a free and open-source music player for
+> iPhone, iPad, Apple Watch and CarPlay. It connects directly to Emby (server
+> URL + username/password) and puts Emby albums, artists and playlists in the
+> same library as Jellyfin, Plex, Navidrome/Subsonic, WebDAV-compatible NAS,
+> cloud drives, archive.org, Jamendo and local files.
+>
+> Features include lossless FLAC/Opus/ALAC playback, gapless transitions, a
+> 10-band and parametric EQ, ReplayGain, bit-perfect output, an on-device
+> Sound Index for BPM/key/energy, explainable Mixes and Keep Playing. It is
+> GPLv3 and free, with no account, ads, telemetry or Platterhead server; App
+> Store privacy label Data Not Collected; credentials stay in Apple Keychain.
+> Apple Music is optional and separate (it needs its own Apple Music
+> subscription and stays out of the library and history).
+>
+> App Store: https://apps.apple.com/us/app/platterhead/id6787837058
+> Source: https://github.com/johnarleyburns/parso-tonearm
+> Site: https://johnarleyburns.github.io/parso-tonearm/
+>
+> I would love feedback from Emby users, especially on the Emby music
+> connection. Happy to answer questions here.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
+
+### Subsonic App Gallery request
+
+Send from the owner's email to `mail@subsonic.org` (the address on the
+Subsonic site footer). The App Gallery at
+<https://www.subsonic.org/pages/apps.jsp> is stale but still the official list.
+
+**Subject:** Request: add Platterhead to the Subsonic App Gallery
+
+**Body:**
+
+> Hi,
+>
+> I would like to request Platterhead for the Subsonic App Gallery's iPhone/iPad
+> list. Platterhead is a free and open-source (GPLv3) iOS, iPadOS, watchOS and
+> CarPlay music player that connects to Subsonic-compatible servers with a
+> server URL, username and password.
+>
+> It also connects to Jellyfin, Emby, Plex, Navidrome/Subsonic, WebDAV-compatible
+> NAS, Dropbox, Google Drive, OneDrive, pCloud, Box, archive.org and Jamendo in
+> one library. No account, ads, telemetry or Platterhead server; App Store
+> privacy label Data Not Collected; credentials stay in Apple Keychain.
+>
+> App Store: https://apps.apple.com/us/app/platterhead/id6787837058
+> Website: https://johnarleyburns.github.io/parso-tonearm/
+> Source: https://github.com/johnarleyburns/parso-tonearm
+>
+> Thanks for considering it.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
+
+### Jamendo Apps list request
+
+The developer Apps page <https://developer.jamendo.com/v3.0/apps> says: "Your
+application is not on our list? Then leave us a message in the Jamendo-dev
+GoogleGroup and we will add it for you." Post to
+<https://groups.google.com/g/jamendo-dev> from the owner's account email. Do not
+claim a Jamendo partnership or endorsement.
+
+**Subject:** Platterhead — iOS player using Jamendo API genre libraries
+
+**Body:**
+
+> Hi Jamendo dev community,
+>
+> The Jamendo Apps page asks developers to leave a message here to have an app
+> added. I would like to submit Platterhead, a free and open-source (GPLv3)
+> iOS, iPadOS, watchOS and CarPlay music player. Platterhead uses a Jamendo API
+> v3 client_id to offer Jamendo genre libraries in Find, alongside local files,
+> Plex, Jellyfin, Emby, Navidrome/Subsonic, WebDAV-compatible NAS, cloud drives
+> and archive.org.
+>
+> It has no account, ads, telemetry or Platterhead server; App Store privacy
+> label Data Not Collected. The Jamendo integration is direct from the device
+> using the Jamendo API.
+>
+> App Store: https://apps.apple.com/us/app/platterhead/id6787837058
+> Website: https://johnarleyburns.github.io/parso-tonearm/
+> Source: https://github.com/johnarleyburns/parso-tonearm
+>
+> Could Platterhead be added to the Jamendo Apps list? Happy to provide any
+> details.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
+
+## 13. App sites to skip
+
+- **148Apps** — `/submit/` has no active submission form (it links to a 2014
+  article) and its newest reviews are games dated November 2025. Skip unless it
+  revives.
+- **AppAdvice** — shut down in January 2026; the domain no longer resolves.
+- **Paid review networks** — Apps 400, Appiod, AppsThunder, Apps Listo, Web App
+  Rater and Apps Mamma share an editorial/marketing network and sell paid
+  placements; free reviews route through lead-generation agency funnels. Paid
+  placements need FTC disclosure and are treated as link spam by Google. Apps
+  Mamma is parenting-focused. Skip all of them.
+- **iPhone Life** — contact page lists advertising contacts only; no app review
+  submission route found. Skip unless paid advertising is considered.
+- **TouchArcade** — games-focused.
+- **MacUpdate, Setapp, r/macapps** — macOS-only, and Platterhead has no macOS
+  app.
+- **MacStories** — contact page is for site corrections, not app pitches.
