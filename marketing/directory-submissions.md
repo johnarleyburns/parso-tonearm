@@ -41,8 +41,8 @@ routes into those communities; ready-to-send posts and emails are in
 
 | Provider | Route | Account needed | Status | Notes |
 | --- | --- | --- | --- | --- |
-| **Plex** | [Plex Forum → Dev Community → Apps & Creations](https://forums.plex.tv/c/dev-community/apps-creations/53), tags `other-third-party` / `music` | Plex forum account | Draft ready; owner posts | No official third-party app directory found. The category is active and third-party music clients (Symfonium, Onda, CrateLens, Ramus, Homewave) announce there. Follow [Plex trademark guidelines](https://forums.plex.tv/t/guidelines-for-usage-of-plex-name-logo-trademarks-and-more/76652): say "works with Plex", never use the Plex logo or imply endorsement, and never pitch Platterhead as a Plex Pass workaround. |
-| **Emby** | [Emby Community → Third Party Apps](https://emby.media/community/forum/96-third-party-apps/) | Emby Community account | Draft ready; owner posts | Active forum (607 topics) where iOS/music client developers post announcements; music and playlist tags exist. |
+| **Plex** | [Plex Forum → Dev Community → Apps & Creations](https://forums.plex.tv/c/dev-community/apps-creations/53), tags `other-third-party` / `music` | Plex forum account | Blocked by new-account hold; draft saved | Signed in as the forum account `platterhead` (from the existing `.plex-credentials` Plex account). The topic draft is saved with both tags, but Plex Forum automatically placed the new forum account on hold ("New user typed too fast") before it could publish. A message asking staff to review the hold was sent in the hold notice thread on 2026-12-16; the topic has not been posted. No official third-party app directory exists; third-party music clients announce in this category. Follow [Plex trademark guidelines](https://forums.plex.tv/t/guidelines-for-usage-of-plex-name-logo-trademarks-and-more/76652): say "works with Plex", never use the Plex logo or imply endorsement, and never pitch Platterhead as a Plex Pass workaround. |
+| **Emby** | [Emby Community → Third Party Apps](https://emby.media/community/forum/96-third-party-apps/) | Emby Community account (the `.emby-credentials` file is the test server, not the forum) | Draft ready; owner account needed | Active forum (607 topics) where iOS/music client developers post announcements; music and playlist tags exist. |
 | **Subsonic** | [Subsonic App Gallery](https://www.subsonic.org/pages/apps.jsp); request additions at `mail@subsonic.org` | Owner email (sent from `johnarleyburns@gmail.com`) | Email sent 2026-12-16; awaiting reply | The gallery is stale (old BlackBerry/Windows Phone entries; no recent iOS additions) and `subsonic.org` has no GitHub repo. Still the official gallery, so a short email request is worth sending. |
 | **Jamendo** | [Jamendo developer Apps page](https://developer.jamendo.com/v3.0/apps) instructs developers to message the [Jamendo-dev Google Group](https://groups.google.com/g/jamendo-dev) to add an app; alternate contact `talk-to-us@jamendo.com` on the developer site | Owner Google account or email | Email bounced 2026-12-16; needs alternate route | Google Group rejected the email because the sender is not a member / lacks posting permission. Owner can join the group and post via the web UI, or approve a short resend to `talk-to-us@jamendo.com`. |
 | **Navidrome** | [Compatible Client Apps catalog](https://www.navidrome.org/docs/developers/adding-apps/) | GitHub | Blocked by directory rules | Open-source apps require **15 stars** on the repository; `parso-tonearm` has 2 as of 2026-12-16. Closed-source gate is 2 months on a store plus 10 ratings, which Platterhead is not (and it is open source). Revisit once the repo reaches 15 stars. |
@@ -98,7 +98,7 @@ they can be submitted.
 
 | Priority | Site | Submission | Account needed | Status | Why |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Apple featuring nomination](https://developer.apple.com/contact/app-store/promote/) | Nominate 1.1 with the multi-source story | No | Draft ready; owner submits | Apple editors can feature the app in the App Store. |
+| 1 | [Apple featuring nomination](https://developer.apple.com/contact/app-store/promote/) | Nominate 1.1 with the multi-source story | No | Deferred 2026-12-16 by owner until the app has reviews | Apple editors can feature the app in the App Store. |
 | 2 | [AlternativeTo](https://alternativeto.net/manage/add-app/) | Add Platterhead as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic | Yes, free | Submitted 2026-12-16; waiting for review | High-intent comparison traffic and backlinks. Listing was submitted with the owner's account; the paid queue-jump option was skipped. |
 | 3 | [selfh.st Submit](https://selfh.st/submit/) | Submit as a self-hosted music client | No | Submitted 2026-12-16; awaiting review | The audience already runs Navidrome, Jellyfin, Plex and NAS hardware. |
 | 4 | [Open Source Alternative](https://opensourcealternative.to/submit) | Submit with the GitHub repository and GPLv3 licence | No (web form) | Submitted 2026-12-16 to free waitlist; under review | Open-source buyers looking for paid-app alternatives. Paid priority option skipped. |
@@ -137,25 +137,29 @@ they can be submitted.
 
 Only these require the owner's account or identity:
 
-1. Submit the Apple featuring nomination from the developer account.
+1. Optionally submit the Apple featuring nomination once the app has reviews;
+   the owner deferred it on 2026-12-16.
 2. Join the Jamendo-dev Google Group in the browser to post the drafted Apps
    list request, or approve resending it to `talk-to-us@jamendo.com`.
-3. Post the Plex Forum Apps & Creations thread and the Emby Community Third
-   Party Apps thread from owner forum accounts.
-4. Finish the remaining editorial contact forms (iMore, AppleToolBox,
+3. Watch the Plex Forum `platterhead` account hold; a message asking staff to
+   review it was sent on 2026-12-16. Once it is lifted, publish the saved draft
+   in Apps & Creations (or post from an established Plex forum account).
+4. Create an Emby Community account and post the Third Party Apps draft from
+   it; `.emby-credentials` is only the test Emby server account.
+5. Finish the remaining editorial contact forms (iMore, AppleToolBox,
    MakeUseOf, How-To Geek) if desired; Macworld and Cult of Mac were emailed
    on 2026-12-16.
-5. Create a Product Hunt account if a launch is wanted. Alternatively, ask a
+6. Create a Product Hunt account if a launch is wanted. Alternatively, ask a
    friend with an account to hunt it.
-6. Post to Reddit and Hacker News when the account meets each community's
+7. Post to Reddit and Hacker News when the account meets each community's
    age/karma rules.
-7. Send the YouTube and podcast pitches from the owner's email address.
-8. Optionally claim the submitted AppRater listing with `contact@parso.guru`
+8. Send the YouTube and podcast pitches from the owner's email address.
+9. Optionally claim the submitted AppRater listing with `contact@parso.guru`
    to edit it later, and use the AlternativeTo account to suggest alternatives
    once the submission is approved.
-9. Revisit Navidrome once the repository reaches 15 stars, Jellyfin after a
-   year of development or clear traction, and both awesome-privacy lists once
-   Platterhead has 6+ months of steady history and a real user base.
+10. Revisit Navidrome once the repository reaches 15 stars, Jellyfin after a
+    year of development or clear traction, and both awesome-privacy lists once
+    Platterhead has 6+ months of steady history and a real user base.
 
 The GitHub directory updates, five web submissions, and five direct email
 pitches are done and awaiting review or replies: awesome-jellyfin PR #826,
