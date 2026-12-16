@@ -528,7 +528,8 @@ claim a Jamendo partnership or endorsement.
 
 ### Indie Dev Monday — Look at Me email
 
-**Status:** Draft ready for owner review; not yet sent.
+**Status:** Sent 2026-12-16 to `lookatme@indiedevmonday.com` from
+`johnarleyburns@gmail.com` (message ID `1a280a86f37f864e`); awaiting reply.
 
 **To:** `lookatme@indiedevmonday.com`
 **Subject:** Platterhead — free/open-source iOS music player for Plex, Jellyfin, Navidrome and local files
