@@ -556,6 +556,9 @@ claim a Jamendo partnership or endorsement.
 
 ### MacRumors Forums — iOS Apps and Apple Arcade
 
+**Status:** Posted 2026-12-16 by `johnarleyburns` with the Universal prefix:
+<https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/>
+
 Post from the owner's MacRumors account after filling in the About/Website
 profile fields and identifying as the developer. One official thread only.
 
@@ -587,6 +590,10 @@ profile fields and identifying as the developer. One official thread only.
 > Parso · contact@parso.guru
 
 ### Hacking With Swift Forums — App Announcements
+
+**Status:** Blocked 2026-12-16 — account `johnarleyburns` exists, but the
+supplied password failed to authenticate. Waiting for owner to confirm the
+account email/password or reset it.
 
 Post a new topic from the owner's HWS account; include the App Store link.
 
