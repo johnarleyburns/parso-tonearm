@@ -330,14 +330,12 @@ already open and need no copy from the owner.
 
 ### Plex Forum — Dev Community → Apps & Creations
 
-**Status:** Draft saved from the new forum account `platterhead` on
-2026-12-16, with tags `other-third-party` and `music`; not published. Plex
-Forum automatically placed the new account on hold ("New user typed too fast")
-before the topic could be created. A message asking staff to review the hold
-was sent in the hold notice thread on 2026-12-16. Wait for staff to lift the
-hold, then publish the saved draft (or post from an established Plex forum
-account). The forum title field is limited to 100 characters, so the title
-below is the 99-character version actually used in the draft.
+**Status:** Live 2026-12-16 in Apps & Creations with tags `other-third-party`
+and `music`: <https://forums.plex.tv/t/platterhead-one-library-for-plex-jellyfin-navidrome-webdav-and-local-files-free-open-source/947366>.
+Plex Forum originally placed the new `platterhead` account on hold ("New user
+typed too fast"); staff later lifted the hold and approved the post. The forum
+title field is limited to 100 characters, so the title below is the
+99-character version actually used.
 
 Post a new topic in <https://forums.plex.tv/c/dev-community/apps-creations/53>
 with tags `other-third-party` and `music`. No official third-party app
@@ -383,6 +381,10 @@ Plex", do not use Plex logos or imply endorsement.
 > Parso · contact@parso.guru
 
 ### Emby Community — Third Party Apps
+
+**Status:** Live 2026-12-16 in Third Party Apps with tag `music`:
+<https://emby.media/community/topic/151338-platterhead-%E2%80%94-freeopen-source-ios-apple-watch-and-carplay-music-player-with-emby-and-more/>.
+Posted by `johnarleyburns`.
 
 Post a new topic in <https://emby.media/community/forum/96-third-party-apps/>
 (tag `music` if offered). This forum is active and already has third-party
@@ -457,13 +459,13 @@ Subsonic site footer). The App Gallery at
 
 **Status:** Email to `jamendo-dev@googlegroups.com` bounced on 2026-12-16 with
 a Gmail delivery failure ("group may not exist, or you may not have permission
-to post messages"). To deliver this, join the group in the browser and post
-from the web UI, or approve an alternate email to `talk-to-us@jamendo.com`
-(the contact address linked on the developer site).
+to post messages"). The approved alternate email was sent to
+`talk-to-us@jamendo.com` from `johnarleyburns@gmail.com` on 2026-12-16
+(message ID `1a2805ba863d8a96`); awaiting reply.
 
-**Proposed alternate subject:** Platterhead — request to add iOS player to Jamendo Apps list
+**Alternate subject:** Platterhead — request to add iOS player to Jamendo Apps list
 
-**Proposed alternate opening/body:**
+**Alternate body:**
 
 > Hi Jamendo team,
 >
@@ -522,7 +524,97 @@ claim a Jamendo partnership or endorsement.
 > John Arley Burns
 > Parso · contact@parso.guru
 
-## 13. App sites to skip
+## 13. Additional unpaid channel drafts
+
+### Indie Dev Monday — Look at Me email
+
+**Status:** Draft ready for owner review; not yet sent.
+
+**To:** `lookatme@indiedevmonday.com`
+**Subject:** Platterhead — free/open-source iOS music player for Plex, Jellyfin, Navidrome and local files
+
+> Hi Josh,
+>
+> I'd like to share Platterhead for Indie Dev Monday's "Look at Me" section.
+>
+> App: Platterhead
+> One-sentence pitch: A privacy-first music player for iPhone, iPad, Apple Watch and CarPlay that puts local files, Plex, Jellyfin, Navidrome/Subsonic, Emby, WebDAV-compatible NAS, cloud drives and archive.org in one library.
+> What's new: Platterhead 1.1 is live on the App Store in seven languages as of December 15, 2026, with FLAC/Opus/ALAC playback, gapless transitions, a 10-band and parametric EQ, ReplayGain, bit-perfect output and an on-device Sound Index for BPM, key and energy.
+> Links:
+> App Store: https://apps.apple.com/us/app/platterhead/id6787837058
+> Website: https://johnarleyburns.github.io/parso-tonearm/
+> Source: https://github.com/johnarleyburns/parso-tonearm
+> Who: I'm John Arley Burns, an indie developer building under Parso (contact@parso.guru).
+>
+> It is free and open source under GPLv3, with no account, ads, telemetry or Platterhead server; the App Store privacy label is Data Not Collected.
+>
+> Happy to send screenshots too.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
+
+### MacRumors Forums — iOS Apps and Apple Arcade
+
+Post from the owner's MacRumors account after filling in the About/Website
+profile fields and identifying as the developer. One official thread only.
+
+**Title:** Platterhead — one private music player for local files, Plex, Jellyfin, Navidrome, Emby and cloud drives (free, open source)
+
+> Hi everyone,
+>
+> I'm the developer of Platterhead, a free and open-source music player for
+> iPhone, iPad, Apple Watch and CarPlay. It keeps local files in place and
+> works with Plex alongside Jellyfin, Emby, Navidrome/Subsonic,
+> WebDAV-compatible NAS, Dropbox, Google Drive, OneDrive, pCloud, Box,
+> archive.org, Jamendo and local files in one library.
+>
+> Features include FLAC/Opus/ALAC playback, gapless transitions, a 10-band and
+> parametric EQ, ReplayGain, bit-perfect output and an on-device Sound Index
+> for BPM, key and energy. It is GPLv3 and free, with no account, ads,
+> telemetry or Platterhead server; App Store privacy label Data Not Collected;
+> credentials stay in Apple Keychain. Apple Music is optional and separate (it
+> needs its own subscription and stays out of the library and history).
+>
+> App Store: https://apps.apple.com/us/app/platterhead/id6787837058
+> Website: https://johnarleyburns.github.io/parso-tonearm/
+> Source: https://github.com/johnarleyburns/parso-tonearm
+>
+> I'm John Arley Burns, the developer at Parso (contact@parso.guru). Happy to
+> answer questions and feedback here.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
+
+### Hacking With Swift Forums — App Announcements
+
+Post a new topic from the owner's HWS account; include the App Store link.
+
+**Title:** Platterhead — open-source Swift music player for Plex, Jellyfin, Navidrome and local files
+
+> Hi everyone,
+>
+> I'm the developer of Platterhead, a free and open-source (GPLv3) Swift music
+> player for iPhone, iPad, Apple Watch and CarPlay: https://apps.apple.com/us/app/platterhead/id6787837058
+>
+> It keeps local files in place and works with Plex alongside Jellyfin, Emby,
+> Navidrome/Subsonic, WebDAV-compatible NAS, cloud drives, archive.org and
+> Jamendo in one library. Features include lossless FLAC/Opus/ALAC playback,
+> gapless transitions, a 10-band and parametric EQ, ReplayGain, bit-perfect
+> output and an on-device Sound Index for BPM, key and energy.
+>
+> App Store privacy label: Data Not Collected. No account, ads, telemetry or
+> Platterhead server; credentials stay in Apple Keychain. Apple Music is
+> optional and separate.
+>
+> Website: https://johnarleyburns.github.io/parso-tonearm/
+> Source: https://github.com/johnarleyburns/parso-tonearm
+>
+> It is free and open source, and feedback is welcome.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
+
+## 14. App sites to skip
 
 - **148Apps** — `/submit/` has no active submission form (it links to a 2014
   article) and its newest reviews are games dated November 2025. Skip unless it
