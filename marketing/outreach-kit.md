@@ -382,6 +382,9 @@ Plex", do not use Plex logos or imply endorsement.
 
 ### Emby Community — Third Party Apps
 
+**Status:** Emby Community account `johnarleyburns` completed registration and
+email validation on 2026-12-16; ready to post.
+
 Post a new topic in <https://emby.media/community/forum/96-third-party-apps/>
 (tag `music` if offered). This forum is active and already has third-party
 music-client announcements. Say "connects to Emby"; do not imply Emby

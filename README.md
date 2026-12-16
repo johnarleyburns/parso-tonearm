@@ -358,10 +358,16 @@ ready-to-submit pitch copy are in
 [`marketing/outreach-kit.md`](marketing/outreach-kit.md); the short version
 follows.
 
+**Launch snapshot (2026-12-16):** live on the App Store and product site;
+`open-source-ios-apps` merged; Plex Forum Apps & Creations topic live; five web
+listings awaiting review; six outreach emails awaiting reply. Next: post the
+Emby Community Third Party Apps draft from the confirmed account. Apple
+featuring is deferred until Platterhead has reviews.
+
 ### GitHub directories
 
 - [x] **awesome-jellyfin** — [PR #826](https://github.com/awesome-jellyfin/awesome-jellyfin/pull/826). Updated with the live App Store download link and removed the `beta` flag; checks pass, waiting on maintainer review.
-- [x] **open-source-ios-apps** — [PR #2619](https://github.com/dkhamsing/open-source-ios-apps/pull/2619) merged. Follow-up [PR #2633](https://github.com/dkhamsing/open-source-ios-apps/pull/2633) adds the App Store link; checks pass, waiting on maintainer review.
+- [x] **open-source-ios-apps** — [PR #2619](https://github.com/dkhamsing/open-source-ios-apps/pull/2619) merged. Follow-up [PR #2633](https://github.com/dkhamsing/open-source-ios-apps/pull/2633) merged 2026-12-16 and adds the App Store link.
 - [x] **Airsonic docs** — [PR #110](https://github.com/airsonic/airsonic-docs/pull/110) adds Platterhead to the Subsonic-compatible phone apps table of the low-activity docs repo.
 - [x] **OpenSubsonic docs** — [PR #319](https://github.com/opensubsonic/opensubsonic.github.io/pull/319) adds Platterhead to the Clients table.
 - [ ] **Navidrome apps directory** — blocked by its **15 GitHub stars** minimum until the repository crosses 15 (currently 2). Submit at <https://www.navidrome.org/docs/developers/adding-apps/>.
@@ -391,7 +397,7 @@ Sent 2026-12-16 from `johnarleyburns@gmail.com` via Gmail MCP; awaiting replies:
 ### Forum posts
 
 - [x] **Plex Forum — Apps & Creations** — [Platterhead topic 947366](https://forums.plex.tv/t/platterhead-one-library-for-plex-jellyfin-navidrome-webdav-and-local-files-free-open-source/947366) is live with tags `other-third-party` and `music`; Plex lifted the new-account hold and approved the post on 2026-12-16.
-- [ ] **Emby Community — Third Party Apps** — draft ready; Emby Community account credentials were provided on 2026-12-16.
+- [ ] **Emby Community — Third Party Apps** — [Emby Community](https://emby.media/community/forum/96-third-party-apps/) account `johnarleyburns` confirmed and validated on 2026-12-16; draft ready to post next.
 
 ### Launch outreach
 
@@ -402,7 +408,7 @@ app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>; deferred by the owner on 2026-12-16 until the app has reviews.
-2. **Emby Community** — post the drafted Third Party Apps thread from the Emby Community account provided on 2026-12-16.
+2. **Emby Community** — post the drafted Third Party Apps thread from the confirmed `johnarleyburns` account.
 3. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
 4. **Product Hunt** — needs an account or a friend to hunt it.
 5. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.

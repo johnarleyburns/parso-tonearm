@@ -11,13 +11,63 @@ need the owner's account. Ready-to-send pitch copy is in
 automatically where the sites allowed it; owner-only actions are listed at the
 bottom.
 
+## Where we stand (2026-12-16)
+
+**Live and published**
+
+- **App Store:** Platterhead 1.1 is live in all seven locales.
+- **Product site:** <https://johnarleyburns.github.io/parso-tonearm/> and
+  `parso.guru` carry the App Store link.
+- **GitHub lists:** `open-source-ios-apps` PR #2619 and follow-up PR #2633
+  (App Store link) are merged.
+- **Plex Forum:** [Apps & Creations topic 947366](https://forums.plex.tv/t/platterhead-one-library-for-plex-jellyfin-navidrome-webdav-and-local-files-free-open-source/947366)
+  is live with tags `other-third-party` and `music`.
+
+**Submitted or sent; awaiting review or reply**
+
+- Open GitHub PRs: awesome-jellyfin #826, Airsonic docs #110, OpenSubsonic
+  docs #319.
+- Web listings awaiting review: selfh.st, Open Source Alternative (free
+  waitlist), Indie App Catalog, AppRater, AlternativeTo.
+- Emails awaiting reply: 9to5Mac Indie App Spotlight, Subsonic App Gallery,
+  Macworld, Cult of Mac, appPicker and the Jamendo alternate request to
+  `talk-to-us@jamendo.com`.
+
+**Next up, in priority order**
+
+1. **Emby Community → Third Party Apps** — the Emby Community account
+   `johnarleyburns` is confirmed; post the ready draft next.
+2. **AlternativeTo follow-through** — if the listing is approved, use the
+   account to suggest Plexamp and the other alternatives.
+3. **YouTube and podcast pitches** — send the drafted pitch from the owner's
+   email.
+4. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf and
+   How-To Geek, if worth the effort.
+5. **Product Hunt** — needs an owner account or a hunter.
+6. **Reddit and Hacker News** — post only after the accounts meet each
+   community's age/karma rules and after reading each community's rules.
+
+**Deferred or blocked**
+
+- **Apple featuring nomination** — deferred by the owner on 2026-12-16 until
+  Platterhead has reviews.
+- **Navidrome apps catalog** — needs 15 GitHub stars (repository has 2).
+- **Jellyfin official clients** — needs a year of active development or clear
+  traction.
+- **awesome-privacy lists** (`pluja`, `Lissy93`) — need 6+ months of steady
+  history and a real user base.
+
+**Skipped:** paid review networks, Indie App Santa paid promotion, 148Apps,
+AppAdvice, TouchArcade, paid directory queue-jumps, and Mac-only sites (no
+macOS app).
+
 ## Submitted
 
 | Directory | Submission | Status | Notes |
 | --- | --- | --- | --- |
 | [awesome-jellyfin](https://github.com/awesome-jellyfin/awesome-jellyfin) | [PR #826](https://github.com/awesome-jellyfin/awesome-jellyfin/pull/826) | Open; checks passed; awaiting maintainer review | Removed `beta: true` and added the `app-store` download (`6787837058`) after launch. |
 | [open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) | [PR #2619](https://github.com/dkhamsing/open-source-ios-apps/pull/2619) | Merged 2026-12-13 | Original entry added to `contents.json`. |
-| [open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) | [PR #2633](https://github.com/dkhamsing/open-source-ios-apps/pull/2633) | Open; checks passed | Follow-up adds the live `itunes` App Store link to the Platterhead entry. |
+| [open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) | [PR #2633](https://github.com/dkhamsing/open-source-ios-apps/pull/2633) | Merged 2026-12-16 | Follow-up adds the live `itunes` App Store link to the Platterhead entry. |
 | [Airsonic docs](https://github.com/airsonic/airsonic-docs) | [PR #110](https://github.com/airsonic/airsonic-docs/pull/110) | Open | Adds Platterhead to the Subsonic-compatible phone apps table (`apps.md`). The docs repo is low-activity (last upstream push 2024). |
 | [OpenSubsonic docs](https://github.com/opensubsonic/opensubsonic.github.io) | [PR #319](https://github.com/opensubsonic/opensubsonic.github.io/pull/319) | Open | Adds Platterhead to the Clients table. The app uses Subsonic API 1.16.1 over JSON/XML with salted-token auth. Many client PRs are open, so review may be slow. |
 | [selfh.st](https://selfh.st/submit/) | Project submission form (link: project site) | Submitted 2026-12-16; awaiting review | Free form accepted with `{"ok":true}`; AI-written code disclosed as "Some"; contact email `contact@parso.guru`. |
@@ -43,7 +93,7 @@ routes into those communities; ready-to-send posts and emails are in
 | Provider | Route | Account needed | Status | Notes |
 | --- | --- | --- | --- | --- |
 | **Plex** | [Plex Forum → Dev Community → Apps & Creations](https://forums.plex.tv/c/dev-community/apps-creations/53), tags `other-third-party` / `music` | Plex forum account | Live 2026-12-16 | [Platterhead topic 947366](https://forums.plex.tv/t/platterhead-one-library-for-plex-jellyfin-navidrome-webdav-and-local-files-free-open-source/947366) is public with both tags. Plex Forum originally placed the new `platterhead` account on hold ("New user typed too fast"); after staff lifted the hold and approved the post, it went live. Follow [Plex trademark guidelines](https://forums.plex.tv/t/guidelines-for-usage-of-plex-name-logo-trademarks-and-more/76652): say "works with Plex", never use the Plex logo or imply endorsement, and never pitch Platterhead as a Plex Pass workaround. |
-| **Emby** | [Emby Community → Third Party Apps](https://emby.media/community/forum/96-third-party-apps/) | Emby Community account (the `.emby-credentials` file is the test server, not the forum) | Draft ready; owner account needed | Active forum (607 topics) where iOS/music client developers post announcements; music and playlist tags exist. |
+| **Emby** | [Emby Community → Third Party Apps](https://emby.media/community/forum/96-third-party-apps/) | Emby Community account (`.emby-credentials` is the test server, not the forum) | Account confirmed 2026-12-16; ready to post | The Emby Community account `johnarleyburns` completed registration and email validation on 2026-12-16. The draft is ready for the active Third Party Apps forum; music and playlist tags exist. |
 | **Subsonic** | [Subsonic App Gallery](https://www.subsonic.org/pages/apps.jsp); request additions at `mail@subsonic.org` | Owner email (sent from `johnarleyburns@gmail.com`) | Email sent 2026-12-16; awaiting reply | The gallery is stale (old BlackBerry/Windows Phone entries; no recent iOS additions) and `subsonic.org` has no GitHub repo. Still the official gallery, so a short email request is worth sending. |
 | **Jamendo** | [Jamendo developer Apps page](https://developer.jamendo.com/v3.0/apps) instructs developers to message the [Jamendo-dev Google Group](https://groups.google.com/g/jamendo-dev) to add an app; alternate contact `talk-to-us@jamendo.com` on the developer site | Owner email | Alternate email sent 2026-12-16; awaiting reply | The Google Group email bounced because the sender is not a member / lacks posting permission. The approved alternate request was sent from `johnarleyburns@gmail.com` to `talk-to-us@jamendo.com` (message ID `1a2805ba863d8a96`). |
 | **Navidrome** | [Compatible Client Apps catalog](https://www.navidrome.org/docs/developers/adding-apps/) | GitHub | Blocked by directory rules | Open-source apps require **15 stars** on the repository; `parso-tonearm` has 2 as of 2026-12-16. Closed-source gate is 2 months on a store plus 10 ratings, which Platterhead is not (and it is open source). Revisit once the repo reaches 15 stars. |
@@ -140,8 +190,8 @@ Only these require the owner's account or identity:
 
 1. Optionally submit the Apple featuring nomination once the app has reviews;
    the owner deferred it on 2026-12-16.
-2. Post the Emby Community Third Party Apps draft from the Emby Community
-   account whose credentials were provided on 2026-12-16.
+2. Post the Emby Community Third Party Apps draft from the confirmed Emby
+   Community account `johnarleyburns`.
 3. Finish the remaining editorial contact forms (iMore, AppleToolBox,
    MakeUseOf, How-To Geek) if desired; Macworld and Cult of Mac were emailed
    on 2026-12-16.
