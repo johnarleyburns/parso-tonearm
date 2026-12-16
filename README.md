@@ -376,6 +376,17 @@ Submitted 2026-12-16 with no owner credentials; all await review:
 - [x] **Indie App Catalog** — <https://indieappcatalog.com/app/submit> confirms the app was submitted.
 - [x] **AppRater** — free standard listing submitted; paid promotion skipped.
 
+### Email outreach
+
+Sent 2026-12-16 from `johnarleyburns@gmail.com` via Gmail MCP; awaiting replies:
+
+- [x] **9to5Mac Indie App Spotlight** — email to `michaelb@9to5mac.com`.
+- [x] **Subsonic App Gallery** — email to `mail@subsonic.org`.
+- [x] **Macworld** — editorial pitch to `reviews@macworld.com`.
+- [x] **Cult of Mac** — editorial pitch to `info@cultofmac.com`.
+- [x] **appPicker** — short pitch to `apppicker@gmail.com`.
+- [ ] **Jamendo Apps list** — email to `jamendo-dev@googlegroups.com` bounced; join the group in the browser to post, or approve resending to `talk-to-us@jamendo.com`.
+
 ### Launch outreach
 
 Ready-to-send copy for every channel is in
@@ -386,13 +397,13 @@ need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>.
 2. **AlternativeTo** — <https://alternativeto.net/manage/add-app/>. Needs the owner's browser/login; Cloudflare blocks automated access. List as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic.
-3. **9to5Mac Indie App Spotlight** — email `michaelb@9to5mac.com` (confirmed on the series page) with the drafted pitch.
-4. **Editorial pitches (secondary)** — Macworld (`reviews@macworld.com`), Cult of Mac (`info@cultofmac.com`), iMore, AppleToolBox, MakeUseOf, How-To Geek. Skip MacStories (site corrections only).
-5. **Provider communities** — Plex Forum Apps & Creations, Emby Community Third Party Apps, Subsonic App Gallery (`mail@subsonic.org`), Jamendo-dev Google Group.
+3. **Jamendo group** — join <https://groups.google.com/g/jamendo-dev> in the browser to post the drafted request, or approve resending to `talk-to-us@jamendo.com`.
+4. **Plex Forum & Emby Community** — post the drafted threads from owner forum accounts.
+5. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
 6. **Product Hunt** — needs an account or a friend to hunt it.
 7. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
 8. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
-9. **Optional** — appPicker email (`apppicker@gmail.com`), claim the AppRater listing later with `contact@parso.guru`.
+9. **Optional** — claim the AppRater listing later with `contact@parso.guru`.
 10. **Revisit later** — Navidrome at 15 stars, Jellyfin after a year/traction, and the awesome-privacy lists once Platterhead has 6+ months of steady history and a real user base.
 11. **Skip** — 148Apps (dormant), AppAdvice (shut down January 2026), paid review networks (Apps 400/AppMarketingPlus and affiliated sites), Indie App Santa (paid promotion from $150), TouchArcade (games), and Mac-only directories (no macOS app).
 
