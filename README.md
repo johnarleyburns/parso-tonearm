@@ -2,6 +2,8 @@
 
 [![iOS Build & TestFlight](https://github.com/johnarleyburns/parso-tonearm/actions/workflows/ios.yml/badge.svg)](https://github.com/johnarleyburns/parso-tonearm/actions/workflows/ios.yml)
 
+**App Store:** <https://apps.apple.com/us/app/platterhead/id6787837058>
+
 Platterhead is a privacy-first music player for people who own their music.
 
 Local files, referenced in place — never copied, never uploaded. Plus archive.org audio:
@@ -343,35 +345,42 @@ Music authorization and playback; Apple's Speech framework for optional CarPlay 
 served by the publisher, not by Apple or Platterhead, and Apple Music playback stays inside
 MusicKit.
 
-## Launch and directory submissions
+## Launch and directory listings
 
-Status at 1.1: build **1166** (`819bf16`, GitHub release
-[`v1.1`](https://github.com/johnarleyburns/parso-tonearm/releases/tag/v1.1)) was
-submitted to the App Store on 2026-12-14 together with the optional one-time
-contribution IAP; both are `WAITING_FOR_REVIEW`. The subtitle/keywords already
-use the multi-source positioning. The full checklist is in
-[`marketing/directory-submissions.md`](marketing/directory-submissions.md); the
-short version follows.
+Status at 1.1: Platterhead **1.1** (build **1166**, `819bf16`, GitHub release
+[`v1.1`](https://github.com/johnarleyburns/parso-tonearm/releases/tag/v1.1)) went
+live on the App Store on **2026-12-15** in all seven supported locales:
+<https://apps.apple.com/us/app/platterhead/id6787837058>. The subtitle/keywords
+use the multi-source positioning, and the product site is live at
+<https://johnarleyburns.github.io/parso-tonearm/>. The full checklist and
+ready-to-submit pitch copy are in
+[`marketing/directory-submissions.md`](marketing/directory-submissions.md) and
+[`marketing/outreach-kit.md`](marketing/outreach-kit.md); the short version
+follows.
 
 ### GitHub directories
 
-- [x] **awesome-jellyfin** — [PR #826](https://github.com/awesome-jellyfin/awesome-jellyfin/pull/826). Checks pass; waiting on maintainer review. Marked `beta` and linked to source until the App Store link is live.
-- [x] **open-source-ios-apps** — [PR #2619](https://github.com/dkhamsing/open-source-ios-apps/pull/2619). Open; add the App Store link after release.
-- [ ] **Navidrome apps directory** — blocked by its **15 GitHub stars** minimum (the repository currently has 1). Submit at <https://www.navidrome.org/docs/developers/adding-apps/> once it crosses 15.
+- [x] **awesome-jellyfin** — [PR #826](https://github.com/awesome-jellyfin/awesome-jellyfin/pull/826). Updated with the live App Store download link and removed the `beta` flag; waiting on maintainer review.
+- [x] **open-source-ios-apps** — [PR #2619](https://github.com/dkhamsing/open-source-ios-apps/pull/2619) merged. Follow-up [PR #2633](https://github.com/dkhamsing/open-source-ios-apps/pull/2633) adds the App Store link.
+- [ ] **Navidrome apps directory** — blocked by its **15 GitHub stars** minimum until the repository crosses 15. Submit at <https://www.navidrome.org/docs/developers/adding-apps/>.
 - [ ] **Jellyfin official clients** — needs **1 year of active development or significant traction** plus a public release. Revisit after launch; awesome-jellyfin is the right list for now.
 
-### After the App Store link is live
+### Launch outreach
 
-1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/> (no account beyond the developer account).
-2. **AlternativeTo** — <https://alternativeto.net/manage/add-app/>. List as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic. Free account required.
+Ready-to-send copy for every channel is in
+[`marketing/outreach-kit.md`](marketing/outreach-kit.md). The remaining items
+need the owner's account or email identity:
+
+1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>.
+2. **AlternativeTo** — <https://alternativeto.net/manage/add-app/>. List as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic.
 3. **selfh.st** — <https://selfh.st/submit/>. Self-hosted audience; may or may not accept a client.
-4. **Open Source Alternative** — <https://opensourcealternative.to/submit>. GitHub login.
+4. **Open Source Alternative** — <https://opensourcealternative.to/submit>.
 5. **148Apps** — <https://www.148apps.com/submit/>.
-6. **Editorial pitches** — MacStories, 9to5Mac (`tips@9to5mac.com`), iMore, Cult of Mac, AppleToolBox, MakeUseOf, How-To Geek. Use their contact pages.
+6. **Editorial pitches** — MacStories, 9to5Mac (`tips@9to5mac.com`), iMore, Cult of Mac, AppleToolBox, MakeUseOf, How-To Geek.
 7. **Indie App Santa** — <https://www.indieappsanta.com/> (seasonal).
-8. **Product Hunt** — needs an account or a friend to hunt it; not available to the owner today.
-9. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply; not available to the owner today.
-10. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling. Email a 60-second demo.
+8. **Product Hunt** — needs an account or a friend to hunt it.
+9. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
+10. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
 
 ### Pitch rules
 
