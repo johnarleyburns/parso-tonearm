@@ -12,6 +12,8 @@ Status date: **2026-12-16**. Platterhead 1.1 is live on the App Store on
 - **Privacy:** App Store privacy label is **Data Not Collected**. No account,
   no ads, no telemetry, no Platterhead server. Provider credentials stay in
   Apple Keychain.
+- **Gmail MCP:** Connected as `johnarleyburns@gmail.com`; emails below were
+  sent from that address on 2026-12-16 unless noted.
 
 ## Shared facts
 
@@ -111,6 +113,8 @@ Open <https://opensourcealternative.to/submit> with GitHub login and submit:
 
 ## 5. 9to5Mac Indie App Spotlight
 
+**Status:** Sent 2026-12-16 from `johnarleyburns@gmail.com`; awaiting reply.
+
 Email `michaelb@9to5mac.com` (confirmed on
 <https://9to5mac.com/guides/indie-app-spotlight/>). This is the active weekly
 indie-app series and the best-fit free app review route found. Do not send this
@@ -170,11 +174,15 @@ if it asks you to manage the listing.
   you can claim the listing later with that email to edit it. Its single
   reviewer works through a queue, so expect a wait. Use the AlternativeTo
   description if an edit needs a description.
-- **appPicker** — optional short email to `apppicker@gmail.com` (from
-  <https://www.apppicker.com/about>). No submission form or price was found.
-  Use the 9to5Mac pitch above, trimmed, with the App Store link.
+- **appPicker** — **Sent 2026-12-16** from `johnarleyburns@gmail.com`; awaiting
+  reply. No submission form or price was found; the short pitch included the
+  App Store, website and source links.
 
 ## 8. Editorial pitch (secondary)
+
+**Status:** Sent to Macworld (`reviews@macworld.com`) and Cult of Mac
+(`info@cultofmac.com`) on 2026-12-16 from `johnarleyburns@gmail.com`; the
+remaining outlets below use contact forms and were not emailed.
 
 Send from the owner's email address to the verified contacts only:
 
@@ -397,6 +405,9 @@ endorsement.
 
 ### Subsonic App Gallery request
 
+**Status:** Sent 2026-12-16 to `mail@subsonic.org` from
+`johnarleyburns@gmail.com`; awaiting reply.
+
 Send from the owner's email to `mail@subsonic.org` (the address on the
 Subsonic site footer). The App Gallery at
 <https://www.subsonic.org/pages/apps.jsp> is stale but still the official list.
@@ -427,6 +438,40 @@ Subsonic site footer). The App Gallery at
 > Parso · contact@parso.guru
 
 ### Jamendo Apps list request
+
+**Status:** Email to `jamendo-dev@googlegroups.com` bounced on 2026-12-16 with
+a Gmail delivery failure ("group may not exist, or you may not have permission
+to post messages"). To deliver this, join the group in the browser and post
+from the web UI, or approve an alternate email to `talk-to-us@jamendo.com`
+(the contact address linked on the developer site).
+
+**Proposed alternate subject:** Platterhead — request to add iOS player to Jamendo Apps list
+
+**Proposed alternate opening/body:**
+
+> Hi Jamendo team,
+>
+> The Jamendo developer Apps page asks developers to leave a message in the
+> Jamendo-dev Google Group to have an app added, but my email to the group
+> bounced because I am not a member. I would like to submit Platterhead, a free
+> and open-source (GPLv3) iOS, iPadOS, watchOS and CarPlay music player.
+> Platterhead uses a Jamendo API v3 client_id to offer Jamendo genre libraries
+> in Find, alongside local files, Plex, Jellyfin, Emby, Navidrome/Subsonic,
+> WebDAV-compatible NAS, cloud drives and archive.org.
+>
+> It has no account, ads, telemetry or Platterhead server; App Store privacy
+> label Data Not Collected. The Jamendo integration is direct from the device
+> using the Jamendo API.
+>
+> App Store: https://apps.apple.com/us/app/platterhead/id6787837058
+> Website: https://johnarleyburns.github.io/parso-tonearm/
+> Source: https://github.com/johnarleyburns/parso-tonearm
+>
+> Could Platterhead be added to the Jamendo Apps list? Happy to provide any
+> details.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
 
 The developer Apps page <https://developer.jamendo.com/v3.0/apps> says: "Your
 application is not on our list? Then leave us a message in the Jamendo-dev
