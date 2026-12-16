@@ -34,13 +34,13 @@ bottom.
 - Web listings awaiting review: selfh.st, Open Source Alternative (free
   waitlist), Indie App Catalog, AppRater, AlternativeTo.
 - Emails awaiting reply: 9to5Mac Indie App Spotlight, Subsonic App Gallery,
-  Macworld, Cult of Mac, appPicker and the Jamendo alternate request to
-  `talk-to-us@jamendo.com`.
+  Macworld, Cult of Mac, appPicker, the Jamendo alternate request to
+  `talk-to-us@jamendo.com` and Indie Dev Monday "Look at Me".
 
 **Next up, in priority order**
 
-1. **Additional unpaid channels** — LibHunt is live. Send the Indie Dev Monday
-   "Look at Me" email after owner review. Owner-account tasks: MyFairShelf
+1. **Additional unpaid channels** — LibHunt is live and the Indie Dev Monday
+   "Look at Me" email was sent on 2026-12-16. Owner-account tasks: MyFairShelf
    (Sign in with Apple), MacRumors Forums and Hacking With Swift Forums app
    announcement threads. The `Open-Source-Music-Streaming-Apps` list is blocked
    until the repository reaches 50 GitHub stars. IndieAppCircle is the next
@@ -91,6 +91,7 @@ macOS app).
 | [Cult of Mac](https://www.cultofmac.com/contact/) | Email to `info@cultofmac.com` | Sent 2026-12-16; awaiting reply | Editorial pitch sent from `johnarleyburns@gmail.com`. |
 | [appPicker](https://www.apppicker.com/about) | Email to `apppicker@gmail.com` | Sent 2026-12-16; awaiting reply | Short pitch sent from `johnarleyburns@gmail.com`. |
 | [Jamendo developer Apps list](https://developer.jamendo.com/v3.0/apps) | Email to `jamendo-dev@googlegroups.com` bounced; alternate email to `talk-to-us@jamendo.com` sent | Alternate sent 2026-12-16; awaiting reply | The Google Group email bounced because the sender is not a member / lacks posting permission. Alternate request sent from `johnarleyburns@gmail.com` (message ID `1a2805ba863d8a96`). |
+| [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email to `lookatme@indiedevmonday.com` | Sent 2026-12-16; awaiting reply | Newsletter feature pitch sent from `johnarleyburns@gmail.com` via Gmail MCP (message ID `1a280a86f37f864e`). |
 
 ## Provider communities and app galleries
 
@@ -158,7 +159,7 @@ Further free, unpaid routes worth using beyond the skipped paid/dead sites:
 | [MyFairShelf](https://myfairshelf.com/en/submit) | Free indie app directory; sign in with Apple, paste App Store link and pitch | Free; owner Apple sign-in | Ready for owner submission. Active directory for iPhone, iPad and Mac indie apps; no subscriptions, paid search positions or payment details. |
 | [LibHunt](https://www.libhunt.com/r/parso-tonearm) | Paste the GitHub repo URL into "Add a project" | Free; no account needed for the form | **Submitted 2026-12-16 and approved automatically**: <https://www.libhunt.com/r/parso-tonearm>. Indexes open-source projects and alternatives. |
 | [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) | GitHub PR adding Platterhead under **iOS Applications → Offline Music Players** | Free GitHub PR | **Blocked by list rules:** `contributing.md` requires at least **50 GitHub stars**; the repo has 2 as of 2026-12-16. Revisit once it reaches 50 stars. |
-| [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email `lookatme@indiedevmonday.com` with app name, one-sentence description, what's new, links and who you are | Free; no account | Draft ready for review in `outreach-kit.md` section 13; will send from `johnarleyburns@gmail.com` after approval. |
+| [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email `lookatme@indiedevmonday.com` with app name, one-sentence description, what's new, links and who you are | Free; no account | **Sent 2026-12-16; awaiting reply** (message ID `1a280a86f37f864e`). |
 | [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | Ready; owner account needed. [Guidelines](https://macrumors.zendesk.com/hc/en-us/articles/201294426-Guidelines-for-Software-Developers) explicitly allow unpaid developer promotion in the Software Discussion Forums: one thread per app/platform, disclose that you are the developer, fill in About/Website fields, and follow the posted rules. Large Apple audience. |
 | [Hacking With Swift Forums — App Announcements](https://www.hackingwithswift.com/forums/app-announcements) | New "App Announcements" topic with the App Store link | Free; HWS Forums account | Ready; owner account needed. Active Swift/iOS developer community; the forum explicitly invites new apps and updates. |
 | [IndieAppCircle](https://www.indieappcircle.com/) | Submit the app to the credit-based testing exchange | Free with credits: test 2 apps (~30 min) to publish; optional €19 fast track | Next collaboration: owner signs up and completes two app tests; draft the Platterhead listing and test-task prompts, then review feedback. Skip the paid fast track. |
