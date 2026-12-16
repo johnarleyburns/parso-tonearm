@@ -386,7 +386,12 @@ Sent 2026-12-16 from `johnarleyburns@gmail.com` via Gmail MCP; awaiting replies:
 - [x] **Macworld** — editorial pitch to `reviews@macworld.com`.
 - [x] **Cult of Mac** — editorial pitch to `info@cultofmac.com`.
 - [x] **appPicker** — short pitch to `apppicker@gmail.com`.
-- [ ] **Jamendo Apps list** — email to `jamendo-dev@googlegroups.com` bounced; join the group in the browser to post, or approve resending to `talk-to-us@jamendo.com`.
+- [x] **Jamendo Apps list** — email to `jamendo-dev@googlegroups.com` bounced; approved alternate request sent to `talk-to-us@jamendo.com` on 2026-12-16 (message ID `1a2805ba863d8a96`).
+
+### Forum posts
+
+- [x] **Plex Forum — Apps & Creations** — [Platterhead topic 947366](https://forums.plex.tv/t/platterhead-one-library-for-plex-jellyfin-navidrome-webdav-and-local-files-free-open-source/947366) is live with tags `other-third-party` and `music`; Plex lifted the new-account hold and approved the post on 2026-12-16.
+- [ ] **Emby Community — Third Party Apps** — draft ready; Emby Community account credentials were provided on 2026-12-16.
 
 ### Launch outreach
 
@@ -397,15 +402,14 @@ app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>; deferred by the owner on 2026-12-16 until the app has reviews.
-2. **Jamendo group** — join <https://groups.google.com/g/jamendo-dev> in the browser to post the drafted request, or approve resending to `talk-to-us@jamendo.com`.
-3. **Plex Forum & Emby Community** — the Plex Forum draft was saved from the new `platterhead` forum account, but Plex automatically placed the account on hold ("New user typed too fast") before posting; a message asking staff to review it was sent in the hold notice thread on 2026-12-16. Emby Community needs its own forum account (`.emby-credentials` is the test server account).
-4. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
-5. **Product Hunt** — needs an account or a friend to hunt it.
-6. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
-7. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
-8. **Optional** — claim the AppRater listing later with `contact@parso.guru`; after the AlternativeTo submission is approved, suggest alternatives such as Plexamp from the owner's account.
-9. **Revisit later** — Navidrome at 15 stars, Jellyfin after a year/traction, and the awesome-privacy lists once Platterhead has 6+ months of steady history and a real user base.
-10. **Skip** — 148Apps (dormant), AppAdvice (shut down January 2026), paid review networks (Apps 400/AppMarketingPlus and affiliated sites), Indie App Santa (paid promotion from $150), TouchArcade (games), and Mac-only directories (no macOS app).
+2. **Emby Community** — post the drafted Third Party Apps thread from the Emby Community account provided on 2026-12-16.
+3. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
+4. **Product Hunt** — needs an account or a friend to hunt it.
+5. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
+6. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
+7. **Optional** — claim the AppRater listing later with `contact@parso.guru`; after the AlternativeTo submission is approved, suggest alternatives such as Plexamp from the owner's account.
+8. **Revisit later** — Navidrome at 15 stars, Jellyfin after a year/traction, and the awesome-privacy lists once Platterhead has 6+ months of steady history and a real user base.
+9. **Skip** — 148Apps (dormant), AppAdvice (shut down January 2026), paid review networks (Apps 400/AppMarketingPlus and affiliated sites), Indie App Santa (paid promotion from $150), TouchArcade (games), and Mac-only directories (no macOS app).
 
 ### Pitch rules
 

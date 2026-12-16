@@ -330,14 +330,12 @@ already open and need no copy from the owner.
 
 ### Plex Forum — Dev Community → Apps & Creations
 
-**Status:** Draft saved from the new forum account `platterhead` on
-2026-12-16, with tags `other-third-party` and `music`; not published. Plex
-Forum automatically placed the new account on hold ("New user typed too fast")
-before the topic could be created. A message asking staff to review the hold
-was sent in the hold notice thread on 2026-12-16. Wait for staff to lift the
-hold, then publish the saved draft (or post from an established Plex forum
-account). The forum title field is limited to 100 characters, so the title
-below is the 99-character version actually used in the draft.
+**Status:** Live 2026-12-16 in Apps & Creations with tags `other-third-party`
+and `music`: <https://forums.plex.tv/t/platterhead-one-library-for-plex-jellyfin-navidrome-webdav-and-local-files-free-open-source/947366>.
+Plex Forum originally placed the new `platterhead` account on hold ("New user
+typed too fast"); staff later lifted the hold and approved the post. The forum
+title field is limited to 100 characters, so the title below is the
+99-character version actually used.
 
 Post a new topic in <https://forums.plex.tv/c/dev-community/apps-creations/53>
 with tags `other-third-party` and `music`. No official third-party app
@@ -457,13 +455,13 @@ Subsonic site footer). The App Gallery at
 
 **Status:** Email to `jamendo-dev@googlegroups.com` bounced on 2026-12-16 with
 a Gmail delivery failure ("group may not exist, or you may not have permission
-to post messages"). To deliver this, join the group in the browser and post
-from the web UI, or approve an alternate email to `talk-to-us@jamendo.com`
-(the contact address linked on the developer site).
+to post messages"). The approved alternate email was sent to
+`talk-to-us@jamendo.com` from `johnarleyburns@gmail.com` on 2026-12-16
+(message ID `1a2805ba863d8a96`); awaiting reply.
 
-**Proposed alternate subject:** Platterhead — request to add iOS player to Jamendo Apps list
+**Alternate subject:** Platterhead — request to add iOS player to Jamendo Apps list
 
-**Proposed alternate opening/body:**
+**Alternate body:**
 
 > Hi Jamendo team,
 >
