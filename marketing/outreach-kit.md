@@ -79,6 +79,8 @@ Primuse and Yuzic.
 
 ## 3. selfh.st
 
+**Status:** Submitted 2026-12-16; awaiting review.
+
 Open <https://selfh.st/submit/> and submit Platterhead as a self-hosted music
 client.
 
@@ -93,6 +95,10 @@ client.
 > https://apps.apple.com/us/app/platterhead/id6787837058
 
 ## 4. Open Source Alternative
+
+**Status:** Submitted 2026-12-16 to the free waitlist; project page under review
+at <https://opensourcealternative.to/project/platterhead>. The paid $29 48-hour
+review option was skipped.
 
 Open <https://opensourcealternative.to/submit> with GitHub login and submit:
 
@@ -148,6 +154,9 @@ to the general news tip address.
 
 ## 6. Indie App Catalog
 
+**Status:** Submitted 2026-12-16; awaiting approval. The site confirms the app
+has already been submitted.
+
 Open <https://indieappcatalog.com/app/submit> and submit the live App Store URL:
 <https://apps.apple.com/us/app/platterhead/id6787837058>. The catalog is free,
 requires the app to be available on the US App Store (Platterhead is), and pulls
@@ -156,11 +165,11 @@ if it asks you to manage the listing.
 
 ## 7. AppRater and appPicker (optional)
 
-- **AppRater** — open <https://apprater.net/> and use **Submit app**. It has a
-  free archive listing; skip the paid promotion packages. An account is needed
-  to submit and manage the listing, and its single reviewer works through a
-  queue, so expect a wait. Use the AlternativeTo description if a description
-  field is requested.
+- **AppRater** — **Submitted 2026-12-16** as a free standard listing; awaiting
+  review (paid promotion skipped). Confirmation goes to `contact@parso.guru`;
+  you can claim the listing later with that email to edit it. Its single
+  reviewer works through a queue, so expect a wait. Use the AlternativeTo
+  description if an edit needs a description.
 - **appPicker** — optional short email to `apppicker@gmail.com` (from
   <https://www.apppicker.com/about>). No submission form or price was found.
   Use the 9to5Mac pitch above, trimmed, with the App Store link.
@@ -218,8 +227,9 @@ Send from the owner's email address to the verified contacts only:
 
 ## 9. Indie App Santa and Product Hunt
 
-- **Indie App Santa:** check <https://www.indieappsanta.com/> for the current
-  calendar before submitting.
+- **Indie App Santa:** now paid promotion only — current plans start at $150
+  per feature and subscriptions start at $199/quarter. Skip unless a paid
+  marketing budget is approved.
 - **Product Hunt:** use the editorial intro without the "Hi" greeting, add the
   App Store link as the first comment, and note the free/GPLv3/no-account story.
 
@@ -468,3 +478,8 @@ claim a Jamendo partnership or endorsement.
 - **MacUpdate, Setapp, r/macapps** — macOS-only, and Platterhead has no macOS
   app.
 - **MacStories** — contact page is for site corrections, not app pitches.
+- **Indie App Santa** — paid promotion only (from $150 per feature; plans from
+  $199/quarter).
+- **awesome-privacy lists** — `pluja/awesome-privacy` and
+  `Lissy93/awesome-privacy` require 6+ months of steady work and a real user
+  base. Revisit once Platterhead has that track record.

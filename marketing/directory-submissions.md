@@ -6,7 +6,10 @@ all seven supported locales:
 <https://apps.apple.com/us/app/platterhead/id6787837058>. This file tracks what
 has already been submitted, what the directory requires, and which channels
 need the owner's account. Ready-to-send pitch copy is in
-[`outreach-kit.md`](outreach-kit.md).
+[`outreach-kit.md`](outreach-kit.md). On 2026-12-16 the no-login web forms
+(selfh.st, Open Source Alternative, Indie App Catalog, AppRater) were submitted
+automatically where the sites allowed it; owner-only actions are listed at the
+bottom.
 
 ## Submitted
 
@@ -17,6 +20,10 @@ need the owner's account. Ready-to-send pitch copy is in
 | [open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) | [PR #2633](https://github.com/dkhamsing/open-source-ios-apps/pull/2633) | Open; checks passed | Follow-up adds the live `itunes` App Store link to the Platterhead entry. |
 | [Airsonic docs](https://github.com/airsonic/airsonic-docs) | [PR #110](https://github.com/airsonic/airsonic-docs/pull/110) | Open | Adds Platterhead to the Subsonic-compatible phone apps table (`apps.md`). The docs repo is low-activity (last upstream push 2024). |
 | [OpenSubsonic docs](https://github.com/opensubsonic/opensubsonic.github.io) | [PR #319](https://github.com/opensubsonic/opensubsonic.github.io/pull/319) | Open | Adds Platterhead to the Clients table. The app uses Subsonic API 1.16.1 over JSON/XML with salted-token auth. Many client PRs are open, so review may be slow. |
+| [selfh.st](https://selfh.st/submit/) | Project submission form (link: project site) | Submitted 2026-12-16; awaiting review | Free form accepted with `{"ok":true}`; AI-written code disclosed as "Some"; contact email `contact@parso.guru`. |
+| [Open Source Alternative](https://opensourcealternative.to/project/platterhead) | Free waitlist submission (Plexamp alternative) | Submitted 2026-12-16; under review | Project page says "Platterhead is under review". Chose the free waitlist; skipped the $29 48-hour priority option. |
+| [Indie App Catalog](https://indieappcatalog.com/app/submit) | App Store URL submission | Submitted 2026-12-16; awaiting approval | Site confirms "The app has already been submitted." |
+| [AppRater](https://apprater.net/) | Free standard listing | Submitted 2026-12-16; awaiting review | Site confirmed "Submission received" / in the review queue; paid promotion skipped. Confirmation email goes to `contact@parso.guru`. |
 
 ## Provider communities and app galleries
 
@@ -50,9 +57,9 @@ networks and dead sites are called out below so owner effort is not wasted.
 | Priority | Site | Submission | Account needed | Status | Why |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [9to5Mac Indie App Spotlight](https://9to5mac.com/guides/indie-app-spotlight/) | Email `michaelb@9to5mac.com` (confirmed on the series page) | Owner email | Draft ready; owner sends | Active weekly series covering indie Apple-platform apps, free, and a direct fit for a new iPhone/iPad/Watch/CarPlay app. |
-| 2 | [Indie App Catalog](https://indieappcatalog.com/app/submit) | Submit the App Store URL | None stated (sign-in optional to manage a listing) | Submit from browser | Free indie app catalog; requires US App Store availability, which Platterhead has. It reads App Store metadata, so no pitch email is needed. |
+| 2 | [Indie App Catalog](https://indieappcatalog.com/app/submit) | Submit the App Store URL | None needed upfront (sign-in optional to manage a listing) | Submitted 2026-12-16; awaiting approval | Free indie app catalog; requires US App Store availability, which Platterhead has. It reads App Store metadata, so no pitch email was needed. |
 | 3 | [Editorial outlets](https://www.macworld.com/about/contact) | Macworld `reviews@macworld.com`, Cult of Mac `info@cultofmac.com`, iMore [contact](https://www.imore.com/contact), AppleToolBox, MakeUseOf, How-To Geek | Owner email | Pitch drafted; owner sends | Secondary editorial coverage. Lower hit rate than the Spotlight/catalog routes; send only to the verified contact pages. |
-| 4 | [AppRater](https://apprater.net/) | "Submit app" at `/` | Account needed to submit/manage listing | Optional; owner submits | Free archive listing; paid promotion is optional and not recommended. One person reviews the queue, so expect a wait. |
+| 4 | [AppRater](https://apprater.net/) | "Submit app" at `/` | None needed upfront (claim with email to manage) | Submitted 2026-12-16; awaiting review | Free archive listing; paid promotion skipped. One person reviews the queue, so expect a wait. |
 | 5 | [appPicker](https://www.apppicker.com/about) | Email `apppicker@gmail.com` | Owner email | Optional; low priority | Indie iOS app blog; no submission form or price found. |
 | — | [148Apps](https://www.148apps.com/submit/) | `/submit/` | None | Dormant; skip unless it revives | No active submission form (the page points to a 2014 article), and its newest reviews are games dated November 2025. |
 
@@ -85,18 +92,18 @@ they can be submitted.
 | Priority | Site | Submission | Account needed | Status | Why |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Apple featuring nomination](https://developer.apple.com/contact/app-store/promote/) | Nominate 1.1 with the multi-source story | No | Draft ready; owner submits | Apple editors can feature the app in the App Store. |
-| 2 | [AlternativeTo](https://alternativeto.net/manage/add-app/) | Add Platterhead as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic | Yes, free | Draft ready; owner account | High-intent comparison traffic and backlinks. |
-| 3 | [selfh.st Submit](https://selfh.st/submit/) | Submit as a self-hosted music client | Maybe | Draft ready; owner submits | The audience already runs Navidrome, Jellyfin, Plex and NAS hardware. |
-| 4 | [Open Source Alternative](https://opensourcealternative.to/submit) | Submit with the GitHub repository and GPLv3 licence | GitHub login | Draft ready; owner login | Open-source buyers looking for paid-app alternatives. |
-| 5 | [Indie App Catalog](https://indieappcatalog.com/app/submit) | Submit the live App Store URL | None stated | Ready; owner submits | Free indie catalog; no email pitch required. |
+| 2 | [AlternativeTo](https://alternativeto.net/manage/add-app/) | Add Platterhead as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic | Yes, free | Draft ready; owner account + browser | High-intent comparison traffic and backlinks. Headless access hits Cloudflare verification, so this needs the owner's browser. |
+| 3 | [selfh.st Submit](https://selfh.st/submit/) | Submit as a self-hosted music client | No | Submitted 2026-12-16; awaiting review | The audience already runs Navidrome, Jellyfin, Plex and NAS hardware. |
+| 4 | [Open Source Alternative](https://opensourcealternative.to/submit) | Submit with the GitHub repository and GPLv3 licence | No (web form) | Submitted 2026-12-16 to free waitlist; under review | Open-source buyers looking for paid-app alternatives. Paid priority option skipped. |
+| 5 | [Indie App Catalog](https://indieappcatalog.com/app/submit) | Submit the live App Store URL | No | Submitted 2026-12-16; awaiting approval | Free indie catalog; no email pitch required. |
 | 6 | [9to5Mac Indie App Spotlight](https://9to5mac.com/guides/indie-app-spotlight/) | Short pitch to `michaelb@9to5mac.com` | No | Draft ready; owner sends | Active indie-app series with a large Apple audience. |
 | 7 | Macworld, Cult of Mac, iMore, AppleToolBox, MakeUseOf, How-To Geek | Short pitch, screenshots and the App Store link | No | Editorial pitch drafted; owner sends | Secondary editorial coverage and lasting search links. |
-| 8 | [Indie App Santa](https://www.indieappsanta.com/) | Seasonal indie app promotion | No | Check calendar; owner submits | Seasonal discovery event; submit when the calendar opens. |
+| 8 | [Indie App Santa](https://www.indieappsanta.com/) | Paid promotion only | Paid account | Not free; skip unless budget approved | Current pricing starts at $150 per feature, with subscription plans from $199/quarter. |
 | 9 | [Product Hunt](https://www.producthunt.com/) | Launch post with gallery and maker comment | Yes | Draft blurb ready; owner account | Launch spike; needs an account or a hunter. |
 | 10 | Reddit and Hacker News | r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, r/Beatmatch, Show HN | Yes | Draft blurb ready; owner posts after reading rules | High-intent communities, but account age/karma rules apply. The owner cannot post there today. |
 | 11 | YouTube and podcasts | Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling | No | Pitch drafted; owner sends | Email pitches with a 60-second demo and a clear self-hosting angle. |
-| 12 | Privacy directories | [Privacy Guides forum](https://discuss.privacyguides.net/), awesome-privacy lists | Yes or GitHub PR | Not started | Lead with Data Not Collected, GPLv3, no account, no telemetry and Keychain credentials. |
-| 13 | [AppRater](https://apprater.net/) | Free archive listing | Yes, free account | Optional; owner submits | Low-effort free listing; skip paid promotion. |
+| 12 | Privacy directories | [Privacy Guides forum](https://discuss.privacyguides.net/), [pluja/awesome-privacy](https://github.com/pluja/awesome-privacy), [Lissy93/awesome-privacy](https://github.com/Lissy93/awesome-privacy) | Yes or GitHub PR | Blocked until mature | Lead with Data Not Collected, GPLv3, no account, no telemetry and Keychain credentials. Both awesome-privacy lists require 6+ months of steady work and a real user base; revisit later. Privacy Guides forum needs an account. |
+| 13 | [AppRater](https://apprater.net/) | Free archive listing | No upfront (email claim optional) | Submitted 2026-12-16; awaiting review | Free listing submitted; paid promotion skipped. |
 | 14 | [appPicker](https://www.apppicker.com/about) | Short email pitch to `apppicker@gmail.com` | No | Optional; owner sends | Small indie iOS blog; no price or form found. |
 
 ## Pitch rules
@@ -124,24 +131,28 @@ they can be submitted.
 Only these require the owner's account or identity:
 
 1. Submit the Apple featuring nomination from the developer account.
-2. Create an AlternativeTo account (free) and add the app.
-3. Submit selfh.st, Open Source Alternative, Indie App Catalog and (optionally)
-   AppRater from the browser.
-4. Send the 9to5Mac Indie App Spotlight pitch to `michaelb@9to5mac.com` and the
+2. Create an AlternativeTo account (free) and add the app from a browser
+   (Cloudflare verification blocks automated access).
+3. Send the 9to5Mac Indie App Spotlight pitch to `michaelb@9to5mac.com` and the
    secondary editorial pitches from the owner's email address.
-5. Post the Plex Forum Apps & Creations thread and the Emby Community Third
+4. Post the Plex Forum Apps & Creations thread and the Emby Community Third
    Party Apps thread from owner forum accounts.
-6. Email `mail@subsonic.org` to request a Subsonic App Gallery listing, and
+5. Email `mail@subsonic.org` to request a Subsonic App Gallery listing, and
    post the Jamendo-dev Google Group message to request a Jamendo Apps listing.
-7. Create a Product Hunt account if a launch is wanted. Alternatively, ask a
+6. Create a Product Hunt account if a launch is wanted. Alternatively, ask a
    friend with an account to hunt it.
-8. Post to Reddit and Hacker News when the account meets each community's
+7. Post to Reddit and Hacker News when the account meets each community's
    age/karma rules.
-9. Send the YouTube and podcast pitches from the owner's email address.
-10. Revisit Navidrome once the repository reaches 15 stars and Jellyfin after a
-    year of development or clear traction.
+8. Send the YouTube and podcast pitches from the owner's email address.
+9. Optionally send the appPicker pitch and claim the submitted AppRater listing
+   with `contact@parso.guru` to edit it later.
+10. Revisit Navidrome once the repository reaches 15 stars, Jellyfin after a
+    year of development or clear traction, and both awesome-privacy lists once
+    Platterhead has 6+ months of steady history and a real user base.
 
-The GitHub directory updates are done and waiting on maintainers:
-awesome-jellyfin PR #826, open-source-ios-apps PR #2633, Airsonic docs PR #110
-and OpenSubsonic docs PR #319. The metrics tracker is updated to follow
-Platterhead's App Store ID, brand, head and long-tail keywords.
+The GitHub directory updates and four no-login web submissions are done and
+awaiting review: awesome-jellyfin PR #826, open-source-ios-apps PR #2633,
+Airsonic docs PR #110, OpenSubsonic docs PR #319, selfh.st, Open Source
+Alternative (free waitlist), Indie App Catalog and AppRater. The metrics tracker
+is updated to follow Platterhead's App Store ID, brand, head and long-tail
+keywords.
