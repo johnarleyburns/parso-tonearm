@@ -45,6 +45,8 @@ Status date: **2026-12-16**. Platterhead 1.1 is live on the App Store on
 
 ## 1. Apple featuring nomination
 
+**Status:** Deferred 2026-12-16 by the owner until the app has reviews.
+
 Open <https://developer.apple.com/contact/app-store/promote/> from the developer
 account and nominate Platterhead 1.1.
 
@@ -328,13 +330,22 @@ already open and need no copy from the owner.
 
 ### Plex Forum — Dev Community → Apps & Creations
 
+**Status:** Draft saved from the new forum account `platterhead` on
+2026-12-16, with tags `other-third-party` and `music`; not published. Plex
+Forum automatically placed the new account on hold ("New user typed too fast")
+before the topic could be created. A message asking staff to review the hold
+was sent in the hold notice thread on 2026-12-16. Wait for staff to lift the
+hold, then publish the saved draft (or post from an established Plex forum
+account). The forum title field is limited to 100 characters, so the title
+below is the 99-character version actually used in the draft.
+
 Post a new topic in <https://forums.plex.tv/c/dev-community/apps-creations/53>
 with tags `other-third-party` and `music`. No official third-party app
 directory exists; this is where community music clients announce. Follow the
 Plex trademark guidelines: the app is named Platterhead, say it "works with
 Plex", do not use Plex logos or imply endorsement.
 
-**Title:** Platterhead — one library for Plex, Jellyfin, Navidrome, WebDAV and local files (free, open source, iOS/Watch/CarPlay)
+**Title:** Platterhead — one library for Plex, Jellyfin, Navidrome, WebDAV and local files (free, open source)
 
 **Body:**
 

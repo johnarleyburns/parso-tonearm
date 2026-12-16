@@ -396,9 +396,9 @@ and Jamendo have community galleries/forums rather than official third-party
 app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
-1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>.
+1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>; deferred by the owner on 2026-12-16 until the app has reviews.
 2. **Jamendo group** — join <https://groups.google.com/g/jamendo-dev> in the browser to post the drafted request, or approve resending to `talk-to-us@jamendo.com`.
-3. **Plex Forum & Emby Community** — post the drafted threads from owner forum accounts.
+3. **Plex Forum & Emby Community** — the Plex Forum draft was saved from the new `platterhead` forum account, but Plex automatically placed the account on hold ("New user typed too fast") before posting; a message asking staff to review it was sent in the hold notice thread on 2026-12-16. Emby Community needs its own forum account (`.emby-credentials` is the test server account).
 4. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
 5. **Product Hunt** — needs an account or a friend to hunt it.
 6. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
