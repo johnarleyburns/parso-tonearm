@@ -24,6 +24,8 @@ bottom.
   is live with tags `other-third-party` and `music`.
 - **Emby Community:** [Third Party Apps topic 151338](https://emby.media/community/topic/151338-platterhead-%E2%80%94-freeopen-source-ios-apple-watch-and-carplay-music-player-with-emby-and-more/)
   is live with tag `music`, posted by `johnarleyburns`.
+- **MacRumors Forums:** [iOS Apps and Apple Arcade thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/)
+  is live, posted by `johnarleyburns` with the Universal prefix.
 - **LibHunt:** [Platterhead listing](https://www.libhunt.com/r/parso-tonearm) was
   submitted and approved automatically on 2026-12-16.
 
@@ -39,12 +41,13 @@ bottom.
 
 **Next up, in priority order**
 
-1. **Additional unpaid channels** — LibHunt is live and the Indie Dev Monday
-   "Look at Me" email was sent on 2026-12-16. Owner-account tasks: MyFairShelf
-   (Sign in with Apple), MacRumors Forums and Hacking With Swift Forums app
-   announcement threads. The `Open-Source-Music-Streaming-Apps` list is blocked
-   until the repository reaches 50 GitHub stars. IndieAppCircle is the next
-   testing-exchange collaboration. See the table below.
+1. **Additional unpaid channels** — LibHunt is live, the Indie Dev Monday
+   "Look at Me" email was sent on 2026-12-16, and the MacRumors Forums thread is
+   live. Owner-account tasks remaining: MyFairShelf (Sign in with Apple) and
+   Hacking With Swift Forums (account password login failed; needs owner check).
+   The `Open-Source-Music-Streaming-Apps` list is blocked until the repository
+   reaches 50 GitHub stars. IndieAppCircle is the next testing-exchange
+   collaboration. See the table below.
 2. **AlternativeTo follow-through** — if the listing is approved, use the
    account to suggest Plexamp and the other alternatives.
 3. **YouTube and podcast pitches** — send the drafted pitch from the owner's
@@ -160,8 +163,8 @@ Further free, unpaid routes worth using beyond the skipped paid/dead sites:
 | [LibHunt](https://www.libhunt.com/r/parso-tonearm) | Paste the GitHub repo URL into "Add a project" | Free; no account needed for the form | **Submitted 2026-12-16 and approved automatically**: <https://www.libhunt.com/r/parso-tonearm>. Indexes open-source projects and alternatives. |
 | [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) | GitHub PR adding Platterhead under **iOS Applications → Offline Music Players** | Free GitHub PR | **Blocked by list rules:** `contributing.md` requires at least **50 GitHub stars**; the repo has 2 as of 2026-12-16. Revisit once it reaches 50 stars. |
 | [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email `lookatme@indiedevmonday.com` with app name, one-sentence description, what's new, links and who you are | Free; no account | **Sent 2026-12-16; awaiting reply** (message ID `1a280a86f37f864e`). |
-| [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | Ready; owner account needed. [Guidelines](https://macrumors.zendesk.com/hc/en-us/articles/201294426-Guidelines-for-Software-Developers) explicitly allow unpaid developer promotion in the Software Discussion Forums: one thread per app/platform, disclose that you are the developer, fill in About/Website fields, and follow the posted rules. Large Apple audience. |
-| [Hacking With Swift Forums — App Announcements](https://www.hackingwithswift.com/forums/app-announcements) | New "App Announcements" topic with the App Store link | Free; HWS Forums account | Ready; owner account needed. Active Swift/iOS developer community; the forum explicitly invites new apps and updates. |
+| [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | **Live 2026-12-16:** [Platterhead thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) posted by `johnarleyburns` with Universal prefix, developer disclosure and App Store/website/source links. Profile Website points to the App Store listing. |
+| [Hacking With Swift Forums — App Announcements](https://www.hackingwithswift.com/forums/app-announcements) | New "App Announcements" topic with the App Store link | Free; HWS Forums account | **Blocked on login:** account `johnarleyburns` exists ([profile](https://www.hackingwithswift.com/users/johnarleyburns), created 2026-12-16) but the supplied password failed for `johnarleyburns@gmail.com`, `contact@parso.guru` and `arley@arleyxu.com`. Likely created through GitHub auth or a different email. Owner needs to confirm email/password or reset password. |
 | [IndieAppCircle](https://www.indieappcircle.com/) | Submit the app to the credit-based testing exchange | Free with credits: test 2 apps (~30 min) to publish; optional €19 fast track | Next collaboration: owner signs up and completes two app tests; draft the Platterhead listing and test-task prompts, then review feedback. Skip the paid fast track. |
 | [OpenAlternative](https://openalternative.co/submit) | Submit repo/site to the free queue | Free queue (paid priority exists); sign-in required | Distinct from OpenSourceAlternative.to (already submitted). May have a minimum GitHub stars gate; revisit after the repo grows past 2 stars. |
 
