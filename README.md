@@ -367,6 +367,15 @@ follows.
 - [ ] **Navidrome apps directory** — blocked by its **15 GitHub stars** minimum until the repository crosses 15 (currently 2). Submit at <https://www.navidrome.org/docs/developers/adding-apps/>.
 - [ ] **Jellyfin official clients** — needs **1 year of active development or significant traction** plus a public release. Revisit after launch; awesome-jellyfin is the right list for now.
 
+### Web submissions
+
+Submitted 2026-12-16 with no owner credentials; all await review:
+
+- [x] **selfh.st** — <https://selfh.st/submit/> project form accepted.
+- [x] **Open Source Alternative** — free waitlist submission; [project page](https://opensourcealternative.to/project/platterhead) is under review (paid $29 priority skipped).
+- [x] **Indie App Catalog** — <https://indieappcatalog.com/app/submit> confirms the app was submitted.
+- [x] **AppRater** — free standard listing submitted; paid promotion skipped.
+
 ### Launch outreach
 
 Ready-to-send copy for every channel is in
@@ -376,19 +385,16 @@ app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>.
-2. **AlternativeTo** — <https://alternativeto.net/manage/add-app/>. List as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic.
-3. **selfh.st** — <https://selfh.st/submit/>. Self-hosted audience; may or may not accept a client.
-4. **Open Source Alternative** — <https://opensourcealternative.to/submit>.
-5. **Indie App Catalog** — <https://indieappcatalog.com/app/submit>. Free catalog; submit the App Store URL.
-6. **9to5Mac Indie App Spotlight** — email `michaelb@9to5mac.com` (confirmed on the series page) with the drafted pitch.
-7. **Editorial pitches (secondary)** — Macworld (`reviews@macworld.com`), Cult of Mac (`info@cultofmac.com`), iMore, AppleToolBox, MakeUseOf, How-To Geek. Skip MacStories (site corrections only).
-8. **Provider communities** — Plex Forum Apps & Creations, Emby Community Third Party Apps, Subsonic App Gallery (`mail@subsonic.org`), Jamendo-dev Google Group.
-9. **Indie App Santa** — <https://www.indieappsanta.com/> (seasonal).
-10. **AppRater and appPicker** — optional free listing at <https://apprater.net/> (skip paid promotion) and optional email to `apppicker@gmail.com`.
-11. **Product Hunt** — needs an account or a friend to hunt it.
-12. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
-13. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
-14. **Skip** — 148Apps (dormant), AppAdvice (shut down January 2026), paid review networks (Apps 400/AppMarketingPlus and affiliated sites), TouchArcade (games), and Mac-only directories (no macOS app).
+2. **AlternativeTo** — <https://alternativeto.net/manage/add-app/>. Needs the owner's browser/login; Cloudflare blocks automated access. List as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic.
+3. **9to5Mac Indie App Spotlight** — email `michaelb@9to5mac.com` (confirmed on the series page) with the drafted pitch.
+4. **Editorial pitches (secondary)** — Macworld (`reviews@macworld.com`), Cult of Mac (`info@cultofmac.com`), iMore, AppleToolBox, MakeUseOf, How-To Geek. Skip MacStories (site corrections only).
+5. **Provider communities** — Plex Forum Apps & Creations, Emby Community Third Party Apps, Subsonic App Gallery (`mail@subsonic.org`), Jamendo-dev Google Group.
+6. **Product Hunt** — needs an account or a friend to hunt it.
+7. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
+8. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
+9. **Optional** — appPicker email (`apppicker@gmail.com`), claim the AppRater listing later with `contact@parso.guru`.
+10. **Revisit later** — Navidrome at 15 stars, Jellyfin after a year/traction, and the awesome-privacy lists once Platterhead has 6+ months of steady history and a real user base.
+11. **Skip** — 148Apps (dormant), AppAdvice (shut down January 2026), paid review networks (Apps 400/AppMarketingPlus and affiliated sites), Indie App Santa (paid promotion from $150), TouchArcade (games), and Mac-only directories (no macOS app).
 
 ### Pitch rules
 
