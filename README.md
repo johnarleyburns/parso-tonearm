@@ -359,10 +359,12 @@ ready-to-submit pitch copy are in
 follows.
 
 **Launch snapshot (2026-12-16):** live on the App Store and product site;
-`open-source-ios-apps` merged; Plex Forum Apps & Creations topic live; five web
-listings awaiting review; six outreach emails awaiting reply. Next: post the
-Emby Community Third Party Apps draft from the confirmed account. Apple
-featuring is deferred until Platterhead has reviews.
+`open-source-ios-apps` merged; Plex Forum and Emby Community topics live; five
+web listings awaiting review; six outreach emails awaiting reply. Next: free
+unpaid channels that need no new account — LibHunt repo submission,
+Open-Source-Music-Streaming-Apps list PR and the Indie Dev Monday "Look at Me"
+email — plus MyFairShelf and the MacRumors / Hacking With Swift forums with the
+owner's accounts. Apple featuring is deferred until Platterhead has reviews.
 
 ### GitHub directories
 
@@ -397,7 +399,7 @@ Sent 2026-12-16 from `johnarleyburns@gmail.com` via Gmail MCP; awaiting replies:
 ### Forum posts
 
 - [x] **Plex Forum — Apps & Creations** — [Platterhead topic 947366](https://forums.plex.tv/t/platterhead-one-library-for-plex-jellyfin-navidrome-webdav-and-local-files-free-open-source/947366) is live with tags `other-third-party` and `music`; Plex lifted the new-account hold and approved the post on 2026-12-16.
-- [ ] **Emby Community — Third Party Apps** — [Emby Community](https://emby.media/community/forum/96-third-party-apps/) account `johnarleyburns` confirmed and validated on 2026-12-16; draft ready to post next.
+- [x] **Emby Community — Third Party Apps** — [Platterhead topic 151338](https://emby.media/community/topic/151338-platterhead-%E2%80%94-freeopen-source-ios-apple-watch-and-carplay-music-player-with-emby-and-more/) is live with tag `music`, posted by `johnarleyburns` on 2026-12-16.
 
 ### Launch outreach
 
@@ -408,7 +410,7 @@ app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>; deferred by the owner on 2026-12-16 until the app has reviews.
-2. **Emby Community** — post the drafted Third Party Apps thread from the confirmed `johnarleyburns` account.
+2. **More unpaid channels** — LibHunt repo form (<https://www.libhunt.com/repo/submit>), GitHub list [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) PR, free [Indie Dev Monday "Look at Me"](https://indiedevmonday.com/look-at-me) email, [MyFairShelf](https://myfairshelf.com/en/submit) (Sign in with Apple), [MacRumors Forums](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) and [Hacking With Swift App Announcements](https://www.hackingwithswift.com/forums/app-announcements) threads, and optional [IndieAppCircle](https://www.indieappcircle.com/) testing exchange. [OpenAlternative](https://openalternative.co/submit) has a free queue but may have a star gate; revisit later.
 3. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
 4. **Product Hunt** — needs an account or a friend to hunt it.
 5. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.

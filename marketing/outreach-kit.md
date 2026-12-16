@@ -382,8 +382,9 @@ Plex", do not use Plex logos or imply endorsement.
 
 ### Emby Community — Third Party Apps
 
-**Status:** Emby Community account `johnarleyburns` completed registration and
-email validation on 2026-12-16; ready to post.
+**Status:** Live 2026-12-16 in Third Party Apps with tag `music`:
+<https://emby.media/community/topic/151338-platterhead-%E2%80%94-freeopen-source-ios-apple-watch-and-carplay-music-player-with-emby-and-more/>.
+Posted by `johnarleyburns`.
 
 Post a new topic in <https://emby.media/community/forum/96-third-party-apps/>
 (tag `music` if offered). This forum is active and already has third-party
