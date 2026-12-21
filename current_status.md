@@ -1,3 +1,21 @@
+## Launch status — 2026-12-21
+
+- Platterhead **1.1** (build **1.1.1166**, commit `819bf16`, GitHub release
+  `v1.1`) went live on the App Store on **2026-12-15** in all seven supported
+  locales: <https://apps.apple.com/us/app/platterhead/id6787837058>
+  (App Store ID `6787837058`).
+- The launch checklist and current outreach state are tracked in
+  [`marketing/directory-submissions.md`](marketing/directory-submissions.md)
+  and [`marketing/outreach-kit.md`](marketing/outreach-kit.md).
+- Accessibility declarations are no longer blocked by the missing release:
+  version 1.1 is available on the App Store, and the three drafts (iPhone,
+  iPad, Apple Watch) can be published in **App Store Connect → Accessibility**
+  (or via the API with `attributes.publish = true`). The repository does not
+  record them as published yet; the owner still needs to publish them. Voxglass's
+  three declarations were published 2026-12-14.
+- The earlier 2026-12-14 readiness entry below is retained as history and is no
+  longer current.
+
 ## Release readiness — 2026-12-14
 
 - App Store version **1.1** (build **1.1.1166**, commit `819bf16`) and the

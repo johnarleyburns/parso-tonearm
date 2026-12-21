@@ -358,15 +358,18 @@ ready-to-submit pitch copy are in
 [`marketing/outreach-kit.md`](marketing/outreach-kit.md); the short version
 follows.
 
-**Launch snapshot (2026-12-16):** live on the App Store and product site;
+**Launch snapshot (2026-12-21):** live on the App Store and product site;
 `open-source-ios-apps` merged; Plex Forum, Emby Community and [LibHunt](https://www.libhunt.com/r/parso-tonearm)
-listings live; five web listings awaiting review; six outreach emails awaiting
-reply. Indie Dev Monday "Look at Me" email sent 2026-12-16; MacRumors Forums thread
-live 2026-12-16. Next: submit MyFairShelf with the owner's Apple sign-in and
-resolve the Hacking With Swift login with the owner. The `Open-Source-Music-Streaming-Apps` list requires 50 GitHub
-stars (repository has 2), so revisit later. IndieAppCircle is the next
-testing-exchange collaboration. Apple featuring is deferred until Platterhead
-has reviews.
+listings live; five web listings awaiting review (AlternativeTo is in a very
+long free queue per its 2026-12-17 email); six outreach emails awaiting reply.
+Indie Dev Monday "Look at Me" email sent 2026-12-16; MacRumors Forums thread
+live 2026-12-16 with a ReplayGain question awaiting the owner's reply (draft in
+`marketing/outreach-kit.md`). IndieAppCircle: 2 of 5 required tests sent, 2
+approved, 3 more owner-account tests needed. Next: submit MyFairShelf with the
+owner's Apple sign-in, resolve the Hacking With Swift login, and post the
+prepared MacRumors reply. The `Open-Source-Music-Streaming-Apps` list requires
+50 GitHub stars (repository has 2), so revisit later. Apple featuring is
+deferred until Platterhead has reviews.
 
 ### GitHub directories
 
@@ -385,7 +388,7 @@ Submitted 2026-12-16; the first four needed no account and AlternativeTo used th
 - [x] **Open Source Alternative** — free waitlist submission; [project page](https://opensourcealternative.to/project/platterhead) is under review (paid $29 priority skipped).
 - [x] **Indie App Catalog** — <https://indieappcatalog.com/app/submit> confirms the app was submitted.
 - [x] **AppRater** — free standard listing submitted; paid promotion skipped.
-- [x] **AlternativeTo** — listing submitted from the owner's account on 2026-12-16; waiting for review. Paid queue-jump skipped; the submission is owner-only until approved.
+- [x] **AlternativeTo** — listing submitted from the owner's account on 2026-12-16; waiting in the free queue (2026-12-17 email: several thousand apps, unlikely to be reviewed for a very long time). Paid queue-jump skipped; the submission is owner-only until approved.
 
 ### Email outreach
 
@@ -412,12 +415,12 @@ app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>; deferred by the owner on 2026-12-16 until the app has reviews.
-2. **More unpaid channels** — [LibHunt](https://www.libhunt.com/r/parso-tonearm) is live; [Indie Dev Monday "Look at Me"](https://indiedevmonday.com/look-at-me) email sent 2026-12-16; [MacRumors Forums thread](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) is live. Owner actions: [MyFairShelf](https://myfairshelf.com/en/submit) (Sign in with Apple) and [Hacking With Swift App Announcements](https://www.hackingwithswift.com/forums/app-announcements) (login failed; needs owner check). [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) is blocked until 50 GitHub stars. Optional/next: [IndieAppCircle](https://www.indieappcircle.com/) testing exchange and [OpenAlternative](https://openalternative.co/submit) after the repo grows.
+2. **More unpaid channels** — [LibHunt](https://www.libhunt.com/r/parso-tonearm) is live; [Indie Dev Monday "Look at Me"](https://indiedevmonday.com/look-at-me) email sent 2026-12-16; [MacRumors Forums thread](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) is live with a ReplayGain question awaiting the owner's reply. Owner actions: [MyFairShelf](https://myfairshelf.com/en/submit) (Sign in with Apple), [Hacking With Swift App Announcements](https://www.hackingwithswift.com/forums/app-announcements) (login failed; needs owner check), the prepared MacRumors reply, and the remaining three [IndieAppCircle](https://www.indieappcircle.com/) tests (2 of 5 sent, 2 approved). [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) is blocked until 50 GitHub stars. Optional/next: [OpenAlternative](https://openalternative.co/submit) after the repo grows.
 3. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
 4. **Product Hunt** — needs an account or a friend to hunt it.
 5. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.
 6. **YouTube and podcasts** — Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling.
-7. **Optional** — claim the AppRater listing later with `contact@parso.guru`; after the AlternativeTo submission is approved, suggest alternatives such as Plexamp from the owner's account.
+7. **Optional** — claim the AppRater listing later with `contact@parso.guru`; only if the AlternativeTo free-queue submission is ever approved, suggest alternatives such as Plexamp from the owner's account.
 8. **Revisit later** — Navidrome at 15 stars, Jellyfin after a year/traction, and the awesome-privacy lists once Platterhead has 6+ months of steady history and a real user base.
 9. **Skip** — 148Apps (dormant), AppAdvice (shut down January 2026), paid review networks (Apps 400/AppMarketingPlus and affiliated sites), Indie App Santa (paid promotion from $150), TouchArcade (games), and Mac-only directories (no macOS app).
 

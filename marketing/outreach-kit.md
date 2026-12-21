@@ -1,6 +1,6 @@
 # Platterhead launch outreach kit
 
-Status date: **2026-12-16**. Platterhead 1.1 is live on the App Store on
+Status date: **2026-12-21**. Platterhead 1.1 is live on the App Store on
 2026-12-15 in all seven supported locales:
 
 - **App Store:** <https://apps.apple.com/us/app/platterhead/id6787837058>
@@ -67,9 +67,13 @@ account and nominate Platterhead 1.1.
 ## 2. AlternativeTo
 
 **Status:** Submitted 2026-12-16 from the owner's `johnarleyburns` account;
-waiting for review. The paid queue-jump option was skipped. Once approved, use
-the same account to suggest alternatives such as Plexamp, Evermusic, Flacbox,
-CloudBeats, Amperfy, Primuse and Yuzic.
+waiting in the free review queue. A 2026-12-17 email from
+`support@alternativeto.net` says the normal queue holds several thousand apps,
+is growing faster than it can be reviewed, and most normal-queue apps will not
+be reviewed for a very long time. The paid queue-jump option was skipped, so
+treat this submission as paused unless the owner chooses otherwise. If it is
+ever approved, use the same account to suggest alternatives such as Plexamp,
+Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic.
 
 Open <https://alternativeto.net/manage-item/> and add Platterhead as a free,
 open-source alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy,
@@ -561,6 +565,25 @@ claim a Jamendo partnership or endorsement.
 
 Post from the owner's MacRumors account after filling in the About/Website
 profile fields and identifying as the developer. One official thread only.
+
+**Reply received 2026-12-17** from `kokororyo`:
+
+> Gapless plus ReplayGain is exactly the pair I notice first, because a live
+> album losing its room tone between tracks, or one ripped CD suddenly jumping
+> in volume, pulls me straight out of listening on the train home. Does
+> Platterhead read ReplayGain tags already embedded in FLAC files, or does it
+> analyse the files itself when it imports them?
+
+**Prepared answer (owner to post from `johnarleyburns`):**
+
+> Thanks — it reads ReplayGain tags already embedded in the files. It parses
+> track gain, album gain and peak values from the file metadata (FLAC/Vorbis
+> comments, ID3 tags and iTunes-style atoms) and applies them in track or album
+> mode, with optional preamp and clipping prevention. It does not run acoustic
+> ReplayGain analysis on import; a file with no embedded ReplayGain tags simply
+> plays without a ReplayGain adjustment. Gapless is handled separately by the
+> player. If you have a library with existing tags, it should pick them up
+> as-is.
 
 **Title:** Platterhead — one private music player for local files, Plex, Jellyfin, Navidrome, Emby and cloud drives (free, open source)
 
