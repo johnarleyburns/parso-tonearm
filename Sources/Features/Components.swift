@@ -24,6 +24,25 @@ struct BackChevronButton: View {
     }
 }
 
+/// App-wide Settings gear. Settings is one sheet owned by `AppState` and
+/// presented by `AppPresentations`, so every root tab and pushed library
+/// screen opens the same Settings instead of sending the listener back to
+/// Listen's root.
+struct SettingsToolbarButton: View {
+    @EnvironmentObject var appState: AppState
+    var identifier: String = "settings"
+
+    var body: some View {
+        Button {
+            appState.showSettings = true
+        } label: {
+            Image(systemName: "gearshape.fill")
+        }
+        .accessibilityLabel("Settings")
+        .accessibilityIdentifier(identifier)
+    }
+}
+
 /// A single, borderless header action. HIG "Toolbars" asks for symbols
 /// without borders; the bar already provides the visible container. Borders
 /// are only for grouped controls, never a lone icon.
@@ -92,6 +111,9 @@ struct ScreenHeader: View {
     /// bar hidden (e.g. My Music > Libraries). Callers that don't pass it are
     /// unchanged.
     var backAction: (() -> Void)? = nil
+    /// Screens that replace the root tab's toolbar with this header (such as
+    /// the pushed Libraries list) can keep the app-wide Settings gear in reach.
+    var showsSettings = false
     @EnvironmentObject var appState: AppState
 
     var body: some View {
@@ -115,6 +137,9 @@ struct ScreenHeader: View {
                 }
                 .accessibilityLabel(actionAccessibilityLabel)
                 .accessibilityIdentifier(addAccessibilityIdentifier ?? "")
+            }
+            if showsSettings {
+                SettingsToolbarButton(identifier: "screen.settings")
             }
         }
         .padding(.horizontal, 2)

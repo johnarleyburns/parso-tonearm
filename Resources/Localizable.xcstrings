@@ -23390,6 +23390,54 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Intervalo do gráfico" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "图表范围" } }
       }
+    },
+    "Apple Podcasts" : {
+      "comment" : "UI text shown in: Find (Sources/Features/Find/FindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Apple Podcasts" } }
+      }
+    },
+    "Browse collections" : {
+      "comment" : "UI text shown in: Find (Sources/Features/Find/FindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Sammlungen durchstöbern" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Browse collections" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Explorar colecciones" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Parcourir les collections" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コレクションを閲覧" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Explorar coleções" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "浏览收藏" } }
+      }
+    },
+    "Browsing %@" : {
+      "comment" : "UI text shown in: Find (Sources/Features/Find/FindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Stöbern in %@" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Browsing %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Explorando %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Parcourir %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@を閲覧中" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Navegando em %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在浏览 %@" } }
+      }
+    },
+    "Search %@" : {
+      "comment" : "UI text shown in: Find (Sources/Features/Find/FindView.swift)",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%@ durchsuchen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar en %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rechercher dans %@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@を検索" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Buscar em %@" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "搜索 %@" } }
+      }
     }
   },
   "version" : "1.0"
