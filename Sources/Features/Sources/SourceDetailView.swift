@@ -220,6 +220,7 @@ struct SourceDetailView: View {
                     }
                     .accessibilityLabel("Add tracks to playlist")
                     .accessibilityIdentifier("source.addToPlaylist")
+                    SettingsToolbarButton(identifier: "source.settings")
                     SourceOverflowMenu(
                         isRemoteLibrary: isRemoteLibrary,
                         canReconnect: reconnectConnector != nil,
@@ -240,6 +241,7 @@ struct SourceDetailView: View {
                     .equatable()
                 }
             } else {
+                SettingsToolbarButton(identifier: "source.settings")
                 SourceOverflowMenu(
                     isRemoteLibrary: isRemoteLibrary,
                     canReconnect: reconnectConnector != nil,

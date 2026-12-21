@@ -93,6 +93,9 @@ struct MyMusicSearchControls: View {
     /// My Music places its own search field above these controls; Find uses
     /// the field embedded here. Both share the same mode/filter behavior.
     var showsSearchField: Bool = true
+    /// Find swaps this while a discovery collection is active so the field
+    /// names the catalog it will search instead of implying a library search.
+    var placeholder: LocalizedStringKey = "Search all your music…"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -128,7 +131,7 @@ struct MyMusicSearchControls: View {
         // library list below doesn't show its own field inside My Music, so this is it.
         // On Mac the same search lives in the window toolbar (⌘F).
         #if os(iOS)
-        SearchField(text: $appState.searchText, placeholder: "Search all your music…",
+        SearchField(text: $appState.searchText, placeholder: placeholder,
                     focus: focus)
             .accessibilityIdentifier("mymusic.search.text")
         #else

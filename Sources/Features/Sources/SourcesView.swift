@@ -105,7 +105,8 @@ struct SourcesView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ScreenHeader(title: "Libraries",
-                                 backAction: showsBackButton ? { dismiss() } : nil)
+                                 backAction: showsBackButton ? { dismiss() } : nil,
+                                 showsSettings: true)
                         .padding(.bottom, 12)
 
                     SectionHeader(title: "On This Device")
