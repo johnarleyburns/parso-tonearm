@@ -296,8 +296,21 @@ Community variants worth tailoring:
 
 ## 11. YouTube and podcast pitch
 
-Send from the owner's email to Techno Tim, Wolfgang's Channel, DB Tech,
-Christian Lempa, Self-Hosted, 2.5 Admins and Jeff Geerling.
+Public contact routes were verified on 2026-12-21. Six email drafts are
+prepared in Gmail from `johnarleyburns@gmail.com` (Techno Tim, Wolfgang's
+Channel, DB Tech, Christian Lempa, 2.5 Admins and Jeff Geerling) and await
+owner review/send. Self-Hosted publishes only a contact form, so its pitch
+still needs to be submitted at <https://selfhosted.show/contact>.
+
+| Creator / show | Public route | Notes |
+| --- | --- | --- |
+| Techno Tim | `tim@technotim.com` | The “Email” link on <https://links.technotim.com/> redirects to this address with subject “Contact Request”. |
+| Wolfgang's Channel | `wolfgangschannel@mailbox.org` | Published in the YouTube channel description. |
+| DB Tech | `dbtechcollab@gmail.com` | Official collaboration page (<https://dbtechreviews.com/collaborate-with-db-tech>) says sponsorship/collaboration only; the draft is transparent that it is not a paid sponsorship request. |
+| Christian Lempa | `christianlempa@makrwatch.com` | Professional inquiries address published in the YouTube channel description. |
+| Self-Hosted | <https://selfhosted.show/contact> | Contact form only; no email address is published. |
+| 2.5 Admins | `show@2.5admins.com` | Published on <https://2.5admins.com/contact/>. |
+| Jeff Geerling | `jeff@jeffgeerling.com` | Published on <https://www.jeffgeerling.com/about>. |
 
 **Subject:** Self-hosted music client for your viewers: Platterhead (free, GPLv3)
 
