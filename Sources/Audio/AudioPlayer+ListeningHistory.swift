@@ -88,6 +88,16 @@ extension AudioPlayer {
         listeningHistorySession = session
     }
 
+    /// Feeds the review-prompt cadence only after a track genuinely played to
+    /// its natural end. A seek-to-end or failed item that never credited most
+    /// of its duration must not count as a positive listening moment.
+    func recordFinishedTrackForReview() {
+        guard let session = listeningHistorySession else { return }
+        let duration = session.effectiveDuration
+        guard duration > 0, session.creditedSeconds >= duration * 0.8 else { return }
+        appReviewPrompt.recordFinishedTrack(creditedSeconds: session.creditedSeconds)
+    }
+
     func pauseListeningHistory(at position: TimeInterval) {
         guard var session = listeningHistorySession else { return }
         session.pause(at: position)

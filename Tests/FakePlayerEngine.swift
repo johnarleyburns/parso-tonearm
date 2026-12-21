@@ -146,6 +146,7 @@ extension AudioPlayer {
                 return engine
             })
         player.persistor = PlaybackPositionPersistor(stateStore: InMemoryPlaybackStatePersistence())
+        player.appReviewPrompt = AppReviewPrompt(defaults: InMemoryDefaultsStore())
         // Tests stage a queue and a provider, then drive the extension by
         // hand (`extendKeepPlayingQueueForTesting()`). Letting the
         // keepPlayingEnabled didSet fire its own async extension would race

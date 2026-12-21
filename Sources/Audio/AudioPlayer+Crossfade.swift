@@ -90,7 +90,7 @@ extension AudioPlayer {
         incomingPlayer.volume = Float(min(max(gains.incoming * lateFade, 0), 1)) * outputLevel
 
         if outgoingNow >= fadeStart + fadeSeconds || outgoingNow >= currentDuration {
-            finishCrossfade(to: nextIndex, row: next)
+            finishCrossfade(to: nextIndex, row: next, completedNaturally: true)
         }
     }
 
@@ -159,7 +159,7 @@ extension AudioPlayer {
         return true
     }
 
-    func finishCrossfade(to nextIndex: Int, row: TrackRow) {
+    func finishCrossfade(to nextIndex: Int, row: TrackRow, completedNaturally: Bool = false) {
         guard !crossfadeCompletionInFlight,
               let nextPlayer = crossfadePlayer,
               queue.indices.contains(nextIndex) else {
@@ -173,6 +173,9 @@ extension AudioPlayer {
         // Finish crediting the outgoing track before the promoted player
         // replaces its item.
         flushListeningHistory()
+        if completedNaturally {
+            recordFinishedTrackForReview()
+        }
 
         let oldPlayer = player
         let oldLoaders = loaders
