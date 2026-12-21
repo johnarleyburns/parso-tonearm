@@ -36,8 +36,11 @@ bottom.
 
 **Submitted or sent; awaiting review or reply**
 
-- Open GitHub PRs: awesome-jellyfin #826, Airsonic docs #110, OpenSubsonic
-  docs #319.
+- Open GitHub PRs (checked 2026-12-21): awesome-jellyfin #826 (created
+  2026-12-13; polite nudge comment posted 2026-12-21), Airsonic docs #110 and
+  OpenSubsonic docs #319 (both created 2026-12-16; no maintainer activity).
+  Nudges on #110/#319 are deferred: the Airsonic docs repo is low-activity and
+  OpenSubsonic already has several recent unreviewed client PRs.
 - Web listings awaiting review: selfh.st, Open Source Alternative (free
   waitlist), Indie App Catalog, AppRater. AlternativeTo is in the free queue;
   a 2026-12-17 email warned it holds several thousand apps and is unlikely to
@@ -47,9 +50,16 @@ bottom.
   `talk-to-us@jamendo.com` and Indie Dev Monday "Look at Me".
 - IndieAppCircle testing exchange: Platterhead was submitted; as of the
   2026-12-19 email the account has sent **2 of 5 required tests** with 4 days
-  left, and the 2026-12-21 email reports 2 approved tests and 3–8 credits in the
-  weekly chest. The remaining three tests need the owner's IndieAppCircle
-  account.
+  left, and the 2026-12-21 weekly email reports 2 approved tests and 3–8
+  credits in the chest. Tester Gianfranco Bianchi left feedback on 2026-12-21:
+  Settings was hard to find (he had to go back to the beginning), and under
+  Find tapping Jamendo looked like a search term rather than loading that
+  library. Both UX fixes are in PR #593 (always-visible Settings toolbar button
+  and clearer collection-browsing labels in Find). The feedback email still
+  needs the owner to click **Read and approve** (pays Gianfranco 5 credits;
+  auto-approved after 48 hours), and a reply draft is in Gmail. Three more
+  tests are needed from the owner's account to keep Platterhead in the
+  first-week queue.
 
 **Next up, in priority order**
 
@@ -65,8 +75,12 @@ bottom.
    email says most normal-queue apps will not be reviewed for a long time. Paid
    priority was skipped, so treat this as waiting/paused. If it is ever
    approved, use the account to suggest Plexamp and the other alternatives.
-3. **YouTube and podcast pitches** — send the drafted pitch from the owner's
-   email.
+3. **YouTube and podcast pitches** — public contact routes were verified on
+   2026-12-21 (see `outreach-kit.md`). Gmail drafts are ready from
+   `johnarleyburns@gmail.com` for Techno Tim, Wolfgang's Channel, DB Tech,
+   Christian Lempa, 2.5 Admins and Jeff Geerling; owner review/send pending.
+   Self-Hosted publishes only a contact form, so that pitch still needs the
+   owner to submit it at <https://selfhosted.show/contact>.
 4. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf and
    How-To Geek, if worth the effort.
 5. **Product Hunt** — needs an owner account or a hunter.
@@ -180,7 +194,7 @@ Further free, unpaid routes worth using beyond the skipped paid/dead sites:
 | [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email `lookatme@indiedevmonday.com` with app name, one-sentence description, what's new, links and who you are | Free; no account | **Sent 2026-12-16; awaiting reply** (message ID `1a280a86f37f864e`). |
 | [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | **Live 2026-12-16:** [Platterhead thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) posted by `johnarleyburns` with Universal prefix, developer disclosure and App Store/website/source links. **Reply received 2026-12-17** from `kokororyo` asking whether ReplayGain tags are read from FLAC files or analysed on import; **answered by `johnarleyburns` on 2026-12-17** (post `35009331`), including the caveat that Plex's API does not pass ReplayGain fields. |
 | [Hacking With Swift Forums — App Announcements](https://www.hackingwithswift.com/forums/app-announcements) | New "App Announcements" topic with the App Store link | Free; HWS Forums account | **Blocked on login:** account `johnarleyburns` exists ([profile](https://www.hackingwithswift.com/users/johnarleyburns), created 2026-12-16) but the supplied password failed for `johnarleyburns@gmail.com`, `contact@parso.guru` and `arley@arleyxu.com`. Likely created through GitHub auth or a different email. Owner needs to confirm email/password or reset password. |
-| [IndieAppCircle](https://www.indieappcircle.com/) | Platterhead submitted to the credit-based testing exchange | Free with credits: each test funds testers; optional €19 fast track | **In progress since 2026-12-19:** 2 of 5 required tests sent, 4 days left per the 2026-12-19 email; the 2026-12-21 weekly email reports 2 approved tests and 3–8 credits in the chest. Three more tests are needed from the owner's account to keep Platterhead in the first-week queue. Paid fast track skipped. |
+| [IndieAppCircle](https://www.indieappcircle.com/) | Platterhead submitted to the credit-based testing exchange | Free with credits: each test funds testers; optional €19 fast track | **In progress since 2026-12-19:** 2 of 5 required tests sent, 4 days left per the 2026-12-19 email; the 2026-12-21 weekly email reports 2 approved tests and 3–8 credits in the chest. **Feedback received 2026-12-21 from Gianfranco Bianchi** (Settings discoverability and Find/Jamendo confusion); fixes are in PR #593, a reply draft is in Gmail, and the owner still needs to click **Read and approve** (pays the tester 5 credits; auto-approved after 48 hours). Three more tests are needed from the owner's account to keep Platterhead in the first-week queue. Paid fast track skipped. |
 | [OpenAlternative](https://openalternative.co/submit) | Submit repo/site to the free queue | Free queue (paid priority exists); sign-in required | Distinct from OpenSourceAlternative.to (already submitted). May have a minimum GitHub stars gate; revisit after the repo grows past 2 stars. |
 
 Checked and not a fit for Platterhead:
@@ -214,7 +228,7 @@ they can be submitted.
 | 8 | [Indie App Santa](https://www.indieappsanta.com/) | Paid promotion only | Paid account | Not free; skip unless budget approved | Current pricing starts at $150 per feature, with subscription plans from $199/quarter. |
 | 9 | [Product Hunt](https://www.producthunt.com/) | Launch post with gallery and maker comment | Yes | Draft blurb ready; owner account | Launch spike; needs an account or a hunter. |
 | 10 | Reddit and Hacker News | r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, r/Beatmatch, Show HN | Yes | Draft blurb ready; owner posts after reading rules | High-intent communities, but account age/karma rules apply. The owner cannot post there today. |
-| 11 | YouTube and podcasts | Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling | No | Pitch drafted; owner sends | Email pitches with a 60-second demo and a clear self-hosting angle. |
+| 11 | YouTube and podcasts | Techno Tim, Wolfgang's Channel, DB Tech, Christian Lempa, Self-Hosted, 2.5 Admins, Jeff Geerling | No | Contact routes researched 2026-12-21; 6 Gmail drafts ready, Self-Hosted contact form ready; owner sends | Email pitches with a 60-second demo and a clear self-hosting angle. |
 | 12 | Privacy directories | [Privacy Guides forum](https://discuss.privacyguides.net/), [pluja/awesome-privacy](https://github.com/pluja/awesome-privacy), [Lissy93/awesome-privacy](https://github.com/Lissy93/awesome-privacy) | Yes or GitHub PR | Blocked until mature | Lead with Data Not Collected, GPLv3, no account, no telemetry and Keychain credentials. Both awesome-privacy lists require 6+ months of steady work and a real user base; revisit later. Privacy Guides forum needs an account. |
 | 13 | [AppRater](https://apprater.net/) | Free archive listing | No upfront (email claim optional) | Submitted 2026-12-16; awaiting review | Free listing submitted; paid promotion skipped. |
 | 14 | [appPicker](https://www.apppicker.com/about) | Short email pitch to `apppicker@gmail.com` | No | Sent 2026-12-16; awaiting reply | Small indie iOS blog; no price or form found. |
@@ -256,13 +270,19 @@ Only these require the owner's account or identity:
    friend with an account to hunt it.
 6. Post to Reddit and Hacker News when the account meets each community's
    age/karma rules.
-7. Send the YouTube and podcast pitches from the owner's email address.
+7. Review and send the six YouTube/podcast drafts already in Gmail (Techno Tim,
+   Wolfgang's Channel, DB Tech, Christian Lempa, 2.5 Admins, Jeff Geerling),
+   and submit the Self-Hosted pitch through its contact form
+   (<https://selfhosted.show/contact>) since it publishes no email address.
 8. Optionally claim the submitted AppRater listing with `contact@parso.guru`
    to edit it later, and use the AlternativeTo account to suggest alternatives
    only if the free-queue submission is ever approved.
-9. **IndieAppCircle:** complete the remaining three required tests from the
-   owner's account before the first-week window closes (2 of 5 were sent as of
-   2026-12-19; 2 were approved per the 2026-12-21 email).
+9. **IndieAppCircle:** click **Read and approve** on Gianfranco Bianchi's
+   2026-12-21 feedback email (pays the tester 5 credits; auto-approved after
+   48 hours), optionally send the reply draft in that thread, and complete the
+   remaining three required tests from the owner's account before the
+   first-week window closes (2 of 5 were sent as of 2026-12-19; 2 were approved
+   per the 2026-12-21 email).
 10. Revisit Navidrome once the repository reaches 15 stars, Jellyfin after a
    year of development or clear traction, and both awesome-privacy lists once
    Platterhead has 6+ months of steady history and a real user base.
@@ -279,8 +299,11 @@ awesome-jellyfin PR #826, open-source-ios-apps PR #2633 (merged), Airsonic docs
 PR #110, OpenSubsonic docs PR #319, selfh.st, Open Source Alternative (free
 waitlist), Indie App Catalog, AppRater, AlternativeTo (long free queue),
 Plex Forum topic 947366, Emby Community topic 151338, MacRumors Forums thread
-2496771, IndieAppCircle (2 of 5 tests sent), 9to5Mac Indie App Spotlight,
-Subsonic App Gallery, Macworld, Cult of Mac, appPicker and the Jamendo alternate
-request to `talk-to-us@jamendo.com` (the Google Group address bounced). Gmail
-MCP is connected as `johnarleyburns@gmail.com`. The metrics tracker is updated
-to follow Platterhead's App Store ID, brand, head and long-tail keywords.
+2496771, IndieAppCircle (2 of 5 tests sent; Gianfranco Bianchi's feedback
+awaits owner approval and a reply draft is in Gmail), 9to5Mac Indie App
+Spotlight, Subsonic App Gallery, Macworld, Cult of Mac, appPicker and the
+Jamendo alternate request to `talk-to-us@jamendo.com` (the Google Group address
+bounced). Six YouTube/podcast email drafts are prepared in Gmail pending owner
+send, and the Self-Hosted contact-form pitch is ready. Gmail MCP is connected as
+`johnarleyburns@gmail.com`. The metrics tracker is updated to follow
+Platterhead's App Store ID, brand, head and long-tail keywords.
