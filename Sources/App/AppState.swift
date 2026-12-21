@@ -150,6 +150,10 @@ final class AppState: ObservableObject {
     @Published var showAddSource = false
     @Published var showAddRemoteLibrary = false
     @Published var showCreatePlaylist = false
+    /// One app-wide Settings sheet, presented by `AppPresentations`, so the
+    /// gear in every root tab (and in Libraries/Source Detail) opens the same
+    /// screen instead of requiring a trip back to Listen.
+    @Published var showSettings = false
     /// Bumped by the Mac's Edit › Find (⌘F) to focus the toolbar search field.
     @Published var macSearchFocusRequest = 0
     /// Set by a Top Artist row's tap on the Listen tab: the artist name to

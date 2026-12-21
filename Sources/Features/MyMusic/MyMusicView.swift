@@ -222,6 +222,8 @@ struct MyMusicView: View {
                     }
                     .accessibilityLabel(indexStatusAccessibilityLabel)
                     .accessibilityIdentifier("mymusic.indexStatus")
+
+                    SettingsToolbarButton(identifier: "mymusic.settings")
                 }
             }
         }
