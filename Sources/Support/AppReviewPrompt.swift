@@ -1,4 +1,5 @@
 import Foundation
+import TonearmWatchProtocol
 #if os(iOS)
 import StoreKit
 import UIKit
