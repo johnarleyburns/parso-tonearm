@@ -36,9 +36,11 @@ bottom.
 
 **Submitted or sent; awaiting review or reply**
 
-- Open GitHub PRs (checked 2026-12-21; no maintainer activity yet): awesome-jellyfin
-  #826 (created 2026-12-13), Airsonic docs #110 and OpenSubsonic docs #319
-  (both created 2026-12-16).
+- Open GitHub PRs (checked 2026-12-21): awesome-jellyfin #826 (created
+  2026-12-13; polite nudge comment posted 2026-12-21), Airsonic docs #110 and
+  OpenSubsonic docs #319 (both created 2026-12-16; no maintainer activity).
+  Nudges on #110/#319 are deferred: the Airsonic docs repo is low-activity and
+  OpenSubsonic already has several recent unreviewed client PRs.
 - Web listings awaiting review: selfh.st, Open Source Alternative (free
   waitlist), Indie App Catalog, AppRater. AlternativeTo is in the free queue;
   a 2026-12-17 email warned it holds several thousand apps and is unlikely to
