@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subsonic player for iPhone: Navidrome, Ampache and Funkwhale — Platterhead</title>
+<meta name="description" content="Platterhead is a Subsonic player for iPhone and iPad. Connect Navidrome, Ampache, Funkwhale or another Subsonic-compatible server, stream via the Subsonic API, and keep Plex, Jellyfin, local files and cloud drives in the same library. Free and open source.">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/guides/subsonic-player-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/subsonic-player-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/subsonic-player-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Subsonic player for iPhone: Navidrome, Ampache and Funkwhale — Platterhead">
+<meta property="og:description" content="Platterhead is a Subsonic player for iPhone and iPad. Connect Navidrome, Ampache, Funkwhale or another Subsonic-compatible server, stream via the Subsonic API, and keep Plex, Jellyfin, local files and cloud drives in the same library. Free and open source.">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/guides/subsonic-player-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Subsonic player for iPhone: Navidrome, Ampache and Funkwhale — Platterhead", "description": "Platterhead is a Subsonic player for iPhone and iPad. Connect Navidrome, Ampache, Funkwhale or another Subsonic-compatible server, stream via the Subsonic API, and keep Plex, Jellyfin, local files and cloud drives in the same library. Free and open source.", "inLanguage": "en", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/guides/subsonic-player-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Platterhead work with Navidrome?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Navidrome exposes the Subsonic API, which Platterhead uses to browse and stream your library. Enter your Navidrome server URL, username and password."}}, {"@type": "Question", "name": "Can Platterhead connect to Ampache and Funkwhale?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ampache uses a generated API key as the password. Funkwhale uses its separate Subsonic password from the pod settings; a pod admin may also need to enable Subsonic access. Servers that implement only part of the Subsonic API may show an incomplete library."}}, {"@type": "Question", "name": "What do I need to connect a Subsonic server?", "acceptedAnswer": {"@type": "Answer", "text": "A reachable Subsonic-compatible server URL, a username and the right password or API key. HTTPS with a trusted certificate is recommended."}}, {"@type": "Question", "name": "Can I use Subsonic alongside Plex, Jellyfin and local files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Platterhead puts Subsonic/Navidrome, Plex, Jellyfin, Emby, WebDAV, cloud drives and local files in one library, so search, queues and playlists can mix them."}}, {"@type": "Question", "name": "Is Platterhead free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Platterhead is free and open source under GPLv3, with no account, no ads, no subscription and no feature paywall."}}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../" aria-label="Platterhead home">
+<img alt="" height="30" src="../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="Primary">
+<a href="../#libraries">Libraries</a><a href="../#sound-index">Sound Index</a><a href="../#screens">Screenshots</a><a href="../#privacy">Privacy</a><a href="index.html" aria-current="page">Guides</a><span class="lang-switch" aria-label="Language"><a class="current" href="index.html" hreflang="en" lang="en">English</a><a href="../de/guides/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/guides/index.html" hreflang="es" lang="es">Español</a><a href="../fr/guides/index.html" hreflang="fr" lang="fr">Français</a><a href="../ja/guides/index.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/guides/index.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/guides/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<a class="pill" href="https://apps.apple.com/us/app/platterhead/id6787837058" target="_blank" rel="noopener">Live on the App Store</a>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../">Platterhead</a><span>/</span><a href="index.html">Guides</a><span>/</span><span aria-current="page">Subsonic player for iPhone, with your other libraries beside it</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow">Subsonic / Navidrome</p>
+<h1>Subsonic player for iPhone, with your other libraries beside it</h1>
+<p class="lede">Point Platterhead at your Navidrome, Ampache or Funkwhale server and stream your collection through the Subsonic API. Then add Plex, Jellyfin, WebDAV, cloud drives or local files so one library covers every shelf.</p>
+<p class="meta">Updated December 2026 · 5 min read</p>
+</header>
+<section>
+<h2>A Subsonic player that keeps your other shelves in view</h2>
+<p>Platterhead connects to a Subsonic-compatible server and browses your artists, albums and tracks through the Subsonic API. If Navidrome, Ampache or Funkwhale is where your music lives, that library is one source — not the whole app. Add Plex, Jellyfin, a WebDAV folder, a cloud drive or local files and search them together.</p>
+<p>Playback is built for real listening: gapless albums, optional crossfade, a 10-band equalizer and ReplayGain. Tracks stream from your server and are cached as you listen, so recently played music can stay available offline. Download tracks when you want a reliable offline copy.</p>
+<ul class="checklist"><li>One library for local files, Plex, Navidrome, Jellyfin, WebDAV, Dropbox, Google Drive, OneDrive, pCloud and Box.</li><li>Free and open source: no account, no ads, no subscription, no feature paywall.</li><li>CarPlay, Apple Watch, offline cache and on-device BPM, key and energy analysis.</li></ul>
+</section>
+<section>
+<h2>Which Subsonic-compatible servers work?</h2>
+<ul>
+<li><strong>Navidrome:</strong> enter the server URL, username and password. Navidrome is built around the Subsonic API.</li>
+<li><strong>Ampache:</strong> use the account's generated API key in the password field, not the regular account password.</li>
+<li><strong>Funkwhale:</strong> use the separate Subsonic password from the pod's settings page, and confirm the pod has Subsonic access enabled. A pod that implements only part of the Subsonic API may show a limited library.</li>
+<li><strong>Other Subsonic-compatible servers:</strong> if the server implements the Subsonic endpoints Platterhead uses, it can connect; partial implementations may have gaps in browsing or playback.</li>
+</ul>
+<p>Platterhead is independent and is not endorsed by or affiliated with Navidrome, Ampache, Funkwhale or Subsonic.</p>
+</section>
+<section>
+<h2>Connect Navidrome or another Subsonic server</h2>
+<ol class="steps">
+<li><h3>Test the server URL.</h3><p>Open your server in Safari and sign in. Note the base URL and port, and use HTTPS with a trusted certificate when possible.</p></li>
+<li><h3>Add a Subsonic library.</h3><p>In Platterhead, open Libraries, tap +, choose Remote Library, then pick Subsonic. Enter the server URL and username. For Ampache use its API key as the password; for Funkwhale use the separate Subsonic password.</p></li>
+<li><h3>Browse and play.</h3><p>Open the library to browse artists, albums and tracks. Stream in place, cache as you listen, or download tracks for offline listening.</p></li>
+</ol>
+</section>
+<section>
+<h2>If the connection fails</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Wrong path or port.</td><td>Use the server root or Subsonic base path from the server's own docs, including the port if it is not on 443.</td></tr>
+<tr><td>Certificate warning.</td><td>Install a trusted certificate or fix the reverse proxy. An iPhone that rejects the certificate will usually fail to connect too.</td></tr>
+<tr><td>Ampache password fails.</td><td>Replace the account password with the generated API key from Ampache's settings.</td></tr>
+<tr><td>Funkwhale library is empty.</td><td>Confirm Subsonic access is enabled for the account and use the separate Subsonic password. Some pods only partially implement the API.</td></tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2>Keep exploring</h2>
+<ul><li><a href="flac-player-iphone.html">FLAC player for iPhone</a></li><li><a href="self-hosted-music-player-iphone.html">Self-hosted music player for iPhone</a></li><li><a href="plex-music-player-iphone.html">Plex music player for iPhone</a></li><li><a href="jellyfin-music-iphone.html">Jellyfin music player for iPhone</a></li></ul>
+</section>
+<section>
+<h2>FAQ</h2>
+<details><summary>Does Platterhead work with Navidrome?</summary><p>Yes. Navidrome exposes the Subsonic API, which Platterhead uses to browse and stream your library. Enter your Navidrome server URL, username and password.</p></details><details><summary>Can Platterhead connect to Ampache and Funkwhale?</summary><p>Yes. Ampache uses a generated API key as the password. Funkwhale uses its separate Subsonic password from the pod settings; a pod admin may also need to enable Subsonic access. Servers that implement only part of the Subsonic API may show an incomplete library.</p></details><details><summary>What do I need to connect a Subsonic server?</summary><p>A reachable Subsonic-compatible server URL, a username and the right password or API key. HTTPS with a trusted certificate is recommended.</p></details><details><summary>Can I use Subsonic alongside Plex, Jellyfin and local files?</summary><p>Yes. Platterhead puts Subsonic/Navidrome, Plex, Jellyfin, Emby, WebDAV, cloud drives and local files in one library, so search, queues and playlists can mix them.</p></details><details><summary>Is Platterhead free?</summary><p>Yes. Platterhead is free and open source under GPLv3, with no account, no ads, no subscription and no feature paywall.</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead is free. Not freemium.</h2>
+<p>No account, no ads, no subscription and no feature paywall. An optional one-time tip unlocks nothing.</p>
+<div class="cta-actions">
+<a class="button primary" href="https://apps.apple.com/us/app/platterhead/id6787837058" target="_blank" rel="noopener">View on the App Store</a>
+<a class="button secondary" href="../">See Platterhead</a>
+</div>
+<p class="small">Free on the App Store · iPhone, iPad, Apple Watch and CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>Your music, beautifully played.</span>
+</div>
+</div>
+<nav aria-label="Footer">
+<a href="../">Home</a>
+<a href="../#libraries">Libraries</a>
+<a href="../#sound-index">Sound Index</a>
+<a href="../#screens">Screenshots</a>
+<a href="index.html">Guides</a>
+<a href="../privacy.html">Privacy</a>
+<a href="../terms.html">Terms</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
+<a href="mailto:contact@parso.guru">Contact</a>
+<span class="lang-switch" aria-label="Language"><a class="current" href="index.html" hreflang="en" lang="en">English</a><a href="../de/guides/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/guides/index.html" hreflang="es" lang="es">Español</a><a href="../fr/guides/index.html" hreflang="fr" lang="fr">Français</a><a href="../ja/guides/index.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/guides/index.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/guides/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead is free and open source under GPLv3.</span>
+<span>Made for iPhone, iPad, Apple Watch and CarPlay.</span>
+</div>
+</footer>
+</body>
+</html>
