@@ -363,13 +363,13 @@ follows.
 listings live; five web listings awaiting review (AlternativeTo is in a very
 long free queue per its 2026-12-17 email); six outreach emails awaiting reply.
 Indie Dev Monday "Look at Me" email sent 2026-12-16; MacRumors Forums thread
-live 2026-12-16 with a ReplayGain question awaiting the owner's reply (draft in
-`marketing/outreach-kit.md`). IndieAppCircle: 2 of 5 required tests sent, 2
-approved, 3 more owner-account tests needed. Next: submit MyFairShelf with the
-owner's Apple sign-in, resolve the Hacking With Swift login, and post the
-prepared MacRumors reply. The `Open-Source-Music-Streaming-Apps` list requires
-50 GitHub stars (repository has 2), so revisit later. Apple featuring is
-deferred until Platterhead has reviews.
+live 2026-12-16 and its ReplayGain question answered by the owner on
+2026-12-17. IndieAppCircle: 2 of 5 required tests sent, 2 approved, 3 more
+owner-account tests needed. Next: submit MyFairShelf with the owner's Apple
+sign-in and resolve the Hacking With Swift login. The
+`Open-Source-Music-Streaming-Apps` list requires 50 GitHub stars (repository
+has 2), so revisit later. Apple featuring is deferred until Platterhead has
+reviews.
 
 ### GitHub directories
 
@@ -415,7 +415,7 @@ app directories; drafts for those posts are in the kit. The remaining items
 need the owner's account or email identity:
 
 1. **Apple featuring nomination** — <https://developer.apple.com/contact/app-store/promote/>; deferred by the owner on 2026-12-16 until the app has reviews.
-2. **More unpaid channels** — [LibHunt](https://www.libhunt.com/r/parso-tonearm) is live; [Indie Dev Monday "Look at Me"](https://indiedevmonday.com/look-at-me) email sent 2026-12-16; [MacRumors Forums thread](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) is live with a ReplayGain question awaiting the owner's reply. Owner actions: [MyFairShelf](https://myfairshelf.com/en/submit) (Sign in with Apple), [Hacking With Swift App Announcements](https://www.hackingwithswift.com/forums/app-announcements) (login failed; needs owner check), the prepared MacRumors reply, and the remaining three [IndieAppCircle](https://www.indieappcircle.com/) tests (2 of 5 sent, 2 approved). [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) is blocked until 50 GitHub stars. Optional/next: [OpenAlternative](https://openalternative.co/submit) after the repo grows.
+2. **More unpaid channels** — [LibHunt](https://www.libhunt.com/r/parso-tonearm) is live; [Indie Dev Monday "Look at Me"](https://indiedevmonday.com/look-at-me) email sent 2026-12-16; [MacRumors Forums thread](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) is live with the ReplayGain question answered. Owner actions: [MyFairShelf](https://myfairshelf.com/en/submit) (Sign in with Apple), [Hacking With Swift App Announcements](https://www.hackingwithswift.com/forums/app-announcements) (login failed; needs owner check), and the remaining three [IndieAppCircle](https://www.indieappcircle.com/) tests (2 of 5 sent, 2 approved). [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) is blocked until 50 GitHub stars. Optional/next: [OpenAlternative](https://openalternative.co/submit) after the repo grows.
 3. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf, How-To Geek (Macworld and Cult of Mac emailed 2026-12-16). Skip MacStories (site corrections only).
 4. **Product Hunt** — needs an account or a friend to hunt it.
 5. **Reddit / Hacker News** — r/navidrome, r/jellyfin, r/selfhosted, r/DataHoarder, r/musichoarder, r/DJs, Show HN. Account age/karma rules apply.

@@ -574,16 +574,21 @@ profile fields and identifying as the developer. One official thread only.
 > Platterhead read ReplayGain tags already embedded in FLAC files, or does it
 > analyse the files itself when it imports them?
 
-**Prepared answer (owner to post from `johnarleyburns`):**
+**Owner reply (posted 2026-12-17 08:59 PST, post `35009331`):**
 
-> Thanks — it reads ReplayGain tags already embedded in the files. It parses
-> track gain, album gain and peak values from the file metadata (FLAC/Vorbis
-> comments, ID3 tags and iTunes-style atoms) and applies them in track or album
-> mode, with optional preamp and clipping prevention. It does not run acoustic
-> ReplayGain analysis on import; a file with no embedded ReplayGain tags simply
-> plays without a ReplayGain adjustment. Gapless is handled separately by the
-> player. If you have a library with existing tags, it should pick them up
-> as-is.
+> Platterhead reads the tags that are already in files. FLAC Vorbis comments
+> like REPLAYGAIN_TRACK_GAIN, REPLAYGAIN_ALBUM_GAIN and the peak tags, plus the
+> ID3 and MP4 versions, get picked up on import and applied during playback. It
+> doesn't run its own loudness scan, so untagged files just play as-is. You can
+> switch between track and album mode, and it uses peak tags so it doesn't clip.
+> Crossfade also backs off on consecutive tracks from the same album so albums
+> stay gapless.
+>
+> HOWEVER, plex's API doesn't pass those replay gain fields along, so plex
+> streams currently play without the gain adjustment. The embedded tags only
+> get read for local files or file-based remote sources (like google drive,
+> pcloud) platterhead imports itself. Not sure that there's a way around this
+> due to plex api itself, would be good for plex to fix this.
 
 **Title:** Platterhead — one private music player for local files, Plex, Jellyfin, Navidrome, Emby and cloud drives (free, open source)
 
