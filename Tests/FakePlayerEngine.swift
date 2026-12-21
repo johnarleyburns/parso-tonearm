@@ -13,6 +13,11 @@ import Combine
 /// AVFoundation to open) and a remote item as never-loading, so the crossfade
 /// tests can exercise "ready" and "not ready yet" without real players.
 @MainActor
+private final class RejectingAppReviewRequester: AppReviewRequesting {
+    func requestReview() -> Bool { false }
+}
+
+@MainActor
 final class FakePlayerEngine: PlayerEngine {
     var currentItem: AVPlayerItem?
     var rate: Float = 0
@@ -146,7 +151,8 @@ extension AudioPlayer {
                 return engine
             })
         player.persistor = PlaybackPositionPersistor(stateStore: InMemoryPlaybackStatePersistence())
-        player.appReviewPrompt = AppReviewPrompt(defaults: InMemoryDefaultsStore())
+        player.appReviewPrompt = AppReviewPrompt(
+            defaults: InMemoryDefaultsStore(), requester: RejectingAppReviewRequester())
         // Tests stage a queue and a provider, then drive the extension by
         // hand (`extendKeepPlayingQueueForTesting()`). Letting the
         // keepPlayingEnabled didSet fire its own async extension would race
