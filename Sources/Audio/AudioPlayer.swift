@@ -292,6 +292,9 @@ public final class AudioPlayer: ObservableObject {
     var pendingRestoreSeek: (occurrence: QueueOccurrenceID, seconds: Double)?
     /// Injectable persistence funnel: tests can swap in fakes/spies.
     public var persistor = PlaybackPositionPersistor()
+    /// Local-only App Store review prompt cadence. Tests inject an in-memory
+    /// prompt so no suite writes the real preferences domain.
+    var appReviewPrompt = AppReviewPrompt.shared
     var loaders: [CachingResourceLoader] = []
     let loaderQueue = DispatchQueue(label: "guru.parso.tonearm.loaders")
     var stallModel = StallModel()

@@ -888,8 +888,11 @@ extension AudioPlayer {
                     // Fall back to the ordinary load path instead, which installs the full
                     // observer set from a clean start.
                     if self.crossfadePlayer?.isReady == true {
-                        self.finishCrossfade(to: nextIndex, row: self.queue[nextIndex])
+                        self.finishCrossfade(
+                            to: nextIndex, row: self.queue[nextIndex], completedNaturally: true)
                     } else {
+                        self.flushListeningHistory()
+                        self.recordFinishedTrackForReview()
                         self.cancelCrossfade(resetVolume: true)
                         self.index = nextIndex
                         self.loadCurrent(autoplay: true)
@@ -897,10 +900,14 @@ extension AudioPlayer {
                     return
                 }
                 if self.sleepAtEndOfTrack {
+                    self.flushListeningHistory()
+                    self.recordFinishedTrackForReview()
                     self.sleepAtEndOfTrack = false
                     self.pause()
                     return
                 }
+                self.flushListeningHistory()
+                self.recordFinishedTrackForReview()
                 self.next()
             }
         }
