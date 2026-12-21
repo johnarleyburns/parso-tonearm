@@ -27,9 +27,10 @@ bottom.
 - **MacRumors Forums:** [iOS Apps and Apple Arcade thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/)
   is live, posted by `johnarleyburns` with the Universal prefix. A reply from
   `kokororyo` on 2026-12-17 asked whether Platterhead reads embedded ReplayGain
-  tags or analyses files on import; a prepared answer is in
-  [`outreach-kit.md`](outreach-kit.md) and awaits the owner posting it from the
-  forum account.
+  tags or analyses files on import; `johnarleyburns` answered on 2026-12-17
+  (post `35009331`), noting that embedded tags are read on import and that
+  Plex's API does not pass ReplayGain fields, so Plex streams currently play
+  without the adjustment. No reply is pending.
 - **LibHunt:** [Platterhead listing](https://www.libhunt.com/r/parso-tonearm) was
   submitted and approved automatically on 2026-12-16.
 
@@ -44,8 +45,6 @@ bottom.
 - Emails awaiting reply: 9to5Mac Indie App Spotlight, Subsonic App Gallery,
   Macworld, Cult of Mac, appPicker, the Jamendo alternate request to
   `talk-to-us@jamendo.com` and Indie Dev Monday "Look at Me".
-- MacRumors Forums reply pending: owner needs to post the prepared ReplayGain
-  answer from `johnarleyburns`.
 - IndieAppCircle testing exchange: Platterhead was submitted; as of the
   2026-12-19 email the account has sent **2 of 5 required tests** with 4 days
   left, and the 2026-12-21 email reports 2 approved tests and 3–8 credits in the
@@ -56,9 +55,9 @@ bottom.
 
 1. **Additional unpaid channels** — LibHunt is live, the Indie Dev Monday
    "Look at Me" email was sent on 2026-12-16, and the MacRumors Forums thread is
-   live. Owner-account tasks remaining: MyFairShelf (Sign in with Apple),
-   Hacking With Swift Forums (account password login failed; needs owner check),
-   and the prepared reply in the MacRumors thread. The
+   live. Owner-account tasks remaining: MyFairShelf (Sign in with Apple) and
+   Hacking With Swift Forums (account password login failed; needs owner check).
+   The
    `Open-Source-Music-Streaming-Apps` list is blocked until the repository
    reaches 50 GitHub stars. IndieAppCircle requires three more owner-account
    tests.
@@ -179,7 +178,7 @@ Further free, unpaid routes worth using beyond the skipped paid/dead sites:
 | [LibHunt](https://www.libhunt.com/r/parso-tonearm) | Paste the GitHub repo URL into "Add a project" | Free; no account needed for the form | **Submitted 2026-12-16 and approved automatically**: <https://www.libhunt.com/r/parso-tonearm>. Indexes open-source projects and alternatives. |
 | [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) | GitHub PR adding Platterhead under **iOS Applications → Offline Music Players** | Free GitHub PR | **Blocked by list rules:** `contributing.md` requires at least **50 GitHub stars**; the repo has 2 as of 2026-12-16. Revisit once it reaches 50 stars. |
 | [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email `lookatme@indiedevmonday.com` with app name, one-sentence description, what's new, links and who you are | Free; no account | **Sent 2026-12-16; awaiting reply** (message ID `1a280a86f37f864e`). |
-| [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | **Live 2026-12-16:** [Platterhead thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) posted by `johnarleyburns` with Universal prefix, developer disclosure and App Store/website/source links. **Reply received 2026-12-17** from `kokororyo` asking whether ReplayGain tags are read from FLAC files or analysed on import; prepared answer in [`outreach-kit.md`](outreach-kit.md), owner to post. |
+| [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | **Live 2026-12-16:** [Platterhead thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) posted by `johnarleyburns` with Universal prefix, developer disclosure and App Store/website/source links. **Reply received 2026-12-17** from `kokororyo` asking whether ReplayGain tags are read from FLAC files or analysed on import; **answered by `johnarleyburns` on 2026-12-17** (post `35009331`), including the caveat that Plex's API does not pass ReplayGain fields. |
 | [Hacking With Swift Forums — App Announcements](https://www.hackingwithswift.com/forums/app-announcements) | New "App Announcements" topic with the App Store link | Free; HWS Forums account | **Blocked on login:** account `johnarleyburns` exists ([profile](https://www.hackingwithswift.com/users/johnarleyburns), created 2026-12-16) but the supplied password failed for `johnarleyburns@gmail.com`, `contact@parso.guru` and `arley@arleyxu.com`. Likely created through GitHub auth or a different email. Owner needs to confirm email/password or reset password. |
 | [IndieAppCircle](https://www.indieappcircle.com/) | Platterhead submitted to the credit-based testing exchange | Free with credits: each test funds testers; optional €19 fast track | **In progress since 2026-12-19:** 2 of 5 required tests sent, 4 days left per the 2026-12-19 email; the 2026-12-21 weekly email reports 2 approved tests and 3–8 credits in the chest. Three more tests are needed from the owner's account to keep Platterhead in the first-week queue. Paid fast track skipped. |
 | [OpenAlternative](https://openalternative.co/submit) | Submit repo/site to the free queue | Free queue (paid priority exists); sign-in required | Distinct from OpenSourceAlternative.to (already submitted). May have a minimum GitHub stars gate; revisit after the repo grows past 2 stars. |
@@ -250,8 +249,6 @@ Only these require the owner's account or identity:
    (App Store link + short pitch).
 3. **Hacking With Swift Forums:** create or sign in to the account and post the
    unpaid app-announcement thread (or provide credentials for browser submission).
-   **MacRumors Forums:** post the prepared ReplayGain reply in thread 2496771
-   from the existing `johnarleyburns` account.
 4. Finish the remaining editorial contact forms (iMore, AppleToolBox,
    MakeUseOf, How-To Geek) if desired; Macworld and Cult of Mac were emailed
    on 2026-12-16.
