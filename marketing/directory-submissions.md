@@ -1,6 +1,6 @@
 # Directory and launch submissions
 
-Status date: **2026-12-16**. This is the working list for Platterhead's
+Status date: **2026-12-21**. This is the working list for Platterhead's
 multi-source launch. Platterhead 1.1 went live on the App Store on 2026-12-15 in
 all seven supported locales:
 <https://apps.apple.com/us/app/platterhead/id6787837058>. This file tracks what
@@ -11,7 +11,7 @@ need the owner's account. Ready-to-send pitch copy is in
 automatically where the sites allowed it; owner-only actions are listed at the
 bottom.
 
-## Where we stand (2026-12-16)
+## Where we stand (2026-12-21)
 
 **Live and published**
 
@@ -25,7 +25,11 @@ bottom.
 - **Emby Community:** [Third Party Apps topic 151338](https://emby.media/community/topic/151338-platterhead-%E2%80%94-freeopen-source-ios-apple-watch-and-carplay-music-player-with-emby-and-more/)
   is live with tag `music`, posted by `johnarleyburns`.
 - **MacRumors Forums:** [iOS Apps and Apple Arcade thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/)
-  is live, posted by `johnarleyburns` with the Universal prefix.
+  is live, posted by `johnarleyburns` with the Universal prefix. A reply from
+  `kokororyo` on 2026-12-17 asked whether Platterhead reads embedded ReplayGain
+  tags or analyses files on import; a prepared answer is in
+  [`outreach-kit.md`](outreach-kit.md) and awaits the owner posting it from the
+  forum account.
 - **LibHunt:** [Platterhead listing](https://www.libhunt.com/r/parso-tonearm) was
   submitted and approved automatically on 2026-12-16.
 
@@ -34,22 +38,34 @@ bottom.
 - Open GitHub PRs: awesome-jellyfin #826, Airsonic docs #110, OpenSubsonic
   docs #319.
 - Web listings awaiting review: selfh.st, Open Source Alternative (free
-  waitlist), Indie App Catalog, AppRater, AlternativeTo.
+  waitlist), Indie App Catalog, AppRater. AlternativeTo is in the free queue;
+  a 2026-12-17 email warned it holds several thousand apps and is unlikely to
+  be reviewed for a long time without the paid queue-jump (skipped).
 - Emails awaiting reply: 9to5Mac Indie App Spotlight, Subsonic App Gallery,
   Macworld, Cult of Mac, appPicker, the Jamendo alternate request to
   `talk-to-us@jamendo.com` and Indie Dev Monday "Look at Me".
+- MacRumors Forums reply pending: owner needs to post the prepared ReplayGain
+  answer from `johnarleyburns`.
+- IndieAppCircle testing exchange: Platterhead was submitted; as of the
+  2026-12-19 email the account has sent **2 of 5 required tests** with 4 days
+  left, and the 2026-12-21 email reports 2 approved tests and 3–8 credits in the
+  weekly chest. The remaining three tests need the owner's IndieAppCircle
+  account.
 
 **Next up, in priority order**
 
 1. **Additional unpaid channels** — LibHunt is live, the Indie Dev Monday
    "Look at Me" email was sent on 2026-12-16, and the MacRumors Forums thread is
-   live. Owner-account tasks remaining: MyFairShelf (Sign in with Apple) and
-   Hacking With Swift Forums (account password login failed; needs owner check).
-   The `Open-Source-Music-Streaming-Apps` list is blocked until the repository
-   reaches 50 GitHub stars. IndieAppCircle is the next testing-exchange
-   collaboration. See the table below.
-2. **AlternativeTo follow-through** — if the listing is approved, use the
-   account to suggest Plexamp and the other alternatives.
+   live. Owner-account tasks remaining: MyFairShelf (Sign in with Apple),
+   Hacking With Swift Forums (account password login failed; needs owner check),
+   and the prepared reply in the MacRumors thread. The
+   `Open-Source-Music-Streaming-Apps` list is blocked until the repository
+   reaches 50 GitHub stars. IndieAppCircle requires three more owner-account
+   tests.
+2. **AlternativeTo follow-through** — the free queue is very long; the 2026-12-17
+   email says most normal-queue apps will not be reviewed for a long time. Paid
+   priority was skipped, so treat this as waiting/paused. If it is ever
+   approved, use the account to suggest Plexamp and the other alternatives.
 3. **YouTube and podcast pitches** — send the drafted pitch from the owner's
    email.
 4. **Remaining editorial contact forms** — iMore, AppleToolBox, MakeUseOf and
@@ -85,7 +101,7 @@ macOS app).
 | [Open Source Alternative](https://opensourcealternative.to/project/platterhead) | Free waitlist submission (Plexamp alternative) | Submitted 2026-12-16; under review | Project page says "Platterhead is under review". Chose the free waitlist; skipped the $29 48-hour priority option. |
 | [Indie App Catalog](https://indieappcatalog.com/app/submit) | App Store URL submission | Submitted 2026-12-16; awaiting approval | Site confirms "The app has already been submitted." |
 | [AppRater](https://apprater.net/) | Free standard listing | Submitted 2026-12-16; awaiting review | Site confirmed "Submission received" / in the review queue; paid promotion skipped. Confirmation email goes to `contact@parso.guru`. |
-| [AlternativeTo](https://alternativeto.net/software/platterhead/) | App listing (free, open source, GPL-3.0) with icon and three iPhone screenshots | Submitted 2026-12-16; waiting for review | Submitted from the owner's `johnarleyburns` account. The listing is visible only to the owner while pending, and the free queue can take a long time; the paid "move to front" option was not purchased. |
+| [AlternativeTo](https://alternativeto.net/software/platterhead/) | App listing (free, open source, GPL-3.0) with icon and three iPhone screenshots | Submitted 2026-12-16; waiting in the free queue (owner email 2026-12-17: queue holds several thousand apps and is unlikely to be reviewed for a very long time) | Submitted from the owner's `johnarleyburns` account. The listing is visible only to the owner while pending. The paid "move to front" option was not purchased; treat as paused unless the owner chooses otherwise. |
 | [Plex Forum — Apps & Creations](https://forums.plex.tv/t/platterhead-one-library-for-plex-jellyfin-navidrome-webdav-and-local-files-free-open-source/947366) | Community announcement topic | Posted 2026-12-16 | Live with tags `other-third-party` and `music`, posted by the Plex forum account `platterhead` after Plex lifted the new-account hold and approved the post. |
 | [Emby Community — Third Party Apps](https://emby.media/community/topic/151338-platterhead-%E2%80%94-freeopen-source-ios-apple-watch-and-carplay-music-player-with-emby-and-more/) | Community announcement topic | Posted 2026-12-16 | Live with tag `music`, posted by the validated Emby Community account `johnarleyburns`. |
 | [9to5Mac Indie App Spotlight](https://9to5mac.com/guides/indie-app-spotlight/) | Email to `michaelb@9to5mac.com` | Sent 2026-12-16; awaiting reply | Sent from `johnarleyburns@gmail.com` via Gmail MCP. |
@@ -163,9 +179,9 @@ Further free, unpaid routes worth using beyond the skipped paid/dead sites:
 | [LibHunt](https://www.libhunt.com/r/parso-tonearm) | Paste the GitHub repo URL into "Add a project" | Free; no account needed for the form | **Submitted 2026-12-16 and approved automatically**: <https://www.libhunt.com/r/parso-tonearm>. Indexes open-source projects and alternatives. |
 | [Open-Source-Music-Streaming-Apps](https://github.com/chayotic/Open-Source-Music-Streaming-Apps) | GitHub PR adding Platterhead under **iOS Applications → Offline Music Players** | Free GitHub PR | **Blocked by list rules:** `contributing.md` requires at least **50 GitHub stars**; the repo has 2 as of 2026-12-16. Revisit once it reaches 50 stars. |
 | [Indie Dev Monday — Look at Me](https://indiedevmonday.com/look-at-me) | Email `lookatme@indiedevmonday.com` with app name, one-sentence description, what's new, links and who you are | Free; no account | **Sent 2026-12-16; awaiting reply** (message ID `1a280a86f37f864e`). |
-| [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | **Live 2026-12-16:** [Platterhead thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) posted by `johnarleyburns` with Universal prefix, developer disclosure and App Store/website/source links. Profile Website points to the App Store listing. |
+| [MacRumors Forums — iOS Apps and Apple Arcade](https://forums.macrumors.com/forums/ios-apps-and-apple-arcade.133/) | New thread announcing Platterhead | Free; MacRumors account | **Live 2026-12-16:** [Platterhead thread 2496771](https://forums.macrumors.com/threads/platterhead-one-private-music-player-for-local-files-plex-jellyfin-navidrome-emby-and-cloud-drives-free-open-source.2496771/) posted by `johnarleyburns` with Universal prefix, developer disclosure and App Store/website/source links. **Reply received 2026-12-17** from `kokororyo` asking whether ReplayGain tags are read from FLAC files or analysed on import; prepared answer in [`outreach-kit.md`](outreach-kit.md), owner to post. |
 | [Hacking With Swift Forums — App Announcements](https://www.hackingwithswift.com/forums/app-announcements) | New "App Announcements" topic with the App Store link | Free; HWS Forums account | **Blocked on login:** account `johnarleyburns` exists ([profile](https://www.hackingwithswift.com/users/johnarleyburns), created 2026-12-16) but the supplied password failed for `johnarleyburns@gmail.com`, `contact@parso.guru` and `arley@arleyxu.com`. Likely created through GitHub auth or a different email. Owner needs to confirm email/password or reset password. |
-| [IndieAppCircle](https://www.indieappcircle.com/) | Submit the app to the credit-based testing exchange | Free with credits: test 2 apps (~30 min) to publish; optional €19 fast track | Next collaboration: owner signs up and completes two app tests; draft the Platterhead listing and test-task prompts, then review feedback. Skip the paid fast track. |
+| [IndieAppCircle](https://www.indieappcircle.com/) | Platterhead submitted to the credit-based testing exchange | Free with credits: each test funds testers; optional €19 fast track | **In progress since 2026-12-19:** 2 of 5 required tests sent, 4 days left per the 2026-12-19 email; the 2026-12-21 weekly email reports 2 approved tests and 3–8 credits in the chest. Three more tests are needed from the owner's account to keep Platterhead in the first-week queue. Paid fast track skipped. |
 | [OpenAlternative](https://openalternative.co/submit) | Submit repo/site to the free queue | Free queue (paid priority exists); sign-in required | Distinct from OpenSourceAlternative.to (already submitted). May have a minimum GitHub stars gate; revisit after the repo grows past 2 stars. |
 
 Checked and not a fit for Platterhead:
@@ -190,7 +206,7 @@ they can be submitted.
 | Priority | Site | Submission | Account needed | Status | Why |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Apple featuring nomination](https://developer.apple.com/contact/app-store/promote/) | Nominate 1.1 with the multi-source story | No | Deferred 2026-12-16 by owner until the app has reviews | Apple editors can feature the app in the App Store. |
-| 2 | [AlternativeTo](https://alternativeto.net/manage/add-app/) | Add Platterhead as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic | Yes, free | Submitted 2026-12-16; waiting for review | High-intent comparison traffic and backlinks. Listing was submitted with the owner's account; the paid queue-jump option was skipped. |
+| 2 | [AlternativeTo](https://alternativeto.net/manage/add-app/) | Add Platterhead as an alternative to Plexamp, Evermusic, Flacbox, CloudBeats, Amperfy, Primuse and Yuzic | Yes, free | Submitted 2026-12-16; waiting in the very long free queue per the 2026-12-17 email | High-intent comparison traffic and backlinks. Listing was submitted with the owner's account; the paid queue-jump option was skipped, so do not expect a near-term review. |
 | 3 | [selfh.st Submit](https://selfh.st/submit/) | Submit as a self-hosted music client | No | Submitted 2026-12-16; awaiting review | The audience already runs Navidrome, Jellyfin, Plex and NAS hardware. |
 | 4 | [Open Source Alternative](https://opensourcealternative.to/submit) | Submit with the GitHub repository and GPLv3 licence | No (web form) | Submitted 2026-12-16 to free waitlist; under review | Open-source buyers looking for paid-app alternatives. Paid priority option skipped. |
 | 5 | [Indie App Catalog](https://indieappcatalog.com/app/submit) | Submit the live App Store URL | No | Submitted 2026-12-16; awaiting approval | Free indie catalog; no email pitch required. |
@@ -232,9 +248,10 @@ Only these require the owner's account or identity:
    the owner deferred it on 2026-12-16.
 2. Sign in to **MyFairShelf** with Apple and submit the free app listing
    (App Store link + short pitch).
-3. Create or sign in to **MacRumors Forums** and **Hacking With Swift Forums**
-   accounts to post the unpaid app-announcement threads (or provide credentials
-   for browser submission).
+3. **Hacking With Swift Forums:** create or sign in to the account and post the
+   unpaid app-announcement thread (or provide credentials for browser submission).
+   **MacRumors Forums:** post the prepared ReplayGain reply in thread 2496771
+   from the existing `johnarleyburns` account.
 4. Finish the remaining editorial contact forms (iMore, AppleToolBox,
    MakeUseOf, How-To Geek) if desired; Macworld and Cult of Mac were emailed
    on 2026-12-16.
@@ -245,22 +262,28 @@ Only these require the owner's account or identity:
 7. Send the YouTube and podcast pitches from the owner's email address.
 8. Optionally claim the submitted AppRater listing with `contact@parso.guru`
    to edit it later, and use the AlternativeTo account to suggest alternatives
-   once the submission is approved.
-9. Revisit Navidrome once the repository reaches 15 stars, Jellyfin after a
+   only if the free-queue submission is ever approved.
+9. **IndieAppCircle:** complete the remaining three required tests from the
+   owner's account before the first-week window closes (2 of 5 were sent as of
+   2026-12-19; 2 were approved per the 2026-12-21 email).
+10. Revisit Navidrome once the repository reaches 15 stars, Jellyfin after a
    year of development or clear traction, and both awesome-privacy lists once
    Platterhead has 6+ months of steady history and a real user base.
 
-No-account follow-ups ready to submit: **LibHunt** repo form,
-**Open-Source-Music-Streaming-Apps** GitHub list PR, and the free **Indie Dev
-Monday "Look at Me"** email.
+No-account follow-ups: all current ones are submitted or gated — **LibHunt**
+is live, the free **Indie Dev Monday "Look at Me"** email was sent 2026-12-16,
+and **Open-Source-Music-Streaming-Apps** is blocked until the repo reaches 50
+stars.
 
-The GitHub directory updates, five web submissions, the live Plex Forum and Emby
-Community topics, and six email messages are done and awaiting review or replies:
+The GitHub directory updates, five web submissions, the live Plex Forum, Emby
+Community and MacRumors Forums threads, the IndieAppCircle exchange, and six
+email messages are done and awaiting review or replies:
 awesome-jellyfin PR #826, open-source-ios-apps PR #2633 (merged), Airsonic docs
 PR #110, OpenSubsonic docs PR #319, selfh.st, Open Source Alternative (free
-waitlist), Indie App Catalog, AppRater, AlternativeTo, Plex Forum topic 947366,
-Emby Community topic 151338, 9to5Mac Indie App Spotlight, Subsonic App Gallery,
-Macworld, Cult of Mac, appPicker and the Jamendo alternate request to
-`talk-to-us@jamendo.com` (the Google Group address bounced). Gmail MCP is
-connected as `johnarleyburns@gmail.com`. The metrics tracker is updated to
-follow Platterhead's App Store ID, brand, head and long-tail keywords.
+waitlist), Indie App Catalog, AppRater, AlternativeTo (long free queue),
+Plex Forum topic 947366, Emby Community topic 151338, MacRumors Forums thread
+2496771, IndieAppCircle (2 of 5 tests sent), 9to5Mac Indie App Spotlight,
+Subsonic App Gallery, Macworld, Cult of Mac, appPicker and the Jamendo alternate
+request to `talk-to-us@jamendo.com` (the Google Group address bounced). Gmail
+MCP is connected as `johnarleyburns@gmail.com`. The metrics tracker is updated
+to follow Platterhead's App Store ID, brand, head and long-tail keywords.
