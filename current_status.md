@@ -7,12 +7,13 @@
 - The launch checklist and current outreach state are tracked in
   [`marketing/directory-submissions.md`](marketing/directory-submissions.md)
   and [`marketing/outreach-kit.md`](marketing/outreach-kit.md).
-- Accessibility declarations are no longer blocked by the missing release:
-  version 1.1 is available on the App Store, and the three drafts (iPhone,
-  iPad, Apple Watch) can be published in **App Store Connect → Accessibility**
-  (or via the API with `attributes.publish = true`). The repository does not
-  record them as published yet; the owner still needs to publish them. Voxglass's
-  three declarations were published 2026-12-14.
+- Accessibility declarations are published: all three declarations (iPhone,
+  iPad, Apple Watch) support VoiceOver, Larger Text, Reduce Motion, Dark
+  Interface and Sufficient Contrast and now read `PUBLISHED` in App Store
+  Connect as of **2026-12-21**. They were published with
+  `scripts/app_store_listing.rb accessibility --confirm PUBLISH` through the
+  App Store Listing workflow. Voxglass's three declarations were published
+  2026-12-14.
 - The earlier 2026-12-14 readiness entry below is retained as history and is no
   longer current.
 

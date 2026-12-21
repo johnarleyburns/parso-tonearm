@@ -137,15 +137,23 @@ Use the newest code-bearing `VALID` build (the submitted 1.1 build is
 
 ## 6. Publish accessibility declarations
 
-Blocked until version 1.1 is available on the App Store. Apple returns
-HTTP 409 on publish while the app has no released iOS version (`WAITING_FOR_REVIEW`
-does not count). Once 1.1 is live:
+Published **2026-12-21**. The three declarations (iPhone, iPad, Apple Watch)
+support VoiceOver, Larger Text, Reduce Motion, Dark Interface and Sufficient
+Contrast, and all read `PUBLISHED` in App Store Connect.
 
-1. Open **App Store Connect → Apps → Platterhead → Accessibility**.
-2. Review the three drafts (iPhone, iPad, Apple Watch).
-3. Publish them. If you prefer the API, the declarations are
-   `accessibilityDeclarations` resources and are published with
-   `attributes.publish = true` (verified working for Voxglass on 2026-12-14).
+To publish again after changing a declaration, either use **App Store Connect →
+Apps → Platterhead → Accessibility**, or run the guarded API command from the
+App Store Listing workflow:
+
+```sh
+gh workflow run app-store-listing.yml --ref main \
+  -f command=accessibility -f confirm=PUBLISH
+```
+
+The command publishes every non-published declaration with
+`attributes.publish = true` and skips declarations already `PUBLISHED`. Apple
+returns HTTP 409 while the app has no released iOS version
+(`WAITING_FOR_REVIEW` does not count).
 
 ## 7. OAuth providers
 

@@ -214,10 +214,10 @@ The read-only `scripts/app_store_listing.rb` audit and final verification report
   `61ed9763-ba78-4afe-b017-920e2213188a` `COMPLETE`, and is
   `WAITING_FOR_REVIEW` with the version.
 - Accessibility declarations for iPhone, iPad and Apple Watch exist and carry
-  all five supported flags, but still read `DRAFT` in the API as of
-  2026-12-14T18:46Z. Apple rejects publishing with HTTP 409 until the app has
-  an iOS version available on the App Store, so they can only be published after
-  1.1 is released.
+  all five supported flags. They read `DRAFT` in the 2026-12-14 audit; Apple
+  rejects publishing with HTTP 409 until the app has an iOS version available on
+  the App Store, so they were published on **2026-12-21** after 1.1 went live
+  and now read `PUBLISHED`.
 - Every public listing URL returns HTTP 200: the seven marketing, privacy and
   terms pages, the GitHub support page, and <https://parso.guru/>.
 
