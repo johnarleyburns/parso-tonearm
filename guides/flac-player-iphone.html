@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLAC player for iPhone: lossless music from every shelf — Platterhead</title>
+<meta name="description" content="Use Platterhead as a FLAC player on iPhone and iPad. Play lossless files stored locally, on Plex, Jellyfin, Navidrome or WebDAV, with gapless playback, 10-band EQ, ReplayGain, CarPlay and Apple Watch. Free and open source.">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/guides/flac-player-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/flac-player-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/flac-player-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FLAC player for iPhone: lossless music from every shelf — Platterhead">
+<meta property="og:description" content="Use Platterhead as a FLAC player on iPhone and iPad. Play lossless files stored locally, on Plex, Jellyfin, Navidrome or WebDAV, with gapless playback, 10-band EQ, ReplayGain, CarPlay and Apple Watch. Free and open source.">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/guides/flac-player-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FLAC player for iPhone: lossless music from every shelf — Platterhead", "description": "Use Platterhead as a FLAC player on iPhone and iPad. Play lossless files stored locally, on Plex, Jellyfin, Navidrome or WebDAV, with gapless playback, 10-band EQ, ReplayGain, CarPlay and Apple Watch. Free and open source.", "inLanguage": "en", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/guides/flac-player-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Platterhead a free FLAC player?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Platterhead is free and open source under GPLv3. There is no account, no ads, no subscription and no feature paywall; an optional one-time tip unlocks nothing."}}, {"@type": "Question", "name": "Can it play FLAC files stored on my iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add local audio files from Files or import a folder, and Platterhead references your files in place instead of uploading them."}}, {"@type": "Question", "name": "Does it play FLAC from Plex, Jellyfin, Navidrome and WebDAV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Platterhead connects to those libraries directly and plays supported audio formats, including FLAC, from the server or WebDAV endpoint you configure."}}, {"@type": "Question", "name": "Can I listen to FLAC offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tracks you play are cached as you listen, and you can download tracks for offline library copies. Offline availability depends on the storage you allow on the device."}}, {"@type": "Question", "name": "Does it work with CarPlay and Apple Watch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Platterhead supports CarPlay on iPhone and Apple Watch playback and sync alongside the iPhone library."}}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../" aria-label="Platterhead home">
+<img alt="" height="30" src="../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="Primary">
+<a href="../#libraries">Libraries</a><a href="../#sound-index">Sound Index</a><a href="../#screens">Screenshots</a><a href="../#privacy">Privacy</a><a href="index.html" aria-current="page">Guides</a><span class="lang-switch" aria-label="Language"><a class="current" href="index.html" hreflang="en" lang="en">English</a><a href="../de/guides/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/guides/index.html" hreflang="es" lang="es">Español</a><a href="../fr/guides/index.html" hreflang="fr" lang="fr">Français</a><a href="../ja/guides/index.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/guides/index.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/guides/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<a class="pill" href="https://apps.apple.com/us/app/platterhead/id6787837058" target="_blank" rel="noopener">Live on the App Store</a>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../">Platterhead</a><span>/</span><a href="index.html">Guides</a><span>/</span><span aria-current="page">FLAC player for iPhone, without a second library</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow">Lossless playback</p>
+<h1>FLAC player for iPhone, without a second library</h1>
+<p class="lede">Platterhead plays your FLAC files where they already live: on the iPhone, on a home server, on a WebDAV-compatible NAS or in a cloud drive. Keep lossless albums beside the rest of your shelves in one private player.</p>
+<p class="meta">Updated December 2026 · 5 min read</p>
+</header>
+<section>
+<h2>A FLAC player that does not ask you to move your library</h2>
+<p>Platterhead plays FLAC and other lossless formats from the places your music already lives: a folder on your iPhone, a Plex or Jellyfin server, a Subsonic/Navidrome server, a WebDAV-compatible NAS, or a cloud drive. It does not upload your collection to a Platterhead service or make you rebuild playlists in yet another silo.</p>
+<p>Album continuity is part of the player. Gapless playback keeps live records and classical transitions intact, while optional crossfade handles the gaps between tracks when you want a blend. A 10-band equalizer and ReplayGain are built in for headphones, cars and rooms that need a little correction.</p>
+<ul class="checklist"><li>One library for local files, Plex, Navidrome, Jellyfin, WebDAV, Dropbox, Google Drive, OneDrive, pCloud and Box.</li><li>Free and open source: no account, no ads, no subscription, no feature paywall.</li><li>CarPlay, Apple Watch, offline cache and on-device BPM, key and energy analysis.</li></ul>
+</section>
+<section>
+<h2>Your FLAC files can live almost anywhere</h2>
+<ul>
+<li><strong>On this iPhone or iPad:</strong> import audio files or add a local folder; files stay where they are and are never copied into a Platterhead cloud.</li>
+<li><strong>Plex, Jellyfin and Emby:</strong> connect with your server URL and account, then browse artists, albums and tracks directly.</li>
+<li><strong>Subsonic and Navidrome:</strong> use the Subsonic API to stream from Navidrome, Ampache, Funkwhale or another compatible server.</li>
+<li><strong>WebDAV and NAS:</strong> connect to a WebDAV endpoint on a compatible NAS, Nextcloud, ownCloud or rclone. Platterhead does not claim SMB, NFS, SFTP or S3 support.</li>
+<li><strong>Cloud drives:</strong> connect Dropbox, Google Drive, OneDrive, pCloud or Box and play the audio files you choose.</li>
+</ul>
+<p>Whichever shelf holds the FLAC file, it appears in the same library, so search, queues and playlists can mix local files with server and cloud tracks.</p>
+</section>
+<section>
+<h2>How to start playing FLAC on iPhone</h2>
+<ol class="steps">
+<li><h3>Add a source or import files.</h3><p>Open Libraries and tap + to add a remote library, or import audio files or a folder from Files. For a server, have the base URL and credentials ready.</p></li>
+<li><h3>Browse to an album or track.</h3><p>Open the library you added and pick an artist, album or track. Platterhead streams remote audio as it plays and caches it along the way.</p></li>
+<li><h3>Make it yours.</h3><p>Download tracks for offline listening, adjust the equalizer, or turn on crossfade. CarPlay and Apple Watch follow the same library and queue.</p></li>
+</ol>
+</section>
+<section>
+<h2>Does Platterhead keep the audio lossless?</h2>
+<p>Platterhead does not upload or re-encode your library on a server. FLAC files are played from your chosen source and remain lossless through the app's library and playback path. The final output still depends on your iPhone and what it is connected to: Bluetooth uses its own codec, while wired, AirPlay or CarPlay connections follow the capabilities of that route.</p>
+</section>
+<section>
+<h2>Keep exploring</h2>
+<ul><li><a href="self-hosted-music-player-iphone.html">Self-hosted music player for iPhone</a></li><li><a href="plex-music-player-iphone.html">Plex music player for iPhone</a></li><li><a href="subsonic-player-iphone.html">Subsonic player for iPhone</a></li><li><a href="jellyfin-music-iphone.html">Jellyfin music player for iPhone</a></li></ul>
+</section>
+<section>
+<h2>FAQ</h2>
+<details><summary>Is Platterhead a free FLAC player?</summary><p>Yes. Platterhead is free and open source under GPLv3. There is no account, no ads, no subscription and no feature paywall; an optional one-time tip unlocks nothing.</p></details><details><summary>Can it play FLAC files stored on my iPhone?</summary><p>Yes. Add local audio files from Files or import a folder, and Platterhead references your files in place instead of uploading them.</p></details><details><summary>Does it play FLAC from Plex, Jellyfin, Navidrome and WebDAV?</summary><p>Yes. Platterhead connects to those libraries directly and plays supported audio formats, including FLAC, from the server or WebDAV endpoint you configure.</p></details><details><summary>Can I listen to FLAC offline?</summary><p>Yes. Tracks you play are cached as you listen, and you can download tracks for offline library copies. Offline availability depends on the storage you allow on the device.</p></details><details><summary>Does it work with CarPlay and Apple Watch?</summary><p>Yes. Platterhead supports CarPlay on iPhone and Apple Watch playback and sync alongside the iPhone library.</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead is free. Not freemium.</h2>
+<p>No account, no ads, no subscription and no feature paywall. An optional one-time tip unlocks nothing.</p>
+<div class="cta-actions">
+<a class="button primary" href="https://apps.apple.com/us/app/platterhead/id6787837058" target="_blank" rel="noopener">View on the App Store</a>
+<a class="button secondary" href="../">See Platterhead</a>
+</div>
+<p class="small">Free on the App Store · iPhone, iPad, Apple Watch and CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>Your music, beautifully played.</span>
+</div>
+</div>
+<nav aria-label="Footer">
+<a href="../">Home</a>
+<a href="../#libraries">Libraries</a>
+<a href="../#sound-index">Sound Index</a>
+<a href="../#screens">Screenshots</a>
+<a href="index.html">Guides</a>
+<a href="../privacy.html">Privacy</a>
+<a href="../terms.html">Terms</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
+<a href="mailto:contact@parso.guru">Contact</a>
+<span class="lang-switch" aria-label="Language"><a class="current" href="index.html" hreflang="en" lang="en">English</a><a href="../de/guides/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/guides/index.html" hreflang="es" lang="es">Español</a><a href="../fr/guides/index.html" hreflang="fr" lang="fr">Français</a><a href="../ja/guides/index.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/guides/index.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/guides/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead is free and open source under GPLv3.</span>
+<span>Made for iPhone, iPad, Apple Watch and CarPlay.</span>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plex music player for iPhone: one library for every shelf — Platterhead</title>
+<meta name="description" content="Use Platterhead as a Plex music player on iPhone and iPad. Connect your Plex server, then keep Jellyfin, Navidrome, WebDAV, cloud drives and local files in one free, open-source player with CarPlay and offline cache. No account, no ads, no telemetry.">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/guides/plex-music-player-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/plex-music-player-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/plex-music-player-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plex music player for iPhone: one library for every shelf — Platterhead">
+<meta property="og:description" content="Use Platterhead as a Plex music player on iPhone and iPad. Connect your Plex server, then keep Jellyfin, Navidrome, WebDAV, cloud drives and local files in one free, open-source player with CarPlay and offline cache. No account, no ads, no telemetry.">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/guides/plex-music-player-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Plex music player for iPhone: one library for every shelf — Platterhead", "description": "Use Platterhead as a Plex music player on iPhone and iPad. Connect your Plex server, then keep Jellyfin, Navidrome, WebDAV, cloud drives and local files in one free, open-source player with CarPlay and offline cache. No account, no ads, no telemetry.", "inLanguage": "en", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/guides/plex-music-player-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Platterhead a Plex music player?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Platterhead can connect to a Plex server you have access to and browse and play its music libraries on iPhone or iPad."}}, {"@type": "Question", "name": "Does Platterhead replace Plex?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plex remains your server and media library. Platterhead is a player that connects to it, and can also connect to other servers, WebDAV folders, cloud drives and local files."}}, {"@type": "Question", "name": "Can I use Plex with Jellyfin and Navidrome in Platterhead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Plex, Jellyfin, Emby, Subsonic/Navidrome, WebDAV, cloud drives and local files share one library, so search, queues and playlists can mix them."}}, {"@type": "Question", "name": "Does Platterhead need a Plex Pass or a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Platterhead itself is free and open source, with no account, ads or subscription. Your Plex server still follows Plex's own sharing and remote-access settings; Platterhead does not sell or change Plex features."}}, {"@type": "Question", "name": "Does it work with CarPlay and Apple Watch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Platterhead supports CarPlay on iPhone and Apple Watch playback and sync alongside your other sources."}}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../" aria-label="Platterhead home">
+<img alt="" height="30" src="../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="Primary">
+<a href="../#libraries">Libraries</a><a href="../#sound-index">Sound Index</a><a href="../#screens">Screenshots</a><a href="../#privacy">Privacy</a><a href="index.html" aria-current="page">Guides</a><span class="lang-switch" aria-label="Language"><a class="current" href="index.html" hreflang="en" lang="en">English</a><a href="../de/guides/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/guides/index.html" hreflang="es" lang="es">Español</a><a href="../fr/guides/index.html" hreflang="fr" lang="fr">Français</a><a href="../ja/guides/index.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/guides/index.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/guides/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<a class="pill" href="https://apps.apple.com/us/app/platterhead/id6787837058" target="_blank" rel="noopener">Live on the App Store</a>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../">Platterhead</a><span>/</span><a href="index.html">Guides</a><span>/</span><span aria-current="page">Plex music player for iPhone that keeps every shelf together</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow">Plex + every shelf</p>
+<h1>Plex music player for iPhone that keeps every shelf together</h1>
+<p class="lede">Connect your Plex music library in Platterhead, then add your other servers, WebDAV folders, cloud drives and local files. One private player for the whole collection, with no Platterhead account and no subscription.</p>
+<p class="meta">Updated December 2026 · 5 min read</p>
+</header>
+<section>
+<h2>Play your Plex music without making it the only source</h2>
+<p>Platterhead connects to Plex and browses your music libraries on iPhone or iPad. But Plex is one shelf. Add Jellyfin, Emby, a Subsonic/Navidrome server, a WebDAV folder, a cloud drive or local files, and Platterhead treats them as one collection. You no longer have to remember which app holds which album.</p>
+<p>The app is free and open source under GPLv3. There is no Platterhead account, no ads, no analytics, no telemetry and no subscription. Plex credentials are stored in the Apple Keychain on your device and sent only to the server you add.</p>
+<ul class="checklist"><li>One library for local files, Plex, Navidrome, Jellyfin, WebDAV, Dropbox, Google Drive, OneDrive, pCloud and Box.</li><li>Free and open source: no account, no ads, no subscription, no feature paywall.</li><li>CarPlay, Apple Watch, offline cache and on-device BPM, key and energy analysis.</li></ul>
+</section>
+<section>
+<h2>One library for every shelf</h2>
+<ul>
+<li><strong>Plex:</strong> connect the Plex server and account you already use, then browse your music libraries.</li>
+<li><strong>Jellyfin and Emby:</strong> add your own server URL and account for either one.</li>
+<li><strong>Navidrome, Ampache and Funkwhale:</strong> connect through the Subsonic API.</li>
+<li><strong>WebDAV and cloud drives:</strong> add a WebDAV endpoint, Dropbox, Google Drive, OneDrive, pCloud or Box.</li>
+<li><strong>Local files:</strong> import files or folders from Files and keep them beside your remote libraries.</li>
+</ul>
+<p>Platterhead is an independent app and is not endorsed by or affiliated with Plex or the other providers named here.</p>
+</section>
+<section>
+<h2>Set up Plex in Platterhead</h2>
+<ol class="steps">
+<li><h3>Check your Plex server.</h3><p>Open your Plex server in a browser and confirm the music library is visible. Remote access or a VPN may be needed when you are away from home.</p></li>
+<li><h3>Add a Remote Library.</h3><p>Open Libraries, tap +, choose Remote Library, then pick Plex. Sign in with the Plex account that can see the server and choose the library to browse.</p></li>
+<li><h3>Stream or download.</h3><p>Browse artists, albums and tracks, stream from your server and cache tracks as you listen. Download tracks when you want offline copies on the device.</p></li>
+</ol>
+</section>
+<section>
+<h2>Built for listening, not just browsing</h2>
+<ul>
+<li>Gapless playback, optional crossfade, a 10-band equalizer and ReplayGain.</li>
+<li>On-device BPM, key and energy analysis for finding tracks by tempo, key or energy.</li>
+<li>CarPlay on iPhone and Apple Watch playback and sync.</li>
+<li>Offline cache and downloads so recent music travels with you.</li>
+<li>One search, queue and playlist across Plex and your other libraries.</li>
+</ul>
+</section>
+<section>
+<h2>Keep exploring</h2>
+<ul><li><a href="flac-player-iphone.html">FLAC player for iPhone</a></li><li><a href="self-hosted-music-player-iphone.html">Self-hosted music player for iPhone</a></li><li><a href="subsonic-player-iphone.html">Subsonic player for iPhone</a></li><li><a href="jellyfin-music-iphone.html">Jellyfin music player for iPhone</a></li></ul>
+</section>
+<section>
+<h2>FAQ</h2>
+<details><summary>Is Platterhead a Plex music player?</summary><p>Yes. Platterhead can connect to a Plex server you have access to and browse and play its music libraries on iPhone or iPad.</p></details><details><summary>Does Platterhead replace Plex?</summary><p>No. Plex remains your server and media library. Platterhead is a player that connects to it, and can also connect to other servers, WebDAV folders, cloud drives and local files.</p></details><details><summary>Can I use Plex with Jellyfin and Navidrome in Platterhead?</summary><p>Yes. Plex, Jellyfin, Emby, Subsonic/Navidrome, WebDAV, cloud drives and local files share one library, so search, queues and playlists can mix them.</p></details><details><summary>Does Platterhead need a Plex Pass or a subscription?</summary><p>Platterhead itself is free and open source, with no account, ads or subscription. Your Plex server still follows Plex&#x27;s own sharing and remote-access settings; Platterhead does not sell or change Plex features.</p></details><details><summary>Does it work with CarPlay and Apple Watch?</summary><p>Yes. Platterhead supports CarPlay on iPhone and Apple Watch playback and sync alongside your other sources.</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead is free. Not freemium.</h2>
+<p>No account, no ads, no subscription and no feature paywall. An optional one-time tip unlocks nothing.</p>
+<div class="cta-actions">
+<a class="button primary" href="https://apps.apple.com/us/app/platterhead/id6787837058" target="_blank" rel="noopener">View on the App Store</a>
+<a class="button secondary" href="../">See Platterhead</a>
+</div>
+<p class="small">Free on the App Store · iPhone, iPad, Apple Watch and CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>Your music, beautifully played.</span>
+</div>
+</div>
+<nav aria-label="Footer">
+<a href="../">Home</a>
+<a href="../#libraries">Libraries</a>
+<a href="../#sound-index">Sound Index</a>
+<a href="../#screens">Screenshots</a>
+<a href="index.html">Guides</a>
+<a href="../privacy.html">Privacy</a>
+<a href="../terms.html">Terms</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
+<a href="mailto:contact@parso.guru">Contact</a>
+<span class="lang-switch" aria-label="Language"><a class="current" href="index.html" hreflang="en" lang="en">English</a><a href="../de/guides/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/guides/index.html" hreflang="es" lang="es">Español</a><a href="../fr/guides/index.html" hreflang="fr" lang="fr">Français</a><a href="../ja/guides/index.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/guides/index.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/guides/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead is free and open source under GPLv3.</span>
+<span>Made for iPhone, iPad, Apple Watch and CarPlay.</span>
+</div>
+</footer>
+</body>
+</html>

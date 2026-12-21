@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-hosted music player for iPhone: one app for every server — Platterhead</title>
+<meta name="description" content="Platterhead is a self-hosted music player for iPhone and iPad. Connect Navidrome/Subsonic, Jellyfin, Emby, Plex or WebDAV, then keep local files and cloud drives in one free, open-source library. No account, no ads, no telemetry.">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/guides.css">
+<link rel="canonical" href="https://johnarleyburns.github.io/parso-tonearm/guides/self-hosted-music-player-iphone.html">
+<link rel="alternate" hreflang="en" href="https://johnarleyburns.github.io/parso-tonearm/guides/self-hosted-music-player-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://johnarleyburns.github.io/parso-tonearm/guides/self-hosted-music-player-iphone.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-hosted music player for iPhone: one app for every server — Platterhead">
+<meta property="og:description" content="Platterhead is a self-hosted music player for iPhone and iPad. Connect Navidrome/Subsonic, Jellyfin, Emby, Plex or WebDAV, then keep local files and cloud drives in one free, open-source library. No account, no ads, no telemetry.">
+<meta property="og:url" content="https://johnarleyburns.github.io/parso-tonearm/guides/self-hosted-music-player-iphone.html">
+<meta property="og:image" content="https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Self-hosted music player for iPhone: one app for every server — Platterhead", "description": "Platterhead is a self-hosted music player for iPhone and iPad. Connect Navidrome/Subsonic, Jellyfin, Emby, Plex or WebDAV, then keep local files and cloud drives in one free, open-source library. No account, no ads, no telemetry.", "inLanguage": "en", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Parso"}, "publisher": {"@type": "Organization", "name": "Parso", "logo": {"@type": "ImageObject", "url": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}}, "mainEntityOfPage": "https://johnarleyburns.github.io/parso-tonearm/guides/self-hosted-music-player-iphone.html", "image": "https://johnarleyburns.github.io/parso-tonearm/assets/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a self-hosted music player?", "acceptedAnswer": {"@type": "Answer", "text": "A self-hosted music player streams music from a server you run, such as Navidrome, Jellyfin, Emby or Plex, or from a WebDAV folder you control, instead of renting a streaming catalog."}}, {"@type": "Question", "name": "Does Platterhead need its own account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Platterhead has no account, no ads, no telemetry and no subscription. It stores server credentials in the Apple Keychain on your device and talks only to the services you add."}}, {"@type": "Question", "name": "Which self-hosted servers does Platterhead connect to?", "acceptedAnswer": {"@type": "Answer", "text": "Platterhead connects to Plex, Jellyfin, Emby, Subsonic-compatible servers including Navidrome, Ampache and Funkwhale, and WebDAV endpoints such as Nextcloud, ownCloud, rclone or a WebDAV-compatible NAS."}}, {"@type": "Question", "name": "Can I mix self-hosted music with cloud drives and local files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Local files, server libraries, WebDAV folders and supported cloud drives appear in one library, so search, queues and playlists can span every shelf."}}, {"@type": "Question", "name": "Is Platterhead really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Platterhead is free and open source under GPLv3. There is no feature paywall; an optional one-time tip unlocks nothing."}}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../" aria-label="Platterhead home">
+<img alt="" height="30" src="../assets/icon-32.png" width="30">
+<span>Platterhead</span>
+</a>
+<nav aria-label="Primary">
+<a href="../#libraries">Libraries</a><a href="../#sound-index">Sound Index</a><a href="../#screens">Screenshots</a><a href="../#privacy">Privacy</a><a href="index.html" aria-current="page">Guides</a><span class="lang-switch" aria-label="Language"><a class="current" href="index.html" hreflang="en" lang="en">English</a><a href="../de/guides/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/guides/index.html" hreflang="es" lang="es">Español</a><a href="../fr/guides/index.html" hreflang="fr" lang="fr">Français</a><a href="../ja/guides/index.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/guides/index.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/guides/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+<a class="pill" href="https://apps.apple.com/us/app/platterhead/id6787837058" target="_blank" rel="noopener">Live on the App Store</a>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../">Platterhead</a><span>/</span><a href="index.html">Guides</a><span>/</span><span aria-current="page">Self-hosted music player for iPhone, with room for every shelf</span>
+</nav>
+<article class="article">
+<header class="hero">
+<p class="eyebrow">Self-hosted libraries</p>
+<h1>Self-hosted music player for iPhone, with room for every shelf</h1>
+<p class="lede">Your music server does not have to be the only place your library lives. Platterhead connects to self-hosted servers and WebDAV folders, then mixes local files and cloud drives into one library, with CarPlay, Apple Watch and offline cache.</p>
+<p class="meta">Updated December 2026 · 5 min read</p>
+</header>
+<section>
+<h2>Your server, your files, one player</h2>
+<p>A self-hosted music library is a good deal until you need three apps to listen to it: one for the home server, one for the cloud folder and another for files on the phone. Platterhead puts those shelves together. Connect the server you already run, add a WebDAV folder or cloud drive if you use one, and keep local files in the same searchable library.</p>
+<p>Platterhead never phones home. There is no Platterhead account, no ads, no analytics and no telemetry. Server credentials stay in the Apple Keychain on your device and are sent only to the server you explicitly add. The app is free and open source under GPLv3, and its App Store privacy label is Data Not Collected.</p>
+<ul class="checklist"><li>One library for local files, Plex, Navidrome, Jellyfin, WebDAV, Dropbox, Google Drive, OneDrive, pCloud and Box.</li><li>Free and open source: no account, no ads, no subscription, no feature paywall.</li><li>CarPlay, Apple Watch, offline cache and on-device BPM, key and energy analysis.</li></ul>
+</section>
+<section>
+<h2>Self-hosted servers and folders that work</h2>
+<ul>
+<li><strong>Navidrome, Ampache and Funkwhale:</strong> connect through the Subsonic API. Ampache uses its generated API key as the password; Funkwhale uses its separate Subsonic password.</li>
+<li><strong>Jellyfin:</strong> enter your server URL plus a normal username and password, then browse artists, albums and tracks.</li>
+<li><strong>Emby:</strong> use your Emby server URL and an account with access to the music library.</li>
+<li><strong>Plex:</strong> connect your Plex account and server, then play from your Plex music libraries.</li>
+<li><strong>WebDAV:</strong> point at a WebDAV endpoint on a compatible NAS, Nextcloud, ownCloud or rclone. Platterhead does not claim SMB, NFS, SFTP or S3 support.</li>
+<li><strong>Cloud drives and local files:</strong> add Dropbox, Google Drive, OneDrive, pCloud or Box, or import audio from Files.</li>
+</ul>
+<p>Provider names are trademarks of their respective owners. Platterhead is an independent app and is not endorsed by or affiliated with those providers.</p>
+</section>
+<section>
+<h2>Set up your first self-hosted source</h2>
+<ol class="steps">
+<li><h3>Check the server in Safari.</h3><p>Open your server or WebDAV URL in Safari and confirm you can sign in. Use the base URL only; for Jellyfin, do not include <code>/web</code>.</p></li>
+<li><h3>Add it in Platterhead.</h3><p>Open Libraries, tap +, choose Remote Library, then pick the matching connector. Enter the server URL and credentials.</p></li>
+<li><h3>Play, cache and download.</h3><p>Browse your library, stream directly from your server and cache tracks as you listen. Download tracks when you want an offline copy on the device.</p></li>
+</ol>
+</section>
+<section>
+<h2>What you get beyond the server</h2>
+<ul>
+<li>Gapless playback and optional crossfade, a 10-band equalizer and ReplayGain.</li>
+<li>On-device BPM, key and energy analysis for finding tracks by tempo, key or energy.</li>
+<li>CarPlay on iPhone and Apple Watch playback and sync.</li>
+<li>One queue and playlist that can mix local files, self-hosted servers, WebDAV and cloud drives.</li>
+<li>No subscription, no feature paywall and no Platterhead cloud.</li>
+</ul>
+</section>
+<section>
+<h2>Keep exploring</h2>
+<ul><li><a href="flac-player-iphone.html">FLAC player for iPhone</a></li><li><a href="subsonic-player-iphone.html">Subsonic player for iPhone</a></li><li><a href="plex-music-player-iphone.html">Plex music player for iPhone</a></li><li><a href="jellyfin-music-iphone.html">Jellyfin music player for iPhone</a></li></ul>
+</section>
+<section>
+<h2>FAQ</h2>
+<details><summary>What is a self-hosted music player?</summary><p>A self-hosted music player streams music from a server you run, such as Navidrome, Jellyfin, Emby or Plex, or from a WebDAV folder you control, instead of renting a streaming catalog.</p></details><details><summary>Does Platterhead need its own account?</summary><p>No. Platterhead has no account, no ads, no telemetry and no subscription. It stores server credentials in the Apple Keychain on your device and talks only to the services you add.</p></details><details><summary>Which self-hosted servers does Platterhead connect to?</summary><p>Platterhead connects to Plex, Jellyfin, Emby, Subsonic-compatible servers including Navidrome, Ampache and Funkwhale, and WebDAV endpoints such as Nextcloud, ownCloud, rclone or a WebDAV-compatible NAS.</p></details><details><summary>Can I mix self-hosted music with cloud drives and local files?</summary><p>Yes. Local files, server libraries, WebDAV folders and supported cloud drives appear in one library, so search, queues and playlists can span every shelf.</p></details><details><summary>Is Platterhead really free?</summary><p>Yes. Platterhead is free and open source under GPLv3. There is no feature paywall; an optional one-time tip unlocks nothing.</p></details>
+</section>
+<section class="cta">
+<h2>Platterhead is free. Not freemium.</h2>
+<p>No account, no ads, no subscription and no feature paywall. An optional one-time tip unlocks nothing.</p>
+<div class="cta-actions">
+<a class="button primary" href="https://apps.apple.com/us/app/platterhead/id6787837058" target="_blank" rel="noopener">View on the App Store</a>
+<a class="button secondary" href="../">See Platterhead</a>
+</div>
+<p class="small">Free on the App Store · iPhone, iPad, Apple Watch and CarPlay</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div class="footer-brand">
+<img alt="" height="42" src="../assets/icon-180.png" width="42">
+<div>
+<strong>Platterhead</strong>
+<span>Your music, beautifully played.</span>
+</div>
+</div>
+<nav aria-label="Footer">
+<a href="../">Home</a>
+<a href="../#libraries">Libraries</a>
+<a href="../#sound-index">Sound Index</a>
+<a href="../#screens">Screenshots</a>
+<a href="index.html">Guides</a>
+<a href="../privacy.html">Privacy</a>
+<a href="../terms.html">Terms</a>
+<a href="https://github.com/johnarleyburns/parso-tonearm/issues">Support</a>
+<a href="mailto:contact@parso.guru">Contact</a>
+<span class="lang-switch" aria-label="Language"><a class="current" href="index.html" hreflang="en" lang="en">English</a><a href="../de/guides/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/guides/index.html" hreflang="es" lang="es">Español</a><a href="../fr/guides/index.html" hreflang="fr" lang="fr">Français</a><a href="../ja/guides/index.html" hreflang="ja" lang="ja">日本語</a><a href="../pt/guides/index.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../zh/guides/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></span>
+</nav>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 <a href="https://parso.guru/">Parso</a>. Platterhead is free and open source under GPLv3.</span>
+<span>Made for iPhone, iPad, Apple Watch and CarPlay.</span>
+</div>
+</footer>
+</body>
+</html>
