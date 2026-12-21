@@ -11,12 +11,15 @@
 #     [--version 1.1] [--build 1112] [--create-version 1.1] [--metadata FILE]
 #   scripts/app_store_listing.rb notes --notes FILE [--version 1.1] \
 #     --confirm UPDATE
+#   scripts/app_store_listing.rb accessibility --confirm PUBLISH
 #
 # Apply replaces the iPhone, iPad and Apple Watch screenshot sets and, when a
 # metadata file is supplied, updates the localized listing. Non-English
 # screenshots are read from a subdirectory named for the app locale's language
 # (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`). The notes command replaces
-# the App Review notes and is guarded by `--confirm UPDATE`.
+# the App Review notes and is guarded by `--confirm UPDATE`. The accessibility
+# command publishes every draft accessibility declaration and is guarded by
+# `--confirm PUBLISH`.
 
 require "base64"
 require "digest"
@@ -424,6 +427,36 @@ def audit_listing(api, app)
   end
 end
 
+def publish_accessibility(api, confirmation)
+  abort "Type PUBLISH in confirm to publish accessibility declarations" unless confirmation == "PUBLISH"
+  app = app_record(api)
+  declarations = api.get("/apps/#{app.fetch('id')}/accessibilityDeclarations", {
+    "limit" => 50
+  }).fetch("data", [])
+  abort "No accessibility declarations found for #{BUNDLE_ID}" if declarations.empty?
+
+  declarations.each do |declaration|
+    attributes = declaration.fetch("attributes", {})
+    family = attributes["deviceFamily"]
+    state = attributes["state"]
+    if state == "PUBLISHED"
+      puts "#{family}: already published"
+      next
+    end
+
+    id = declaration.fetch("id")
+    result = api.patch("/accessibilityDeclarations/#{id}", {
+      data: {
+        type: "accessibilityDeclarations",
+        id: id,
+        attributes: { publish: true }
+      }
+    })
+    published_state = result.dig("data", "attributes", "state")
+    puts "#{family}: state=#{state.inspect} -> #{published_state.inspect}"
+  end
+end
+
 EDITABLE_STATES = %w[
   PREPARE_FOR_SUBMISSION
   INVALID_BINARY
@@ -824,8 +857,10 @@ when "apply"
 when "notes"
   abort "--notes is required for notes" unless options[:notes]
   update_review_notes(api, options[:notes], options[:version], options[:confirm])
+when "accessibility"
+  publish_accessibility(api, options[:confirm])
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|notes|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|notes|accessibility|remove ..."
 end

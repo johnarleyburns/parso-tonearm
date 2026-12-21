@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: Inspect the listing, update notes, or apply a localized update
+        description: Inspect the listing, update notes, publish accessibility, or apply a localized update
         required: true
         default: inspect
         type: choice
@@ -12,6 +12,7 @@ on:
           - inspect
           - apply
           - notes
+          - accessibility
       locale:
         description: App Store locale
         required: true
@@ -97,6 +98,15 @@ jobs:
           args=(notes --notes "$REVIEW_NOTES" --confirm UPDATE)
           if [ -n "$VERSION" ]; then args+=(--version "$VERSION"); fi
           ruby scripts/app_store_listing.rb "${args[@]}"
+
+      - name: Publish accessibility declarations
+        if: inputs.command == 'accessibility'
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -Eeuo pipefail
+          test "$CONFIRM" = "PUBLISH" || { echo 'Type PUBLISH in confirm to publish accessibility declarations' >&2; exit 2; }
+          ruby scripts/app_store_listing.rb accessibility --confirm PUBLISH
 
       - name: Download screenshots
         if: inputs.command == 'apply'
