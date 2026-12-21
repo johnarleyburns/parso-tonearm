@@ -13,7 +13,6 @@ struct ListenView: View {
     /// directly.
     @State private var selectedTrackForDetail: TrackRow?
     @State private var selectedRemoteDetail: TrackDetail?
-    @State private var showSettings = false
     @State private var yourListeningText: String?
     @State private var lastYourListeningSignature: String?
     @State private var showFullYourListening = false
@@ -99,15 +98,12 @@ struct ListenView: View {
         #if DEBUG
         .task {
             if ScreenshotAutomation.settingsRequested {
-                showSettings = true
+                appState.showSettings = true
             }
         }
         #endif
         .trackDetailSheet(for: $selectedTrackForDetail)
         .trackDetailSheet(for: $selectedRemoteDetail)
-        .sheet(isPresented: $showSettings) {
-            SettingsView()
-        }
         .sheet(isPresented: $showListeningStats) {
             ListeningStatsDetailView(stats: appState.listeningStats).sheetDismissChrome()
         }
@@ -139,11 +135,7 @@ struct ListenView: View {
     }
 
     private var settingsButton: some View {
-        Button { showSettings = true } label: {
-            Image(systemName: "gearshape.fill")
-        }
-        .accessibilityLabel("Settings")
-        .accessibilityIdentifier("listen.settings")
+        SettingsToolbarButton(identifier: "listen.settings")
     }
 
     // MARK: - Your Listening

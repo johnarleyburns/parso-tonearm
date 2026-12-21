@@ -135,6 +135,7 @@ struct FindView: View {
                     modeButton(.all, systemImage: "character.cursor.ibeam", label: "Find by name")
                     modeButton(.mix, systemImage: "metronome",
                                label: "Find by BPM, key, and energy")
+                    SettingsToolbarButton(identifier: "find.settings")
                 }
             }
         }
@@ -236,7 +237,8 @@ struct FindView: View {
                 bpmPreset: $bpmPreset,
                 mixKey: $mixKey,
                 energyPreset: $energyPreset,
-                focus: $queryFocused)
+                focus: $queryFocused,
+                placeholder: searchPlaceholder)
                 .padding(.top, 8)
 
             if mode == .all {
@@ -272,9 +274,14 @@ struct FindView: View {
     /// Songs/Artists/Albums scopes are intentionally gone: name search is one
     /// unified list now.
     private var discoveryPillRail: some View {
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Browse collections")
+                .font(Typography.caption)
+                .foregroundStyle(Palette.inkTertiary)
+                .padding(.top, 4)
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
                     pill(
                         title: "Jamendo",
                         selected: jamendoActive,
@@ -397,10 +404,38 @@ struct FindView: View {
                 guard let id else { return }
                 proxy.scrollTo("find.scope.collection.\(id)", anchor: .trailing)
             }
+            }
+            if let activeDiscoveryName {
+                HStack(spacing: 5) {
+                    Image(systemName: "square.stack.3d.up.fill")
+                    Text("Browsing \(activeDiscoveryName)")
+                }
+                .font(Typography.caption)
+                .foregroundStyle(Palette.accent)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("find.browsingScope")
+            }
         }
-        .padding(.top, 4)
         .padding(.bottom, 8)
         .accessibilityIdentifier("find.scope")
+    }
+
+    /// Name shown in the "Browsing …" caption and in the search field while a
+    /// discovery collection replaces the normal unified library search.
+    private var activeDiscoveryName: String? {
+        if jamendoActive { return String(localized: "Jamendo") }
+        if radioTalkActive { return String(localized: "Radio & Talk") }
+        if classicalActive { return String(localized: "Classical") }
+        if let selectedArchiveCollection { return selectedArchiveCollection.title }
+        if let selectedCollection { return selectedCollection.pillTitle }
+        if podcastActive { return String(localized: "Apple Podcasts") }
+        if appleMusicActive { return String(localized: "Apple Music") }
+        return nil
+    }
+
+    private var searchPlaceholder: LocalizedStringKey {
+        guard let activeDiscoveryName else { return "Search all your music…" }
+        return "Search \(activeDiscoveryName)"
     }
 
     private func pill(title: String,
