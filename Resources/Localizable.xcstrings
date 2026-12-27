@@ -49,6 +49,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "全部时间" } }
       }
     },
+    "Allow the microphone and speech recognition in iPhone Settings" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Allow the microphone and speech recognition in iPhone Settings" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erlaube Mikrofon und Spracherkennung in den iPhone-Einstellungen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permite el micrófono y el reconocimiento de voz en los Ajustes del iPhone" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autorisez le micro et la reconnaissance vocale dans les Réglages de l’iPhone" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "iPhoneの設定でマイクと音声認識を許可してください" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permita o microfone e o reconhecimento de fala nos Ajustes do iPhone" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "请在 iPhone“设置”中允许使用麦克风和语音识别" } }
+      }
+    },
     "Analyzing “%@” (%lld of %lld)" : {
       "comment" : "UI text shown in: Mix Experience (Sources/Features/Mix/MixExperienceView.swift)",
       "localizations" : {
@@ -97,6 +109,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在挑选曲目…" } }
       }
     },
+    "Connected libraries" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connected libraries" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Verbundene Mediatheken" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bibliotecas conectadas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Bibliothèques connectées" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続済みライブラリ" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Bibliotecas conectadas" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已连接的资料库" } }
+      }
+    },
     "Couldn't load recommendations." : {
       "comment" : "UI text shown in: Listen (Sources/Features/Listen/ListenView.swift)",
       "localizations" : {
@@ -119,6 +143,30 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "「%@」を準備できませんでした：%@" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível preparar “%@”: %@" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法准备“%@”：%@" } }
+      }
+    },
+    "Couldn’t be searched" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn’t be searched" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Konnte nicht durchsucht werden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se ha podido buscar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherche impossible" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索できませんでした" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível buscar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法搜索" } }
+      }
+    },
+    "Didn’t catch that. Try again." : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Didn’t catch that. Try again." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht verstanden. Versuche es noch einmal." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se ha entendido. Inténtalo de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Je n’ai pas compris. Réessayez." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "聞き取れませんでした。もう一度お試しください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não entendi. Tente novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "没有听清，请重试。" } }
       }
     },
     "Downloading “%@” (%lld of %lld)" : {
@@ -202,6 +250,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "現在おすすめはありません。" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma recomendação no momento." } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目前没有推荐。" } }
+      }
+    },
+    "No songs found" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No songs found" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine Titel gefunden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se han encontrado canciones" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun morceau trouvé" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "曲が見つかりません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma música encontrada" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "未找到歌曲" } }
       }
     },
     "Opens this folder" : {
@@ -10856,6 +10916,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "服务器网址" } }
       }
     },
+    "Show %lld more" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show %lld more" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld weitere anzeigen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar %lld más" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Afficher %lld de plus" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "さらに%lld件を表示" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostrar mais %lld" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "再显示 %lld 项" } }
+      }
+    },
     "SQLite access, MIT licensed." : {
       "comment" : "UI text shown in: Settings (Sources/Features/Settings/SettingsView.swift)",
       "localizations" : {
@@ -12326,6 +12398,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "システム" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sistema" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "跟随系统" } }
+      }
+    },
+    "The microphone isn’t available. Try again." : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The microphone isn’t available. Try again." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das Mikrofon ist nicht verfügbar. Versuche es noch einmal." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El micrófono no está disponible. Inténtalo de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le micro n’est pas disponible. Réessayez." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "マイクを使用できません。もう一度お試しください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O microfone não está disponível. Tente novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "麦克风不可用，请重试。" } }
       }
     },
     "TITLE" : {
@@ -14145,18 +14229,6 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "人声突出" } }
       }
     },
-    "Voice Results" : {
-      "comment" : "UI text shown in: Car Play Search Controller (Sources/App/CarPlay/CarPlaySearchController.swift)",
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Sprachergebnisse" } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice Results" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Resultados por voz" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Résultats vocaux" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声検索の結果" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Resultados por voz" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "语音结果" } }
-      }
-    },
     "Voice Search" : {
       "comment" : "UI text shown in: Car Play Search Controller (Sources/App/CarPlay/CarPlaySearchController.swift)",
       "localizations" : {
@@ -14167,6 +14239,30 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声検索" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Busca por voz" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "语音搜索" } }
+      }
+    },
+    "Voice search couldn’t open. Try again." : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice search couldn’t open. Try again." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Sprachsuche konnte nicht geöffnet werden. Versuche es noch einmal." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se ha podido abrir la búsqueda por voz. Inténtalo de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La recherche vocale n’a pas pu s’ouvrir. Réessayez." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声検索を開けませんでした。もう一度お試しください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível abrir a busca por voz. Tente novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法打开语音搜索，请重试。" } }
+      }
+    },
+    "Voice search isn’t available on this iPhone in your language" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice search isn’t available on this iPhone in your language" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Sprachsuche ist auf diesem iPhone in deiner Sprache nicht verfügbar" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La búsqueda por voz no está disponible en este iPhone en tu idioma" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La recherche vocale n’est pas disponible dans votre langue sur cet iPhone" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このiPhoneでは、お使いの言語の音声検索を利用できません" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A busca por voz não está disponível neste iPhone no seu idioma" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此 iPhone 不支持使用你的语言进行语音搜索" } }
       }
     },
     "Volume" : {
@@ -19950,17 +20046,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "曲、アーティスト、アルバムを話してください" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Diga uma música, artista ou álbum" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "说出歌曲、艺术家或专辑" } }
-      }
-    },
-    "Voice search unavailable" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice search unavailable" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Sprachsuche nicht verfügbar" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Búsqueda por voz no disponible" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherche vocale indisponible" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声検索を利用できません" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisa por voz indisponível" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "语音搜索不可用" } }
       }
     },
     "Unknown purchase result" : {

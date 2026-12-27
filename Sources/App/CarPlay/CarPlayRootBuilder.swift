@@ -103,6 +103,35 @@ enum CarPlayRootBuilder {
         return CPAssistantCellConfiguration(position: .top, visibility: .always, assistantAction: .playMedia)
     }
 
+    // MARK: - Navigation
+
+    /// With no completion closure CarPlay throws an exception when a push fails, for example past
+    /// the five-template limit for audio apps. A refused push must leave the car usable instead.
+    static func push(_ template: CPTemplate, on interfaceController: CPInterfaceController) {
+        interfaceController.pushTemplate(template, animated: true) { @Sendable _, _ in }
+    }
+
+    /// There is one shared Now Playing template, and it can be on the stack only once.
+    static func showNowPlaying(on interfaceController: CPInterfaceController) {
+        let nowPlaying = CPNowPlayingTemplate.shared
+        if interfaceController.templates.contains(where: { $0 === nowPlaying }) {
+            interfaceController.pop(to: nowPlaying, animated: true) { @Sendable _, _ in }
+        } else {
+            push(nowPlaying, on: interfaceController)
+        }
+    }
+
+    /// Last row of a page that couldn't show everything.
+    private static func showMoreItem(_ hidden: Int, _ showNext: @escaping @MainActor () -> Void) -> CPListItem {
+        let item = CPListItem(text: String(localized: "Show \(hidden) more"), detailText: nil,
+                              image: UIImage(systemName: "chevron.down"))
+        item.handler = { _, completion in
+            showNext()
+            completion()
+        }
+        return item
+    }
+
     // MARK: - Playlists
 
     private static func playlistsTemplate(interfaceController: CPInterfaceController) -> CPListTemplate {
@@ -114,13 +143,12 @@ enum CarPlayRootBuilder {
                 let item = CPListItem(text: playlist.title, detailText: nil)
                 item.handler = { _, completion in
                     Task {
-                        let rows = Array(((try? await LibraryStore.shared.playlistItems(playlistId: playlist.id ?? -1)) ?? [])
+                        let rows = ((try? await LibraryStore.shared.playlistItems(playlistId: playlist.id ?? -1)) ?? [])
                             .filter { $0.asset?.kind != .appleMusic }
-                            .prefix(maxItemsPerList))
                         let leaf = trackListTemplate(
                             title: playlist.title, rows: rows, source: .playlist(playlist),
                             interfaceController: interfaceController)
-                        interfaceController.pushTemplate(leaf, animated: true, completion: nil)
+                        push(leaf, on: interfaceController)
                         completion()
                     }
                 }
@@ -152,8 +180,13 @@ enum CarPlayRootBuilder {
                 Task {
                     let rows = (try? await LibraryStore.shared.allTrackRows()) ?? []
                     let sections = LibraryBrowse.sections(for: mode, rows: rows)
-                    let leaf = browseModeTemplate(mode: mode, sections: sections, interfaceController: interfaceController)
-                    interfaceController.pushTemplate(leaf, animated: true, completion: nil)
+                    let groups = CarPlayBrowseIndex.groups(sections)
+                    let leaf: CPTemplate = groups.isEmpty
+                        ? browseModeTemplate(mode: mode, title: mode.title, sections: sections, of: sections,
+                                             interfaceController: interfaceController)
+                        : letterTemplate(mode: mode, groups: groups, of: sections,
+                                         interfaceController: interfaceController)
+                    push(leaf, on: interfaceController)
                     completion()
                 }
             }
@@ -165,46 +198,78 @@ enum CarPlayRootBuilder {
         return template
     }
 
+    /// Eight big letter buttons ("A–C", "D–F" …) in front of a long list. iOS 27 no longer draws
+    /// the A–Z rail beside it, which left only the scroll arrows.
+    private static func letterTemplate(
+        mode: LibraryBrowseMode, groups: [CarPlayBrowseIndex.Group], of all: [LibraryBrowse.Section],
+        interfaceController: CPInterfaceController
+    ) -> CPGridTemplate {
+        let buttons = groups.map { group -> CPGridButton in
+            let symbol = group.firstLetter == "#" ? "number.circle.fill" : "\(group.firstLetter.lowercased()).circle.fill"
+            let image = UIImage(systemName: symbol) ?? UIImage(systemName: "music.note.list") ?? UIImage()
+            return CPGridButton(titleVariants: [group.title], image: image) { _ in
+                push(browseModeTemplate(mode: mode, title: "\(mode.title) · \(group.title)",
+                                        sections: group.sections, of: all,
+                                        interfaceController: interfaceController),
+                     on: interfaceController)
+            }
+        }
+        return CPGridTemplate(title: mode.title, gridButtons: buttons)
+    }
+
     /// One `LibraryBrowse.Entry` per row. A `.song` entry's `rows` is
     /// already exactly the one track it represents (`LibraryBrowse
-    /// .songSections`) — tapping it plays directly, using every song entry
-    /// currently listed as the queue (so Next/Previous on the car's
-    /// controls advances through the same list), rather than pushing a
-    /// redundant single-item list the way an Artist/Album entry's
-    /// multi-track group does.
+    /// .songSections`) — tapping it plays directly, using every song in the
+    /// library as the queue (so Next/Previous on the car's controls carries
+    /// on past this page), rather than pushing a redundant single-item list
+    /// the way an Artist/Album entry's multi-track group does.
     private static func browseModeTemplate(
-        mode: LibraryBrowseMode, sections: [LibraryBrowse.Section], interfaceController: CPInterfaceController
+        mode: LibraryBrowseMode, title: String, sections: [LibraryBrowse.Section],
+        of all: [LibraryBrowse.Section], interfaceController: CPInterfaceController
     ) -> CPListTemplate {
-        let allSongRows: [TrackRow]? = mode == .songs
-            ? sections.flatMap(\.entries).compactMap { $0.rows.first }
-            : nil
-        var songIndex = 0
-        let cpSections = sections.map { section -> CPListSection in
-            let items = Array(section.entries.prefix(maxItemsPerList)).map { entry -> CPListItem in
+        let queue = mode == .songs ? all.flatMap(\.entries).compactMap { $0.rows.first } : []
+        let template = CPListTemplate(title: title, sections: [])
+        showBrowsePage(on: template, sections: sections, of: all, queue: queue, skipping: 0,
+                       interfaceController: interfaceController)
+        return template
+    }
+
+    private static func showBrowsePage(
+        on template: CPListTemplate, sections: [LibraryBrowse.Section], of all: [LibraryBrowse.Section],
+        queue: [TrackRow], skipping: Int, interfaceController: CPInterfaceController
+    ) {
+        // One section is kept for the "Show more" row.
+        let page = CarPlayBrowseIndex.page(
+            sections, of: all, limit: CPListTemplate.maximumItemCount,
+            maximumSections: CPListTemplate.maximumSectionCount - 1, skipping: skipping)
+        var cpSections = page.sections.map { section -> CPListSection in
+            let items = section.rows.map { row -> CPListItem in
+                let entry = row.entry
                 let item = CPListItem(text: entry.title, detailText: entry.subtitle)
-                if entry.kind == .song, let allSongRows {
-                    let startAt = songIndex
-                    songIndex += 1
-                    item.handler = { _, completion in
-                        AudioPlayer.shared.play(tracks: allSongRows, startAt: startAt, source: .library)
-                        interfaceController.pushTemplate(CPNowPlayingTemplate.shared, animated: true, completion: nil)
-                        completion()
+                item.handler = { _, completion in
+                    if entry.kind == .song {
+                        AudioPlayer.shared.play(tracks: queue, startAt: row.queueIndex, source: .library)
+                        showNowPlaying(on: interfaceController)
+                    } else {
+                        push(trackListTemplate(title: entry.title, rows: entry.rows, source: .library,
+                                               interfaceController: interfaceController),
+                             on: interfaceController)
                     }
-                } else {
-                    item.handler = { _, completion in
-                        let rows = Array(entry.rows.prefix(maxItemsPerList))
-                        let leaf = trackListTemplate(
-                            title: entry.title, rows: rows, source: .library,
-                            interfaceController: interfaceController)
-                        interfaceController.pushTemplate(leaf, animated: true, completion: nil)
-                        completion()
-                    }
+                    completion()
                 }
                 return item
             }
             return CPListSection(items: items, header: section.indexTitle, sectionIndexTitle: section.indexTitle)
         }
-        return CPListTemplate(title: mode.title, sections: cpSections)
+        if page.hidden > 0 {
+            let next = skipping + page.sections.reduce(0) { $0 + $1.rows.count }
+            cpSections.append(CPListSection(items: [showMoreItem(page.hidden) { [weak template] in
+                guard let template else { return }
+                showBrowsePage(on: template, sections: sections, of: all, queue: queue, skipping: next,
+                               interfaceController: interfaceController)
+            }]))
+        }
+        template.updateSections(cpSections)
     }
 
     // MARK: - More (Recently Played / Favorites)
@@ -223,11 +288,11 @@ enum CarPlayRootBuilder {
             let item = CPListItem(text: pick.title, detailText: nil, image: UIImage(systemName: pick.icon))
             item.handler = { _, completion in
                 Task {
-                    let rows = Array(((try? await pick.loadRows()) ?? []).prefix(maxItemsPerList))
+                    let rows = (try? await pick.loadRows()) ?? []
                     let leaf = trackListTemplate(
                         title: pick.title, rows: rows, source: .library,
                         interfaceController: interfaceController)
-                    interfaceController.pushTemplate(leaf, animated: true, completion: nil)
+                    push(leaf, on: interfaceController)
                     completion()
                 }
             }
@@ -242,7 +307,9 @@ enum CarPlayRootBuilder {
     fileprivate static func trackListTemplate(
         title: String, rows: [TrackRow], source: QueueSource, interfaceController: CPInterfaceController
     ) -> CPListTemplate {
-        CPListTemplate(title: title, sections: [trackSection(rows: rows, source: source, interfaceController: interfaceController)])
+        let template = CPListTemplate(title: title, sections: [])
+        showTracks(on: template, rows: rows, source: source, skipping: 0, interfaceController: interfaceController)
+        return template
     }
 
     /// Pushes the system `CPNowPlayingTemplate` right after starting
@@ -250,15 +317,19 @@ enum CarPlayRootBuilder {
     /// doc comment claimed selecting a track "pushes the system
     /// CPNowPlayingTemplate," but nothing here actually did, leaving the
     /// driver with no visual confirmation their selection registered.
-    fileprivate static func trackSection(
-        rows: [TrackRow], source: QueueSource, interfaceController: CPInterfaceController
-    ) -> CPListSection {
-        let items = rows.enumerated().map { index, row -> CPListItem in
+    private static func showTracks(
+        on template: CPListTemplate, rows: [TrackRow], source: QueueSource, skipping: Int,
+        interfaceController: CPInterfaceController
+    ) {
+        let window = CarPlayBrowseIndex.window(
+            count: rows.count, limit: min(maxItemsPerList, CPListTemplate.maximumItemCount), skipping: skipping)
+        var items = window.map { index -> CPListItem in
+            let row = rows[index]
             let subtitle = TrackArtistDisplayPolicy.artistName(for: row)
             let item = CPListItem(text: row.track.title, detailText: subtitle)
             item.handler = { _, completion in
                 AudioPlayer.shared.play(tracks: rows, startAt: index, source: source)
-                interfaceController.pushTemplate(CPNowPlayingTemplate.shared, animated: true, completion: nil)
+                showNowPlaying(on: interfaceController)
                 completion()
             }
             Task {
@@ -268,7 +339,14 @@ enum CarPlayRootBuilder {
             }
             return item
         }
-        return CPListSection(items: items)
+        if window.upperBound < rows.count {
+            items.append(showMoreItem(rows.count - window.upperBound) { [weak template] in
+                guard let template else { return }
+                showTracks(on: template, rows: rows, source: source, skipping: window.upperBound,
+                           interfaceController: interfaceController)
+            })
+        }
+        template.updateSections([CPListSection(items: items)])
     }
 }
 #endif
