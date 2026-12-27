@@ -331,8 +331,22 @@ extension AppState {
         } else {
             Task { @MainActor [weak self] in _ = await self?.download(rows: [row]) }
         }
+        // After the row is returned, so a tap still plays right away.
+        Task { @MainActor [weak self] in await self?.readTags(of: persisted) }
         await reload()
         return persisted
+    }
+
+    /// One saved cloud song: fill in its artist and album, and say so when it worked.
+    private func readTags(of row: TrackRow) async {
+        guard let source = row.source, let provider = try? remoteProvider(for: source) else { return }
+        let result = await CloudTagImport.fillMissingTags(
+            trackIDs: [row.id], source: source, store: store,
+            resolve: { try await provider.resolve(node: $0) })
+        guard result.updated > 0 else { return }
+        await reload()
+        ToastCenter.shared.info(String(localized: "Added artist and album from the file"),
+                                icon: "music.note", tag: "cloud.tags")
     }
 
     /// Persist one ad-hoc Jamendo result into a durable library source, cache
