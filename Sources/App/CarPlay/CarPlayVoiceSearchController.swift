@@ -5,20 +5,25 @@ import Speech
 import TonearmCore
 import UIKit
 
-/// Hands-free library search for the iOS 27 CarPlay surface. The system
-/// provides the voice-control presentation; Speech supplies the live partial
-/// transcript and hands the final query back to the same FTS-backed search
-/// path used by the keyboard search template.
+/// Hands-free search for the iOS 27 CarPlay surface. Speech supplies live partial transcripts,
+/// `VoiceEndpointing` decides when the driver has finished, and the phrase goes to the same search
+/// the keyboard uses plus the connected libraries.
 @MainActor
 final class CarPlayVoiceSearchController: NSObject {
-    private enum State { case listening, searching, unavailable }
-
     private let interfaceController: CPInterfaceController
     private weak var search: CarPlaySearchController?
+    /// On screen now. Cleared before dismissing it ourselves, so a driver closing it is recognisable.
     private var template: CPVoiceControlTemplate?
     private var audioEngine: AVAudioEngine?
+    private var request: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
+    private var watchdog: Task<Void, Never>?
+    private var endpointing: VoiceEndpointing?
     private var recognizer = SFSpeechRecognizer(locale: .current)
+    /// Rises with every attempt, so late callbacks from an earlier one are ignored.
+    private var attempt = 0
+    private var resumesMusic = false
+    private var holdsMicrophone = false
 
     init(interfaceController: CPInterfaceController, search: CarPlaySearchController) {
         self.interfaceController = interfaceController
@@ -27,32 +32,60 @@ final class CarPlayVoiceSearchController: NSObject {
     }
 
     func present() {
-        guard CarPlaySearchAvailability.templateSupported else { return }
+        guard CarPlaySearchAvailability.templateSupported, template == nil else { return }
         stopListening()
+        attempt += 1
+        let current = attempt
         let states = [
-            CPVoiceControlState(identifier: "listening", titleVariants: [String(localized: "Say a song, artist, or album")], image: UIImage(systemName: "waveform"), repeats: true),
-            CPVoiceControlState(identifier: "searching", titleVariants: [String(localized: "Searching your library…")], image: UIImage(systemName: "magnifyingglass"), repeats: true),
-            CPVoiceControlState(identifier: "unavailable", titleVariants: [String(localized: "Voice search unavailable")], image: UIImage(systemName: "mic.slash"), repeats: false)
+            Self.state("listening", String(localized: "Say a song, artist, or album"), "waveform", repeats: true),
+            Self.state("searching", String(localized: "Searching your library…"), "magnifyingglass", repeats: true),
+            Self.state("nothing", String(localized: "Didn’t catch that. Try again."), "ear"),
+            Self.state("permission", String(localized: "Allow the microphone and speech recognition in iPhone Settings"), "mic.slash"),
+            Self.state("language", String(localized: "Voice search isn’t available on this iPhone in your language"), "mic.slash"),
+            Self.state("microphone", String(localized: "The microphone isn’t available. Try again."), "mic.slash")
         ]
         let voice = CPVoiceControlTemplate(voiceControlStates: states)
         template = voice
+        interfaceController.delegate = self
         Task { @MainActor in
             do {
-                _ = try await interfaceController.pushTemplate(voice, animated: true)
-                await beginListening()
+                // CarPlay shows this template modally only. Pushing it onto the stack is refused.
+                _ = try await interfaceController.presentTemplate(voice, animated: true)
+                await beginListening(attempt: current)
             } catch {
+                if template === voice { template = nil }
                 stopListening()
+                search?.showVoiceProblem(String(localized: "Voice search couldn’t open. Try again."))
             }
         }
     }
 
-    private func beginListening() async {
-        guard await requestAuthorization() else { return showUnavailable() }
-        guard let recognizer, recognizer.isAvailable else { return showUnavailable() }
+    /// CarPlay disconnected: nothing may keep listening.
+    func stop() {
+        template = nil
+        attempt += 1
+        stopListening()
+    }
+
+    private static func state(_ identifier: String, _ title: String, _ symbol: String,
+                              repeats: Bool = false) -> CPVoiceControlState {
+        CPVoiceControlState(identifier: identifier, titleVariants: [title],
+                            image: UIImage(systemName: symbol), repeats: repeats)
+    }
+
+    private func beginListening(attempt current: Int) async {
+        let allowed = await requestAuthorization()
+        guard current == attempt, template != nil else { return }
+        guard allowed else { return close(showing: "permission") }
         // Privacy: never fall back to Apple's server recognition. The matching
         // Privacy Policy promise is that microphone audio stays on this iPhone.
-        guard recognizer.supportsOnDeviceRecognition else { return showUnavailable() }
+        guard let recognizer else { return close(showing: "language") }
+        guard recognizer.supportsOnDeviceRecognition else { return close(showing: "language") }
+        guard recognizer.isAvailable else { return close(showing: "microphone") }
         do {
+            resumesMusic = AudioPlayer.shared.isPlaying
+            if resumesMusic { AudioPlayer.shared.pause() }
+            holdsMicrophone = true
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.record, mode: .measurement, options: [.duckOthers, .allowBluetoothHFP])
             try session.setActive(true, options: .notifyOthersOnDeactivation)
@@ -65,37 +98,91 @@ final class CarPlayVoiceSearchController: NSObject {
             request.requiresOnDeviceRecognition = true
             Self.installTap(on: engine.inputNode, feeding: request)
             audioEngine = engine
-            recognitionTask = Self.startRecognition(recognizer, request: request) { [weak self] phrase in
-                Task { @MainActor [weak self] in await self?.finish(phrase) }
+            self.request = request
+            endpointing = VoiceEndpointing(startedAt: Self.now)
+            recognitionTask = Self.startRecognition(recognizer, request: request) { [weak self] text, ended in
+                Task { @MainActor [weak self] in self?.heard(text, ended: ended, attempt: current) }
             }
             try engine.start()
+            watchdog = Task { @MainActor [weak self] in
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .milliseconds(200))
+                    guard !Task.isCancelled, let self else { return }
+                    self.checkForEnd(attempt: current)
+                }
+            }
         } catch {
-            showUnavailable()
+            close(showing: "microphone")
         }
     }
 
-    private func finish(_ phrase: String) async {
-        guard !phrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            showUnavailable()
-            return
-        }
-        template?.activateVoiceControlState(withIdentifier: "searching")
-        stopListening()
-        await search?.presentVoiceResults(for: phrase, interfaceController: interfaceController)
+    private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+
+    private func heard(_ text: String, ended: Bool, attempt current: Int) {
+        guard current == attempt else { return }
+        endpointing?.heard(text, at: Self.now)
+        checkForEnd(attempt: current, ended: ended)
     }
 
-    private func showUnavailable() {
-        template?.activateVoiceControlState(withIdentifier: "unavailable")
+    private func checkForEnd(attempt current: Int, ended: Bool = false) {
+        guard current == attempt, let endpointing else { return }
+        switch endpointing.decision(at: Self.now, ended: ended) {
+        case .keepListening: break
+        case .nothingHeard: close(showing: "nothing")
+        case .finish(let phrase):
+            template?.activateVoiceControlState(withIdentifier: "searching")
+            stopListening()
+            Task { @MainActor in await self.showResults(for: phrase, attempt: current) }
+        }
+    }
+
+    private func showResults(for phrase: String, attempt current: Int) async {
+        guard let search else { return await dismiss() }
+        let results = await search.voiceResults(for: phrase)
+        // The driver closed the voice screen while the search ran.
+        guard current == attempt, template != nil else { return }
+        await dismiss()
+        CarPlayRootBuilder.push(results, on: interfaceController)
+    }
+
+    /// Say what went wrong long enough to read, then return to the list.
+    private func close(showing state: String) {
         stopListening()
+        template?.activateVoiceControlState(withIdentifier: state)
+        let current = attempt
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(4))
+            guard current == attempt, template != nil else { return }
+            await dismiss()
+        }
+    }
+
+    private func dismiss() async {
+        template = nil
+        _ = try? await interfaceController.dismissTemplate(animated: true)
     }
 
     private func stopListening() {
-        recognitionTask?.cancel()
-        recognitionTask = nil
+        watchdog?.cancel()
+        watchdog = nil
+        endpointing = nil
         audioEngine?.inputNode.removeTap(onBus: 0)
         audioEngine?.stop()
+        request?.endAudio()
+        request = nil
+        recognitionTask?.cancel()
+        recognitionTask = nil
         audioEngine = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        guard holdsMicrophone else { return }
+        holdsMicrophone = false
+        // Give the speakers back: a session left on `.record` plays nothing.
+        let session = AVAudioSession.sharedInstance()
+        try? session.setActive(false, options: .notifyOthersOnDeactivation)
+        try? session.setCategory(.playback, mode: .default)
+        if resumesMusic {
+            resumesMusic = false
+            AudioPlayer.shared.resume()
+        }
     }
 
     private func requestAuthorization() async -> Bool {
@@ -117,15 +204,14 @@ final class CarPlayVoiceSearchController: NSObject {
         }
     }
 
-    /// Speech calls the result handler on its own queue; only the final phrase hops to the main
-    /// actor through `onFinal`.
+    /// Speech calls the result handler on its own queue; every transcript hops to the main actor
+    /// through `onUpdate`, with `ended` set when recognition stopped by itself.
     private nonisolated static func startRecognition(
         _ recognizer: SFSpeechRecognizer, request: SFSpeechAudioBufferRecognitionRequest,
-        onFinal: @escaping @Sendable (String) -> Void
+        onUpdate: @escaping @Sendable (String, Bool) -> Void
     ) -> SFSpeechRecognitionTask {
         recognizer.recognitionTask(with: request) { @Sendable result, error in
-            guard result?.isFinal == true || error != nil else { return }
-            onFinal(result?.bestTranscription.formattedString ?? "")
+            onUpdate(result?.bestTranscription.formattedString ?? "", result?.isFinal == true || error != nil)
         }
     }
 
@@ -142,6 +228,19 @@ final class CarPlayVoiceSearchController: NSObject {
             AVAudioApplication.requestRecordPermission { @Sendable allowed in
                 continuation.resume(returning: allowed)
             }
+        }
+    }
+}
+
+extension CarPlayVoiceSearchController: CPInterfaceControllerDelegate {
+    /// The driver closed the voice screen: turn the microphone off right away.
+    nonisolated func templateDidDisappear(_ aTemplate: CPTemplate, animated: Bool) {
+        let closed = ObjectIdentifier(aTemplate)
+        Task { @MainActor in
+            guard let template, ObjectIdentifier(template) == closed else { return }
+            self.template = nil
+            attempt += 1
+            stopListening()
         }
     }
 }
