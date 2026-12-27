@@ -7,7 +7,7 @@ import UIKit
 enum UnifiedSearchRemoteTap {
     /// Find shows the shared detail sheet and never starts playback on tap.
     case details
-    /// My Music keeps its existing immediate-play behavior.
+    /// Plays right away.
     case play
 }
 
@@ -130,7 +130,7 @@ struct UnifiedSearchResultsView: View {
             } else {
                 rowLabel(result)
             }
-        case .artist, .album:
+        case .artist, .album, .folder:
             if result.remoteHit != nil, let source = result.remoteSource,
                let hit = result.remoteHit {
                 NavigationLink(value: RemoteBrowseRoute(source: source, path: hit.node.path)) {
@@ -185,13 +185,21 @@ struct UnifiedSearchResultsView: View {
         } else if let row = result.localEntry?.rows.first {
             TrackRowThumbnail(trackRow: row, seed: result.title)
         } else {
-            Image(systemName: result.kind == .artist ? "person.fill" : "square.stack")
+            Image(systemName: placeholderSymbol(result.kind))
                 .font(Typography.callout)
                 .foregroundStyle(Palette.accent)
                 .frame(width: Metrics.artworkSmall, height: Metrics.artworkSmall)
                 .background(Palette.accent.opacity(0.12),
                             in: RoundedRectangle(cornerRadius: Metrics.cornerTiny))
                 .accessibilityHidden(true)
+        }
+    }
+
+    private func placeholderSymbol(_ kind: UnifiedSearchResult.Kind) -> String {
+        switch kind {
+        case .artist: "person.fill"
+        case .folder: "folder.fill"
+        case .album, .song: "square.stack"
         }
     }
 
@@ -207,6 +215,7 @@ struct UnifiedSearchResultsView: View {
                 }
             case .artist: return String(localized: "Opens this artist")
             case .album: return String(localized: "Opens this album")
+            case .folder: return String(localized: "Opens this folder")
             }
         }
         switch result.kind {
@@ -216,6 +225,7 @@ struct UnifiedSearchResultsView: View {
                 : String(localized: "Plays this track")
         case .artist: return String(localized: "Opens this artist")
         case .album: return String(localized: "Opens this album")
+        case .folder: return String(localized: "Opens this folder")
         }
     }
 

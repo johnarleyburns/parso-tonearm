@@ -175,6 +175,8 @@ final class AppState: ObservableObject {
     /// One-shot route from My Music's empty Podcasts scope into Find's
     /// Podcasts pill.
     @Published var pendingFindPodcasts = false
+    /// One-shot route from My Music's search button: Find, all music, keyboard up.
+    @Published var pendingFindSearch = false
     @Published var downloadRevision = 0
     /// Bumped (coalesced) when off-actor phone-download lookups land, so rows re-read the cache.
     /// Kept for the few non-list consumers (Now Playing, context menus) that use the synchronous
@@ -428,6 +430,12 @@ final class AppState: ObservableObject {
     /// All genres, no text query.
     func openFindCreativeCommons() {
         pendingFindCreativeCommons = true
+        tab = .find
+    }
+
+    /// My Music's search button. There is one search, and it lives in Find.
+    func openFindSearch() {
+        pendingFindSearch = true
         tab = .find
     }
 
@@ -711,7 +719,7 @@ final class AppState: ObservableObject {
         libraryRevision &+= 1
     }
 
-    /// The full search used by My Music and Find: local catalog rows plus every
+    /// The full search used by Find: local catalog rows plus every
     /// configured provider that exposes a search API. Debouncing belongs to the
     /// calling view; this method is safe to call repeatedly because a stale
     /// response can never overwrite a newer query.
@@ -761,13 +769,12 @@ final class AppState: ObservableObject {
                                              })
     }
 
-    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], report: RemoteSearchReport) {
+    func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], report: RemoteSearchReport) {
         let candidates = sources.filter {
             RemoteSearchPolicy.searchableSourceKinds.contains($0.kind)
         }
         guard !candidates.isEmpty else { return ([], RemoteSearchReport()) }
 
-        isUnifiedSearching = true
         var providers: [(Source, any RemoteSearchProviding)] = []
         // A provider that cannot even be constructed (missing credentials,
         // malformed URL) is a failed library too. Silently skipping it was
@@ -784,7 +791,6 @@ final class AppState: ObservableObject {
             }
         }
         guard !providers.isEmpty else {
-            isUnifiedSearching = false
             return ([], RemoteSearchReport(entries: entries))
         }
 
@@ -840,12 +846,14 @@ final class AppState: ObservableObject {
             case .song: kind = .song
             case .artist: kind = .artist
             case .album: kind = .album
+            case .folder: kind = .folder
             }
             let kindLabel: String
             switch kind {
             case .song: kindLabel = String(localized: "Song")
             case .artist: kindLabel = String(localized: "Artist")
             case .album: kindLabel = String(localized: "Album")
+            case .folder: kindLabel = String(localized: "Folder")
             }
             let detail = hit.subtitle?.trimmingCharacters(in: .whitespacesAndNewlines)
             let subtitle = [kindLabel, source.title, detail]

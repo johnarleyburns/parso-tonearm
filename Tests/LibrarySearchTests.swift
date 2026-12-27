@@ -25,6 +25,17 @@ import Testing
         #expect(filenameMatches == [trackID])
     }
 
+    /// Find's BPM/key/energy filter narrows by name too, and must see every match, not the first page.
+    @Test func testMatchingTrackIDsUsesTheSameMatchingAsSearch() async throws {
+        let store = try LibraryStore(inMemory: true)
+        let trackID = try await seedSearchFixture(into: store)
+        for query in ["sinn", "Nina", "Pastel", "Hidden Filename"] {
+            #expect(try await store.matchingTrackIDs(for: query) == [trackID])
+        }
+        #expect(try await store.matchingTrackIDs(for: "no such song").isEmpty)
+        #expect(try await store.matchingTrackIDs(for: " ").isEmpty)
+    }
+
     @Test func testSearchRejectsEmptyAndPunctuationOnlyQueries() async throws {
         let store = try LibraryStore(inMemory: true)
         _ = try await seedSearchFixture(into: store)

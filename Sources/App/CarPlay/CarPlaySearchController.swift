@@ -22,6 +22,7 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
     /// CarPlay calls `updatedSearchText` per keystroke.
     private static let debounce: Duration = .milliseconds(250)
     private static let enabledDetail = String(localized: "Songs, artists, albums")
+    private static let voiceDetail = String(localized: "Hands-free library search")
     private static let limitedDetail = String(localized: "Available when parked")
 
     private let interfaceController: CPInterfaceController
@@ -49,10 +50,11 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
     private(set) lazy var voiceEntryItem: CPListItem = {
         let item = CPListItem(
             text: String(localized: "Voice Search"),
-            detailText: String(localized: "Hands-free library search"),
+            detailText: Self.voiceDetail,
             image: UIImage(systemName: "mic.fill")
         )
-        item.handler = { [weak self] _, completion in
+        item.handler = { [weak self] item, completion in
+            (item as? CPListItem)?.setDetailText(Self.voiceDetail)
             self?.voice.present()
             completion()
         }
@@ -82,20 +84,76 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
         }
     }
 
-    func presentVoiceResults(for query: String, interfaceController: CPInterfaceController) async {
+    func disconnect() { voice.stop() }
+
+    /// Shown on the Voice Search row itself when CarPlay won't open the voice screen.
+    func showVoiceProblem(_ message: String) {
+        voiceEntryItem.setDetailText(message)
+    }
+
+    /// My Music first, then songs on connected libraries. The title repeats what was heard, and a
+    /// library that couldn't be searched is named instead of looking empty.
+    func voiceResults(for phrase: String) async -> CPListTemplate {
+        async let local = LibraryStore.shared.search(phrase)
+        let appState = AppState.shared
+        async let connected = appState?.remoteSongHits(matching: phrase)
         let cap = max(1, min(CPListTemplate.maximumItemCount, 24))
-        let rows = Array(((try? await LibraryStore.shared.search(query)) ?? []).prefix(cap))
-        let items = rows.enumerated().map { index, row -> CPListItem in
-            let item = CPListItem(text: row.track.title, detailText: TrackArtistDisplayPolicy.artistName(for: row))
-            item.handler = { _, completion in
-                AudioPlayer.shared.play(tracks: rows, startAt: index, source: .library)
-                interfaceController.pushTemplate(CPNowPlayingTemplate.shared, animated: true, completion: nil)
-                completion()
-            }
-            return item
+        let rows = Array(((try? await local) ?? []).prefix(cap))
+        let remote = await connected
+        let interfaceController = interfaceController
+
+        var sections: [CPListSection] = []
+        if !rows.isEmpty {
+            sections.append(CPListSection(
+                items: rows.enumerated().map { index, row -> CPListItem in
+                    let item = CPListItem(text: row.track.title,
+                                          detailText: TrackArtistDisplayPolicy.artistName(for: row))
+                    item.handler = { _, completion in
+                        AudioPlayer.shared.play(tracks: rows, startAt: index, source: .library)
+                        CarPlayRootBuilder.showNowPlaying(on: interfaceController)
+                        completion()
+                    }
+                    return item
+                },
+                header: String(localized: "My Music"), sectionIndexTitle: nil))
         }
-        let results = CPListTemplate(title: String(localized: "Voice Results"), sections: [CPListSection(items: items)])
-        interfaceController.pushTemplate(results, animated: true, completion: nil)
+        let songs = (remote?.songs ?? []).prefix(max(0, cap - rows.count))
+        if !songs.isEmpty {
+            sections.append(CPListSection(
+                items: songs.map { song -> CPListItem in
+                    let source = song.remoteSource?.title ?? ""
+                    let item = CPListItem(text: song.title, detailText: source)
+                    item.handler = { [weak item] _, completion in
+                        let item = item
+                        Task { @MainActor in
+                            if await AppState.shared?.playRemoteSong(song) == true {
+                                CarPlayRootBuilder.showNowPlaying(on: interfaceController)
+                            } else {
+                                item?.setDetailText(String(localized: "Couldn't start this track"))
+                            }
+                            completion()
+                        }
+                    }
+                    return item
+                },
+                header: String(localized: "Connected libraries"), sectionIndexTitle: nil))
+        }
+        let failures = (remote?.report.entries ?? []).compactMap { entry in
+            entry.failure.map { (title: entry.source.title, reason: $0.message) }
+        }
+        if !sections.isEmpty, !failures.isEmpty, rows.count + songs.count + failures.count <= CPListTemplate.maximumItemCount {
+            sections.append(CPListSection(
+                items: failures.map { failure -> CPListItem in
+                    let item = CPListItem(text: failure.title, detailText: failure.reason)
+                    item.isEnabled = false
+                    return item
+                },
+                header: String(localized: "Couldn’t be searched"), sectionIndexTitle: nil))
+        }
+        let results = CPListTemplate(title: "“\(phrase)”", sections: sections)
+        results.emptyViewTitleVariants = [String(localized: "No songs found")]
+        results.emptyViewSubtitleVariants = failures.map { "\($0.title): \($0.reason)" }
+        return results
     }
 
     // MARK: - CPSearchTemplateDelegate
@@ -138,7 +196,7 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
             // The result list becomes the queue, so the car's Next/Previous
             // walk the same results the driver just saw.
             AudioPlayer.shared.play(tracks: hit.rows, startAt: hit.index, source: .library)
-            interfaceController.pushTemplate(CPNowPlayingTemplate.shared, animated: true, completion: nil)
+            CarPlayRootBuilder.showNowPlaying(on: interfaceController)
         }
         completionHandler()
     }
