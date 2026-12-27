@@ -157,21 +157,36 @@ public struct CloudDriveProvider: RemoteLibraryProvider, RemoteSearchProviding {
         let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return [] }
         let access = try await accessProvider.access()
+        async let folders = searchesFoldersSeparately
+            ? items(for: .searchFolders(query: query, limit: Self.folderLimit), access: access) : []
+        let files = try await items(for: .search(query: query, limit: limit), access: access)
+        // A failed folder search must not hide the songs that were found.
+        let matches = ((try? await folders) ?? []).filter { $0.kind == .folder }
+            + files.filter { $0.kind == .file || !searchesFoldersSeparately }
+        let hits = matches.compactMap { item -> RemoteSearchHit? in
+            guard let node = remoteNode(from: item) else { return nil }
+            let credit = [item.tags?.artist, item.tags?.album].compactMap { $0 }.filter { !$0.isEmpty }
+            return RemoteSearchHit(
+                id: node.id, kind: node.kind == .directory ? .folder : .song,
+                title: item.tags?.title ?? item.name,
+                subtitle: credit.isEmpty ? item.folderName : credit.joined(separator: " · "), node: node)
+        }
+        return Array(hits.filter { $0.kind == .folder }.prefix(Self.folderLimit))
+            + Array(hits.filter { $0.kind == .song }.prefix(limit))
+    }
+
+    /// A handful is enough to spot the artist without pushing the songs off the screen.
+    private static let folderLimit = 8
+
+    private var searchesFoldersSeparately: Bool { provider == .box || provider == .dropbox }
+
+    private func items(for endpoint: CloudDriveAPI.Endpoint, access: CloudDriveAccess) async throws -> [CloudDriveItem] {
         let request = try CloudDriveAPI.request(
-            provider: provider,
-            endpoint: .search(query: query, limit: limit),
-            accessToken: access.accessToken,
-            environment: access.environment
-        )
+            provider: provider, endpoint: endpoint,
+            accessToken: access.accessToken, environment: access.environment)
         let (data, response) = try await session.data(for: request)
         try RemoteHTTPError.validate(response)
-        let hits = try CloudDriveAPI.decodeSearch(provider: provider, data: data)
-            .compactMap { item -> RemoteSearchHit? in
-                guard let node = remoteNode(from: item), node.kind == .audio else { return nil }
-                return RemoteSearchHit(id: node.id, kind: .song, title: item.name,
-                                       subtitle: item.folderName, node: node)
-            }
-        return Array(hits.prefix(limit))
+        return try CloudDriveAPI.decodeSearch(provider: provider, data: data)
     }
 
     public func resolve(node: RemoteNode) async throws -> ResolvedAsset {
