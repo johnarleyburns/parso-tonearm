@@ -99,7 +99,7 @@ public actor OAuthCloudDriveAccessProvider: CloudDriveAccessProviding {
     }
 }
 
-public struct CloudDriveProvider: RemoteLibraryProvider {
+public struct CloudDriveProvider: RemoteLibraryProvider, RemoteSearchProviding {
     public var provider: CloudDriveAPI.Provider
     public var accessProvider: any CloudDriveAccessProviding
     public var session: URLSession = .shared
@@ -151,6 +151,27 @@ public struct CloudDriveProvider: RemoteLibraryProvider {
         try RemoteHTTPError.validate(response)
         let page = RemotePathPolicy.cappedPage(try CloudDriveAPI.decodeListing(provider: provider, data: data))
         return page.items.compactMap(remoteNode)
+    }
+
+    public func search(query rawQuery: String, limit: Int = 40) async throws -> [RemoteSearchHit] {
+        let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return [] }
+        let access = try await accessProvider.access()
+        let request = try CloudDriveAPI.request(
+            provider: provider,
+            endpoint: .search(query: query, limit: limit),
+            accessToken: access.accessToken,
+            environment: access.environment
+        )
+        let (data, response) = try await session.data(for: request)
+        try RemoteHTTPError.validate(response)
+        let hits = try CloudDriveAPI.decodeSearch(provider: provider, data: data)
+            .compactMap { item -> RemoteSearchHit? in
+                guard let node = remoteNode(from: item), node.kind == .audio else { return nil }
+                return RemoteSearchHit(id: node.id, kind: .song, title: item.name,
+                                       subtitle: item.folderName, node: node)
+            }
+        return Array(hits.prefix(limit))
     }
 
     public func resolve(node: RemoteNode) async throws -> ResolvedAsset {
