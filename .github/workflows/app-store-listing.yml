@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: Inspect the listing, update notes, publish accessibility, or apply a localized update
+        description: Inspect the listing, attach a build, update notes, publish accessibility, or apply a localized update
         required: true
         default: inspect
         type: choice
         options:
           - inspect
           - apply
+          - attach
           - notes
           - accessibility
       locale:
@@ -85,6 +86,14 @@ jobs:
       - name: Inspect App Store listing
         if: inputs.command == 'inspect'
         run: ruby scripts/app_store_listing.rb inspect
+
+      - name: Attach a build
+        if: inputs.command == 'attach'
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+        run: ruby scripts/app_store_listing.rb attach --version "$VERSION" --build "$BUILD" --confirm "$CONFIRM"
 
       - name: Update App Review notes
         if: inputs.command == 'notes'
