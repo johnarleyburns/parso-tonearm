@@ -848,12 +848,14 @@ final class AppState: ObservableObject {
             case .song: kind = .song
             case .artist: kind = .artist
             case .album: kind = .album
+            case .folder: kind = .folder
             }
             let kindLabel: String
             switch kind {
             case .song: kindLabel = String(localized: "Song")
             case .artist: kindLabel = String(localized: "Artist")
             case .album: kindLabel = String(localized: "Album")
+            case .folder: kindLabel = String(localized: "Folder")
             }
             let detail = hit.subtitle?.trimmingCharacters(in: .whitespacesAndNewlines)
             let subtitle = [kindLabel, source.title, detail]

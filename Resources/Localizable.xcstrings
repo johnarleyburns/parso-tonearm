@@ -204,6 +204,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目前没有推荐。" } }
       }
     },
+    "Opens this folder" : {
+      "comment" : "Search result hint",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens this folder" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffnet diesen Ordner" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre esta carpeta" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvre ce dossier" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このフォルダを開きます" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre esta pasta" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开此文件夹" } }
+      }
+    },
     "Paused at %lld of %lld tracks" : {
       "comment" : "UI text shown in: Settings View Library Sections (Sources/Features/Settings/SettingsView+LibrarySections.swift)",
       "localizations" : {

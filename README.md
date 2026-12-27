@@ -66,6 +66,10 @@ name can be combined with the Sound Index's BPM, key and energy. Name search sta
 Subsonic, Jellyfin, Emby, Plex, Box, Dropbox and OneDrive libraries. Songs in other remote
 libraries are searchable once added to My Music.
 
+Box, Dropbox and OneDrive are matched by file and folder name, so an artist's folder is found and
+can be opened or added whole. Adding cloud songs to My Music also reads the artist, album and title
+from the files, and from then on they are found by those too.
+
 ### Apple Podcasts
 
 The **Podcasts** pill searches Apple's public podcast catalog through the iTunes Search API.
