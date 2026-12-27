@@ -23527,6 +23527,54 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entrar novamente" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重新登录" } }
       }
+    },
+    "Reading artists and albums… %lld of %lld" : {
+      "comment" : "Cloud tags",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reading artists and albums… %lld of %lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Interpreten und Alben werden gelesen … %lld von %lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Leyendo artistas y álbumes… %lld de %lld" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lecture des artistes et des albums… %lld sur %lld" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーティストとアルバムを読み込み中… %lld / %lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Lendo artistas e álbuns… %lld de %lld" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "正在读取艺人和专辑… %lld / %lld" } }
+      }
+    },
+    "The songs are already in My Music. You can stop and add this folder again later to finish." : {
+      "comment" : "Cloud tags",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The songs are already in My Music. You can stop and add this folder again later to finish." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Titel sind bereits in „Meine Musik“. Du kannst stoppen und den Ordner später erneut hinzufügen, um den Rest zu lesen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las canciones ya están en Mi música. Puedes parar y volver a añadir esta carpeta más tarde para terminar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les morceaux sont déjà dans Ma musique. Vous pouvez arrêter et ajouter à nouveau ce dossier plus tard pour terminer." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "曲はすでにマイミュージックに追加されています。停止しても、後でこのフォルダをもう一度追加すれば続きを読み込めます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As músicas já estão em Minhas músicas. Você pode parar e adicionar esta pasta de novo depois para terminar." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "歌曲已在“我的音乐”中。你可以停止，稍后再次添加此文件夹以完成读取。" } }
+      }
+    },
+    "%lld files couldn’t be read for artist and album. Add the folder again to retry." : {
+      "comment" : "Cloud tags",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld files couldn’t be read for artist and album. Add the folder again to retry." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bei %lld Dateien konnten Interpret und Album nicht gelesen werden. Füge den Ordner erneut hinzu, um es noch einmal zu versuchen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se ha podido leer el artista y el álbum de %lld archivos. Vuelve a añadir la carpeta para reintentarlo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de lire l’artiste et l’album de %lld fichiers. Ajoutez à nouveau le dossier pour réessayer." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld件のファイルのアーティストとアルバムを読み込めませんでした。フォルダをもう一度追加して再試行してください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível ler o artista e o álbum de %lld arquivos. Adicione a pasta de novo para tentar outra vez." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "有 %lld 个文件无法读取艺人和专辑。请再次添加文件夹重试。" } }
+      }
+    },
+    "Added artist and album from the file" : {
+      "comment" : "Cloud tags",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Added artist and album from the file" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Interpret und Album aus der Datei übernommen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Artista y álbum añadidos desde el archivo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Artiste et album ajoutés depuis le fichier" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ファイルからアーティストとアルバムを追加しました" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Artista e álbum adicionados do arquivo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已从文件中添加艺人和专辑" } }
+      }
     }
   },
   "version" : "1.0"
