@@ -84,7 +84,7 @@ final class CarPlayVoiceSearchController: NSObject {
         guard recognizer.isAvailable else { return close(showing: "microphone") }
         do {
             resumesMusic = AudioPlayer.shared.isPlaying
-            if resumesMusic { AudioPlayer.shared.pause() }
+            if resumesMusic { AudioPlayer.shared.pausePlayback() }
             holdsMicrophone = true
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.record, mode: .measurement, options: [.duckOthers, .allowBluetoothHFP])
@@ -181,7 +181,7 @@ final class CarPlayVoiceSearchController: NSObject {
         try? session.setCategory(.playback, mode: .default)
         if resumesMusic {
             resumesMusic = false
-            AudioPlayer.shared.resume()
+            AudioPlayer.shared.resumePlayback()
         }
     }
 
