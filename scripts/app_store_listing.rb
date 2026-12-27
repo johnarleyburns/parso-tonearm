@@ -11,6 +11,8 @@
 #     [--version 1.1] [--build 1112] [--create-version 1.1] [--metadata FILE]
 #   scripts/app_store_listing.rb attach --version 1.2 --build 1190 \
 #     --confirm UPDATE
+#   scripts/app_store_listing.rb text --metadata DIR --version 1.2 \
+#     [--confirm UPDATE]
 #   scripts/app_store_listing.rb notes --notes FILE [--version 1.1] \
 #     --confirm UPDATE
 #   scripts/app_store_listing.rb accessibility --confirm PUBLISH
@@ -19,7 +21,8 @@
 # metadata file is supplied, updates the localized listing. Non-English
 # screenshots are read from a subdirectory named for the app locale's language
 # (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`). The attach command
-# sets a version's build and nothing else. The notes command replaces
+# sets a version's build and nothing else. The text command updates listing
+# text in every locale, or previews it without UPDATE. The notes command replaces
 # the App Review notes and is guarded by `--confirm UPDATE`. The accessibility
 # command publishes every draft accessibility declaration and is guarded by
 # `--confirm PUBLISH`.
@@ -683,6 +686,61 @@ def attach_only(api, requested_version, build_version, confirmation)
   attach_build(api, app, version, build_version)
 end
 
+TEXT_LIMITS = { "description" => 4000, "promotionalText" => 170, "whatsNew" => 4000 }.freeze
+
+# Update the description, promotional text and What's New of every locale in a
+# metadata directory, writing only what differs. Everything is checked before
+# the first write. Without UPDATE it only prints the differences. Screenshots,
+# keywords, URLs, App Information and the attached build are never touched.
+def update_text(api, metadata_dir, requested_version, confirmation)
+  abort "--version is required for text" if requested_version.to_s.empty?
+  files = Dir[File.join(metadata_dir, "*.json")].sort
+  abort "No metadata files in #{metadata_dir}" if files.empty?
+  app = app_record(api)
+  version = editable_version(api, app, requested_version)
+  abort "App Store version #{requested_version} is not editable or does not exist" unless version
+
+  changes = files.map do |file|
+    metadata = JSON.parse(File.read(file, encoding: "UTF-8"))
+    locale = metadata.fetch("locale")
+    existing = localization(api, version, locale)
+    abort "Version #{requested_version} has no #{locale} localization" unless existing
+    wanted = metadata.slice(*TEXT_LIMITS.keys)
+    wanted.each do |key, value|
+      abort "#{locale} #{key} is empty" if value.to_s.strip.empty?
+      abort "#{locale} #{key} is over #{TEXT_LIMITS[key]} characters" if value.length > TEXT_LIMITS[key]
+    end
+    changed = wanted.reject { |key, value| existing.dig("attributes", key).to_s.strip == value.strip }
+    changed.each do |key, value|
+      puts "#{locale} #{key}"
+      live = existing.dig("attributes", key).to_s.lines.map(&:chomp)
+      new = value.lines.map(&:chomp)
+      (live - new).each { |line| puts "  - #{line}" }
+      (new - live).each { |line| puts "  + #{line}" }
+    end
+    [locale, existing, changed]
+  end
+  changes.reject! { |_, _, changed| changed.empty? }
+  if changes.empty?
+    puts "Listing text already up to date"
+    return
+  end
+  unless confirmation == "UPDATE"
+    puts "Preview only; pass --confirm UPDATE to write #{changes.length} locales"
+    return
+  end
+  changes.each do |locale, existing, changed|
+    api.patch("/appStoreVersionLocalizations/#{existing.fetch('id')}", {
+      data: {
+        type: "appStoreVersionLocalizations",
+        id: existing.fetch("id"),
+        attributes: changed
+      }
+    })
+    puts "Updated #{locale} text: #{changed.keys.join(', ')}"
+  end
+end
+
 def screenshot_prefix(locale)
   dir = {
     "de-DE" => "de",
@@ -877,6 +935,9 @@ when "apply"
   )
 when "attach"
   attach_only(api, options[:version], options[:build], options[:confirm])
+when "text"
+  abort "--metadata DIR is required for text" unless options[:metadata]
+  update_text(api, options[:metadata], options[:version], options[:confirm])
 when "notes"
   abort "--notes is required for notes" unless options[:notes]
   update_review_notes(api, options[:notes], options[:version], options[:confirm])
@@ -885,5 +946,5 @@ when "accessibility"
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|attach|notes|accessibility|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|attach|text|notes|accessibility|remove ..."
 end
