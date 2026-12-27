@@ -13,7 +13,7 @@ public enum EmbyAPI {
     public static let defaultClient = Client(
         name: "Tonearm",
         device: "iPhone",
-        deviceID: "tonearm-ios-emby",
+        deviceID: RemoteClientIdentity.current,
         version: "1.0"
     )
 

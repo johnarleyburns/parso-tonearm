@@ -45,7 +45,7 @@ import Testing
         #expect(request.value(forHTTPHeaderField: "X-Emby-Token") == "token-1")
         #expect(
             request.value(forHTTPHeaderField: "X-Emby-Authorization") ==
-            #"MediaBrowser Client="Tonearm", Device="iPhone", DeviceId="tonearm-ios-emby", Version="1.0", Token="token-1""#
+            #"MediaBrowser Client="Tonearm", Device="iPhone", DeviceId="\#(RemoteClientIdentity.current)", Version="1.0", Token="token-1""#
         )
     }
 

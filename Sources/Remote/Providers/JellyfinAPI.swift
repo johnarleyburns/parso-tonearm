@@ -4,7 +4,7 @@ public enum JellyfinAPI {
     public static let defaultClient = Client(
         name: "Tonearm",
         device: "iPhone",
-        deviceID: "tonearm-ios",
+        deviceID: RemoteClientIdentity.current,
         version: "1.0"
     )
 

@@ -49,9 +49,44 @@ public enum RemoteSearchPolicy {
 /// impossible to act on when every connection indicator was green. This keeps
 /// the source's name, the real error, and a concrete recovery step.
 public struct RemoteSearchFailure: Identifiable, Equatable, Sendable {
+    public enum Reason: Equatable, Sendable {
+        case signInRejected
+        case accessDenied
+        case unreachable
+        case timedOut
+        case offline
+        case serverProblem
+        case other
+
+        init(_ error: any Error) {
+            if let http = error as? RemoteHTTPError {
+                switch http.statusCode {
+                case 401: self = .signInRejected
+                case 403: self = .accessDenied
+                case 500...: self = .serverProblem
+                default: self = .other
+                }
+                return
+            }
+            // Subsonic answers 200 and puts "wrong username or password" in the body.
+            if case .remote(code: 40, message: _)? = error as? SubsonicAPI.Error {
+                self = .signInRejected
+                return
+            }
+            switch (error as? URLError)?.code {
+            case .timedOut: self = .timedOut
+            case .cannotConnectToHost, .cannotFindHost: self = .unreachable
+            case .notConnectedToInternet, .networkConnectionLost: self = .offline
+            case .userAuthenticationRequired, .userCancelledAuthentication: self = .signInRejected
+            default: self = .other
+            }
+        }
+    }
+
     public var sourceID: Int64?
     public var sourceTitle: String
     public var sourceKind: SourceKind
+    public var reason: Reason
     public var message: String
     public var recovery: String
 
@@ -64,23 +99,18 @@ public struct RemoteSearchFailure: Identifiable, Equatable, Sendable {
         sourceTitle = source.title
         sourceKind = source.kind
 
-        let nsError = error as NSError
-        if nsError.domain == NSURLErrorDomain {
-            switch nsError.code {
-            case NSURLErrorTimedOut:
-                message = String(localized: "Timed out after six seconds.", bundle: .module)
-            case NSURLErrorCannotConnectToHost, NSURLErrorCannotFindHost:
-                message = String(localized: "Could not reach the server.", bundle: .module)
-            case NSURLErrorNotConnectedToInternet, NSURLErrorNetworkConnectionLost:
-                message = String(localized: "The network connection was lost.", bundle: .module)
-            case NSURLErrorUserAuthenticationRequired, NSURLErrorUserCancelledAuthentication:
-                message = String(localized: "The server rejected the saved credentials.", bundle: .module)
-            default:
-                message = nsError.localizedDescription
-            }
-        } else {
-            message = (error as? LocalizedError)?.errorDescription
-                ?? error.localizedDescription
+        reason = Reason(error)
+        switch reason {
+        case .timedOut:
+            message = String(localized: "Timed out after six seconds.", bundle: .module)
+        case .unreachable:
+            message = String(localized: "Could not reach the server.", bundle: .module)
+        case .offline:
+            message = String(localized: "The network connection was lost.", bundle: .module)
+        case .signInRejected where !(error is RemoteHTTPError):
+            message = String(localized: "The server rejected the saved credentials.", bundle: .module)
+        default:
+            message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
         }
         if message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             message = String(localized: "Search failed without an error message.", bundle: .module)
@@ -90,7 +120,7 @@ public struct RemoteSearchFailure: Identifiable, Equatable, Sendable {
         case .plex:
             recovery = String(localized: "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network.", bundle: .module)
         case .jellyfin, .emby:
-            recovery = String(localized: "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected.", bundle: .module)
+            recovery = String(localized: "Open Libraries, choose this server, then Reconnect Library to sign in again.", bundle: .module)
         case .subsonic:
             recovery = String(localized: "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches.", bundle: .module)
         default:
