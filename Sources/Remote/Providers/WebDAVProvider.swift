@@ -84,9 +84,7 @@ public struct WebDAVProvider: RemoteLibraryProvider {
         """.utf8)
 
         let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
+        try RemoteHTTPError.validate(response)
         let listing = try WebDAVParser.parse(data, basePath: url.path)
         // WebDAVParser returns paths relative to the folder being browsed.
         // RemoteNode.path is always relative to the provider root, because

@@ -187,10 +187,11 @@ public struct JellyfinProvider: RemoteLibraryProvider, RemoteSearchProviding {
               let token = String(data: tokenData, encoding: .utf8) else {
             throw URLError(.userAuthenticationRequired)
         }
+        let demo = try? JSONDecoder().decode(JellyfinDemoSession.SavedSession.self, from: tokenData)
         return JellyfinProvider(
             baseURL: try JellyfinAPI.normalizeBaseURL(rawURL),
-            userID: userID,
-            accessToken: token
+            userID: demo?.userID ?? userID,
+            accessToken: demo?.accessToken ?? token
         )
     }
 
@@ -202,9 +203,7 @@ public struct JellyfinProvider: RemoteLibraryProvider, RemoteSearchProviding {
             client: client
         )
         let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
+        try RemoteHTTPError.validate(response)
         return try JellyfinAPI.decodeItems(data)
     }
 

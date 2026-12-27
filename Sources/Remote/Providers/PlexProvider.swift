@@ -228,9 +228,7 @@ public struct PlexProvider: RemoteLibraryProvider, RemoteSearchProviding {
     private func data(for endpoint: PlexAPI.Endpoint) async throws -> Data {
         let request = try PlexAPI.request(baseURL: baseURL, endpoint: endpoint, token: token, client: client)
         let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
+        try RemoteHTTPError.validate(response)
         return data
     }
 
