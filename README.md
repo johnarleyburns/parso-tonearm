@@ -1,5 +1,20 @@
 # Platterhead
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://johnarleyburns.github.io/parso-tonearm/assets/iphone-light-listen.webp">
+    <img src="https://johnarleyburns.github.io/parso-tonearm/assets/iphone-dark-listen.webp" width="30%" alt="Listen: continue your queue and see your most played songs">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://johnarleyburns.github.io/parso-tonearm/assets/iphone-light-now-playing.webp">
+    <img src="https://johnarleyburns.github.io/parso-tonearm/assets/iphone-dark-now-playing.webp" width="30%" alt="Now Playing: artwork, controls and the queue">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://johnarleyburns.github.io/parso-tonearm/assets/iphone-light-find.webp">
+    <img src="https://johnarleyburns.github.io/parso-tonearm/assets/iphone-dark-find.webp" width="30%" alt="Find: one search across your music">
+  </picture>
+</p>
+
 [![iOS Build & TestFlight](https://github.com/johnarleyburns/parso-tonearm/actions/workflows/ios.yml/badge.svg)](https://github.com/johnarleyburns/parso-tonearm/actions/workflows/ios.yml)
 
 **App Store:** <https://apps.apple.com/us/app/platterhead/id6787837058>
