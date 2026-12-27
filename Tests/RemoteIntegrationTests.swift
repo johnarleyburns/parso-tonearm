@@ -60,7 +60,7 @@ import Testing
             _ = try await badSubsonic.refresh()
             Issue.record("Bad subsonic credentials should be rejected")
         } catch {
-            #expect(error as? URLError != nil)
+            #expect(error is RemoteHTTPError)
         }
 
         let badWebDAV = WebDAVProvider(
@@ -72,7 +72,7 @@ import Testing
             _ = try await badWebDAV.refresh()
             Issue.record("Bad webdav credentials should be rejected")
         } catch {
-            #expect(error as? URLError != nil)
+            #expect(error is RemoteHTTPError)
         }
 
         let badJellyfin = JellyfinProvider(
@@ -84,7 +84,7 @@ import Testing
             _ = try await badJellyfin.refresh()
             Issue.record("Bad jellyfin token should be rejected")
         } catch {
-            #expect(error as? URLError != nil)
+            #expect(error is RemoteHTTPError)
         }
 
         let badPlex = PlexProvider(
@@ -95,7 +95,7 @@ import Testing
             _ = try await badPlex.refresh()
             Issue.record("Bad plex token should be rejected")
         } catch {
-            #expect(error as? URLError != nil)
+            #expect(error is RemoteHTTPError)
         }
 
         let subsonic = SubsonicProvider(
@@ -269,7 +269,7 @@ import Testing
             _ = try await remote.browse(path: "")
             Issue.record("Browse with bad token should throw")
         } catch {
-            #expect(error as? URLError != nil)
+            #expect(error is RemoteHTTPError)
         }
     }
 

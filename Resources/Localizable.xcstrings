@@ -21319,17 +21319,6 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } }
       }
     },
-    "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and confirm its URL and API key under Settings. The connection badge can be green while a search request is rejected." } }
-      }
-    },
     "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
@@ -23437,6 +23426,102 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@を検索" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Buscar em %@" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "搜索 %@" } }
+      }
+    },
+    "Sign-in rejected (401)" : {
+      "comment" : "Remote library search errors",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign-in rejected (401)" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Anmeldung abgelehnt (401)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicio de sesión rechazado (401)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connexion refusée (401)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインが拒否されました（401）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Login recusado (401)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "登录被拒绝（401）" } }
+      }
+    },
+    "Access denied (403)" : {
+      "comment" : "Remote library search errors",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Access denied (403)" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zugriff verweigert (403)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Acceso denegado (403)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Accès refusé (403)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アクセスが拒否されました（403）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Acesso negado (403)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "访问被拒绝（403）" } }
+      }
+    },
+    "Not found on the server (404)" : {
+      "comment" : "Remote library search errors",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not found on the server (404)" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Auf dem Server nicht gefunden (404)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontró en el servidor (404)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Introuvable sur le serveur (404)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サーバーで見つかりません（404）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não encontrado no servidor (404)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "服务器上未找到（404）" } }
+      }
+    },
+    "Too many requests, try again shortly (429)" : {
+      "comment" : "Remote library search errors",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Too many requests, try again shortly (429)" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zu viele Anfragen, bitte gleich erneut versuchen (429)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Demasiadas solicitudes, inténtalo de nuevo en breve (429)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trop de requêtes, réessayez dans un instant (429)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "リクエストが多すぎます。しばらくしてからやり直してください（429）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Muitas solicitações, tente novamente em instantes (429)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "请求过多，请稍后重试（429）" } }
+      }
+    },
+    "The server had a problem (%lld)" : {
+      "comment" : "Remote library search errors",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The server had a problem (%lld)" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Beim Server ist ein Problem aufgetreten (%lld)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El servidor tuvo un problema (%lld)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le serveur a rencontré un problème (%lld)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サーバーで問題が発生しました（%lld）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O servidor teve um problema (%lld)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "服务器出现问题（%lld）" } }
+      }
+    },
+    "The server refused the request (%lld)" : {
+      "comment" : "Remote library search errors",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The server refused the request (%lld)" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der Server hat die Anfrage abgelehnt (%lld)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El servidor rechazó la solicitud (%lld)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le serveur a refusé la requête (%lld)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サーバーがリクエストを拒否しました（%lld）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O servidor recusou a solicitação (%lld)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "服务器拒绝了请求（%lld）" } }
+      }
+    },
+    "Signed in to %@ again." : {
+      "comment" : "Remote library search errors",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Signed in to %@ again." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erneut bei %@ angemeldet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se volvió a iniciar sesión en %@." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nouvelle connexion à %@ effectuée." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@に再度サインインしました。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Login em %@ feito novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已重新登录 %@。" } }
+      }
+    },
+    "Open Libraries, choose this server, then Reconnect Library to sign in again." : {
+      "comment" : "Remote library search errors",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, choose this server, then Reconnect Library to sign in again." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffne „Bibliotheken“, wähle diesen Server und tippe auf „Bibliothek erneut verbinden“, um dich erneut anzumelden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre Bibliotecas, elige este servidor y toca «Volver a conectar la biblioteca» para iniciar sesión de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrez Bibliothèques, choisissez ce serveur, puis Reconnecter la bibliothèque pour vous reconnecter." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "「ライブラリ」でこのサーバーを選び、「ライブラリを再接続」からもう一度サインインしてください。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra Bibliotecas, escolha este servidor e toque em Reconectar biblioteca para entrar novamente." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开“资料库”，选择此服务器，然后点按“重新连接媒体库”以重新登录。" } }
       }
     }
   },

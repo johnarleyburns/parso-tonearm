@@ -148,9 +148,7 @@ public struct CloudDriveProvider: RemoteLibraryProvider {
             environment: access.environment
         )
         let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
+        try RemoteHTTPError.validate(response)
         let page = RemotePathPolicy.cappedPage(try CloudDriveAPI.decodeListing(provider: provider, data: data))
         return page.items.compactMap(remoteNode)
     }
@@ -214,9 +212,7 @@ public struct CloudDriveProvider: RemoteLibraryProvider {
             )
         case .dropbox, .pCloud:
             let (data, response) = try await session.data(for: request)
-            guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
-                throw URLError(.badServerResponse)
-            }
+            try RemoteHTTPError.validate(response)
             return try CloudDriveAPI.decodeResolvedAsset(
                 provider: provider,
                 data: data,
@@ -224,9 +220,7 @@ public struct CloudDriveProvider: RemoteLibraryProvider {
             )
         case .yandexDisk:
             let (data, response) = try await session.data(for: request)
-            guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
-                throw URLError(.badServerResponse)
-            }
+            try RemoteHTTPError.validate(response)
             let decoded = try CloudDriveAPI.decodeResolvedAsset(
                 provider: provider,
                 data: data,

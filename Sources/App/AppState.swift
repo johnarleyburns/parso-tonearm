@@ -134,6 +134,9 @@ final class AppState: ObservableObject {
     /// a rejected search.
     @Published private(set) var remoteSearchFailures: [RemoteSearchFailure] = []
     var remoteSearchFailureCount: Int { remoteSearchFailures.count }
+    /// Libraries this search had to sign in to again (only the public Jellyfin demo), so the
+    /// results can say that it happened.
+    @Published private(set) var remoteSignedInAgain: [String] = []
     /// Shared musical metadata for My Music and the DJ load browser.  This is
     /// refreshed from the same persisted discovery/DJ-prep records after a
     /// catalog reload, so existing and newly onboarded tracks get BPM and key
@@ -727,6 +730,7 @@ final class AppState: ObservableObject {
             searchResults = []
             unifiedSearchResults = []
             remoteSearchFailures = []
+            remoteSignedInAgain = []
             isUnifiedSearching = false
             return
         }
@@ -735,6 +739,7 @@ final class AppState: ObservableObject {
         // debounced local/remote work is in flight.
         unifiedSearchResults = []
         remoteSearchFailures = []
+        remoteSignedInAgain = []
         isUnifiedSearching = true
 
         async let local: Void = refreshLocalUnifiedResults(for: query)
@@ -743,6 +748,7 @@ final class AppState: ObservableObject {
         guard generation == unifiedSearchGeneration,
               searchText.trimmingCharacters(in: .whitespacesAndNewlines) == query else { return }
         remoteSearchFailures = remote.failures
+        remoteSignedInAgain = remote.signedInAgain
         unifiedSearchResults = mergedResults(local: unifiedSearchResults,
                                              remote: remote.results)
         isUnifiedSearching = false
@@ -765,11 +771,11 @@ final class AppState: ObservableObject {
                                              })
     }
 
-    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], failures: [RemoteSearchFailure]) {
+    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], failures: [RemoteSearchFailure], signedInAgain: [String]) {
         let candidates = sources.filter {
             RemoteSearchPolicy.searchableSourceKinds.contains($0.kind)
         }
-        guard !candidates.isEmpty else { return ([], []) }
+        guard !candidates.isEmpty else { return ([], [], []) }
 
         isUnifiedSearching = true
         var providers: [(Source, any RemoteSearchProviding)] = []
@@ -788,36 +794,39 @@ final class AppState: ObservableObject {
         }
         guard !providers.isEmpty else {
             isUnifiedSearching = false
-            return ([], setupFailures)
+            return ([], setupFailures, [])
         }
 
         let outcomes = await withTaskGroup(
-            of: (Source, [RemoteSearchHit], RemoteSearchFailure?).self,
-            returning: [(Source, [RemoteSearchHit], RemoteSearchFailure?)].self
+            of: (Source, JellyfinDemoSession.Outcome, RemoteSearchFailure?).self,
+            returning: [(Source, JellyfinDemoSession.Outcome, RemoteSearchFailure?)].self
         ) { group in
             for (source, provider) in providers {
                 group.addTask {
                     do {
-                        let hits = try await Self.searchWithTimeout(
-                            provider: provider, query: query, limit: 24)
-                        return (source, hits, nil)
+                        let outcome = try await Self.searchWithTimeout(
+                            source: source, provider: provider, query: query, limit: 24)
+                        return (source, outcome, nil)
                     } catch {
-                        return (source, [], RemoteSearchFailure(source: source, error: error))
+                        return (source, .init(hits: [], signedInAgain: false),
+                                RemoteSearchFailure(source: source, error: error))
                     }
                 }
             }
-            var collected: [(Source, [RemoteSearchHit], RemoteSearchFailure?)] = []
+            var collected: [(Source, JellyfinDemoSession.Outcome, RemoteSearchFailure?)] = []
             for await outcome in group { collected.append(outcome) }
             return collected
         }
 
         var failures = setupFailures
         var rawHits: [(Source, RemoteSearchHit)] = []
-        for (source, hits, failure) in outcomes {
+        var signedInAgain: [String] = []
+        for (source, outcome, failure) in outcomes {
             if let failure { failures.append(failure) }
-            rawHits.append(contentsOf: hits.map { (source, $0) })
+            if outcome.signedInAgain { signedInAgain.append(source.title) }
+            rawHits.append(contentsOf: outcome.hits.map { (source, $0) })
         }
-        guard !rawHits.isEmpty else { return ([], failures) }
+        guard !rawHits.isEmpty else { return ([], failures, signedInAgain) }
 
         var excludedByKind: [SourceKind: Set<String>] = [:]
         var existingByKind: [SourceKind: Set<String>] = [:]
@@ -856,7 +865,7 @@ final class AppState: ObservableObject {
                 remoteSource: source,
                 isInLibrary: existingByKind[source.kind]?.contains(hit.id) == true))
         }
-        return (results, failures)
+        return (results, failures, signedInAgain)
     }
 
     private func mergedResults(local: [UnifiedSearchResult],
@@ -867,19 +876,21 @@ final class AppState: ObservableObject {
     }
 
     nonisolated private static func searchWithTimeout(
+        source: Source,
         provider: any RemoteSearchProviding,
         query: String,
         limit: Int
-    ) async throws -> [RemoteSearchHit] {
-        try await withThrowingTaskGroup(of: [RemoteSearchHit].self) { group in
+    ) async throws -> JellyfinDemoSession.Outcome {
+        try await withThrowingTaskGroup(of: JellyfinDemoSession.Outcome.self) { group in
             group.addTask {
-                try await provider.search(query: query, limit: limit)
+                try await JellyfinDemoSession.search(
+                    source: source, provider: provider, query: query, limit: limit)
             }
             group.addTask {
                 try await Task.sleep(for: .seconds(6))
                 throw URLError(.timedOut)
             }
-            guard let first = try await group.next() else { return [] }
+            guard let first = try await group.next() else { throw CancellationError() }
             group.cancelAll()
             return first
         }

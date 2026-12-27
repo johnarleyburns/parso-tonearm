@@ -46,6 +46,13 @@ struct UnifiedSearchResultsView: View {
                     }
                     .padding(.vertical, 8)
                 }
+                ForEach(appState.remoteSignedInAgain, id: \.self) { title in
+                    Text("Signed in to \(title) again.")
+                        .font(Typography.caption)
+                        .foregroundStyle(Palette.inkTertiary)
+                        .padding(.vertical, 4)
+                        .accessibilityIdentifier("\(identifier).signedInAgain")
+                }
                 if !remoteFailures.isEmpty {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(remoteFailures.count == 1

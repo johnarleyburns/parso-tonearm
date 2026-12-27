@@ -227,9 +227,7 @@ public struct SubsonicProvider: RemoteLibraryProvider, RemoteSearchProviding {
     private func data(for endpoint: SubsonicAPI.Endpoint) async throws -> Data {
         let url = try SubsonicAPI.url(baseURL: baseURL, endpoint: endpoint, auth: auth(), format: format)
         let (data, response) = try await session.data(from: url)
-        guard let http = response as? HTTPURLResponse, (200 ..< 300).contains(http.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
+        try RemoteHTTPError.validate(response)
         return data
     }
 
