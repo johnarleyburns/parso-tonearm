@@ -27,9 +27,15 @@ class FakeApi
     else raise "unexpected GET #{path}"
     end
   end
-  def patch(path, body) = puts("WRITE PATCH #{path} #{body.dig(:data, :id)}")
-  def post(path, _body) = puts("WRITE POST #{path}")
-  def delete(path) = puts("WRITE DELETE #{path}")
+  def patch(path, body)
+    puts("WRITE PATCH #{path} #{body.dig(:data, :id)}")
+  end
+  def post(path, _body)
+    puts("WRITE POST #{path}")
+  end
+  def delete(path)
+    puts("WRITE DELETE #{path}")
+  end
 end
 eval(source.sub("api = Api.new", "api = FakeApi.new"), TOPLEVEL_BINDING, "app_store_listing.rb")
 RUBY
