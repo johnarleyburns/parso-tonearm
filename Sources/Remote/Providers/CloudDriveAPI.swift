@@ -65,6 +65,8 @@ public enum CloudDriveAPI {
         /// Metadata for one file. Used by Google Drive Picker,
         /// where the app has file IDs rather than a folder to list.
         case metadataFile(id: String)
+        /// Audio files whose name matches, anywhere in the drive. Box, Dropbox and OneDrive only.
+        case search(query: String, limit: Int)
     }
 
     public enum Error: Swift.Error, Equatable {
@@ -256,7 +258,68 @@ public enum CloudDriveAPI {
             request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
             return request
 
-        case (_, .metadataFile):
+        case (.box, .search(let query, let limit)):
+            var components = URLComponents(url: environment.baseURL
+                .appendingPathComponent("2.0", isDirectory: true)
+                .appendingPathComponent("search"), resolvingAgainstBaseURL: false)!
+            // Box reads uppercase AND/OR/NOT and double quotes as operators.
+            let words = query.lowercased().replacingOccurrences(of: "\"", with: "")
+            components.queryItems = [
+                URLQueryItem(name: "query", value: words),
+                URLQueryItem(name: "type", value: "file"),
+                URLQueryItem(name: "content_types", value: "name"),
+                URLQueryItem(name: "file_extensions",
+                             value: RemotePathPolicy.audioExtensions.sorted().joined(separator: ",")),
+                URLQueryItem(name: "fields", value: "name,size,type,parent"),
+                URLQueryItem(name: "limit", value: String(max(1, min(limit, 200)))),
+            ]
+            var request = URLRequest(url: components.url!)
+            request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+            return request
+
+        case (.dropbox, .search(let query, let limit)):
+            var request = URLRequest(url: environment.baseURL
+                .appendingPathComponent("2", isDirectory: true)
+                .appendingPathComponent("files", isDirectory: true)
+                .appendingPathComponent("search_v2"))
+            request.httpMethod = "POST"
+            request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = try JSONSerialization.data(withJSONObject: [
+                "query": query,
+                "options": [
+                    "filename_only": true,
+                    "file_status": "active",
+                    "file_extensions": RemotePathPolicy.audioExtensions.sorted(),
+                    "max_results": max(1, min(limit, 1000)),
+                ] as [String: Any],
+            ])
+            return request
+
+        case (.oneDrive, .search(let query, _)):
+            // The query sits inside the path as an OData string, so a quote is doubled and
+            // everything outside the unreserved set is escaped by hand.
+            let unreserved = CharacterSet(charactersIn:
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+            let literal = query.replacingOccurrences(of: "'", with: "''")
+                .addingPercentEncoding(withAllowedCharacters: unreserved) ?? ""
+            guard var components = URLComponents(url: environment.baseURL, resolvingAgainstBaseURL: false) else {
+                throw Error.malformedResponse
+            }
+            let base = components.percentEncodedPath.hasSuffix("/")
+                ? String(components.percentEncodedPath.dropLast()) : components.percentEncodedPath
+            components.percentEncodedPath = "\(base)/v1.0/me/drive/root/search(q='\(literal)')"
+            // Graph cannot filter this call by file type; the provider keeps only audio.
+            components.queryItems = [
+                URLQueryItem(name: "$top", value: "200"),
+                URLQueryItem(name: "$select", value: "id,name,size,file,folder,parentReference"),
+            ]
+            guard let url = components.url else { throw Error.malformedResponse }
+            var request = URLRequest(url: url)
+            request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+            return request
+
+        case (_, .metadataFile), (_, .search):
             throw Error.unsupportedProvider
         }
     }
@@ -304,6 +367,18 @@ public enum CloudDriveAPI {
             }
             return try items.map(decodeYandexItem)
         }
+    }
+
+    /// Dropbox wraps each search match; Box and OneDrive answer in their listing's shape.
+    public static func decodeSearch(provider: Provider, data: Data) throws -> [CloudDriveItem] {
+        guard provider == .dropbox else { return try decodeListing(provider: provider, data: data) }
+        guard let dict = try jsonObject(data) as? [String: Any],
+              let matches = dict["matches"] as? [[String: Any]] else {
+            throw Error.missingField("matches")
+        }
+        return try matches
+            .compactMap { ($0["metadata"] as? [String: Any])?["metadata"] as? [String: Any] }
+            .map(decodeDropboxItem)
     }
 
     public static func decodeResolvedAsset(provider: Provider,
@@ -356,7 +431,10 @@ public enum CloudDriveAPI {
             kind: tag == "folder" ? .folder : .file,
             sizeBytes: int64(dict["size"]),
             contentType: inferredContentType(name: name),
-            temporaryURL: nil
+            temporaryURL: nil,
+            folderName: string(dict["path_display"]).flatMap {
+                $0.split(separator: "/").dropLast().last.map(String.init)
+            }
         )
     }
 
@@ -388,7 +466,8 @@ public enum CloudDriveAPI {
             kind: isFolder ? .folder : .file,
             sizeBytes: int64(dict["size"]),
             contentType: string(file?["mimeType"]),
-            temporaryURL: downloadURL
+            temporaryURL: downloadURL,
+            folderName: string((dict["parentReference"] as? [String: Any])?["name"])
         )
     }
 
@@ -420,7 +499,8 @@ public enum CloudDriveAPI {
             kind: isFolder ? .folder : .file,
             sizeBytes: int64(dict["size"]),
             contentType: inferredContentType(name: name),
-            temporaryURL: nil
+            temporaryURL: nil,
+            folderName: string((dict["parent"] as? [String: Any])?["name"])
         )
     }
 
@@ -593,6 +673,8 @@ public struct CloudDriveItem: Equatable {
     public var sizeBytes: Int64?
     public var contentType: String?
     public var temporaryURL: URL?
+    /// The containing folder's name, shown under a search result.
+    public var folderName: String? = nil
 
     public var isAudio: Bool {
         if let contentType, contentType.lowercased().hasPrefix("audio/") {

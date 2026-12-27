@@ -61,8 +61,9 @@ Every auto-added row has a “Why this track?” explanation; the regular crossf
 
 Find is the discovery surface. Its pill rail starts with Jamendo, Radio & Talk, Classical,
 and the curated archive.org collections, then ends with Podcasts and Apple Music, matching
-My Music's scope rail. Name search stays unified across the local catalog and every connected
-remote library.
+My Music's scope rail. Name search stays unified across the local catalog and connected
+Subsonic, Jellyfin, Emby, Plex, Box, Dropbox and OneDrive libraries. Songs in other remote
+libraries are searchable once added to My Music.
 
 ### Apple Podcasts
 

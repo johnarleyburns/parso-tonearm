@@ -35,12 +35,15 @@ public struct RemoteSearchHit: Identifiable, Equatable, Sendable {
     }
 }
 
-/// The server kinds that participate in My Music/Find unified search. These
+/// The library kinds that participate in My Music/Find unified search. These
 /// providers expose a true server-side search that covers the whole library,
-/// not just the album/folder currently being browsed.
+/// not just the album/folder currently being browsed. pCloud and Yandex Disk
+/// document no name search, WebDAV has none, and Google Drive's `drive.file`
+/// permission only reaches files the user picked.
 public enum RemoteSearchPolicy {
     public static let searchableSourceKinds: Set<SourceKind> = [
         .subsonic, .jellyfin, .emby, .plex,
+        .box, .dropbox, .oneDrive,
     ]
 }
 
@@ -70,6 +73,10 @@ public struct RemoteSearchFailure: Identifiable, Equatable, Sendable {
             }
             // Subsonic answers 200 and puts "wrong username or password" in the body.
             if case .remote(code: 40, message: _)? = error as? SubsonicAPI.Error {
+                self = .signInRejected
+                return
+            }
+            if case .refreshRequired? = error as? OAuthError {
                 self = .signInRejected
                 return
             }
@@ -117,8 +124,9 @@ public struct RemoteSearchFailure: Identifiable, Equatable, Sendable {
     }
 }
 
-/// Providers that expose a server-side search API. Subsonic, Jellyfin, Emby
-/// and Plex implement this; browse-only providers simply do not conform.
+/// Providers that expose a server-side search API. `CloudDriveProvider` conforms
+/// for every drive but throws for those without one, so `RemoteSearchPolicy`
+/// decides which kinds are asked.
 public protocol RemoteSearchProviding: Sendable {
     func search(query: String, limit: Int) async throws -> [RemoteSearchHit]
 }

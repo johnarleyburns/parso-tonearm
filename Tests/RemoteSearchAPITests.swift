@@ -15,7 +15,7 @@ import Testing
 
     @Test func testUnifiedSearchCoverageIncludesEverySearchableServerKind() {
         #expect(RemoteSearchPolicy.searchableSourceKinds
-            == Set([.subsonic, .jellyfin, .emby, .plex]))
+            == Set([.subsonic, .jellyfin, .emby, .plex, .box, .dropbox, .oneDrive]))
         #expect(RemoteSearchPolicy.searchableSourceKinds.contains(.plex),
                 "My Music search must query the full Plex library")
     }
