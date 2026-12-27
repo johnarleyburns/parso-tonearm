@@ -98,9 +98,9 @@ import Testing
         let search = try source("Sources/Features/MyMusic/UnifiedSearchResultsView.swift")
         #expect(search.contains("remoteTap == .details ? \"chevron.right\""),
                 "a song row that opens the sheet shows the disclosure chevron")
-        #expect(try source("Sources/Features/MyMusic/MyMusicView.swift")
+        #expect(try source("Sources/Features/Find/FindView.swift")
             .contains("remoteTap: .details"),
-                "My Music search must no longer start playback on tap")
+                "search must not start playback on tap")
     }
 
     @Test func testEveryFindDetailRowUsesAChevronNotAnActionMenu() throws {
