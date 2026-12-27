@@ -9,6 +9,8 @@
 #   scripts/app_store_listing.rb inspect
 #   scripts/app_store_listing.rb apply --screenshots DIR --locale en-US \
 #     [--version 1.1] [--build 1112] [--create-version 1.1] [--metadata FILE]
+#   scripts/app_store_listing.rb attach --version 1.2 --build 1190 \
+#     --confirm UPDATE
 #   scripts/app_store_listing.rb notes --notes FILE [--version 1.1] \
 #     --confirm UPDATE
 #   scripts/app_store_listing.rb accessibility --confirm PUBLISH
@@ -16,7 +18,8 @@
 # Apply replaces the iPhone, iPad and Apple Watch screenshot sets and, when a
 # metadata file is supplied, updates the localized listing. Non-English
 # screenshots are read from a subdirectory named for the app locale's language
-# (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`). The notes command replaces
+# (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`). The attach command
+# sets a version's build and nothing else. The notes command replaces
 # the App Review notes and is guarded by `--confirm UPDATE`. The accessibility
 # command publishes every draft accessibility declaration and is guarded by
 # `--confirm PUBLISH`.
@@ -662,6 +665,24 @@ def attach_build(api, app, version, build_version)
   puts "Attached build #{build_version} (#{build.fetch('id')})"
 end
 
+# Attach a processed build to an editable version and change nothing else.
+# This never submits the version for review.
+def attach_only(api, requested_version, build_version, confirmation)
+  abort "Type UPDATE in confirm to attach a build" unless confirmation == "UPDATE"
+  abort "--version and --build are required for attach" if [requested_version, build_version].any? { |v| v.to_s.empty? }
+  app = app_record(api)
+  version = editable_version(api, app, requested_version)
+  abort "App Store version #{requested_version} is not editable or does not exist" unless version
+  build = api.get("/builds", {
+    "filter[app]" => app.fetch("id"),
+    "filter[version]" => build_version.to_s,
+    "limit" => 10
+  }).fetch("data", []).find { |item| item.dig("attributes", "version") == build_version.to_s }
+  state = build&.dig("attributes", "processingState")
+  abort "Build #{build_version} is not ready (state=#{state.inspect})" unless state == "VALID"
+  attach_build(api, app, version, build_version)
+end
+
 def screenshot_prefix(locale)
   dir = {
     "de-DE" => "de",
@@ -854,6 +875,8 @@ when "apply"
     options[:build],
     allow_partial_sets: options[:allow_partial_sets]
   )
+when "attach"
+  attach_only(api, options[:version], options[:build], options[:confirm])
 when "notes"
   abort "--notes is required for notes" unless options[:notes]
   update_review_notes(api, options[:notes], options[:version], options[:confirm])
@@ -862,5 +885,5 @@ when "accessibility"
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|notes|accessibility|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|attach|notes|accessibility|remove ..."
 end
