@@ -139,10 +139,10 @@ import Testing
     @Test func testAppSearchUsesTheDemoRenewalAndSaysSo() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let state = try String(contentsOf: root.appendingPathComponent("Sources/App/AppState.swift"), encoding: .utf8)
-        let view = try String(contentsOf: root.appendingPathComponent(
-            "Sources/Features/MyMusic/UnifiedSearchResultsView.swift"), encoding: .utf8)
+        let sheet = try String(contentsOf: root.appendingPathComponent(
+            "Sources/Features/MyMusic/RemoteSearchStatusSheet.swift"), encoding: .utf8)
         #expect(state.contains("JellyfinDemoSession.search("))
-        #expect(view.contains("remoteSignedInAgain"))
+        #expect(sheet.contains("signedInAgain"))
     }
 }
 

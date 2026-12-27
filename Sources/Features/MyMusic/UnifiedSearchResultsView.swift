@@ -17,13 +17,14 @@ struct UnifiedSearchResultsView: View {
     let query: String
     let results: [UnifiedSearchResult]
     let isSearching: Bool
-    let remoteFailures: [RemoteSearchFailure]
+    let report: RemoteSearchReport
     var remoteTap: UnifiedSearchRemoteTap = .details
     var identifier = "unifiedSearch"
 
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var player: AudioPlayer
     @State private var selectedDetail: TrackDetail?
+    @State private var showsSearchStatus = false
 
     private var usesTwoColumns: Bool {
         #if os(iOS)
@@ -46,42 +47,6 @@ struct UnifiedSearchResultsView: View {
                     }
                     .padding(.vertical, 8)
                 }
-                ForEach(appState.remoteSignedInAgain, id: \.self) { title in
-                    Text("Signed in to \(title) again.")
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.inkTertiary)
-                        .padding(.vertical, 4)
-                        .accessibilityIdentifier("\(identifier).signedInAgain")
-                }
-                if !remoteFailures.isEmpty {
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(remoteFailures.count == 1
-                             ? "Connected, but one remote library couldn't be searched."
-                             : "Connected, but \(remoteFailures.count) remote libraries couldn't be searched.")
-                            .font(Typography.caption)
-                            .foregroundStyle(Palette.inkSecondary)
-                        ForEach(remoteFailures) { failure in
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("\(failure.sourceTitle): \(failure.message)")
-                                    .font(Typography.caption)
-                                    .foregroundStyle(Palette.ink)
-                                Text(failure.recovery)
-                                    .font(Typography.caption)
-                                    .foregroundStyle(Palette.inkTertiary)
-                            }
-                            .padding(.leading, 2)
-                        }
-                        Button("Retry search") {
-                            Task { await appState.runUnifiedSearch() }
-                        }
-                        .font(Typography.caption)
-                        .foregroundStyle(Palette.accent)
-                        .accessibilityIdentifier("\(identifier).remoteFailure.retry")
-                    }
-                    .padding(.vertical, 6)
-                    .accessibilityIdentifier("\(identifier).remoteFailure")
-                }
-
                 if results.isEmpty, !isSearching {
                     ContentUnavailableView.search(text: query)
                         .frame(maxWidth: .infinity)
@@ -110,6 +75,11 @@ struct UnifiedSearchResultsView: View {
                         Divider().overlay(Palette.hairline)
                     }
                 }
+                if report.needsNotice {
+                    RemoteSearchNotice(report: report, identifier: identifier) {
+                        showsSearchStatus = true
+                    }
+                }
             }
             .padding(.horizontal, 16)
             .padding(.top, 4)
@@ -117,6 +87,11 @@ struct UnifiedSearchResultsView: View {
         }
         .accessibilityIdentifier(identifier)
         .trackDetailSheet(for: $selectedDetail)
+        // Presented here, not from the notice: Retry clears the report, which removes the notice
+        // and would close a sheet it owned.
+        .sheet(isPresented: $showsSearchStatus) {
+            RemoteSearchStatusSheet().sheetDismissChrome()
+        }
     }
 
     @ViewBuilder

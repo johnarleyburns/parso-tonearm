@@ -92,7 +92,7 @@ struct FindView: View {
                                 query: appState.searchText,
                                 results: appState.unifiedSearchResults,
                                 isSearching: appState.isUnifiedSearching,
-                                remoteFailures: appState.remoteSearchFailures,
+                                report: appState.remoteSearchReport,
                                 remoteTap: .details,
                                 identifier: "find.results")
                         }
