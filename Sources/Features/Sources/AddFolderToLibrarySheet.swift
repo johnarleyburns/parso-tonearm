@@ -21,7 +21,11 @@ struct AddFolderToLibrarySheet: View {
     @State private var cancelled = false
     @State private var resultText: String?
 
-    private enum Phase: Equatable { case scanning, confirming, importing, done }
+    @State private var tagsRead = 0
+    @State private var tagsTotal = 0
+    @State private var tagTask: Task<CloudTagImport.Result, Never>?
+
+    private enum Phase: Equatable { case scanning, confirming, importing, readingTags, done }
 
     var body: some View {
         VStack(spacing: Metrics.cornerMedium) {
@@ -40,6 +44,15 @@ struct AddFolderToLibrarySheet: View {
             case .importing:
                 ProgressView(String(localized: "Adding \(tracksFound) tracks to My Music…"))
                     .accessibilityIdentifier("addFolder.importing")
+            case .readingTags:
+                VStack(spacing: 8) {
+                    ProgressView(value: Double(tagsRead), total: Double(max(1, tagsTotal))) {
+                        Text("Reading artists and albums… \(tagsRead) of \(tagsTotal)")
+                    }
+                    Text("The songs are already in My Music. You can stop and add this folder again later to finish.")
+                        .font(Typography.caption).foregroundStyle(Palette.inkSecondary)
+                }
+                .accessibilityIdentifier("addFolder.readingTags")
             case .done:
                 if let resultText {
                     Text(resultText).font(Typography.caption).foregroundStyle(Palette.inkSecondary)
@@ -49,11 +62,17 @@ struct AddFolderToLibrarySheet: View {
 
             Spacer()
             HStack {
-                Button(phase == .scanning ? "Cancel" : "Close") {
-                    if phase == .scanning { cancelled = true } else { dismiss() }
+                if phase == .readingTags {
+                    Button("Stop") { tagTask?.cancel() }
+                        .buttonStyle(.secondaryActionCompact)
+                        .accessibilityIdentifier("addFolder.stopTags")
+                } else {
+                    Button(phase == .scanning ? "Cancel" : "Close") {
+                        if phase == .scanning { cancelled = true } else { dismiss() }
+                    }
+                    .buttonStyle(.secondaryActionCompact)
+                    .accessibilityIdentifier("addFolder.cancel")
                 }
-                .buttonStyle(.secondaryActionCompact)
-                .accessibilityIdentifier("addFolder.cancel")
                 Spacer()
                 if phase == .confirming, tracksFound > 0 {
                     Button("Add") { Task { await addAll() } }
@@ -65,6 +84,8 @@ struct AddFolderToLibrarySheet: View {
         .padding(20).foregroundStyle(Palette.ink)
         .presentationDetents([.medium]).presentationBackground(.ultraThinMaterial)
         .task { await scan() }
+        // Never keep reading where nobody can see or stop it.
+        .onDisappear { tagTask?.cancel() }
     }
 
     private var scanningLabel: String {
@@ -103,6 +124,33 @@ struct AddFolderToLibrarySheet: View {
         resultText = result.skipped > 0
             ? String(localized: "\(result.trackIDs.count) added · \(result.skipped) unavailable")
             : String(localized: "\(result.trackIDs.count) added to My Music")
+        await readTags(result.trackIDs, provider: provider)
         phase = .done
+    }
+
+    /// The songs are playable already; this only fills in who they are by.
+    private func readTags(_ trackIDs: [Int64], provider: any RemoteLibraryProvider) async {
+        guard CloudTagImport.covers(source.kind), !trackIDs.isEmpty else { return }
+        phase = .readingTags
+        let source = source, store = appState.store
+        let task = Task {
+            await CloudTagImport.fillMissingTags(
+                trackIDs: trackIDs, source: source, store: store,
+                resolve: { try await provider.resolve(node: $0) },
+                progress: { done, total in await showTagProgress(done, total) })
+        }
+        tagTask = task
+        let tags = await task.value
+        tagTask = nil
+        if tags.updated > 0 { await appState.reload() }
+        if tags.failed > 0 {
+            resultText = [resultText, String(localized: "\(tags.failed) files couldn’t be read for artist and album. Add the folder again to retry.")]
+                .compactMap { $0 }.joined(separator: "\n")
+        }
+    }
+
+    private func showTagProgress(_ done: Int, _ total: Int) {
+        tagsRead = done
+        tagsTotal = total
     }
 }

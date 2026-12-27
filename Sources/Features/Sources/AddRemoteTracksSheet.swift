@@ -80,6 +80,9 @@ struct AddRemoteTracksSheet: View {
             let persisted = await RemotePlaylistIngest.persist(
                 nodes: [node], resolve: { try await provider.resolve(node: $0) },
                 source: source, store: appState.store)
+            await CloudTagImport.fillMissingTags(
+                trackIDs: persisted.trackIDs, source: source, store: appState.store,
+                resolve: { try await provider.resolve(node: $0) })
             if let trackID = persisted.trackIDs.first,
                let row = try? await appState.store.tracks(forSource: source.id ?? -1).first(where: { $0.id == trackID }) {
                 try? await appState.store.addToPlaylist(playlistId: playlistID, trackId: trackID)
