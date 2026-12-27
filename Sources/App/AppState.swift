@@ -769,13 +769,12 @@ final class AppState: ObservableObject {
                                              })
     }
 
-    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], report: RemoteSearchReport) {
+    func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], report: RemoteSearchReport) {
         let candidates = sources.filter {
             RemoteSearchPolicy.searchableSourceKinds.contains($0.kind)
         }
         guard !candidates.isEmpty else { return ([], RemoteSearchReport()) }
 
-        isUnifiedSearching = true
         var providers: [(Source, any RemoteSearchProviding)] = []
         // A provider that cannot even be constructed (missing credentials,
         // malformed URL) is a failed library too. Silently skipping it was
@@ -792,7 +791,6 @@ final class AppState: ObservableObject {
             }
         }
         guard !providers.isEmpty else {
-            isUnifiedSearching = false
             return ([], RemoteSearchReport(entries: entries))
         }
 
