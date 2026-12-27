@@ -10,7 +10,7 @@ enum FilteredMusicTap: Equatable {
     case details
 }
 
-/// BPM/key/energy results. This mode always renders flat songs: grouping a
+/// BPM/key/energy results, narrowed by the typed name when there is one. This mode always renders flat songs: grouping a
 /// metadata filter into artists/albums would scatter matches across unrelated
 /// groups.
 struct FilteredMusicResultsView: View {
@@ -27,6 +27,7 @@ struct FilteredMusicResultsView: View {
 
     private var token: String {
         [
+            query,
             String(filter.bpmMin ?? -1),
             String(filter.bpmMax ?? -1),
             filter.key ?? "",
@@ -54,7 +55,7 @@ struct FilteredMusicResultsView: View {
                     ContentUnavailableView(
                         "No matching tracks",
                         systemImage: "metronome",
-                        description: Text("Try a different BPM range, key, or energy level."))
+                        description: Text("Try a different name, BPM range, key, or energy level. Only songs in the Sound Index have a BPM, key and energy."))
                         .frame(maxWidth: .infinity)
                         .padding(.top, 24)
                         .accessibilityIdentifier("\(identifier).noResults")
@@ -82,11 +83,10 @@ struct FilteredMusicResultsView: View {
         .accessibilityIdentifier(identifier)
         .trackDetailSheet(for: $detail)
         .task(id: token) {
-            await applyFilter()
-        }
-        .task(id: appState.searchText) {
-            // The mode starts with no query, but keep an edited text query in
-            // sync if the user returns to Name and back.
+            if !query.isEmpty {
+                try? await Task.sleep(for: LibrarySearchPolicy.debounce)
+                guard !Task.isCancelled else { return }
+            }
             await applyFilter()
         }
     }
@@ -96,10 +96,16 @@ struct FilteredMusicResultsView: View {
         let info = appState.musicalInfo
         let selected = filter
         isFiltering = true
+        // Same matching as Find's name search, but over the whole library: filtering the usual
+        // first 200 matches would hide songs further down.
+        var nameMatches: Set<Int64>?
+        if LibrarySearchPolicy.shouldSearch(query) {
+            nameMatches = (try? await appState.store.matchingTrackIDs(for: query)) ?? []
+        }
+        let matches = nameMatches
         let result = await Task.detached(priority: .userInitiated) {
-            AmbientLibraryPolicy.visibleRows(rows).filter {
-                selected.matches(info[$0.id] ?? DJLoadTrackInfo())
-            }
+            SoundIndexSearch.rows(AmbientLibraryPolicy.visibleRows(rows), nameMatches: matches,
+                                  info: info, filter: selected)
         }.value
         guard !Task.isCancelled else { return }
         self.rows = result

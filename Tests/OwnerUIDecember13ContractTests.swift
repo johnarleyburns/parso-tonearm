@@ -106,11 +106,8 @@ import Testing
         #expect(components.contains("var focus: FocusState<Bool>.Binding?"),
                 "the field must accept focus owned by the page, not only its own @FocusState")
         #expect(components.contains("content.focused(binding)"))
-        let myMusic = try source("Sources/Features/MyMusic/MyMusicView.swift")
         let find = try source("Sources/Features/Find/FindView.swift")
-        #expect(myMusic.contains("@FocusState private var isSearchFocused: Bool"))
         #expect(find.contains("@FocusState private var queryFocused: Bool"))
-        #expect(myMusic.contains("focus: $isSearchFocused"))
         #expect(find.contains("focus: $queryFocused"))
     }
 
@@ -134,8 +131,6 @@ import Testing
             #expect(text.contains(".environment(\\.pageHeader"),
                     "\(name) injects the header into whichever result/list view is visible")
         }
-        #expect(myMusic.contains(".padding(.top, 16)"),
-                "My Music's search field gets breathing room below the large title")
 
         let hosts = [
             "Sources/Features/Library/LibraryView.swift",

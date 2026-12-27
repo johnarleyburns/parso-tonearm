@@ -61,7 +61,8 @@ Every auto-added row has a “Why this track?” explanation; the regular crossf
 
 Find is the discovery surface. Its pill rail starts with Jamendo, Radio & Talk, Classical,
 and the curated archive.org collections, then ends with Podcasts and Apple Music, matching
-My Music's scope rail. Name search stays unified across the local catalog and connected
+My Music's scope rail. It is also the app's one search: My Music's search button opens it, and a
+name can be combined with the Sound Index's BPM, key and energy. Name search stays unified across the local catalog and connected
 Subsonic, Jellyfin, Emby, Plex, Box, Dropbox and OneDrive libraries. Songs in other remote
 libraries are searchable once added to My Music.
 

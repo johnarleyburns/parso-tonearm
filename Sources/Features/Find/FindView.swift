@@ -4,8 +4,8 @@ import TonearmCore
 import TonearmDiscovery
 
 /// Search and discovery surface. Name search is unified across the local
-/// catalog and every remote library with a search API; BPM/key/energy is a
-/// flat songs filter. The pill rail switches to Jamendo or a curated
+/// catalog and every remote library with a search API; BPM/key/energy narrows
+/// the same name to songs the Sound Index has analyzed. The pill rail switches to Jamendo or a curated
 /// archive.org collection.
 struct FindView: View {
     @EnvironmentObject private var appState: AppState
@@ -37,7 +37,7 @@ struct FindView: View {
     private var hasSearchInput: Bool {
         switch mode {
         case .all: LibrarySearchPolicy.shouldSearch(appState.searchText)
-        case .mix: !filter.isEmpty
+        case .mix: !filter.isEmpty || LibrarySearchPolicy.shouldSearch(appState.searchText)
         }
     }
 
@@ -102,7 +102,7 @@ struct FindView: View {
                                 PageHeaderSlot()
                                 Text(mode == .all
                                      ? "Search your music to see results."
-                                     : "Choose a BPM, key, or energy level to filter your music.")
+                                     : "Type a name, choose a BPM, key, or energy level, or combine them.")
                                     .font(Typography.callout)
                                     .foregroundStyle(Palette.inkSecondary)
                                     .multilineTextAlignment(.center)
@@ -184,6 +184,15 @@ struct FindView: View {
             selectedCollection = nil
             appState.pendingFindCreativeCommons = false
         }
+        .task(id: appState.pendingFindSearch) {
+            guard appState.pendingFindSearch else { return }
+            mode = .all
+            closeDiscoveryPills()
+            appState.pendingFindSearch = false
+            // The field only takes focus once the tab switch has put it on screen.
+            await Task.yield()
+            queryFocused = true
+        }
         .task(id: appState.pendingFindPodcasts) {
             guard appState.pendingFindPodcasts else { return }
             mode = .all
@@ -209,6 +218,17 @@ struct FindView: View {
             }
         }
         #endif
+    }
+
+    /// Back to searching the user's own music.
+    private func closeDiscoveryPills() {
+        jamendoActive = false
+        podcastActive = false
+        appleMusicActive = false
+        radioTalkActive = false
+        classicalActive = false
+        selectedArchiveCollection = nil
+        selectedCollection = nil
     }
 
     /// Live MusicKit on normal launches; a deterministic, authorization-free

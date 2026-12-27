@@ -28,6 +28,9 @@ struct AppleMusicFindView: View {
     @State private var showInfo = false
     @State private var detail: TrackDetail?
 
+    /// My Music's scope has no search field, so Find's text must not reach it.
+    private var query: String { libraryOnly ? "" : appState.searchText }
+
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 14) {
@@ -61,10 +64,10 @@ struct AppleMusicFindView: View {
                 await controller.loadLibraryIfNeeded()
             }
         }
-        .task(id: appState.searchText) {
+        .task(id: query) {
             guard !libraryOnly else { return }
             guard controller.isAuthorized else { return }
-            let query = appState.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+            let query = self.query.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !query.isEmpty else {
                 await controller.search("")
                 return
@@ -194,7 +197,7 @@ struct AppleMusicFindView: View {
 
     private var browseDestination: AppleMusicBrowseDestination {
         AppleMusicBrowsePolicy.destination(libraryOnly: libraryOnly,
-                                           query: appState.searchText)
+                                           query: query)
     }
 
     private var hasSearchQuery: Bool {

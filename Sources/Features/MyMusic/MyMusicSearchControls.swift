@@ -87,19 +87,16 @@ struct MyMusicSearchControls: View {
     @Binding var bpmPreset: MixBPMPreset?
     @Binding var mixKey: String?
     @Binding var energyPreset: MixEnergyPreset?
-    /// Parent-owned keyboard focus for the query field (Name only). A
+    /// Parent-owned keyboard focus for the query field. A
     /// `FocusState` binding survives the header moving between scroll hosts.
     var focus: FocusState<Bool>.Binding? = nil
-    /// My Music places its own search field above these controls; Find uses
-    /// the field embedded here. Both share the same mode/filter behavior.
-    var showsSearchField: Bool = true
     /// Find swaps this while a discovery collection is active so the field
     /// names the catalog it will search instead of implying a library search.
     var placeholder: LocalizedStringKey = "Search all your music…"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if mode == .all, showsSearchField { allSearchField }
+            searchField
 
             switch mode {
             case .all:
@@ -111,11 +108,9 @@ struct MyMusicSearchControls: View {
         .padding(.vertical, 8)
         .foregroundStyle(Palette.ink)
         .onChange(of: mode) { _, newMode in
-            // The single top text field exists in Name only; BPM/Key/Energy has
-            // no free-text input, so a query left behind would filter with
-            // nothing to clear it.
+            // Keep what was typed: the filters narrow that search. Only the keyboard goes,
+            // because it would cover them.
             if newMode == .mix {
-                appState.searchText = ""
                 focus?.wrappedValue = false
                 return
             }
@@ -126,10 +121,9 @@ struct MyMusicSearchControls: View {
     }
 
     @ViewBuilder
-    private var allSearchField: some View {
-        // Plain text search by title, artist, album and the other general fields. The
-        // library list below doesn't show its own field inside My Music, so this is it.
-        // On Mac the same search lives in the window toolbar (⌘F).
+    private var searchField: some View {
+        // Plain text search by title, artist, album and the other general fields. It stays
+        // visible beside BPM/key/energy so a name and the Sound Index narrow one list.
         #if os(iOS)
         SearchField(text: $appState.searchText, placeholder: placeholder,
                     focus: focus)
