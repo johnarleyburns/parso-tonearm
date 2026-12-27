@@ -7,7 +7,7 @@ import UIKit
 enum UnifiedSearchRemoteTap {
     /// Find shows the shared detail sheet and never starts playback on tap.
     case details
-    /// My Music keeps its existing immediate-play behavior.
+    /// Plays right away.
     case play
 }
 

@@ -427,6 +427,19 @@ extension LibraryStore {
 
     // MARK: - Search (FTS5)
 
+    /// Every matching track's ID, without `search`'s 200-row limit or its per-row loading.
+    public func matchingTrackIDs(for query: String) throws -> Set<Int64> {
+        guard let expression = SearchQueryBuilder.matchExpression(for: query) else { return [] }
+        return try dbQueue.read { db in
+            Set(try Int64.fetchAll(db, sql: """
+                SELECT track.id FROM track
+                JOIN track_fts ON track_fts.rowid = track.id
+                WHERE track_fts MATCH ?
+                  AND \(Self.visibleTrackPredicate)
+                """, arguments: [expression]))
+        }
+    }
+
     public func search(_ query: String) throws -> [TrackRow] {
         guard let expression = SearchQueryBuilder.matchExpression(for: query) else { return [] }
         return try dbQueue.read { db in

@@ -73,8 +73,7 @@ import Testing
         #expect(sheet.contains("AddServerSheet(fixedConnector: connector, reconnectingSource: source)"))
         #expect(sheet.contains("runUnifiedSearch()"))
 
-        for path in ["Sources/Features/Find/FindView.swift", "Sources/Features/MyMusic/MyMusicView.swift"] {
-            #expect(try read(path).contains("report: appState.remoteSearchReport"))
-        }
+        // Find is the app's only name search (`SearchLivesInFindContractTests`).
+        #expect(try read("Sources/Features/Find/FindView.swift").contains("report: appState.remoteSearchReport"))
     }
 }

@@ -65,10 +65,13 @@ struct LibraryView: View {
         #endif
     }
 
+    /// The search text belongs to Find. A list without its own field must not be filtered by it.
+    private var query: String { showsSearchField ? appState.searchText : "" }
+
     private var renderToken: LibraryRenderToken {
         LibraryRenderToken(
             mode: mode,
-            query: appState.searchText,
+            query: query,
             libraryRevision: appState.libraryRevision,
             searchRowsRevision: searchRowsRevision,
             filter: filter)
@@ -132,12 +135,12 @@ struct LibraryView: View {
                             } else if renderedPlaybackRows.isEmpty {
                                 // Real report: Find's BPM/Key mode showed "Your music is
                                 // empty" (with the add-a-library CTA) for a search that simply
-                                // matched nothing — `appState.searchText` is often empty there
+                                // matched nothing — `query` is often empty there
                                 // too, since the query came from a BPM/Key filter,
                                 // not the text field. `LibraryEmptyStatePolicy` distinguishes a
                                 // genuinely empty library from a search/filter with no matches.
                                 let isUnfilteredBrowsing = LibraryEmptyStatePolicy.isUnfilteredBrowsing(
-                                    searchText: appState.searchText, searchRows: searchRows, filter: filter)
+                                    searchText: query, searchRows: searchRows, filter: filter)
                                 if isUnfilteredBrowsing {
                                     VStack(spacing: 14) {
                                         EmptyStateView(icon: "music.note",
@@ -151,7 +154,7 @@ struct LibraryView: View {
                                 } else {
                                     // Find's standard, glass-style "no results" state
                                     // (search text is empty for a BPM/Key query).
-                                    ContentUnavailableView.search(text: appState.searchText)
+                                    ContentUnavailableView.search(text: query)
                                         .frame(maxWidth: .infinity)
                                         .padding(.top, 6)
                                         .accessibilityIdentifier("library.noResults")
@@ -202,8 +205,9 @@ struct LibraryView: View {
                 LibraryGroupDetailView(entry: entry)
             }
         .foregroundStyle(Palette.ink)
-        .task(id: appState.searchText) {
-            guard LibrarySearchPolicy.shouldSearch(appState.searchText) else {
+        .task(id: query) {
+            guard showsSearchField else { return }
+            guard LibrarySearchPolicy.shouldSearch(query) else {
                 await appState.runSearch()
                 return
             }
@@ -212,7 +216,7 @@ struct LibraryView: View {
             await appState.runSearch()
         }
         .task(id: renderToken) {
-            let source = searchRows ?? (appState.searchText.isEmpty ? appState.allTracks : appState.searchResults)
+            let source = searchRows ?? (query.isEmpty ? appState.allTracks : appState.searchResults)
             let info = appState.musicalInfo
             let selectedMode = mode
             let selectedFilter = filter

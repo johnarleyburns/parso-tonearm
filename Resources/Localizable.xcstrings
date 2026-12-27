@@ -13794,6 +13794,18 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "热带浩室" } }
       }
     },
+    "Try a different name, BPM range, key, or energy level. Only songs in the Sound Index have a BPM, key and energy." : {
+      "comment" : "Find search (Sources/Features/Find/FindView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try a different name, BPM range, key, or energy level. Only songs in the Sound Index have a BPM, key and energy." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Versuche einen anderen Namen, BPM-Bereich, eine andere Tonart oder Energie. Nur Songs im Klangindex haben BPM, Tonart und Energie." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Prueba con otro nombre, rango de BPM, tonalidad o energía. Solo las canciones del Índice de sonido tienen BPM, tonalidad y energía." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Essayez un autre nom, une autre plage de BPM, tonalité ou énergie. Seuls les morceaux de l’Index sonore ont un BPM, une tonalité et une énergie." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "別の名前、BPM範囲、キー、エネルギーをお試しください。BPM・キー・エネルギーがあるのはサウンドインデックスの曲だけです。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tente outro nome, faixa de BPM, tom ou energia. Só as músicas no Índice sonoro têm BPM, tom e energia." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "请尝试其他名称、BPM 范围、调性或能量。只有声音索引中的歌曲才有 BPM、调性和能量。" } }
+      }
+    },
     "Try Again" : {
       "comment" : "UI text shown in: Watch Download Details (Sources/Features/Settings/WatchDownloadDetailViews.swift); Watch Settings (Sources/Features/Settings/WatchSettingsView.swift)",
       "localizations" : {
@@ -13828,6 +13840,18 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "「Wi-Fiのみ」をオフにする" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desativar Só Wi-Fi" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关闭“仅限 Wi-Fi”" } }
+      }
+    },
+    "Type a name, choose a BPM, key, or energy level, or combine them." : {
+      "comment" : "Find search (Sources/Features/Find/FindView.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Type a name, choose a BPM, key, or energy level, or combine them." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Gib einen Namen ein, wähle BPM, Tonart oder Energie, oder kombiniere alles." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Escribe un nombre, elige BPM, tonalidad o energía, o combínalos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Saisissez un nom, choisissez un BPM, une tonalité ou un niveau d’énergie, ou combinez-les." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "名前を入力するか、BPM・キー・エネルギーを選ぶか、組み合わせて検索できます。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Digite um nome, escolha BPM, tom ou energia, ou combine tudo." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入名称，选择 BPM、调性或能量，也可以组合使用。" } }
       }
     },
     "URL" : {
@@ -20966,18 +20990,6 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在“发现”中标记为“不感兴趣”的曲目会显示在这里。移除条目后即可再次被推荐。" } }
       }
     },
-    "Try a different BPM range, key, or energy level." : {
-      "comment" : "Unified search and Find remote actions",
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Versuche einen anderen BPM-Bereich, eine andere Tonart oder ein anderes Energielevel." } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try a different BPM range, key, or energy level." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Prueba otro rango de BPM, otra tonalidad u otro nivel de energía." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Essayez une autre plage de BPM, une autre tonalité ou un autre niveau d'énergie." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "別のBPM範囲、キー、エネルギー値を試してください。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tente outro intervalo de BPM, tom ou nível de energia." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "请尝试其他 BPM 范围、调性或能量等级。" } }
-      }
-    },
     "Use Not interested on a Find result to add it here." : {
       "comment" : "Unified search and Find remote actions",
       "localizations" : {
@@ -20988,18 +21000,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索結果で「興味なし」を選ぶと、ここに追加されます。" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Use “Não tenho interesse” em um resultado do Descobrir para adicioná-lo aqui." } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在“发现”结果中选择“不感兴趣”即可添加到这里。" } }
-      }
-    },
-    "Choose a BPM, key, or energy level to filter your music." : {
-      "comment" : "Unified search and Find remote actions",
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle einen BPM-Bereich, eine Tonart oder ein Energielevel, um deine Musik zu filtern." } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose a BPM, key, or energy level to filter your music." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige un rango de BPM, una tonalidad o un nivel de energía para filtrar tu música." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez une plage de BPM, une tonalité ou un niveau d'énergie pour filtrer votre musique." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "BPM範囲、キー、エネルギー値を選んで音楽を絞り込みます。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha um intervalo de BPM, tom ou nível de energia para filtrar sua música." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择 BPM 范围、调性或能量等级来筛选你的音乐。" } }
       }
     },
     "No matching tracks" : {
@@ -21024,30 +21024,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "BPM、キー、エネルギーで検索" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Buscar por BPM, tom e energia" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "按 BPM、调性和能量搜索" } }
-      }
-    },
-    "Switch to BPM, key, and energy search" : {
-      "comment" : "Unified search and Find remote actions",
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zu BPM, Tonart und Energie wechseln" } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Switch to BPM, key, and energy search" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cambiar a búsqueda por BPM, tonalidad y energía" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Passer à la recherche par BPM, tonalité et énergie" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "BPM、キー、エネルギー検索に切り替える" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mudar para busca por BPM, tom e energia" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换到 BPM、调性和能量搜索" } }
-      }
-    },
-    "Switch to name search" : {
-      "comment" : "Unified search and Find remote actions",
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zur Namenssuche wechseln" } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Switch to name search" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cambiar a búsqueda por nombre" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Passer à la recherche par nom" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "名前検索に切り替える" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mudar para busca por nome" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换到名称搜索" } }
       }
     },
     "Plays this remote track" : {
