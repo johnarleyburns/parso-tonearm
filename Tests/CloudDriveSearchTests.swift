@@ -81,9 +81,8 @@ import Testing
           {"type":"file","id":"222","name":"Milkshake.flac","size":7890,"parent":{"type":"folder","id":"1","name":"Kids"}},
           {"type":"folder","id":"9","name":"Milkshake"}]}
         """)
-        #expect(hits.count == 1)
-        let hit = try #require(hits.first)
-        #expect(hit.kind == .song)
+        let hit = try #require(hits.first { $0.kind == .song })
+        #expect(hits.filter { $0.kind == .song }.count == 1)
         #expect(hit.title == "Milkshake.flac")
         #expect(hit.subtitle == "Kids")
         // Browsing uses "file:<id>" too, which is what "Already in library" compares.
@@ -111,8 +110,47 @@ import Testing
           {"id":"2","name":"Milkshake.m4a","size":4,"file":{"mimeType":"audio/mp4"},"parentReference":{"name":"Kids"}},
           {"id":"3","name":"Milkshake","folder":{"childCount":1}}]}
         """)
-        #expect(hits.map(\.id) == ["file:2"])
-        #expect(hits.first?.subtitle == "Kids")
+        #expect(hits.map(\.id) == ["folder:3", "file:2"])
+        #expect(hits.last?.subtitle == "Kids")
+    }
+
+    /// Most drives are organised as Artist/Album/song, so the artist is a folder name.
+    @Test func testAnArtistsFolderIsFoundAndOpens() async throws {
+        let box = try query(CloudDriveAPI.request(
+            provider: .box, endpoint: .searchFolders(query: "Kelis", limit: 8), accessToken: "token"))
+        #expect(box["type"] == "folder")
+        #expect(box["content_types"] == "name")
+        #expect(box["file_extensions"] == nil)
+
+        let dropbox = try CloudDriveAPI.request(
+            provider: .dropbox, endpoint: .searchFolders(query: "Kelis", limit: 8), accessToken: "token")
+        let data = try #require(dropbox.httpBody)
+        let body = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let options = try #require(body["options"] as? [String: Any])
+        #expect(options["file_categories"] as? [String] == ["folder"])
+        #expect(options["file_extensions"] == nil)
+        #expect(options["filename_only"] as? Bool == true)
+
+        let hits = try await search(.box, """
+        {"entries":[{"type":"folder","id":"9","name":"Kelis","parent":{"type":"folder","id":"1","name":"Music"}},
+          {"type":"file","id":"2","name":"kelis.mp3"}]}
+        """)
+        #expect(hits.map(\.kind) == [.folder, .song])
+        #expect(hits.first?.node.path == "folder/9")
+        #expect(hits.first?.node.kind == .directory)
+        #expect(hits.first?.subtitle == "Music")
+    }
+
+    /// OneDrive reads song tags itself and matches them, so show why a file matched.
+    @Test func testOneDriveShowsTheTagsItMatched() async throws {
+        #expect(try query(request(.oneDrive, "x"))["$select"]?.contains("audio") == true)
+        let hits = try await search(.oneDrive, """
+        {"value":[{"id":"2","name":"01.m4a","file":{"mimeType":"audio/mp4"},"parentReference":{"name":"Kids"},
+          "audio":{"title":"Milkshake","artist":"Kelis","album":"Tasty"}}]}
+        """)
+        #expect(hits.first?.title == "Milkshake")
+        #expect(hits.first?.subtitle == "Kelis · Tasty")
+        #expect(hits.first?.node.title == "01.m4a")
     }
 
     @Test func testAnExpiredCloudSignInAsksToSignInAgain() {

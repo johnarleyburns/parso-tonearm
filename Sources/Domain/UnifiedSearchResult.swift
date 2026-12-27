@@ -8,6 +8,7 @@ public struct UnifiedSearchResult: Identifiable, Equatable, Sendable {
         case song
         case artist
         case album
+        case folder
     }
 
     public var id: String
@@ -129,7 +130,8 @@ public enum UnifiedSearchBuilder {
         switch result.kind {
         case .artist: kindRank = 0
         case .album: kindRank = 1
-        case .song: kindRank = 2
+        case .folder: kindRank = 2
+        case .song: kindRank = 3
         }
         // Match quality dominates; within an equal match, artists and albums
         // lead so a query for an act or record surfaces that context first.

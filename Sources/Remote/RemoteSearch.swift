@@ -8,6 +8,8 @@ public struct RemoteSearchHit: Identifiable, Equatable, Sendable {
         case song
         case artist
         case album
+        /// A cloud-drive folder, often named after an artist or album.
+        case folder
     }
 
     /// The provider-native node identity (`track:123`, `artist:9`, `album:4`,
