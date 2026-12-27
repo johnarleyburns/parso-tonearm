@@ -128,15 +128,8 @@ final class AppState: ObservableObject {
     /// search hits, all in one list (the UI labels each row's kind).
     @Published private(set) var unifiedSearchResults: [UnifiedSearchResult] = []
     @Published private(set) var isUnifiedSearching = false
-    /// Configured providers whose search API failed for the current query,
-    /// with the source name, real error, and a recovery step. The UI shows
-    /// this instead of an opaque count so a green connection badge cannot hide
-    /// a rejected search.
-    @Published private(set) var remoteSearchFailures: [RemoteSearchFailure] = []
-    var remoteSearchFailureCount: Int { remoteSearchFailures.count }
-    /// Libraries this search had to sign in to again (only the public Jellyfin demo), so the
-    /// results can say that it happened.
-    @Published private(set) var remoteSignedInAgain: [String] = []
+    /// What the latest search did in each remote library: how many results, or the real error.
+    @Published private(set) var remoteSearchReport = RemoteSearchReport()
     /// Shared musical metadata for My Music and the DJ load browser.  This is
     /// refreshed from the same persisted discovery/DJ-prep records after a
     /// catalog reload, so existing and newly onboarded tracks get BPM and key
@@ -729,8 +722,7 @@ final class AppState: ObservableObject {
         guard !query.isEmpty else {
             searchResults = []
             unifiedSearchResults = []
-            remoteSearchFailures = []
-            remoteSignedInAgain = []
+            remoteSearchReport = RemoteSearchReport()
             isUnifiedSearching = false
             return
         }
@@ -738,8 +730,7 @@ final class AppState: ObservableObject {
         // Never show a previous query's rows under a new query while the
         // debounced local/remote work is in flight.
         unifiedSearchResults = []
-        remoteSearchFailures = []
-        remoteSignedInAgain = []
+        remoteSearchReport = RemoteSearchReport()
         isUnifiedSearching = true
 
         async let local: Void = refreshLocalUnifiedResults(for: query)
@@ -747,8 +738,7 @@ final class AppState: ObservableObject {
         await local
         guard generation == unifiedSearchGeneration,
               searchText.trimmingCharacters(in: .whitespacesAndNewlines) == query else { return }
-        remoteSearchFailures = remote.failures
-        remoteSignedInAgain = remote.signedInAgain
+        remoteSearchReport = remote.report
         unifiedSearchResults = mergedResults(local: unifiedSearchResults,
                                              remote: remote.results)
         isUnifiedSearching = false
@@ -771,30 +761,31 @@ final class AppState: ObservableObject {
                                              })
     }
 
-    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], failures: [RemoteSearchFailure], signedInAgain: [String]) {
+    private func searchRemoteLibraries(query: String) async -> (results: [UnifiedSearchResult], report: RemoteSearchReport) {
         let candidates = sources.filter {
             RemoteSearchPolicy.searchableSourceKinds.contains($0.kind)
         }
-        guard !candidates.isEmpty else { return ([], [], []) }
+        guard !candidates.isEmpty else { return ([], RemoteSearchReport()) }
 
         isUnifiedSearching = true
         var providers: [(Source, any RemoteSearchProviding)] = []
         // A provider that cannot even be constructed (missing credentials,
         // malformed URL) is a failed library too. Silently skipping it was
         // the other half of "everything looks green but nothing was searched".
-        var setupFailures: [RemoteSearchFailure] = []
+        var entries: [RemoteSearchReport.Entry] = []
         for source in candidates {
             do {
                 let provider = try remoteProvider(for: source)
                 guard let searchProvider = provider as? any RemoteSearchProviding else { continue }
                 providers.append((source, searchProvider))
             } catch {
-                setupFailures.append(RemoteSearchFailure(source: source, error: error))
+                entries.append(.init(source: source, status: .failed(
+                    RemoteSearchFailure(source: source, error: error))))
             }
         }
         guard !providers.isEmpty else {
             isUnifiedSearching = false
-            return ([], setupFailures, [])
+            return ([], RemoteSearchReport(entries: entries))
         }
 
         let outcomes = await withTaskGroup(
@@ -818,15 +809,19 @@ final class AppState: ObservableObject {
             return collected
         }
 
-        var failures = setupFailures
         var rawHits: [(Source, RemoteSearchHit)] = []
-        var signedInAgain: [String] = []
         for (source, outcome, failure) in outcomes {
-            if let failure { failures.append(failure) }
-            if outcome.signedInAgain { signedInAgain.append(source.title) }
+            let status: RemoteSearchReport.Status
+            if let failure {
+                status = .failed(failure)
+            } else {
+                status = .searched(results: outcome.hits.count, signedInAgain: outcome.signedInAgain)
+            }
+            entries.append(.init(source: source, status: status))
             rawHits.append(contentsOf: outcome.hits.map { (source, $0) })
         }
-        guard !rawHits.isEmpty else { return ([], failures, signedInAgain) }
+        let report = RemoteSearchReport(entries: entries)
+        guard !rawHits.isEmpty else { return ([], report) }
 
         var excludedByKind: [SourceKind: Set<String>] = [:]
         var existingByKind: [SourceKind: Set<String>] = [:]
@@ -865,7 +860,7 @@ final class AppState: ObservableObject {
                 remoteSource: source,
                 isInLibrary: existingByKind[source.kind]?.contains(hit.id) == true))
         }
-        return (results, failures, signedInAgain)
+        return (results, report)
     }
 
     private func mergedResults(local: [UnifiedSearchResult],

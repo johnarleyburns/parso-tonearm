@@ -20953,30 +20953,6 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换到名称搜索" } }
       }
     },
-    "One remote library couldn't be searched." : {
-      "comment" : "Unified search and Find remote actions",
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Eine Remote-Bibliothek konnte nicht durchsucht werden." } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "One remote library couldn't be searched." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo buscar en una biblioteca remota." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de rechercher dans une bibliothèque distante." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "リモートライブラリを1つ検索できませんでした。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível buscar em uma biblioteca remota." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法搜索一个远程音乐库。" } }
-      }
-    },
-    "%lld remote libraries couldn't be searched." : {
-      "comment" : "Unified search and Find remote actions",
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Remote-Bibliotheken konnten nicht durchsucht werden." } },
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld remote libraries couldn't be searched." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo buscar en %lld bibliotecas remotas." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de rechercher dans %lld bibliothèques distantes." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld個のリモートライブラリを検索できませんでした。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível buscar em %lld bibliotecas remotas." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法搜索 %lld 个远程音乐库。" } }
-      }
-    },
     "Plays this remote track" : {
       "comment" : "Unified search and Find remote actions",
       "localizations" : {
@@ -21319,39 +21295,6 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "On-device library" } }
       }
     },
-    "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches." } }
-      }
-    },
-    "Open Libraries, refresh this source, and check its address and credentials." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, refresh this source, and check its address and credentials." } }
-      }
-    },
-    "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network." } }
-      }
-    },
     "Open source page" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Open source page" } },
@@ -21427,17 +21370,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Radio Ecoshock" } }
-      }
-    },
-    "Retry search" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Retry search" } }
       }
     },
     "Search failed without an error message." : {
@@ -23500,28 +23432,100 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "服务器拒绝了请求（%lld）" } }
       }
     },
-    "Signed in to %@ again." : {
-      "comment" : "Remote library search errors",
+    "%lld libraries not searched" : {
+      "comment" : "Remote search status (Sources/Features/MyMusic/RemoteSearchStatusSheet.swift)",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Signed in to %@ again." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erneut bei %@ angemeldet." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se volvió a iniciar sesión en %@." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nouvelle connexion à %@ effectuée." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@に再度サインインしました。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Login em %@ feito novamente." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已重新登录 %@。" } }
+        "en" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld library not searched" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld libraries not searched" } } } } },
+        "de" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld Bibliothek nicht durchsucht" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld Bibliotheken nicht durchsucht" } } } } },
+        "es" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld biblioteca sin buscar" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld bibliotecas sin buscar" } } } } },
+        "fr" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld bibliothèque non consultée" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld bibliothèques non consultées" } } } } },
+        "ja" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld個のライブラリは未検索" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld個のライブラリは未検索" } } } } },
+        "pt-BR" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld biblioteca não pesquisada" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld bibliotecas não pesquisadas" } } } } },
+        "zh-Hans" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld 个资料库未搜索" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld 个资料库未搜索" } } } } }
       }
     },
-    "Open Libraries, choose this server, then Reconnect Library to sign in again." : {
-      "comment" : "Remote library search errors",
+    "%lld results" : {
+      "comment" : "Remote search status (Sources/Features/MyMusic/RemoteSearchStatusSheet.swift)",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Libraries, choose this server, then Reconnect Library to sign in again." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffne „Bibliotheken“, wähle diesen Server und tippe auf „Bibliothek erneut verbinden“, um dich erneut anzumelden." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre Bibliotecas, elige este servidor y toca «Volver a conectar la biblioteca» para iniciar sesión de nuevo." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrez Bibliothèques, choisissez ce serveur, puis Reconnecter la bibliothèque pour vous reconnecter." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "「ライブラリ」でこのサーバーを選び、「ライブラリを再接続」からもう一度サインインしてください。" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra Bibliotecas, escolha este servidor e toque em Reconectar biblioteca para entrar novamente." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开“资料库”，选择此服务器，然后点按“重新连接媒体库”以重新登录。" } }
+        "en" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld result" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld results" } } } } },
+        "de" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld Ergebnis" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld Ergebnisse" } } } } },
+        "es" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld resultado" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld resultados" } } } } },
+        "fr" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld résultat" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld résultats" } } } } },
+        "ja" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld件の結果" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld件の結果" } } } } },
+        "pt-BR" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld resultado" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld resultados" } } } } },
+        "zh-Hans" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld 个结果" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld 个结果" } } } } }
+      }
+    },
+    "Signed in to a library again" : {
+      "comment" : "Remote search status (Sources/Features/MyMusic/RemoteSearchStatusSheet.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Signed in to a library again" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erneut bei einer Bibliothek angemeldet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se volvió a iniciar sesión en una biblioteca" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nouvelle connexion à une bibliothèque" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライブラリに再度サインインしました" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Login refeito em uma biblioteca" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已重新登录一个资料库" } }
+      }
+    },
+    "Signed in again" : {
+      "comment" : "Remote search status (Sources/Features/MyMusic/RemoteSearchStatusSheet.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Signed in again" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erneut angemeldet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sesión iniciada de nuevo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Reconnecté" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再度サインインしました" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Login refeito" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已重新登录" } }
+      }
+    },
+    "Details" : {
+      "comment" : "Remote search status (Sources/Features/MyMusic/RemoteSearchStatusSheet.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Details" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Details" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detalles" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Détails" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "詳細" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Detalhes" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "详细信息" } }
+      }
+    },
+    "Search status" : {
+      "comment" : "Remote search status (Sources/Features/MyMusic/RemoteSearchStatusSheet.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search status" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Suchstatus" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Estado de la búsqueda" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "État de la recherche" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索の状況" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Status da busca" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "搜索状态" } }
+      }
+    },
+    "Reconnect" : {
+      "comment" : "Remote search status (Sources/Features/MyMusic/RemoteSearchStatusSheet.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reconnect" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Neu verbinden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reconectar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Reconnecter" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再接続" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reconectar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重新连接" } }
+      }
+    },
+    "Sign in again" : {
+      "comment" : "Remote search status (Sources/Features/MyMusic/RemoteSearchStatusSheet.swift)",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign in again" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erneut anmelden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar sesión de nuevo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Se reconnecter" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再度サインイン" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entrar novamente" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重新登录" } }
       }
     }
   },

@@ -47,7 +47,7 @@ public enum RemoteSearchPolicy {
 /// One provider that could not answer a unified search. Find used to expose
 /// only a count ("2 remote libraries couldn't be searched"), which was
 /// impossible to act on when every connection indicator was green. This keeps
-/// the source's name, the real error, and a concrete recovery step.
+/// the source's name and the real error; `RemoteSearchFix` picks the action to offer.
 public struct RemoteSearchFailure: Identifiable, Equatable, Sendable {
     public enum Reason: Equatable, Sendable {
         case signInRejected
@@ -88,7 +88,6 @@ public struct RemoteSearchFailure: Identifiable, Equatable, Sendable {
     public var sourceKind: SourceKind
     public var reason: Reason
     public var message: String
-    public var recovery: String
 
     public var id: String {
         "\(sourceID ?? -1):\(sourceKind.rawValue):\(sourceTitle)"
@@ -114,17 +113,6 @@ public struct RemoteSearchFailure: Identifiable, Equatable, Sendable {
         }
         if message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             message = String(localized: "Search failed without an error message.", bundle: .module)
-        }
-
-        switch source.kind {
-        case .plex:
-            recovery = String(localized: "Open Libraries, tap this Plex server, then Refresh. If it still fails, check that the server is awake and reachable on your network.", bundle: .module)
-        case .jellyfin, .emby:
-            recovery = String(localized: "Open Libraries, choose this server, then Reconnect Library to sign in again.", bundle: .module)
-        case .subsonic:
-            recovery = String(localized: "Open Libraries, refresh this server, and re-enter its username/password if the server is rejecting searches.", bundle: .module)
-        default:
-            recovery = String(localized: "Open Libraries, refresh this source, and check its address and credentials.", bundle: .module)
         }
     }
 }
