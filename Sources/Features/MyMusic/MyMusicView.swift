@@ -164,13 +164,6 @@ struct MyMusicView: View {
                 }
                 #endif
                 ToolbarItemGroup(placement: .primaryAction) {
-                    // Search lives in Find: one search, one place.
-                    Button { appState.openFindSearch() } label: {
-                        Image(systemName: "magnifyingglass")
-                    }
-                    .accessibilityLabel("Search")
-                    .accessibilityIdentifier("mymusic.openSearch")
-
                     NavigationLink {
                         SourcesView(ownsNavigationStack: false, showsBackButton: true)
                     } label: {

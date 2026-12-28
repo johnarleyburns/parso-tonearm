@@ -184,15 +184,6 @@ struct FindView: View {
             selectedCollection = nil
             appState.pendingFindCreativeCommons = false
         }
-        .task(id: appState.pendingFindSearch) {
-            guard appState.pendingFindSearch else { return }
-            mode = .all
-            closeDiscoveryPills()
-            appState.pendingFindSearch = false
-            // The field only takes focus once the tab switch has put it on screen.
-            await Task.yield()
-            queryFocused = true
-        }
         .task(id: appState.pendingFindPodcasts) {
             guard appState.pendingFindPodcasts else { return }
             mode = .all
@@ -218,17 +209,6 @@ struct FindView: View {
             }
         }
         #endif
-    }
-
-    /// Back to searching the user's own music.
-    private func closeDiscoveryPills() {
-        jamendoActive = false
-        podcastActive = false
-        appleMusicActive = false
-        radioTalkActive = false
-        classicalActive = false
-        selectedArchiveCollection = nil
-        selectedCollection = nil
     }
 
     /// Live MusicKit on normal launches; a deterministic, authorization-free

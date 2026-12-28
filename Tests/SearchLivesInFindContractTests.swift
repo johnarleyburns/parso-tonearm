@@ -19,20 +19,16 @@ import Testing
         }
     }
 
-    @Test func testMyMusicSearchButtonOpensFindReadyToType() throws {
+    /// Owner follow-up: no search button either. The Find tab is the way to search.
+    @Test func testMyMusicHasNoSearchButton() throws {
         let myMusic = try source("Sources/Features/MyMusic/MyMusicView.swift")
-        #expect(myMusic.contains("appState.openFindSearch()"))
-        #expect(myMusic.contains("\"mymusic.openSearch\""))
-
-        let state = try source("Sources/App/AppState.swift")
-        #expect(state.contains("func openFindSearch()"))
-
-        let find = try source("Sources/Features/Find/FindView.swift")
-        let start = try #require(find.range(of: ".task(id: appState.pendingFindSearch)"))
-        let handler = String(find[start.lowerBound...].prefix(900))
-        #expect(handler.contains("closeDiscoveryPills()"),
-                "an open collection would search that collection instead")
-        #expect(handler.contains("queryFocused = true"))
+        #expect(!myMusic.contains("\"magnifyingglass\""))
+        for path in ["Sources/Features/MyMusic/MyMusicView.swift", "Sources/App/AppState.swift",
+                     "Sources/Features/Find/FindView.swift"] {
+            let text = try source(path)
+            #expect(!text.contains("openFindSearch") && !text.contains("pendingFindSearch"),
+                    "\(path) keeps the button's old route")
+        }
     }
 
     /// Find's text is shared state. With no field on screen, My Music's Artists, Albums and
