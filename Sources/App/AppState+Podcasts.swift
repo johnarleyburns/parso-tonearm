@@ -40,7 +40,7 @@ extension AppState {
     }
 
     func unfollowPodcast(_ source: Source) async {
-        await deleteSource(source)
+        await removeLibrary(source)
     }
 
     /// A transient source is enough for `RemoteFindActions.play`; its persist

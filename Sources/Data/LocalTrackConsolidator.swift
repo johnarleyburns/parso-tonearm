@@ -27,12 +27,16 @@ enum LocalTrackConsolidator {
         var tracksRemoved = 0
     }
 
-    static func run(db: Database) throws -> Report {
+    /// `skippingRemovedLibraries` is false only inside migrations older than that column.
+    static func run(db: Database, skippingRemovedLibraries: Bool = false) throws -> Report {
+        let visible = skippingRemovedLibraries
+            ? "AND t.sourceId NOT IN (\(LibraryStore.removedSourceIDs))" : ""
         let rows = try Row.fetchAll(db, sql: """
             SELECT a.trackId AS trackId, a.sizeBytes AS sizeBytes,
                    a.contentSampleHash AS hash, t.durationSec AS durationSec
             FROM asset a JOIN track t ON t.id = a.trackId
             WHERE a.kind = 'localRef' AND a.sizeBytes IS NOT NULL AND a.sizeBytes > 0
+              \(visible)
             ORDER BY a.trackId
             """)
 

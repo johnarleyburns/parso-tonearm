@@ -55,6 +55,8 @@ public struct SourceService {
                             followUpdates: followUpdates,
                             licenseText: preview.licenseText,
                             memberCapHit: preview.capHit)
+        // Removed earlier: its albums and songs are still there, so don't add them twice.
+        if let restored = try await store.restoreRemovedSource(matching: source) { return restored }
         source = try await store.insertSource(source)
         guard let sourceId = source.id else { return source }
 

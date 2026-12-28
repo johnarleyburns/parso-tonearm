@@ -17,7 +17,7 @@ extension AppState {
     /// "run once, cheaply check first" bootstrap pattern) so a relaunch
     /// never re-inserts duplicates.
     func seedBuiltInLibraryContentIfNeeded() async {
-        guard (try? await store.firstSource(title: Self.builtInSourceTitle, kind: .local)) == nil
+        guard (try? await store.firstSource(title: Self.builtInSourceTitle, kind: .local, includingRemoved: true)) == nil
         else { return }
         do {
             let source = try await store.insertSource(Source(

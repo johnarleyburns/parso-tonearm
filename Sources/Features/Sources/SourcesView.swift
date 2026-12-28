@@ -465,6 +465,7 @@ struct ProviderInstancesView: View {
 private struct SourceRowContextMenu: ViewModifier {
     let source: Source
     let disconnectsLibrary: Bool
+    @State private var confirmsRemoval = false
 
     func body(content: Content) -> some View {
         content.contextMenu {
@@ -473,13 +474,15 @@ private struct SourceRowContextMenu: ViewModifier {
             }
             if disconnectsLibrary {
                 Button("Disconnect Library", role: .destructive) {
-                    Task { await AppState.shared?.deleteSource(source) }
+                    confirmsRemoval = true
                 }
             } else {
                 Button("Remove", role: .destructive) {
-                    Task { await AppState.shared?.deleteSource(source) }
+                    confirmsRemoval = true
                 }
             }
         }
+        .modifier(RemoveLibraryConfirmation(
+            source: source, disconnects: disconnectsLibrary, isPresented: $confirmsRemoval))
     }
 }

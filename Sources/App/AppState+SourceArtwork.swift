@@ -76,16 +76,14 @@ extension AppState {
         return firstWithArt
     }
 
-    func deleteSource(_ source: Source) async {
+    /// Hides the library and signs out of it. Its songs, history, favorites, playlist places and
+    /// artwork are kept for when the same library is added again.
+    func removeLibrary(_ source: Source) async {
         guard let id = source.id else { return }
-        // Delete custom artwork files from disk before the cascade removes DB rows.
-        if let artworkIds = try? await store.customArtworkIds(forSource: id) {
-            for aid in artworkIds { await ArtworkStore.shared.delete(id: aid) }
-        }
         for account in RemoteLibraryProviderFactory.credentialAccounts(for: id, kind: source.kind) {
             try? CredentialStore().delete(account: account)
         }
-        try? await store.deleteSource(id: id)
+        try? await store.removeSource(id: id)
         await reload()
     }
 

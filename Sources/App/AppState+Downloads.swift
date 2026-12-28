@@ -428,7 +428,7 @@ extension AppState {
         do {
             try CredentialStore().save(credential, account: credentialAccount(sourceID))
         } catch {
-            if isNew { try? await store.deleteSource(id: sourceID) }
+            if isNew { try? await store.discardNewSource(id: sourceID) }
             throw error
         }
         await reload()

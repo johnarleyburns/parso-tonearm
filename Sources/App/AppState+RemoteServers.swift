@@ -113,7 +113,7 @@ extension AppState {
             try CredentialStore().save(Data(password.utf8),
                                        account: SubsonicServerPolicy.credentialAccount(sourceID: sourceID))
         } catch {
-            try? await store.deleteSource(id: sourceID)
+            try? await store.discardNewSource(id: sourceID)
             throw error
         }
         await reload()

@@ -79,7 +79,12 @@ extension LibraryStore {
     public func playlistTrackIDs() throws -> [Int64: [Int64]] {
         try dbQueue.read { db in
             var result: [Int64: [Int64]] = [:]
-            for row in try Row.fetchAll(db, sql: "SELECT playlistId, trackId FROM playlist_item ORDER BY playlistId, position") {
+            for row in try Row.fetchAll(db, sql: """
+                SELECT playlistId, trackId FROM playlist_item
+                JOIN track ON track.id = playlist_item.trackId
+                WHERE track.sourceId NOT IN (\(Self.removedSourceIDs))
+                ORDER BY playlistId, position
+                """) {
                 let playlist: Int64 = row["playlistId"]
                 let track: Int64 = row["trackId"]
                 result[playlist, default: []].append(track)

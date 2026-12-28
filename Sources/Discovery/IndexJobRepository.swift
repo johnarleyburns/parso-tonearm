@@ -429,7 +429,10 @@ public actor IndexJobRepository {
                 db,
                 sql: """
                     SELECT state, COUNT(*) AS c FROM discovery_index_job
-                    WHERE pipelineVersion = ? GROUP BY state
+                    WHERE pipelineVersion = ? AND trackId NOT IN (
+                        SELECT track.id FROM track JOIN source ON source.id = track.sourceId
+                        WHERE source.removedAt IS NOT NULL)
+                    GROUP BY state
                     """,
                 arguments: [pipelineVersion])
             var byState: [String: Int] = [:]

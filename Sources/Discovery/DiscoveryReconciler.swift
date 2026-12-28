@@ -180,6 +180,7 @@ public actor DiscoveryReconciler {
                     SELECT t.id
                     FROM track t
                     WHERE t.id > ?
+                      AND t.sourceId NOT IN (SELECT id FROM source WHERE removedAt IS NOT NULL)
                       AND (
                           NOT EXISTS (
                               SELECT 1 FROM discovery_index_job j
@@ -295,7 +296,8 @@ public actor DiscoveryReconciler {
                 db,
                 sql: """
                     SELECT COUNT(*) FROM track t
-                    WHERE EXISTS (SELECT 1 FROM asset a WHERE a.trackId = t.id)
+                    WHERE t.sourceId NOT IN (SELECT id FROM source WHERE removedAt IS NOT NULL)
+                      AND EXISTS (SELECT 1 FROM asset a WHERE a.trackId = t.id)
                       AND NOT EXISTS (
                           SELECT 1 FROM asset a
                           WHERE a.trackId = t.id AND a.kind != ? AND a.needsReimport = 0
@@ -356,8 +358,10 @@ public actor DiscoveryReconciler {
         try await writer.read { db in
             let kind = try String.fetchOne(db, sql: """
                 SELECT source.kind FROM track JOIN source ON source.id = track.sourceId
-                WHERE track.id = ?
+                WHERE track.id = ? AND source.removedAt IS NULL
                 """, arguments: [trackId])
+            // The song's library was removed.
+            if kind == nil { return false }
             if kind == SourceKind.podcast.rawValue
                 || kind == SourceKind.appleMusic.rawValue { return false }
             guard kind == SourceKind.jamendoGenre.rawValue else { return true }
