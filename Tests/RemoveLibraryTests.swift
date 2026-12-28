@@ -164,10 +164,12 @@ import Testing
             try db.execute(sql: "INSERT INTO play_history (trackId, playedAt) VALUES (1, ?)", arguments: [Date()])
         }
         try Schema.migrator().migrate(queue)
-        try queue.read { db in
-            #expect(try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM source WHERE removedAt IS NULL") == 1)
-            #expect(try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM play_history") == 1)
+        let (visible, plays) = try queue.read { db -> (Int?, Int?) in
+            (try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM source WHERE removedAt IS NULL"),
+             try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM play_history"))
         }
+        #expect(visible == 1)
+        #expect(plays == 1)
     }
 
     @Test func testEveryRemoveButtonAsksFirst() throws {
