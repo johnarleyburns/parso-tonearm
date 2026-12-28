@@ -23,6 +23,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     /// Library search; only exists where `CPSearchTemplate` is allowed for
     /// this app category (iOS 27+). Held here for the connection's lifetime.
     private var search: CarPlaySearchController?
+    private var nowPlayingButtons: CarPlayNowPlayingButtons?
 
     func templateApplicationScene(
         _ templateApplicationScene: CPTemplateApplicationScene,
@@ -32,6 +33,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         search = CarPlaySearchAvailability.templateSupported
             ? CarPlaySearchController(interfaceController: interfaceController)
             : nil
+        nowPlayingButtons = CarPlayNowPlayingButtons()
         let root = CarPlayRootBuilder.rootTemplate(interfaceController: interfaceController, search: search)
         interfaceController.setRootTemplate(root, animated: true, completion: nil)
     }
@@ -43,6 +45,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         self.interfaceController = nil
         search?.disconnect()
         search = nil
+        nowPlayingButtons = nil
     }
 }
 #endif

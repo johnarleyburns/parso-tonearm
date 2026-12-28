@@ -251,8 +251,7 @@ enum CarPlayRootBuilder {
                         AudioPlayer.shared.play(tracks: queue, startAt: row.queueIndex, source: .library)
                         showNowPlaying(on: interfaceController)
                     } else {
-                        push(trackListTemplate(title: entry.title, rows: entry.rows, source: .library,
-                                               interfaceController: interfaceController),
+                        push(entryTemplate(entry, interfaceController: interfaceController),
                              on: interfaceController)
                     }
                     completion()
@@ -304,12 +303,35 @@ enum CarPlayRootBuilder {
 
     // MARK: - Track list (shared leaf template)
 
-    fileprivate static func trackListTemplate(
-        title: String, rows: [TrackRow], source: QueueSource, interfaceController: CPInterfaceController
+    static func trackListTemplate(
+        title: String, rows: [TrackRow], source: QueueSource, playsWhole: Bool = false,
+        interfaceController: CPInterfaceController
     ) -> CPListTemplate {
         let template = CPListTemplate(title: title, sections: [])
-        showTracks(on: template, rows: rows, source: source, skipping: 0, interfaceController: interfaceController)
+        showTracks(on: template, rows: rows, source: source, playsWhole: playsWhole, skipping: 0,
+                   interfaceController: interfaceController)
         return template
+    }
+
+    /// An album or artist, from a browse list or a search result.
+    static func entryTemplate(_ entry: LibraryBrowse.Entry, interfaceController: CPInterfaceController) -> CPListTemplate {
+        trackListTemplate(title: entry.title, rows: entry.rows, source: .library,
+                          playsWhole: entry.kind == .album, interfaceController: interfaceController)
+    }
+
+    /// Plays every song of an album from the first, once or until the driver stops it.
+    private static func playWholeItem(
+        _ title: String, symbol: String, repeatMode: RepeatMode, rows: [TrackRow], source: QueueSource,
+        interfaceController: CPInterfaceController
+    ) -> CPListItem {
+        let item = CPListItem(text: title, detailText: nil, image: UIImage(systemName: symbol))
+        item.handler = { _, completion in
+            AudioPlayer.shared.repeatMode = repeatMode
+            AudioPlayer.shared.play(tracks: rows, startAt: 0, source: source)
+            showNowPlaying(on: interfaceController)
+            completion()
+        }
+        return item
     }
 
     /// Pushes the system `CPNowPlayingTemplate` right after starting
@@ -318,11 +340,17 @@ enum CarPlayRootBuilder {
     /// CPNowPlayingTemplate," but nothing here actually did, leaving the
     /// driver with no visual confirmation their selection registered.
     private static func showTracks(
-        on template: CPListTemplate, rows: [TrackRow], source: QueueSource, skipping: Int,
+        on template: CPListTemplate, rows: [TrackRow], source: QueueSource, playsWhole: Bool, skipping: Int,
         interfaceController: CPInterfaceController
     ) {
-        let window = CarPlayBrowseIndex.window(
-            count: rows.count, limit: min(maxItemsPerList, CPListTemplate.maximumItemCount), skipping: skipping)
+        let wholeItems = playsWhole && skipping == 0 && !rows.isEmpty ? [
+            playWholeItem(String(localized: "Play Album"), symbol: "play.fill", repeatMode: .off,
+                          rows: rows, source: source, interfaceController: interfaceController),
+            playWholeItem(String(localized: "Play Album on Repeat"), symbol: "repeat", repeatMode: .all,
+                          rows: rows, source: source, interfaceController: interfaceController)
+        ] : []
+        let limit = min(maxItemsPerList, CPListTemplate.maximumItemCount) - wholeItems.count
+        let window = CarPlayBrowseIndex.window(count: rows.count, limit: limit, skipping: skipping)
         var items = window.map { index -> CPListItem in
             let row = rows[index]
             let subtitle = TrackArtistDisplayPolicy.artistName(for: row)
@@ -342,11 +370,13 @@ enum CarPlayRootBuilder {
         if window.upperBound < rows.count {
             items.append(showMoreItem(rows.count - window.upperBound) { [weak template] in
                 guard let template else { return }
-                showTracks(on: template, rows: rows, source: source, skipping: window.upperBound,
+                showTracks(on: template, rows: rows, source: source, playsWhole: playsWhole,
+                           skipping: window.upperBound,
                            interfaceController: interfaceController)
             })
         }
-        template.updateSections([CPListSection(items: items)])
+        let songs = CPListSection(items: items)
+        template.updateSections(wholeItems.isEmpty ? [songs] : [CPListSection(items: wholeItems), songs])
     }
 }
 #endif
