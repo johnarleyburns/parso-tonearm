@@ -11,6 +11,8 @@
 #     [--version 1.1] [--build 1112] [--create-version 1.1] [--metadata FILE]
 #   scripts/app_store_listing.rb attach --version 1.2 --build 1190 \
 #     --confirm UPDATE
+#   scripts/app_store_listing.rb beta --version 1.2 --build 1199 \
+#     --group "Beta Testers" [--confirm UPDATE]
 #   scripts/app_store_listing.rb text --metadata DIR --version 1.2 \
 #     [--confirm UPDATE]
 #   scripts/app_store_listing.rb notes --notes FILE [--version 1.1] \
@@ -21,7 +23,9 @@
 # metadata file is supplied, updates the localized listing. Non-English
 # screenshots are read from a subdirectory named for the app locale's language
 # (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`). The attach command
-# sets a version's build and nothing else. The text command updates listing
+# sets a version's build and nothing else. The beta command gives an external
+# TestFlight group a build and sends it to Beta App Review, or previews it
+# without UPDATE. The text command updates listing
 # text in every locale, or previews it without UPDATE. The notes command replaces
 # the App Review notes and is guarded by `--confirm UPDATE`. The accessibility
 # command publishes every draft accessibility declaration and is guarded by
@@ -686,6 +690,71 @@ def attach_only(api, requested_version, build_version, confirmation)
   attach_build(api, app, version, build_version)
 end
 
+BETA_REVIEW_PENDING = %w[WAITING_FOR_REVIEW IN_REVIEW].freeze
+
+def beta_review_state(api, build)
+  api.safe_get("/builds/#{build.fetch('id')}/betaAppReviewSubmission")&.dig("data", "attributes", "betaReviewState")
+end
+
+# Give one external TestFlight group a build and ask Apple's beta review for it.
+# Without UPDATE it only prints what the group has now. Builds already in the
+# group stay there: testers are always offered the newest approved one. This never
+# expires a build and has nothing to do with submitting an App Store version.
+def beta_build(api, version, build_version, group_name, confirmation)
+  if [version, build_version, group_name].any? { |value| value.to_s.empty? }
+    abort "--version, --build and --group are required for beta"
+  end
+  app = app_record(api)
+  groups = api.get("/betaGroups", { "filter[app]" => app.fetch("id"), "limit" => 200 }).fetch("data", [])
+  group = groups.find { |item| item.dig("attributes", "name") == group_name }
+  names = groups.map { |item| item.dig("attributes", "name") }.join(", ")
+  abort "No TestFlight group #{group_name.inspect} (found: #{names})" unless group
+  abort "#{group_name} is an internal group; it needs no beta review" if group.dig("attributes", "isInternalGroup")
+
+  build = api.get("/builds", {
+    "filter[app]" => app.fetch("id"),
+    "filter[version]" => build_version.to_s,
+    "filter[preReleaseVersion.version]" => version.to_s,
+    "limit" => 10
+  }).fetch("data", []).find { |item| item.dig("attributes", "version") == build_version.to_s }
+  abort "No build #{build_version} for version #{version}" unless build
+  state = build.dig("attributes", "processingState")
+  abort "Build #{build_version} is not ready (state=#{state.inspect})" unless state == "VALID"
+  abort "Build #{build_version} has expired" if build.dig("attributes", "expired")
+
+  current = api.get("/betaGroups/#{group.fetch('id')}/builds", { "limit" => 200 }).fetch("data", [])
+  puts "#{group_name}: #{current.length} build(s)"
+  reviews = {}
+  (current + [build]).uniq { |item| item.fetch("id") }.each do |item|
+    reviews[item.fetch("id")] = beta_review_state(api, item)
+    detail = api.get("/builds/#{item.fetch('id')}/buildBetaDetail").dig("data", "attributes", "externalBuildState")
+    puts "  #{item.dig('attributes', 'version')}: review=#{reviews[item.fetch('id')].inspect} external=#{detail.inspect} " \
+         "expired=#{item.dig('attributes', 'expired')} in_group=#{current.any? { |c| c['id'] == item['id'] }}"
+  end
+  blocker = current.find { |item| item["id"] != build["id"] && BETA_REVIEW_PENDING.include?(reviews[item["id"]]) }
+  if blocker
+    puts "Build #{blocker.dig('attributes', 'version')} is with Beta App Review; Apple takes one build of a version at a time"
+  end
+  return puts("Preview only: type UPDATE to give #{group_name} build #{build_version}") unless confirmation == "UPDATE"
+
+  abort "Nothing changed: another build is in beta review" if blocker
+  if current.none? { |item| item["id"] == build["id"] }
+    api.post("/betaGroups/#{group.fetch('id')}/relationships/builds", {
+      data: [{ type: "builds", id: build.fetch("id") }]
+    })
+    puts "Added build #{build_version} to #{group_name}"
+  end
+  return puts("Beta review already #{reviews[build['id']]}") if reviews[build["id"]]
+
+  api.post("/betaAppReviewSubmissions", {
+    data: {
+      type: "betaAppReviewSubmissions",
+      relationships: { build: { data: { type: "builds", id: build.fetch("id") } } }
+    }
+  })
+  puts "Sent build #{build_version} to Beta App Review"
+end
+
 TEXT_LIMITS = { "description" => 4000, "promotionalText" => 170, "whatsNew" => 4000 }.freeze
 
 # Update the description, promotional text and What's New of every locale in a
@@ -900,6 +969,7 @@ options = {
   notes: nil,
   build: nil,
   confirm: nil,
+  group: nil,
   allow_partial_sets: false
 }
 command = ARGV.shift
@@ -911,6 +981,7 @@ OptionParser.new do |parser|
   parser.on("--metadata FILE") { |value| options[:metadata] = value }
   parser.on("--notes FILE") { |value| options[:notes] = value }
   parser.on("--build VERSION") { |value| options[:build] = value }
+  parser.on("--group NAME") { |value| options[:group] = value }
   parser.on("--confirm WORD") { |value| options[:confirm] = value }
   parser.on("--allow-partial-sets") { options[:allow_partial_sets] = true }
 end.parse!
@@ -935,6 +1006,8 @@ when "apply"
   )
 when "attach"
   attach_only(api, options[:version], options[:build], options[:confirm])
+when "beta"
+  beta_build(api, options[:version], options[:build], options[:group], options[:confirm])
 when "text"
   abort "--metadata DIR is required for text" unless options[:metadata]
   update_text(api, options[:metadata], options[:version], options[:confirm])
@@ -946,5 +1019,5 @@ when "accessibility"
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|attach|text|notes|accessibility|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|attach|beta|text|notes|accessibility|remove ..."
 end
