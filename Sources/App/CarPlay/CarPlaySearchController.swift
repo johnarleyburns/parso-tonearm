@@ -26,7 +26,12 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
     private static let limitedDetail = String(localized: "Available when parked")
 
     private let interfaceController: CPInterfaceController
-    private var hitsByItem: [ObjectIdentifier: (rows: [TrackRow], index: Int)] = [:]
+    private enum Hit {
+        case song(rows: [TrackRow], index: Int)
+        /// An artist or album, which opens.
+        case entry(LibraryBrowse.Entry)
+    }
+    private var hitsByItem: [ObjectIdentifier: Hit] = [:]
     private var searchTask: Task<Void, Never>?
     private var sessionConfiguration: CPSessionConfiguration?
     private lazy var voice = CarPlayVoiceSearchController(interfaceController: interfaceController, search: self)
@@ -91,18 +96,49 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
         voiceEntryItem.setDetailText(message)
     }
 
-    /// My Music first, then songs on connected libraries. The title repeats what was heard, and a
-    /// library that couldn't be searched is named instead of looking empty.
+    /// Artists, albums and songs in My Music. Voice and keyboard search share it.
+    private func localResults(for query: String, limit: Int) async -> CarPlaySearchResults {
+        let matched = (try? await LibraryStore.shared.search(query)) ?? []
+        guard !matched.isEmpty else { return CarPlaySearchResults() }
+        let all = (try? await LibraryStore.shared.allTrackRows()) ?? []
+        return await Task.detached(priority: .userInitiated) {
+            CarPlaySearchResults.make(query: query, matched: matched, all: all, limit: limit)
+        }.value
+    }
+
+    private static var resultLimit: Int { max(1, min(CPListTemplate.maximumItemCount, 24)) }
+
+    /// My Music's artists, albums and songs first, then connected libraries. The title repeats what
+    /// was heard, and a library that couldn't be searched is named instead of looking empty.
     func voiceResults(for phrase: String) async -> CPListTemplate {
-        async let local = LibraryStore.shared.search(phrase)
         let appState = AppState.shared
         async let connected = appState?.remoteSongHits(matching: phrase)
-        let cap = max(1, min(CPListTemplate.maximumItemCount, 24))
-        let rows = Array(((try? await local) ?? []).prefix(cap))
+        async let found = localResults(for: phrase, limit: Self.resultLimit)
         let remote = await connected
+        let remoteHits: [UnifiedSearchResult] = Array((remote?.albums ?? []).prefix(4)) + (remote?.songs ?? [])
+        // Leave connected libraries some room, however much My Music matches.
+        let reserved = min(remoteHits.count, Self.resultLimit / 3)
+        var local = await found
+        local.songs = Array(local.songs.prefix(max(0, Self.resultLimit - reserved - local.artists.count - local.albums.count)))
+        let rows = local.songs
         let interfaceController = interfaceController
 
         var sections: [CPListSection] = []
+        for (header, entries) in [(String(localized: "Artists"), local.artists), (String(localized: "Albums"), local.albums)]
+        where !entries.isEmpty {
+            sections.append(CPListSection(
+                items: entries.map { entry -> CPListItem in
+                    let item = CPListItem(text: entry.title, detailText: entry.subtitle)
+                    item.handler = { _, completion in
+                        CarPlayRootBuilder.push(
+                            CarPlayRootBuilder.entryTemplate(entry, interfaceController: interfaceController),
+                            on: interfaceController)
+                        completion()
+                    }
+                    return item
+                },
+                header: header, sectionIndexTitle: nil))
+        }
         if !rows.isEmpty {
             sections.append(CPListSection(
                 items: rows.enumerated().map { index, row -> CPListItem in
@@ -115,33 +151,18 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
                     }
                     return item
                 },
-                header: String(localized: "My Music"), sectionIndexTitle: nil))
+                header: String(localized: "Songs"), sectionIndexTitle: nil))
         }
-        let songs = (remote?.songs ?? []).prefix(max(0, cap - rows.count))
-        if !songs.isEmpty {
+        let connectedHits = remoteHits.prefix(max(0, Self.resultLimit - local.count))
+        if !connectedHits.isEmpty {
             sections.append(CPListSection(
-                items: songs.map { song -> CPListItem in
-                    let source = song.remoteSource?.title ?? ""
-                    let item = CPListItem(text: song.title, detailText: source)
-                    item.handler = { [weak item] _, completion in
-                        let item = item
-                        Task { @MainActor in
-                            if await AppState.shared?.playRemoteSong(song) == true {
-                                CarPlayRootBuilder.showNowPlaying(on: interfaceController)
-                            } else {
-                                item?.setDetailText(String(localized: "Couldn't start this track"))
-                            }
-                            completion()
-                        }
-                    }
-                    return item
-                },
+                items: connectedHits.map { remoteItem($0) },
                 header: String(localized: "Connected libraries"), sectionIndexTitle: nil))
         }
         let failures = (remote?.report.entries ?? []).compactMap { entry in
             entry.failure.map { (title: entry.source.title, reason: $0.message) }
         }
-        if !sections.isEmpty, !failures.isEmpty, rows.count + songs.count + failures.count <= CPListTemplate.maximumItemCount {
+        if !sections.isEmpty, !failures.isEmpty, local.count + connectedHits.count + failures.count <= CPListTemplate.maximumItemCount {
             sections.append(CPListSection(
                 items: failures.map { failure -> CPListItem in
                     let item = CPListItem(text: failure.title, detailText: failure.reason)
@@ -154,6 +175,36 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
         results.emptyViewTitleVariants = [String(localized: "No songs found")]
         results.emptyViewSubtitleVariants = failures.map { "\($0.title): \($0.reason)" }
         return results
+    }
+
+    /// A song plays; an album opens with its songs and its Play rows.
+    private func remoteItem(_ hit: UnifiedSearchResult) -> CPListItem {
+        let interfaceController = interfaceController
+        // The subtitle already starts with the kind and the library's name.
+        let item = CPListItem(text: hit.title, detailText: hit.subtitle)
+        item.handler = { [weak item] _, completion in
+            let item = item
+            Task { @MainActor in
+                if hit.kind == .song {
+                    if await AppState.shared?.playRemoteSong(hit) == true {
+                        CarPlayRootBuilder.showNowPlaying(on: interfaceController)
+                    } else {
+                        item?.setDetailText(String(localized: "Couldn't start this track"))
+                    }
+                } else if let source = hit.remoteSource,
+                          let rows = await AppState.shared?.remoteAlbumRows(hit), !rows.isEmpty {
+                    CarPlayRootBuilder.push(
+                        CarPlayRootBuilder.trackListTemplate(
+                            title: hit.title, rows: rows, source: .source(source), playsWhole: true,
+                            interfaceController: interfaceController),
+                        on: interfaceController)
+                } else {
+                    item?.setDetailText(String(localized: "Couldn’t open this album"))
+                }
+                completion()
+            }
+        }
+        return item
     }
 
     // MARK: - CPSearchTemplateDelegate
@@ -174,13 +225,18 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
         searchTask = Task {
             try? await Task.sleep(for: Self.debounce)
             guard !Task.isCancelled else { completionHandler([]); return }
-            let cap = max(1, min(CPListTemplate.maximumItemCount, 24))
-            let rows = Array(((try? await LibraryStore.shared.search(query)) ?? []).prefix(cap))
+            let found = await localResults(for: query, limit: Self.resultLimit)
             guard !Task.isCancelled else { completionHandler([]); return }
             hitsByItem.removeAll()
-            let items = rows.enumerated().map { index, row -> CPListItem in
+            // One flat list here, so each artist and album says what it is.
+            var items = (found.artists + found.albums).map { entry -> CPListItem in
+                let item = CPListItem(text: entry.title, detailText: UnifiedSearchBuilder.subtitle(for: entry))
+                hitsByItem[ObjectIdentifier(item)] = .entry(entry)
+                return item
+            }
+            items += found.songs.enumerated().map { index, row -> CPListItem in
                 let item = CPListItem(text: row.track.title, detailText: TrackArtistDisplayPolicy.artistName(for: row))
-                hitsByItem[ObjectIdentifier(item)] = (rows, index)
+                hitsByItem[ObjectIdentifier(item)] = .song(rows: found.songs, index: index)
                 return item
             }
             completionHandler(items)
@@ -192,11 +248,17 @@ final class CarPlaySearchController: NSObject, CPSearchTemplateDelegate {
         selectedResult item: CPListItem,
         completionHandler: @escaping () -> Void
     ) {
-        if let hit = hitsByItem[ObjectIdentifier(item)] {
-            // The result list becomes the queue, so the car's Next/Previous
+        switch hitsByItem[ObjectIdentifier(item)] {
+        case .song(let rows, let index):
+            // The songs found become the queue, so the car's Next/Previous
             // walk the same results the driver just saw.
-            AudioPlayer.shared.play(tracks: hit.rows, startAt: hit.index, source: .library)
+            AudioPlayer.shared.play(tracks: rows, startAt: index, source: .library)
             CarPlayRootBuilder.showNowPlaying(on: interfaceController)
+        case .entry(let entry):
+            CarPlayRootBuilder.push(
+                CarPlayRootBuilder.entryTemplate(entry, interfaceController: interfaceController),
+                on: interfaceController)
+        case nil: break
         }
         completionHandler()
     }

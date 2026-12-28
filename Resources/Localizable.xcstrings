@@ -23648,6 +23648,42 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Artista e álbum adicionados do arquivo" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已从文件中添加艺人和专辑" } }
       }
+    },
+    "Play Album" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Play Album" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Album abspielen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproducir álbum" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lire l’album" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アルバムを再生" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tocar álbum" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播放专辑" } }
+      }
+    },
+    "Play Album on Repeat" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Play Album on Repeat" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Album in Endlosschleife abspielen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reproducir álbum en bucle" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lire l’album en boucle" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アルバムをリピート再生" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tocar álbum em repetição" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "循环播放专辑" } }
+      }
+    },
+    "Couldn’t open this album" : {
+      "comment" : "CarPlay",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Couldn’t open this album" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dieses Album konnte nicht geöffnet werden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se ha podido abrir este álbum" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible d’ouvrir cet album" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアルバムを開けませんでした" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível abrir este álbum" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法打开此专辑" } }
+      }
     }
   },
   "version" : "1.0"
