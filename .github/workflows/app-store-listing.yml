@@ -12,6 +12,7 @@ on:
           - inspect
           - apply
           - attach
+          - beta
           - text
           - notes
           - accessibility
@@ -35,6 +36,10 @@ on:
       build:
         description: Optional build number to attach (for example 1112)
         required: false
+      group:
+        description: External TestFlight group (beta command)
+        required: false
+        default: Beta Testers
       create_version:
         description: Create this version if none is editable (for example 1.1)
         required: false
@@ -95,6 +100,15 @@ jobs:
           VERSION: ${{ inputs.version }}
           BUILD: ${{ inputs.build }}
         run: ruby scripts/app_store_listing.rb attach --version "$VERSION" --build "$BUILD" --confirm "$CONFIRM"
+
+      - name: Give an external TestFlight group a build
+        if: inputs.command == 'beta'
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          GROUP: ${{ inputs.group }}
+        run: ruby scripts/app_store_listing.rb beta --version "$VERSION" --build "$BUILD" --group "$GROUP" --confirm "$CONFIRM"
 
       - name: Update listing text in every locale
         if: inputs.command == 'text'
