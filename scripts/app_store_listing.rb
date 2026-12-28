@@ -696,6 +696,10 @@ def beta_review_state(api, build)
   api.safe_get("/builds/#{build.fetch('id')}/betaAppReviewSubmission")&.dig("data", "attributes", "betaReviewState")
 end
 
+def build_label(api, build)
+  api.get("/builds/#{build.fetch('id')}/preReleaseVersion").dig("data", "attributes", "version").to_s
+end
+
 # Give one external TestFlight group a build and ask Apple's beta review for it.
 # Without UPDATE it only prints what the group has now. Builds already in the
 # group stay there: testers are always offered the newest approved one. This never
@@ -714,10 +718,14 @@ def beta_build(api, version, build_version, group_name, confirmation)
   build = api.get("/builds", {
     "filter[app]" => app.fetch("id"),
     "filter[version]" => build_version.to_s,
-    "filter[preReleaseVersion.version]" => version.to_s,
     "limit" => 10
   }).fetch("data", []).find { |item| item.dig("attributes", "version") == build_version.to_s }
-  abort "No build #{build_version} for version #{version}" unless build
+  abort "No build #{build_version} found" unless build
+  # CI labels build 1199 of version 1.2 as "1.2.1199".
+  label = build_label(api, build)
+  unless label == version.to_s || label.start_with?("#{version}.")
+    abort "Build #{build_version} belongs to version #{label}, not #{version}"
+  end
   state = build.dig("attributes", "processingState")
   abort "Build #{build_version} is not ready (state=#{state.inspect})" unless state == "VALID"
   abort "Build #{build_version} has expired" if build.dig("attributes", "expired")
@@ -731,7 +739,8 @@ def beta_build(api, version, build_version, group_name, confirmation)
     puts "  #{item.dig('attributes', 'version')}: review=#{reviews[item.fetch('id')].inspect} external=#{detail.inspect} " \
          "expired=#{item.dig('attributes', 'expired')} in_group=#{current.any? { |c| c['id'] == item['id'] }}"
   end
-  blocker = current.find { |item| item["id"] != build["id"] && BETA_REVIEW_PENDING.include?(reviews[item["id"]]) }
+  blocker = current.find { |item| item["id"] != build["id"] && BETA_REVIEW_PENDING.include?(reviews[item["id"]]) &&
+                                    build_label(api, item) == label }
   if blocker
     puts "Build #{blocker.dig('attributes', 'version')} is with Beta App Review; Apple takes one build of a version at a time"
   end

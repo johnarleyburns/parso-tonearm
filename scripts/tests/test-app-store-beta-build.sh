@@ -11,7 +11,9 @@ require_relative "listing"
 
 class FakeApi
   attr_reader :writes
-  def initialize(reviews: {}, in_group: ["b1197"], state: "VALID")
+  # CI labels each build with a version of its own: 1.2.1199.
+  def initialize(reviews: {}, in_group: ["b1197"], state: "VALID", labels: nil)
+    @labels = labels || { "b1197" => "1.2.1197", "b1199" => "1.2.1199" }
     @reviews, @in_group, @state, @writes = reviews, in_group, state, []
   end
 
@@ -32,7 +34,8 @@ class FakeApi
     when "/betaGroups/ext/builds" then { "data" => @in_group.map { |id| build(id) } }
     when "/builds"
       id = BUILDS.key(params["filter[version]"])
-      { "data" => id && params["filter[preReleaseVersion.version]"] == "1.2" ? [build(id)] : [] }
+      { "data" => id ? [build(id)] : [] }
+    when %r{\A/builds/(\w+)/preReleaseVersion\z} then { "data" => { "attributes" => { "version" => @labels[$1] } } }
     when %r{\A/builds/(\w+)/buildBetaDetail\z} then { "data" => { "attributes" => { "externalBuildState" => "X" } } }
     else raise "unexpected GET #{path}"
     end
@@ -74,6 +77,14 @@ check "names only this build", api.writes[0][1] == { data: [{ type: "builds", id
                                api.writes[1][1].dig(:data, :relationships, :build, :data, :id) == "b1199"
 
 api = FakeApi.new(reviews: { "b1197" => "WAITING_FOR_REVIEW" })
+quietly { beta_build(api, "1.2", "1199", "Beta Testers", "UPDATE") }
+check "a build labelled as another version can be reviewed at the same time", api.writes.length == 2
+
+api = FakeApi.new
+check "refuses a build of another release",
+      quietly { beta_build(api, "1.3", "1199", "Beta Testers", "UPDATE") } == :aborted && api.writes.empty?
+
+api = FakeApi.new(reviews: { "b1197" => "WAITING_FOR_REVIEW" }, labels: { "b1197" => "1.2", "b1199" => "1.2" })
 check "stops before any write when another build is with Apple",
       quietly { beta_build(api, "1.2", "1199", "Beta Testers", "UPDATE") } == :aborted && api.writes.empty?
 
