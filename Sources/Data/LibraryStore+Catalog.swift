@@ -54,7 +54,7 @@ extension LibraryStore {
                 WHERE EXISTS (
                     SELECT 1 FROM track
                     JOIN source ON source.id = track.sourceId
-                    WHERE track.artistId = artist.id AND source.kind != ?
+                    WHERE track.artistId = artist.id AND source.kind != ? AND source.removedAt IS NULL
                 )
                 ORDER BY artist.sortName, artist.name
                 """, arguments: [SourceKind.appleMusic.rawValue])
@@ -219,6 +219,7 @@ extension LibraryStore {
                 sql: """
                     SELECT t.id FROM track t JOIN asset a ON a.trackId = t.id
                     WHERE a.sizeBytes = ? AND ABS(t.durationSec - ?) < 0.75
+                      AND t.sourceId NOT IN (\(Self.removedSourceIDs))
                     LIMIT 1
                     """,
                 arguments: [sizeBytes, durationSec])
@@ -235,6 +236,7 @@ extension LibraryStore {
                     SELECT t.id FROM track t JOIN asset a ON a.trackId = t.id
                     WHERE a.kind = 'localRef' AND a.sizeBytes = ?
                       AND a.contentSampleHash = ?
+                      AND t.sourceId NOT IN (\(Self.removedSourceIDs))
                     LIMIT 1
                     """,
                 arguments: [sizeBytes, contentSampleHash])
@@ -274,7 +276,7 @@ extension LibraryStore {
 
     public func consolidateLocalDuplicates() throws -> (groupsMerged: Int, tracksRemoved: Int) {
         try dbQueue.write { db in
-            let report = try LocalTrackConsolidator.run(db: db)
+            let report = try LocalTrackConsolidator.run(db: db, skippingRemovedLibraries: true)
             return (report.groupsMerged, report.tracksRemoved)
         }
     }
@@ -393,7 +395,7 @@ extension LibraryStore {
 
     public func trackRow(id: Int64) throws -> TrackRow? {
         try dbQueue.read { db in
-            guard let t = try Track.fetchOne(db, key: id) else { return nil }
+            guard let t = try Track.fetchOne(db, key: id), try !self.isRemoved(t, db: db) else { return nil }
             return try self.hydrate(t, db: db)
         }
     }
@@ -402,7 +404,8 @@ extension LibraryStore {
     /// resync when rowids have changed — G6).
     public func trackRow(syncID: String) throws -> TrackRow? {
         try dbQueue.read { db in
-            guard let t = try Track.filter(Column("syncID") == syncID).fetchOne(db) else {
+            guard let t = try Track.filter(Column("syncID") == syncID).fetchOne(db),
+                  try !self.isRemoved(t, db: db) else {
                 return nil
             }
             return try self.hydrate(t, db: db)

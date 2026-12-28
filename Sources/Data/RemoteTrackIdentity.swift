@@ -95,6 +95,13 @@ enum RemoteTrackUpsert {
                 return Outcome(trackID: trackID, created: false)
             }
         }
+        if let identity, let nodeID = asset.remoteNodeID?.trimmingCharacters(in: .whitespacesAndNewlines),
+           let trackID = try LibraryStore.reclaimRemovedRemoteTrack(
+               nodeID: nodeID, sourceID: sourceID, albumID: track.albumId, db: db) {
+            try refresh(db: db, trackID: trackID, from: asset)
+            try claim(db: db, sourceID: sourceID, identity: identity, trackID: trackID)
+            return Outcome(trackID: trackID, created: false)
+        }
         // Conservative legacy fallback: exact same-source locator, only for rows with no node ID.
         if let url = asset.remoteURL, let trackID = try Int64.fetchOne(db, sql: """
             SELECT a.trackId FROM asset a JOIN track t ON t.id = a.trackId

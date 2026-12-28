@@ -11,6 +11,8 @@ extension LibraryStore {
     @discardableResult
     public func insertSource(_ source: Source) throws -> Source {
         try dbQueue.write { db in
+            // Adding a library the user removed earlier brings that one back.
+            if let restored = try Self.restoreRemovedSource(matching: source, db: db) { return restored }
             var s = source
             try s.insert(db)
             return s
@@ -21,22 +23,24 @@ extension LibraryStore {
         try dbQueue.read { db in
             // The Apple Music anchor source exists only for queue/playlist
             // foreign keys. It is never a user-facing library.
-            try Source.filter(Column("kind") != SourceKind.appleMusic.rawValue)
+            try Source.filter(Column("kind") != SourceKind.appleMusic.rawValue && Column("removedAt") == nil)
                 .order(Column("addedAt").desc)
                 .fetchAll(db)
         }
     }
 
-    public func firstSource(title: String, kind: SourceKind) throws -> Source? {
+    public func firstSource(title: String, kind: SourceKind, includingRemoved: Bool = false) throws -> Source? {
         try dbQueue.read { db in
-            try Source.filter(Column("title") == title && Column("kind") == kind.rawValue).fetchOne(db)
+            let named = Source.filter(Column("title") == title && Column("kind") == kind.rawValue)
+            return try (includingRemoved ? named : named.filter(Column("removedAt") == nil)).fetchOne(db)
         }
     }
 
     public func folderSource(path: String) throws -> Source? {
         try dbQueue.read { db in
             try Source.filter(Column("kind") == SourceKind.local.rawValue
-                              && Column("folderPath") == path).fetchOne(db)
+                              && Column("folderPath") == path
+                              && Column("removedAt") == nil).fetchOne(db)
         }
     }
 
@@ -89,6 +93,8 @@ extension LibraryStore {
         }
     }
 
+    /// Deletes a source and, by cascade, its songs with their plays, favorites and playlist places.
+    /// The app never calls this: removing a library is `removeSource`.
     public func deleteSource(id: Int64) throws {
         _ = try dbQueue.write { db in
             try Source.deleteOne(db, key: id)

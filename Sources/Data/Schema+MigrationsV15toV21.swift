@@ -821,5 +821,15 @@ extension Schema {
             }
         }
 
+        if shouldRegister("v62", upTo: target) {
+            migrator.registerMigration("v62") { db in
+                // Removing a library hides it instead of deleting its rows. Every library that
+                // exists today stays visible (NULL).
+                try db.alter(table: "source") { t in
+                    t.add(column: "removedAt", .datetime)
+                }
+            }
+        }
+
     }
 }

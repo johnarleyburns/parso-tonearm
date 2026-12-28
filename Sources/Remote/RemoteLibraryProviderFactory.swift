@@ -84,7 +84,7 @@ public enum RemoteLibraryProviderFactory {
             // Real bug found auditing the IA provider fix: a private IA
             // list's password (`AppState.addIASource`, account
             // "ia-private:<sourceID>") was never returned here, so
-            // `AppState.deleteSource` never cleaned it up — a deleted
+            // `AppState.removeLibrary` never cleaned it up — a deleted
             // source's password stayed in the Keychain forever.
             return ["ia-private:\(sourceID)"]
         default:

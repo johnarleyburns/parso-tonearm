@@ -224,7 +224,7 @@ extension LibraryStore {
                     FROM asset a
                     JOIN track t ON t.id = a.trackId
                     JOIN source s ON s.id = t.sourceId
-                    WHERE s.kind = ? AND a.remoteNodeID IN (\(placeholders))
+                    WHERE s.kind = ? AND s.removedAt IS NULL AND a.remoteNodeID IN (\(placeholders))
                     """, arguments: StatementArguments([sourceKind.rawValue] + chunk))
                 result.formUnion(found)
             }

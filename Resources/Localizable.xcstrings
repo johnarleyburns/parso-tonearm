@@ -23684,6 +23684,54 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível abrir este álbum" } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无法打开此专辑" } }
       }
+    },
+    "Disconnect this library?" : {
+      "comment" : "Remove library",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Disconnect this library?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Diese Mediathek trennen?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Desconectar esta biblioteca?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Déconnecter cette bibliothèque ?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このライブラリの接続を解除しますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desconectar esta biblioteca?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "断开此资料库的连接？" } }
+      }
+    },
+    "Remove this library?" : {
+      "comment" : "Remove library",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remove this library?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Diese Mediathek entfernen?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Eliminar esta biblioteca?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Retirer cette bibliothèque ?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このライブラリを削除しますか？" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Remover esta biblioteca?" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "移除此资料库？" } }
+      }
+    },
+    "This library’s songs (%lld) will leave My Music. Their plays, favorites and playlist places are kept, and come back when you connect the same account again." : {
+      "comment" : "Remove library",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This library’s songs (%lld) will leave My Music. Their plays, favorites and playlist places are kept, and come back when you connect the same account again." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Titel dieser Mediathek (%lld) verschwinden aus „Meine Musik“. Wiedergaben, Favoriten und Plätze in Playlists bleiben gespeichert und sind wieder da, wenn du denselben Account erneut verbindest." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las canciones de esta biblioteca (%lld) saldrán de Mi música. Sus reproducciones, favoritos y lugares en listas se conservan y vuelven cuando conectes la misma cuenta." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les morceaux de cette bibliothèque (%lld) quitteront Ma musique. Leurs écoutes, favoris et places dans les playlists sont conservés et reviennent quand vous reconnectez le même compte." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このライブラリの曲（%lld）がマイミュージックから消えます。再生履歴、お気に入り、プレイリスト内の位置は保存され、同じアカウントをもう一度接続すると元に戻ります。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As músicas desta biblioteca (%lld) sairão de Minhas músicas. As reproduções, os favoritos e os lugares nas playlists são mantidos e voltam quando você conectar a mesma conta." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此资料库的歌曲（%lld）将从“我的音乐”中移除。播放记录、收藏和播放列表中的位置会保留，重新连接同一账户后即可恢复。" } }
+      }
+    },
+    "This library’s songs (%lld) will leave My Music. Their plays, favorites and playlist places are kept, and come back when you add the same files again. The files themselves aren’t deleted." : {
+      "comment" : "Remove library",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This library’s songs (%lld) will leave My Music. Their plays, favorites and playlist places are kept, and come back when you add the same files again. The files themselves aren’t deleted." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Titel dieser Mediathek (%lld) verschwinden aus „Meine Musik“. Wiedergaben, Favoriten und Plätze in Playlists bleiben gespeichert und sind wieder da, wenn du dieselben Dateien erneut hinzufügst. Die Dateien selbst werden nicht gelöscht." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las canciones de esta biblioteca (%lld) saldrán de Mi música. Sus reproducciones, favoritos y lugares en listas se conservan y vuelven cuando añadas los mismos archivos. Los archivos no se eliminan." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les morceaux de cette bibliothèque (%lld) quitteront Ma musique. Leurs écoutes, favoris et places dans les playlists sont conservés et reviennent quand vous ajoutez à nouveau les mêmes fichiers. Les fichiers eux-mêmes ne sont pas supprimés." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このライブラリの曲（%lld）がマイミュージックから消えます。再生履歴、お気に入り、プレイリスト内の位置は保存され、同じファイルをもう一度追加すると元に戻ります。ファイル自体は削除されません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As músicas desta biblioteca (%lld) sairão de Minhas músicas. As reproduções, os favoritos e os lugares nas playlists são mantidos e voltam quando você adicionar os mesmos arquivos. Os arquivos em si não são apagados." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此资料库的歌曲（%lld）将从“我的音乐”中移除。播放记录、收藏和播放列表中的位置会保留，重新添加相同文件后即可恢复。文件本身不会被删除。" } }
+      }
     }
   },
   "version" : "1.0"

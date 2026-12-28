@@ -32,6 +32,7 @@ struct SourceDetailView: View {
     @State private var showAddToPlaylist = false
     @State private var showArtworkPicker = false
     @State private var showRemoveArtworkAlert = false
+    @State private var confirmsRemoval = false
     @State var showLibrarySettings = false
     @State private var showAddFolderToLibrary = false
     @State var detail: TrackDetail?
@@ -231,12 +232,7 @@ struct SourceDetailView: View {
                         showAddFolderToLibrary: { showAddFolderToLibrary = true },
                         showArtworkPicker: { showArtworkPicker = true },
                         showRemoveArtworkAlert: { showRemoveArtworkAlert = true },
-                        removeLibrary: {
-                            Task {
-                                await appState.deleteSource(source)
-                                dismiss()
-                            }
-                        }
+                        removeLibrary: { confirmsRemoval = true }
                     )
                     .equatable()
                 }
@@ -252,12 +248,7 @@ struct SourceDetailView: View {
                     showAddFolderToLibrary: { showAddFolderToLibrary = true },
                     showArtworkPicker: { showArtworkPicker = true },
                     showRemoveArtworkAlert: { showRemoveArtworkAlert = true },
-                    removeLibrary: {
-                        Task {
-                            await appState.deleteSource(source)
-                            dismiss()
-                        }
-                    }
+                    removeLibrary: { confirmsRemoval = true }
                 )
                 .equatable()
             }
@@ -268,6 +259,9 @@ struct SourceDetailView: View {
                   await appState.assignCustomArtwork(sourceId: sourceId, data: data) else { return }
             ArtworkInvalidation.shared.invalidate()
         }
+        .modifier(RemoveLibraryConfirmation(
+            source: source, disconnects: isRemoteLibrary, isPresented: $confirmsRemoval,
+            onRemoved: { dismiss() }))
         .alert("Remove Artwork", isPresented: $showRemoveArtworkAlert) {
             Button("Cancel", role: .cancel) {}
             Button("Remove", role: .destructive) {

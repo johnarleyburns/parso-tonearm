@@ -246,9 +246,16 @@ public actor LibraryStore {
     //
     // Used by every reorder/remove/dedup method in LibraryStore+Playlists.swift.
 
+    func isRemoved(_ track: Track, db: Database) throws -> Bool {
+        try Bool.fetchOne(db, sql: "SELECT removedAt IS NOT NULL FROM source WHERE id = ?",
+                          arguments: [track.sourceId]) ?? false
+    }
+
     func playlistItemRecords(playlistId: Int64, db: Database) throws -> [PlaylistItem] {
         try PlaylistItem
             .filter(Column("playlistId") == playlistId)
+            // A removed library's songs keep their place but aren't shown, played or counted.
+            .filter(sql: "trackId NOT IN (SELECT id FROM track WHERE sourceId IN (\(Self.removedSourceIDs)))")
             .order(Column("position"), Column("id"))
             .fetchAll(db)
     }

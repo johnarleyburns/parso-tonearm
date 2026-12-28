@@ -10,9 +10,9 @@ extension LibraryStore {
     /// SQL predicate usable as `AND (...)` in catalog queries. Playlist and
     /// queue hydration intentionally never use this — they load by track id.
     static let visibleTrackPredicate =
-        "track.sourceId NOT IN (SELECT id FROM source WHERE kind = '\(SourceKind.appleMusic.rawValue)')"
+        "track.sourceId NOT IN (SELECT id FROM source WHERE kind = '\(SourceKind.appleMusic.rawValue)' OR removedAt IS NOT NULL)"
     static let hiddenAppleMusicAlbumPredicate =
-        "album.sourceId NOT IN (SELECT id FROM source WHERE kind = '\(SourceKind.appleMusic.rawValue)')"
+        "album.sourceId NOT IN (SELECT id FROM source WHERE kind = '\(SourceKind.appleMusic.rawValue)' OR removedAt IS NOT NULL)"
 
     /// Idempotent upsert by MusicKit song id. A re-add refreshes the visible
     /// metadata in place, so queue/playlist references never duplicate.

@@ -246,6 +246,12 @@ public struct IngestService {
                 sizeBytes: resolvedSize, contentSampleHash: hash)) ?? nil
             if existingId != nil { return .skippedDuplicate }
         }
+        // The same file from a library the user removed: bring that song back, plays and all.
+        if let resolvedSize, let returned = (try? await store.reclaimRemovedLocalTrack(
+            sizeBytes: resolvedSize, durationSec: meta.durationSec, contentSampleHash: fingerprint?.sampleHash,
+            sourceId: sourceId, albumId: albumId, bookmark: bookmark, remoteURL: url.absoluteString)) ?? nil {
+            return .inserted(returned)
+        }
 
         let artistName = meta.artist ?? meta.albumArtist
         let artistRow = try await artist(for: artistName, store: store)

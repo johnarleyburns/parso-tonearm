@@ -26,7 +26,10 @@ public actor FolderWatchService {
     public func rescanWatchedFolders(store: LibraryStore) async -> Int {
         var added = 0
         if let playlists = try? await store.allPlaylists() {
-            for playlist in playlists where playlist.kind == .folder && playlist.watch {
+            // A removed library's folder isn't scanned: new files would vanish into it.
+            let visible = Set(((try? await store.allSources()) ?? []).compactMap(\.id))
+            for playlist in playlists where playlist.kind == .folder && playlist.watch
+                && playlist.sourceId.map(visible.contains) == true {
                 added += await rescan(sourceId: playlist.sourceId, bookmark: playlist.folderBookmark, store: store)
             }
         }
