@@ -18222,17 +18222,6 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "使用 Box 登录" } }
       }
     },
-    "Box file listing and download access" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Box file listing and download access" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Box-Dateiliste und Download-Zugriff" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Listado y descarga de archivos de Box" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Listage et téléchargement de fichiers Box" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Boxのファイル一覧とダウンロードアクセス" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Listagem e download de arquivos do Box" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Box 文件列表和下载权限" } }
-      }
-    },
     "Public list, item, or collection — URL only" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Public list, item, or collection — URL only" } },
@@ -23731,6 +23720,30 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このライブラリの曲（%lld）がマイミュージックから消えます。再生履歴、お気に入り、プレイリスト内の位置は保存され、同じファイルをもう一度追加すると元に戻ります。ファイル自体は削除されません。" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As músicas desta biblioteca (%lld) sairão de Minhas músicas. As reproduções, os favoritos e os lugares nas playlists são mantidos e voltam quando você adicionar os mesmos arquivos. Os arquivos em si não são apagados." } },
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此资料库的歌曲（%lld）将从“我的音乐”中移除。播放记录、收藏和播放列表中的位置会保留，重新添加相同文件后即可恢复。文件本身不会被删除。" } }
+      }
+    },
+    "Box asks for read and write access because it requires both for downloads. Platterhead never changes your files." : {
+      "comment" : "Box sign-in: what access is requested and why",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Box asks for read and write access because it requires both for downloads. Platterhead never changes your files." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Box fragt nach Lese- und Schreibzugriff, weil beides für Downloads nötig ist. Platterhead ändert deine Dateien nie." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Box pide acceso de lectura y escritura porque exige ambos para las descargas. Platterhead nunca modifica tus archivos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Box demande un accès en lecture et en écriture, car les deux sont requis pour les téléchargements. Platterhead ne modifie jamais vos fichiers." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Boxではダウンロードに読み取りと書き込みの両方の権限が必要なため、両方の許可を求められます。Platterheadがファイルを変更することはありません。" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Box pede acesso de leitura e gravação porque exige ambos para downloads. O Platterhead nunca altera seus arquivos." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Box 要求读写权限，因为下载文件时两者都是必需的。Platterhead 绝不会更改你的文件。" } }
+      }
+    },
+    "Box read and write access (Platterhead only reads)" : {
+      "comment" : "Box sign-in: what access is requested and why",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Box read and write access (Platterhead only reads)" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Box-Lese- und Schreibzugriff (Platterhead liest nur)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "el acceso de lectura y escritura de Box (Platterhead solo lee)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "l’accès en lecture et en écriture à Box (Platterhead ne fait que lire)" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Boxの読み取りと書き込みアクセス（Platterheadは読み取りのみ）" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "o acesso de leitura e gravação do Box (o Platterhead só lê)" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Box 读写权限（Platterhead 仅读取）" } }
       }
     }
   },

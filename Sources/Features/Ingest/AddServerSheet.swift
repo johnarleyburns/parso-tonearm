@@ -263,7 +263,7 @@ struct AddServerSheet: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Sign in with \(connector.title)")
                             .font(Typography.callout)
-                        Text("Platterhead requests read-only access for browsing and streaming.")
+                        Text(connector.signInAccessNote)
                             .font(Typography.caption).foregroundStyle(Palette.inkTertiary)
                     }
                     Spacer()

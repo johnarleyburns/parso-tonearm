@@ -117,4 +117,32 @@ import Testing
             #expect(readme.contains(connector.proDisplayName), "\(connector.proDisplayName) missing from README")
         }
     }
+
+    /// Box only lets an app download files if it also asks for write access, so its consent page says
+    /// "read and write". Promising read-only there contradicts what the user is about to approve.
+    @Test func testBoxSaysItAsksForReadAndWriteAccess() throws {
+        let box = try #require(RemoteConnectorCatalog.connector(byID: "box"))
+        #expect(!box.signInAccessNote.contains("read-only"))
+        #expect(box.signInAccessNote.contains("read and write access"))
+        #expect(box.signInAccessNote.contains("never changes your files"))
+        let setup = try #require(box.guide.sections.first { $0.title == "Setup" })
+        #expect(setup.body.contains("read and write access"))
+    }
+
+    @Test func testReadOnlyDrivesStillSaySo() throws {
+        for id in ["dropbox", "googleDrive", "oneDrive", "pCloud"] {
+            let drive = try #require(RemoteConnectorCatalog.connector(byID: id))
+            #expect(drive.signInAccessNote == "Platterhead requests read-only access for browsing and streaming.")
+        }
+    }
+
+    @Test func testAddSheetShowsTheConnectorsOwnAccessNote() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let sheet = try String(contentsOf: root.appendingPathComponent("Sources/Features/Ingest/AddServerSheet.swift"), encoding: .utf8)
+        #expect(sheet.contains("Text(connector.signInAccessNote)"))
+        #expect(!sheet.contains("requests read-only access"))
+        let readme = try String(contentsOf: root.appendingPathComponent("README.md"), encoding: .utf8)
+        let row = try #require(readme.split(separator: "\n").first { $0.hasPrefix("| Box |") })
+        #expect(!row.contains("read-only"))
+    }
 }
