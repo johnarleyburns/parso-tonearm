@@ -265,6 +265,25 @@ public struct OAuthAuthorizationSession: Equatable, Sendable {
         return code
     }
 
+    /// The configuration to trade the code with. pCloud keeps each account in the US or in Europe and
+    /// names its server in the redirect; the other region refuses the code. Only pCloud's own two
+    /// servers are accepted, because the exchange carries the client secret.
+    public func exchangeConfig(from callbackURL: URL) -> OAuthProviderConfig {
+        guard config.provider == .pCloud,
+              let items = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false)?.queryItems
+        else { return config }
+        func value(_ name: String) -> String? { items.first { $0.name == name }?.value }
+        let european = "eapi.pcloud.com"
+        guard value("hostname")?.lowercased() == european
+                || (value("hostname") == nil && value("locationid") == "2"),
+              let server = URL(string: "https://\(european)")
+        else { return config }
+        var regional = config
+        regional.tokenEndpoint = server.appendingPathComponent("oauth2_token")
+        regional.apiEnvironment = CloudDriveAPI.Environment(baseURL: server)
+        return regional
+    }
+
     /// Google Picker's desktop/mobile OAuth flow appends `picked_file_ids` to
     /// the redirect callback. The IDs are only meaningful for the `drive.file`
     /// Picker flow; ordinary OAuth providers return an empty array.
@@ -423,10 +442,11 @@ public struct OAuthTokenClient: Sendable {
 
     public func exchange(session authSession: OAuthAuthorizationSession, callbackURL: URL) async throws -> OAuthToken {
         let code = try authSession.authorizationCode(from: callbackURL)
-        let request = try authSession.config.tokenExchangeRequest(code: code, pkce: authSession.pkce)
+        let config = authSession.exchangeConfig(from: callbackURL)
+        let request = try config.tokenExchangeRequest(code: code, pkce: authSession.pkce)
         let (data, response) = try await session.data(for: request)
         try validate(response)
-        return try OAuthTokenResponse.decode(data).token(config: authSession.config)
+        return try OAuthTokenResponse.decode(data).token(config: config)
     }
 
     public func refresh(_ token: OAuthToken) async throws -> OAuthToken {
