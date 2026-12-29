@@ -161,7 +161,7 @@ routes your music through a Platterhead server.
 | Google Drive | Guided | OAuth + Google Picker | Requests only `drive.file`; the user picks the exact audio files Platterhead may read. No folder-wide access and no CASA restricted-scope review. |
 | OneDrive | Guided | OAuth + PKCE | Sign in with Microsoft `Files.Read`, browse folders. |
 | pCloud | Guided | OAuth | Sign in, then Platterhead uses the correct pCloud API host. |
-| Box | Guided | OAuth | Sign in, approve read-only file access, browse folders. |
+| Box | Guided | OAuth | Sign in, approve access, browse folders. Box asks for read and write access because it requires both for downloads; Platterhead only reads. |
 | Subsonic/Navidrome | Guided | URL + username/password | Enter your server URL and account credentials. Also reaches Ampache (use its API key as the password) and Funkwhale (use its separate Subsonic password) through the same Subsonic-compatible API. |
 | WebDAV | Guided | URL + username/password | Use a WebDAV endpoint for Nextcloud, ownCloud, rclone, or a NAS. |
 | Jellyfin | Guided | URL + username/password | Enter the Jellyfin URL and an account with music-library access. |

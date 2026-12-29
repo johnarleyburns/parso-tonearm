@@ -85,6 +85,14 @@ public struct RemoteConnector: Identifiable, Equatable, Codable, Sendable {
         sourceKinds.sorted { $0.rawValue < $1.rawValue }.first ?? .local
     }
 
+    /// Shown beside the sign-in button, so it has to match the consent page the user sees next.
+    public var signInAccessNote: String {
+        // Box refuses downloads without the write scope.
+        connectorID == "box"
+            ? String(localized: "Box asks for read and write access because it requires both for downloads. Platterhead never changes your files.", bundle: .module)
+            : String(localized: "Platterhead requests read-only access for browsing and streaming.", bundle: .module)
+    }
+
     /// Bundled provider mark for the Libraries list and the provider detail
     /// page. Nil means the connector keeps its branded SF Symbol (WebDAV is a
     /// protocol, not a service with a single official mark).
@@ -263,7 +271,7 @@ public enum RemoteConnectorCatalog {
             tier: .guided,
             authKind: .oauth,
             icon: "externaldrive.connected.to.line.below",
-            guide: cloudGuide("Box", permission: String(localized: "Box file listing and download access", bundle: .module))
+            guide: cloudGuide("Box", permission: String(localized: "Box read and write access (Platterhead only reads)", bundle: .module))
         ),
         // "Jamendo genres" connector removed from Add Library/onboarding
         // per the user's request — Jamendo's real API has no personal/
