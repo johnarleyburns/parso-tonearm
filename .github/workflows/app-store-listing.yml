@@ -13,6 +13,7 @@ on:
           - apply
           - attach
           - beta
+          - submit
           - text
           - notes
           - accessibility
@@ -60,7 +61,7 @@ on:
         default: false
         type: boolean
       confirm:
-        description: Type UPDATE to apply changes
+        description: Type UPDATE to apply changes (SUBMIT to send a version to App Review)
         required: false
 
 permissions:
@@ -109,6 +110,14 @@ jobs:
           BUILD: ${{ inputs.build }}
           GROUP: ${{ inputs.group }}
         run: ruby scripts/app_store_listing.rb beta --version "$VERSION" --build "$BUILD" --group "$GROUP" --confirm "$CONFIRM"
+
+      - name: Submit a version for App Review
+        if: inputs.command == 'submit'
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+        run: ruby scripts/app_store_listing.rb submit --version "$VERSION" --build "$BUILD" --confirm "$CONFIRM"
 
       - name: Update listing text in every locale
         if: inputs.command == 'text'

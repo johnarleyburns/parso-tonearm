@@ -13,6 +13,8 @@
 #     --confirm UPDATE
 #   scripts/app_store_listing.rb beta --version 1.2 --build 1199 \
 #     --group "Beta Testers" [--confirm UPDATE]
+#   scripts/app_store_listing.rb submit --version 1.2 --build 1202 \
+#     [--confirm SUBMIT]
 #   scripts/app_store_listing.rb text --metadata DIR --version 1.2 \
 #     [--confirm UPDATE]
 #   scripts/app_store_listing.rb notes --notes FILE [--version 1.1] \
@@ -764,6 +766,65 @@ def beta_build(api, version, build_version, group_name, confirmation)
   puts "Sent build #{build_version} to Beta App Review"
 end
 
+OPEN_SUBMISSION_STATES = %w[READY_FOR_REVIEW WAITING_FOR_REVIEW IN_REVIEW UNRESOLVED_ISSUES CANCELING COMPLETING].freeze
+
+# Send one App Store version to App Review. Run it only when the owner has asked for this version to be
+# submitted. The build has to be named so a stale attachment can't go out, and SUBMIT is its own word so
+# that no UPDATE run can submit. Without it, it only prints what would be sent.
+def submit_version(api, requested_version, build_version, confirmation)
+  abort "--version and --build are required for submit" if [requested_version, build_version].any? { |v| v.to_s.empty? }
+  app = app_record(api)
+  version = editable_version(api, app, requested_version)
+  abort "App Store version #{requested_version} is not editable or does not exist" unless version
+  attached = api.get("/appStoreVersions/#{version.fetch('id')}/build")["data"]
+  number = attached&.dig("attributes", "version")
+  abort "Version #{requested_version} has build #{number.inspect} attached, not #{build_version}" unless number == build_version.to_s
+  state = attached.dig("attributes", "processingState")
+  abort "Build #{build_version} is not ready (state=#{state.inspect})" unless state == "VALID"
+
+  open = api.get("/reviewSubmissions", {
+    "filter[app]" => app.fetch("id"),
+    "filter[platform]" => "IOS",
+    "filter[state]" => OPEN_SUBMISSION_STATES.join(","),
+    "limit" => 50
+  }).fetch("data", [])
+  sent = open.reject { |item| item.dig("attributes", "state") == "READY_FOR_REVIEW" }
+  abort "A submission is already with Apple: #{sent.map { |i| i.dig('attributes', 'state') }.join(', ')}" if sent.any?
+  draft = open.first
+  held = []
+  if draft
+    held = api.get("/reviewSubmissions/#{draft.fetch('id')}/items", { "include" => "appStoreVersion", "limit" => 50 })
+              .fetch("data", []).map { |item| item.dig("relationships", "appStoreVersion", "data", "id") }
+    abort "The open draft submission holds other items; check it in App Store Connect" if held.any? { |id| id != version["id"] }
+  end
+
+  puts "Version #{requested_version}, build #{build_version}, release #{version.dig('attributes', 'releaseType')}"
+  return puts("Preview only: type SUBMIT to send it to App Review") unless confirmation == "SUBMIT"
+
+  submission = draft&.fetch("id") || api.post("/reviewSubmissions", {
+    data: {
+      type: "reviewSubmissions",
+      attributes: { platform: "IOS" },
+      relationships: { app: { data: { type: "apps", id: app.fetch("id") } } }
+    }
+  }).dig("data", "id")
+  if held.empty?
+    api.post("/reviewSubmissionItems", {
+      data: {
+        type: "reviewSubmissionItems",
+        relationships: {
+          reviewSubmission: { data: { type: "reviewSubmissions", id: submission } },
+          appStoreVersion: { data: { type: "appStoreVersions", id: version.fetch("id") } }
+        }
+      }
+    })
+  end
+  result = api.patch("/reviewSubmissions/#{submission}", {
+    data: { type: "reviewSubmissions", id: submission, attributes: { submitted: true } }
+  })
+  puts "Submitted version #{requested_version} for App Review: #{result.dig('data', 'attributes', 'state')} (#{submission})"
+end
+
 TEXT_LIMITS = { "description" => 4000, "promotionalText" => 170, "whatsNew" => 4000 }.freeze
 
 # Update the description, promotional text and What's New of every locale in a
@@ -1017,6 +1078,8 @@ when "attach"
   attach_only(api, options[:version], options[:build], options[:confirm])
 when "beta"
   beta_build(api, options[:version], options[:build], options[:group], options[:confirm])
+when "submit"
+  submit_version(api, options[:version], options[:build], options[:confirm])
 when "text"
   abort "--metadata DIR is required for text" unless options[:metadata]
   update_text(api, options[:metadata], options[:version], options[:confirm])
@@ -1028,5 +1091,5 @@ when "accessibility"
 when "remove"
   remove_listing(api, options[:locale], options[:confirm])
 else
-  abort "Usage: #{$PROGRAM_NAME} inspect|apply|attach|beta|text|notes|accessibility|remove ..."
+  abort "Usage: #{$PROGRAM_NAME} inspect|apply|attach|beta|submit|text|notes|accessibility|remove ..."
 end
