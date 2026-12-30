@@ -39,6 +39,12 @@ if grep -Fq 'iphone-light-settings.png' "$listing"; then
   fail "the App Store iPhone set must stay within 5 light + 5 dark screenshots"
 fi
 
+# The listing shows dark first; an upload must not flip that order.
+for family in iphone ipad watch; do
+  first="$(grep -oE "${family}-(light|dark)-[a-z-]+\.png" "$listing" | head -1)"
+  [[ "$first" == "$family-dark-"* ]] || fail "$family uploads must start with the dark captures (got $first)"
+done
+
 grep -Fq 'all) echo '\''modes=["iphone-pair","ipad-pair","watch-pair","carplay-pair"]'\''' "$workflow" \
   || fail "workflow all must fan out light/dark pair jobs"
 grep -Fq 'iphone-pair|ipad-pair|watch-pair|carplay-pair|' "$workflow" \
