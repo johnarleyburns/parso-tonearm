@@ -33,6 +33,7 @@ bash scripts/tests/test-production-regression-wiring.sh
 bash scripts/tests/test-app-store-screenshot-modes.sh
 bash scripts/tests/test-app-store-attach-build.sh
 bash scripts/tests/test-app-store-beta-build.sh
+bash scripts/tests/test-app-store-submit.sh
 bash scripts/tests/test-app-store-text.sh
 bash scripts/tests/test-ci-build-efficiency.sh
 bash scripts/tests/test-ci-workflow-consolidation.sh
