@@ -1,7 +1,7 @@
 # Platterhead launch outreach kit
 
-Status date: **2026-12-21**. Platterhead 1.1 is live on the App Store on
-2026-12-15 in all seven supported locales:
+Status date: **2026-12-31**. Platterhead 1.2 is live on the App Store in all
+seven supported locales (1.1 launched 2026-12-15):
 
 - **App Store:** <https://apps.apple.com/us/app/platterhead/id6787837058>
 - **Website:** <https://johnarleyburns.github.io/parso-tonearm/>
@@ -42,6 +42,101 @@ Status date: **2026-12-21**. Platterhead 1.1 is live on the App Store on
   offline cache, downloads or Watch transfer for Apple Music tracks.
 - Follow provider trademark rules: say "works with Plex" or "connects to
   Emby", never use provider logos, and never imply partnership or endorsement.
+
+## 0. The 1.2 release
+
+Timing and owners are in the plan in
+[`directory-submissions.md`](directory-submissions.md). These are drafts: send or
+post nothing until the owner approves the text.
+
+### pCloud reporter, GitHub issue #589
+
+> The fix is in Platterhead 1.2, which is on the App Store now. After updating, open
+> pCloud in the app and sign in again; European accounts should connect.
+>
+> I couldn't test it with a European account myself, so I'd be glad to hear whether
+> it works for you. If it doesn't, a new screenshot would help.
+>
+> JB
+
+### Kawai (beta tester)
+
+**Subject:** Platterhead 1.2 is out
+
+> Hi Kawai,
+>
+> The Box search you asked for is now in the App Store version, 1.2. It started with
+> your question, so thank you.
+>
+> Is it finding your songs by artist now? If some are still missing, tell me the file
+> type and I'll look into it.
+>
+> If it's working well for you, an honest App Store rating would really help, since
+> the app doesn't have any yet. And if you use GitHub, a star helps other people find
+> it: https://github.com/johnarleyburns/parso-tonearm
+>
+> Thanks again,
+> JB
+
+### Press follow-up: Cult of Mac, Macworld, appPicker
+
+Reply in the 2026-12-16 thread. One follow-up only. Not 9to5Mac before 2027-01-18.
+
+> Hi,
+>
+> I wrote in December about Platterhead, my free, open-source music player for iPhone,
+> iPad, Apple Watch and CarPlay. Version 1.2 is out, and it may be a better fit for
+> your readers.
+>
+> It's for people whose music is spread around: a home server, a cloud drive and files
+> on the phone. One search now covers your library plus Box, Dropbox and OneDrive, and
+> in CarPlay you can find an album by voice and play it all the way through or on
+> repeat.
+>
+> It has no account, ads or tracking, and every feature is free.
+>
+> App Store: https://apps.apple.com/us/app/platterhead/id6787837058
+> Screenshots and details: https://johnarleyburns.github.io/parso-tonearm/
+>
+> I'm happy to answer questions or send anything you need.
+>
+> John Arley Burns
+> Parso · contact@parso.guru
+
+CarPlay voice search needs iOS 27, which 1.2 already requires.
+
+### Box Integrations listing
+
+**Short description:** Play the music you keep in Box on iPhone, iPad, Apple Watch
+and CarPlay.
+
+**Long description:**
+
+> Platterhead is a free, open-source music player for people who own their music.
+> Connect your Box account to browse your folders, stream songs or save them for
+> offline listening.
+>
+> Search Box by file or folder name. When you add a folder to My Music, Platterhead
+> reads the artist, album and title from each song so you can search by those too.
+>
+> Your Box music sits in one library with local files and any other service you
+> connect, including Plex, Jellyfin, Navidrome, Dropbox and OneDrive. Playlists can mix
+> songs from all of them.
+>
+> Plays FLAC, ALAC, Opus, MP3, AAC, WAV and AIFF. No Platterhead account, ads or
+> tracking.
+
+**Supplementary information:**
+
+> Box will ask you to allow read and write access, because Box requires that permission
+> for apps that download files. Platterhead only lists, streams and downloads your
+> files. It never changes, moves, shares or deletes them. Your sign-in is stored in the
+> Apple Keychain on your device.
+>
+> If you use Box through work, your Box admin may need to enable the app.
+
+**Add button:** <https://apps.apple.com/us/app/platterhead/id6787837058> ·
+**Privacy:** <https://johnarleyburns.github.io/parso-tonearm/privacy.html>
 
 ## 1. Apple featuring nomination
 
@@ -296,11 +391,11 @@ Community variants worth tailoring:
 
 ## 11. YouTube and podcast pitch
 
-Public contact routes were verified on 2026-12-21. Six email drafts are
-prepared in Gmail from `johnarleyburns@gmail.com` (Techno Tim, Wolfgang's
-Channel, DB Tech, Christian Lempa, 2.5 Admins and Jeff Geerling) and await
-owner review/send. Self-Hosted publishes only a contact form, so its pitch
-still needs to be submitted at <https://selfhosted.show/contact>.
+Public contact routes were verified on 2026-12-21, and six emails went out from
+`johnarleyburns@gmail.com` that day (Techno Tim, Wolfgang's Channel, DB Tech,
+Christian Lempa, 2.5 Admins and Jeff Geerling). No replies by 2026-12-31.
+Self-Hosted publishes only a contact form, so its pitch still needs to be submitted
+at <https://selfhosted.show/contact>.
 
 | Creator / show | Public route | Notes |
 | --- | --- | --- |
